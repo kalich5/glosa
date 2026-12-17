@@ -235,7 +235,7 @@ Každá funkce je hotová, když:
 2. Je ověřená end-to-end testem v Playwright (Electron), u externích služeb proti napodobenině (DeepL, GlotPress, server vydání, Anthropic API).
 3. Funguje v místním režimu i v režimu „Můj server“, včetně offline fronty, pokud se jí týká.
 4. Texty v UI jsou česky a se správnými tvary čísel.
-5. Je popsaná v `README.md`, případně v `deploy/README.md`, a v této tabulce má stav ✅.
+5. Je popsaná v `README.md` (anglicky) i `README.cs.md` (česky), případně v `deploy/README.md`, a v této tabulce má stav ✅.
 
 Ruční test na Windows před vydáním:
 
