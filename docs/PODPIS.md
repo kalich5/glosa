@@ -63,7 +63,7 @@ Do `build.yml` po sestavení přidám:
 ```yaml
       - name: Nepodepsaný instalátor pro SignPath
         id: unsigned
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: Glosa-nepodepsano
           path: |
