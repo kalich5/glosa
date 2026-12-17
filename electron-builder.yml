@@ -1,0 +1,37 @@
+appId: cz.glosa.app
+productName: Glosa
+directories:
+  output: dist
+  buildResources: build
+files:
+  - out/**
+  - "!out/server/**"
+  - package.json
+asar: true
+win:
+  icon: build/icon.ico
+  target:
+    - target: nsis
+      arch: [x64]
+nsis:
+  artifactName: Glosa-Setup-${version}.${ext}
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  shortcutName: Glosa
+portable:
+  artifactName: Glosa-${version}-portable.${ext}
+fileAssociations:
+  - ext: po
+    name: Gettext PO
+    description: Překlad gettext
+  - ext: pot
+    name: Gettext POT
+    description: Šablona překladu gettext
+# Automatické aktualizace: aplikace si adresu odvodí z pole "repository" v package.json
+# (doplní ho sestavení na GitHubu) – https://github.com/<repo>/releases/latest/download.
+# Tahle položka jen zajistí, že sestavení vytvoří latest.yml pro aktualizace.
+publish:
+  provider: generic
+  url: https://github.com/releases/latest/download

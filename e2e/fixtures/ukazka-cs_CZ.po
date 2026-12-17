@@ -1,0 +1,39 @@
+# Testovací překlad pro E2E testy Glosy.
+msgid ""
+msgstr ""
+"Project-Id-Version: Ukazka 1.0\n"
+"Language: cs_CZ\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+"X-Domain: ukazka\n"
+
+#. Tlačítko v nastavení
+#: src/admin.php:12
+msgid "Save Changes"
+msgstr "Uložit změny"
+
+#: src/admin.php:20
+msgid "Welcome to %s"
+msgstr ""
+
+#: src/list.php:5
+msgid "%d item"
+msgid_plural "%d items"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+#: src/menu.php:3
+msgctxt "menu"
+msgid "Open the <strong>dashboard</strong>"
+msgstr ""
+
+#: src/admin.php:30
+#, fuzzy
+msgid "Delete"
+msgstr "Smazat starý"
+
+#~ msgid "Old string"
+#~ msgstr "Starý řetězec"

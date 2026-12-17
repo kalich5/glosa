@@ -1,0 +1,40 @@
+# Glosa server: backend (Claude Code s předplatným, DeepL) + Cloudflare tunel.
+# Spuštění:  cp .env.example .env  →  upravit .env  →  docker compose up -d
+name: glosa
+
+services:
+  glosa:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: glosa-server:latest
+    restart: unless-stopped
+    environment:
+      CLAUDE_CODE_OAUTH_TOKEN: ${CLAUDE_CODE_OAUTH_TOKEN:-}
+      DEEPL_API_KEY: ${DEEPL_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OLLAMA_URL: ${OLLAMA_URL:-}
+      CF_ACCESS_TEAM_DOMAIN: ${CF_ACCESS_TEAM_DOMAIN:-}
+      CF_ACCESS_AUD: ${CF_ACCESS_AUD:-}
+      GLOSA_LAN_PORT: ${GLOSA_LAN_PORT:-}
+      GLOSA_LOG_DAYS: ${GLOSA_LOG_DAYS:-365}
+    volumes:
+      - glosa-data:/data
+    # Port 8787 se NEzveřejňuje – přístup zvenku jde jen přes Cloudflare tunel.
+    # Přímý přístup z domácí sítě (volitelné): nastavte GLOSA_LAN_PORT=8788 v .env
+    # a odkomentujte řádek níže (IP adresa serveru v domácí síti).
+    # ports:
+    #   - "192.168.1.10:8788:8788"
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:?Vyplňte CLOUDFLARE_TUNNEL_TOKEN v .env}
+    depends_on:
+      - glosa
+
+volumes:
+  glosa-data:

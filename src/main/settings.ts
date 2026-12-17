@@ -1,0 +1,116 @@
+import { app, safeStorage } from 'electron'
+import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs'
+import { join } from 'node:path'
+import type { SecretName, SecretUpdate, Settings } from '@shared/types'
+
+import { DEFAULT_STYLE } from '@shared/defaults'
+export { DEFAULT_STYLE }
+
+type Flags = 'deeplKeySet' | 'anthropicKeySet' | 'openaiKeySet' | 'deviceKeySet' | 'cfAccessSet'
+
+const defaults: Omit<Settings, Flags> = {
+  locale: 'cs',
+  targetLanguageName: 'čeština',
+  deeplFormality: 'default',
+  deeplGlossary: true,
+  deeplGlossaryWporg: false,
+  claudeModel: 'claude-opus-5-5',
+  claudeEffort: 'low',
+  openaiModel: 'gpt-5',
+  stylePrompt: DEFAULT_STYLE,
+  batchSize: 25,
+  compileMoOnSave: true,
+  claudeUseSystemAuth: false,
+  ollamaUrl: 'http://localhost:11434',
+  ollamaModel: '',
+  ollamaBatchSize: 10,
+  tmThreshold: 100,
+  mode: 'local',
+  serverUrl: '',
+  serverLanUrl: ''
+}
+
+type Stored = typeof defaults & { secrets?: Record<string, string> }
+
+export function dataDir(): string {
+  const d = app.getPath('userData')
+  mkdirSync(d, { recursive: true })
+  return d
+}
+
+function file(): string {
+  return join(dataDir(), 'settings.json')
+}
+
+function read(): Stored {
+  if (!existsSync(file())) return { ...defaults }
+  try {
+    return { ...defaults, ...JSON.parse(readFileSync(file(), 'utf8')) }
+  } catch {
+    return { ...defaults }
+  }
+}
+
+function write(s: Stored): void {
+  writeFileSync(file(), JSON.stringify(s, null, 2))
+}
+
+function encrypt(v: string): string {
+  if (safeStorage.isEncryptionAvailable()) return 'enc:' + safeStorage.encryptString(v).toString('base64')
+  return 'plain:' + v
+}
+
+function decrypt(v: string | undefined): string | undefined {
+  if (!v) return undefined
+  if (v.startsWith('enc:')) return safeStorage.decryptString(Buffer.from(v.slice(4), 'base64'))
+  if (v.startsWith('plain:')) return v.slice(6)
+  return undefined
+}
+
+export function getSecret(name: SecretName): string | undefined {
+  return decrypt(read().secrets?.[name])
+}
+
+/**
+ * V režimu „Můj server“ se nastavení překladačů a dostupnost klíčů berou ze serveru
+ * (poslední známý stav je v místní kopii, takže platí i offline).
+ */
+let serverOverlay: Partial<Settings> | null = null
+export function setServerOverlay(o: Partial<Settings> | null): void {
+  serverOverlay = o
+}
+
+/** Nastavení uložené jen na tomto počítači (bez údajů ze serveru). */
+export function getLocalSettings(): Settings {
+  const s = read()
+  const { secrets, ...rest } = s
+  return {
+    ...rest,
+    deeplKeySet: !!secrets?.deeplKey,
+    anthropicKeySet: !!secrets?.anthropicKey,
+    openaiKeySet: !!secrets?.openaiKey,
+    deviceKeySet: !!secrets?.deviceKey,
+    cfAccessSet: !!secrets?.cfAccessClientId && !!secrets?.cfAccessClientSecret
+  }
+}
+
+export function getSettings(): Settings {
+  const s = getLocalSettings()
+  if (s.mode !== 'server' || !serverOverlay) return s
+  // Systémové přihlášení Claude na tomto PC v režimu serveru nehraje roli.
+  return { ...s, ...serverOverlay, claudeUseSystemAuth: false }
+}
+
+export function saveSettings(patch: Partial<Settings>, secrets: SecretUpdate): Settings {
+  const s = read()
+  const { deeplKeySet: _a, anthropicKeySet: _b, openaiKeySet: _c, deviceKeySet: _d, cfAccessSet: _e, ...clean } = patch
+  Object.assign(s, clean)
+  s.secrets ??= {}
+  for (const [k, v] of Object.entries(secrets)) {
+    if (v === undefined) continue
+    if (v === '') delete s.secrets[k]
+    else s.secrets[k] = encrypt(v.trim())
+  }
+  write(s)
+  return getSettings()
+}

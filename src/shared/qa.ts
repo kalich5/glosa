@@ -1,0 +1,69 @@
+import type { GlossaryHit, PoEntry, QaIssue } from './types'
+
+export const TOKEN_RE =
+  /%(?:\d+\$)?[-+ 0#']*(?:\d+|\*)?(?:\.\d+)?[bcdeEfFgGiosuxX%]|\{\{?[\w.-]+\}?\}|<\/?[a-zA-Z][^<>]*>|&(?:[a-zA-Z]+|#\d+|#x[0-9a-fA-F]+);/g
+
+const PRINTF_RE = /%(?:\d+\$)?[-+ 0#']*(?:\d+|\*)?(?:\.\d+)?[bcdeEfFgGiosuxX]/g
+const TAG_RE = /<\/?([a-zA-Z][\w-]*)[^<>]*>/g
+const BRACE_RE = /\{\{?[\w.-]+\}?\}/g
+
+const sorted = (a: string[]) => [...a].sort().join('\u0001')
+
+function printfSig(s: string): string {
+  // Číslované (%1$s) lze přeházet, nečíslované musí sedět počtem a typem.
+  return sorted((s.match(PRINTF_RE) ?? []).map((t) => t.replace(/[-+ 0#']|\d+(?!\$)|\.\d+/g, '')))
+}
+
+function tagSig(s: string): string {
+  return sorted([...s.matchAll(TAG_RE)].map((m) => (m[0].startsWith('</') ? '/' : '') + m[1].toLowerCase()))
+}
+
+function stem(w: string): string {
+  return w.toLowerCase().slice(0, Math.max(3, Math.min(5, w.length - 2)))
+}
+
+export function checkEntry(e: PoEntry, glossary: GlossaryHit[] = []): QaIssue[] {
+  const issues: QaIssue[] = []
+  if (!e.msgstr.some((s) => s)) return issues
+  const sources = e.msgid_plural ? [e.msgid, e.msgid_plural] : [e.msgid]
+  e.msgstr.forEach((t, i) => {
+    const label = e.msgstr.length > 1 ? ` (tvar ${i + 1})` : ''
+    if (!t) {
+      issues.push({ level: 'warning', message: `Chybí překlad${label}.` })
+      return
+    }
+    const src = sources[Math.min(i, sources.length - 1)]
+    // U množných čísel může singulár vynechat číslo (%d → "jeden").
+    const pf = printfSig(t)
+    if (pf !== printfSig(src) && !(e.msgid_plural && sources.some((s) => printfSig(s) === pf))) {
+      if (!(e.msgid_plural && i === 0 && pf === ''))
+        issues.push({ level: 'error', message: `Zástupné symboly (%s, %d…) neodpovídají originálu${label}.` })
+    }
+    if (tagSig(t) !== tagSig(src)) issues.push({ level: 'warning', message: `HTML značky neodpovídají originálu${label}.` })
+    if (sorted(t.match(BRACE_RE) ?? []) !== sorted(src.match(BRACE_RE) ?? []))
+      issues.push({ level: 'error', message: `Proměnné {…} neodpovídají originálu${label}.` })
+    if (/^\s/.test(src) !== /^\s/.test(t) || /\s$/.test(src) !== /\s$/.test(t))
+      issues.push({ level: 'warning', message: `Mezery na začátku/konci se liší${label}.` })
+    const endS = src.trim().slice(-1)
+    const endT = t.trim().slice(-1)
+    if (/[.:!?…]/.test(endS) !== /[.:!?…]/.test(endT))
+      issues.push({ level: 'warning', message: `Interpunkce na konci se liší${label}.` })
+    if (i === 0 && t === src && src.includes(' ') && /[a-z]{4,}/i.test(src))
+      issues.push({ level: 'warning', message: 'Překlad je shodný s originálem.' })
+  })
+  const all = e.msgstr.join(' ').toLowerCase()
+  // Stejný termín může být v glosáři víckrát (podstatné jméno, sloveso…) – stačí shoda s jednou variantou.
+  const bySource = new Map<string, GlossaryHit[]>()
+  for (const g of glossary) {
+    if (g.check === false) continue // jen nápověda (např. terminologie Microsoftu)
+    const k = g.source.toLowerCase()
+    bySource.set(k, [...(bySource.get(k) ?? []), g])
+  }
+  for (const [src, group] of bySource) {
+    const variants = group.flatMap((g) => g.target.split(/[,;/]/)).map((v) => v.trim()).filter(Boolean)
+    if (variants.some((v) => v.toLowerCase() === src)) continue
+    const ok = variants.some((v) => v.split(/\s+/).every((w) => all.includes(stem(w))))
+    if (!ok) issues.push({ level: 'warning', message: `Glosář: „${group[0].source}“ → ${[...new Set(variants)].map((v) => `„${v}“`).join(' / ')}` })
+  }
+  return issues
+}

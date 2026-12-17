@@ -1,0 +1,129 @@
+import { useEffect, useState } from 'react'
+import type { GlossaryHit, ResourceStatus, TmMatch } from '@shared/types'
+import { api, errMsg } from '../util'
+
+export interface Suggestion {
+  label: string
+  forms: string[]
+  score?: number
+  source?: string
+  kind: 'tm' | 'mt'
+}
+
+interface Props {
+  glossary: GlossaryHit[]
+  suggestions: Suggestion[]
+  tmLoaded: boolean
+  onApply: (s: Suggestion) => void
+  onInsert: (text: string) => void
+  /** Návrh pro rychlé přidání termínu (krátký originál a překlad aktuálního řetězce). */
+  draft?: { source: string; target: string }
+  onTermAdded?: (r: ResourceStatus) => void
+}
+
+export function toSuggestions(tm: TmMatch[]): Suggestion[] {
+  return tm.map((m) => ({ label: m.origin, forms: m.target, score: m.score, source: m.source, kind: 'tm' }))
+}
+
+const scoreClass = (s: number) => (s >= 100 ? 's100' : s >= 90 ? 's90' : s >= 80 ? 's80' : '')
+
+function AddTerm({ draft, onDone }: { draft?: { source: string; target: string }; onDone: (r?: ResourceStatus) => void }) {
+  const short = (t?: string) => (t && t.length <= 40 && !t.includes('\n') ? t : '')
+  const [src, setSrc] = useState(short(draft?.source))
+  const [tgt, setTgt] = useState(short(draft?.target))
+  const [err, setErr] = useState('')
+  const [busy, setBusy] = useState(false)
+  const save = async () => {
+    if (!src.trim() || !tgt.trim()) return
+    setBusy(true)
+    try {
+      const cur = await api().ownGlossary()
+      const rest = cur.filter((t) => t.source.toLowerCase() !== src.trim().toLowerCase())
+      onDone(await api().saveOwnGlossary([...rest, { source: src.trim(), target: tgt.trim() }]))
+    } catch (e) {
+      setErr(errMsg(e))
+      setBusy(false)
+    }
+  }
+  return (
+    <form
+      className="add-term"
+      onSubmit={(e) => {
+        e.preventDefault()
+        save()
+      }}
+      onKeyDown={(e) => e.key === 'Escape' && (e.stopPropagation(), onDone())}
+    >
+      <input aria-label="Originál termínu" placeholder="Originál (en)" value={src} onChange={(e) => setSrc(e.target.value)} autoFocus />
+      <input aria-label="Překlad termínu" placeholder="Překlad" value={tgt} onChange={(e) => setTgt(e.target.value)} />
+      {err && <div className="error-box">{err}</div>}
+      <div className="row">
+        <button type="submit" className="btn sm primary" disabled={busy || !src.trim() || !tgt.trim()}>
+          Přidat do vlastního glosáře
+        </button>
+        <button type="button" className="btn sm" onClick={() => onDone()}>
+          Zrušit
+        </button>
+      </div>
+    </form>
+  )
+}
+
+export function SidePanel({ glossary, suggestions, tmLoaded, onApply, onInsert, draft, onTermAdded }: Props) {
+  const [adding, setAdding] = useState(false)
+  useEffect(() => setAdding(false), [draft?.source])
+  return (
+    <aside className="side" aria-label="Pomocník">
+      <section>
+        <h2 className="section-label">Návrhy</h2>
+        {suggestions.length === 0 && (
+          <div className="muted">{tmLoaded ? 'V paměti není podobný překlad. Zkuste AI.' : 'Paměť překladů je prázdná – stáhněte ji v sekci Zdroje a AI.'}</div>
+        )}
+        {suggestions.map((s, i) => (
+          <button key={i} className="sugg" onClick={() => onApply(s)} title="Kliknutím použít">
+            <span className="sugg-head">
+              {s.kind === 'mt' ? <span className="score mt">AI</span> : <span className={`score ${scoreClass(s.score ?? 0)}`}>{s.score} %</span>}
+              <span className="origin">{s.label}</span>
+              {i < 4 && <span>Ctrl+{i + 1}</span>}
+            </span>
+            <span className="sugg-text">{s.forms.length > 1 ? s.forms.join(' · ') : s.forms[0]}</span>
+            {s.source && s.score !== 100 && <span className="sugg-src">{s.source}</span>}
+          </button>
+        ))}
+      </section>
+      <section>
+        <div className="row">
+          <h2 className="section-label" style={{ flex: 1 }}>
+            Glosář
+          </h2>
+          {!adding && (
+            <button className="btn sm" title="Přidat termín do vlastního glosáře" onClick={() => setAdding(true)}>
+              + Termín
+            </button>
+          )}
+        </div>
+        {adding && (
+          <AddTerm
+            key={draft?.source}
+            draft={draft}
+            onDone={(r) => {
+              setAdding(false)
+              if (r) onTermAdded?.(r)
+            }}
+          />
+        )}
+        {glossary.length === 0 && !adding && <div className="muted">Žádné termíny z glosáře.</div>}
+        {glossary.map((g, i) => (
+          <button key={i} className="term" onClick={() => onInsert(g.target)} title="Kliknutím vložit do překladu">
+            <div>
+              <b>{g.source}</b> <span className="muted">→</span> <span className="target">{g.target}</span>
+              {g.pos && <span className="pos">{g.pos}</span>}
+            </div>
+            {g.description && <div className="desc">{g.description}</div>}
+            {g.origin && <div className="origin">{g.origin}{g.check === false ? ' · nápověda' : ''}</div>}
+          </button>
+        ))}
+      </section>
+    </aside>
+  )
+}
