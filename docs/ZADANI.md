@@ -141,7 +141,7 @@ Společná logika (PO, glosáře, paměť, překladače) je v `src/core` a použ
 | U1 | Instalační verze: kontrola po startu a každých 6 hodin, stažení na pozadí, „Restartovat a nainstalovat“ | ✅ |
 | U2 | Přenosná verze: jen upozornění s odkazem ke stažení | ✅ |
 | U3 | Zdroj: GitHub Releases repozitáře, ze kterého byla aplikace sestavena (workflow doplní `repository` do `package.json`) | ✅ |
-| U4 | Podepsání instalátoru certifikátem (odstraní varování SmartScreen) | ⬜ |
+| U4 | Podepsání instalátoru certifikátem (odstraní varování SmartScreen); postup přes SignPath Foundation v [PODPIS.md](PODPIS.md) | ⬜ |
 
 ## 4. Rozhraní (UX)
 
@@ -261,7 +261,7 @@ Každý bod je připravený jako samostatné issue na GitHubu.
 | Priorita | Úkol | Poznámka |
 |---|---|---|
 | Vysoká | Ověřit na Windows s reálnými účty: DeepL glosář, odeslání na WordPress.org, aktualizace z GitHub Releases | Zatím testováno jen proti napodobeninám |
-| Vysoká | Podepsání instalátoru (U4) | Bez podpisu hlásí Windows SmartScreen varování |
+| Vysoká | Podepsání instalátoru (U4) | Postup v [PODPIS.md](PODPIS.md); čeká na přihlášku do SignPath |
 
 ## 10. Pravidla pro vývoj
 
