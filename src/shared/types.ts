@@ -222,7 +222,7 @@ export interface WporgStatus {
 export interface WporgResult {
   sent: number
   message: string
-  /** Stránka s čekajícími návrhy. */
+  /** Stránka projektu (u návrhů filtrovaná na čekající). */
   url: string
 }
 
@@ -248,7 +248,8 @@ export interface GlosaApi {
   wporgLogin(): Promise<WporgStatus>
   wporgLogout(): Promise<WporgStatus>
   wporgOpen(input: string, kind: 'plugin' | 'theme' | 'core', track: 'stable' | 'dev'): Promise<PoDocument>
-  wporgSubmit(doc: PoDocument, project?: { path: string; locale: string }): Promise<WporgResult>
+  wporgSubmit(doc: PoDocument, project?: { path: string; locale: string }, approve?: boolean): Promise<WporgResult>
+  wporgCanApprove(project: { path: string; locale: string }): Promise<boolean>
   tmFor(msgid: string, msgctxt?: string, lang?: string): Promise<TmMatch[]>
   translate(engine: MtEngine, items: TranslateItem[], nplurals: number, pluralForms: string, lang?: string, file?: string, project?: string): Promise<TranslateResponse>
   exportPlan(doc: PoDocument): Promise<{ dir: string; base: string }>

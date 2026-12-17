@@ -51,6 +51,8 @@ export interface ImportForm {
   action: string
   fileField: string
   fields: [string, string][]
+  /** Stavy, které formulář dovolí (GlotPress ukáže „current“ jen tomu, kdo smí schvalovat). */
+  statuses: string[]
 }
 
 /** Najde formulář pro import (ten se souborovým polem) a jeho výchozí hodnoty. */
@@ -62,11 +64,13 @@ export function parseImportForm(html: string, pageUrl: string): ImportForm | nul
     const open = f.match(/<form\b[^>]*>/i)![0]
     const action = new URL(ATTR(open, 'action') || pageUrl, pageUrl).toString()
     const fields: [string, string][] = []
+    const statuses: string[] = []
     for (const inp of f.match(/<input\b[^>]*>/gi) ?? []) {
       const type = (ATTR(inp, 'type') ?? 'text').toLowerCase()
       const name = ATTR(inp, 'name')
       if (!name || type === 'file' || type === 'submit' || type === 'button' || type === 'image') continue
       if ((type === 'checkbox' || type === 'radio') && !/\schecked\b/i.test(inp)) continue
+      if (name === 'status') statuses.push(ATTR(inp, 'value') ?? '')
       fields.push([name, ATTR(inp, 'value') ?? (type === 'checkbox' ? 'on' : '')])
     }
     for (const sel of f.match(/<select\b[\s\S]*?<\/select>/gi) ?? []) {
@@ -74,12 +78,13 @@ export function parseImportForm(html: string, pageUrl: string): ImportForm | nul
       if (!name) continue
       const opts = sel.match(/<option\b[^>]*>/gi) ?? []
       const values = opts.map((o) => ATTR(o, 'value') ?? '')
+      if (name === 'status') statuses.push(...values)
       let v = ATTR(opts.find((o) => /\sselected\b/i.test(o)) ?? opts[0] ?? '', 'value') ?? ''
       // Formát souboru určíme sami.
       if (/format/i.test(name) && values.includes('po')) v = 'po'
       fields.push([name, v])
     }
-    return { action, fileField: ATTR(file[0], 'name') ?? 'import-file', fields }
+    return { action, fileField: ATTR(file[0], 'name') ?? 'import-file', fields, statuses }
   }
   return null
 }

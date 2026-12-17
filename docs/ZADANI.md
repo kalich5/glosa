@@ -121,6 +121,7 @@ Společná logika (PO, glosáře, paměť, překladače) je v `src/core` a použ
 | W2 | Přihlášení v okně na login.wordpress.org; aplikace nevidí heslo, drží jen cookie v oddělené relaci | ✅ |
 | W3 | Odeslat hotové (ne fuzzy) řetězce jako návrhy přes import GlotPressu; projekt se pamatuje v hlavičce `X-Glosa-Wporg` | ✅ |
 | W4 | Jádro WordPressu: podprojekty `wp/dev`, `wp/dev/admin`, `wp/dev/admin/network` a `wp/dev/cc` se otevřou jako jeden soubor (společné řetězce jen jednou); při odeslání dostane každý podprojekt jen své řetězce | ✅ |
+| W5 | Editor překladu (PTE/GTE) může při odeslání zaškrtnout „Uložit rovnou jako schválené“; volba se ukáže jen tomu, komu ji WordPress.org nabídne ve formuláři importu, ostatní posílají návrhy | ✅ |
 
 ### 3.8 Můj server
 
@@ -228,7 +229,7 @@ Všechny cesty vyžadují ověření (kromě `/api/health`).
 
 ## 7. Testování a kritéria přijetí
 
-E2E testy jsou v `e2e/` a spouští se `npm run test:e2e` (sestaví aplikaci i server). Pomocné funkce v `e2e/helpers.ts` spustí aplikaci s dočasnou datovou složkou (`GLOSA_USER_DATA`), napodobeniny DeepL a translate.wordpress.org (`GLOSA_DEEPL_URL`, `GLOSA_WPORG_URL`) a skutečný Glosa server s klíčem zařízení. Pokrývají F1, F2, F4, F5, F7, E8, E9, E10, G1, G8, M1, M7, S3, S6, U1–U3, U5, W1, W3 a W4 (překladače, glosáře a offline fronta v obou režimech). Nové funkce test mít musí.
+E2E testy jsou v `e2e/` a spouští se `npm run test:e2e` (sestaví aplikaci i server). Pomocné funkce v `e2e/helpers.ts` spustí aplikaci s dočasnou datovou složkou (`GLOSA_USER_DATA`), napodobeniny DeepL a translate.wordpress.org (`GLOSA_DEEPL_URL`, `GLOSA_WPORG_URL`) a skutečný Glosa server s klíčem zařízení. Pokrývají F1, F2, F4, F5, F7, E8, E9, E10, G1, G8, M1, M7, S3, S6, U1–U3, U5, W1 a W3–W5 (překladače, glosáře a offline fronta v obou režimech). Nové funkce test mít musí.
 
 Každá funkce je hotová, když:
 

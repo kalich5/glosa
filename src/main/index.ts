@@ -321,12 +321,13 @@ function registerIpc(): void {
   )
   ipcMain.handle(
     'wporg-submit',
-    wrap(async (doc: PoDocument, project?: { path: string; locale: string }) => {
-      const r = await wporg.wporgSubmit(doc, project)
+    wrap(async (doc: PoDocument, project?: { path: string; locale: string }, approve?: boolean) => {
+      const r = await wporg.wporgSubmit(doc, project, !!approve)
       if (serverMode()) remote.logEvent({ type: 'wporg', file: (project ?? wporg.projectOf(doc))?.path, items: r.sent, message: r.message })
       return r
     })
   )
+  ipcMain.handle('wporg-can-approve', wrap((project: { path: string; locale: string }) => wporg.wporgCanApprove(project)))
   ipcMain.handle('own-glossary', wrap(() => gl.ownTerms(getSettings().locale)))
   ipcMain.handle(
     'save-own-glossary',

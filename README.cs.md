@@ -29,7 +29,7 @@ Chytrý editor překladů `.po` / `.pot` pro Windows. Jde o něco jako Poedit, a
   - **Import TBX a CSV**: například Microsoft Terminology (TBX z learn.microsoft.com/globalization/reference/microsoft-terminology) nebo vlastní tabulka (oddělovač tabulátor, středník nebo čárka; sloupce originál, překlad, slovní druh, poznámka). Termíny z TBX slouží jen jako nápověda, CSV hlídá i kontrola kvality.
   - **Vlastní glosář**: závazné termíny, které mají přednost před ostatními. Upravuje se v **Zdroje a AI → Vlastní glosář**, nebo rychle z editoru tlačítkem **+ Termín**. Jde exportovat do CSV.
   - **Glosář v DeepL**: vlastní glosář se nahraje do vašeho účtu DeepL jako glosář (i ve verzi Free) a DeepL ho dodrží při každém překladu. Při změně se nahraje znovu sám. Volitelně i s termíny WordPress.org (**Nastavení → DeepL**).
-- **WordPress.org přímo**: **Domů → Z WordPress.org…** stáhne aktuální překlad pluginu nebo motivu (slug nebo odkaz z translate.wordpress.org), nebo celého jádra WordPressu. Hotové řetězce se pak tlačítkem se šipkou nahoru v horní liště editoru odešlou zpět jako návrhy ke schválení.
+- **WordPress.org přímo**: **Domů → Z WordPress.org…** stáhne aktuální překlad pluginu nebo motivu (slug nebo odkaz z translate.wordpress.org), nebo celého jádra WordPressu. Hotové řetězce se pak tlačítkem se šipkou nahoru v horní liště editoru odešlou zpět jako návrhy ke schválení. Editor překladu projektu (PTE/GTE) může zaškrtnout **Uložit rovnou jako schválené**; ostatním se tato volba neukáže.
   - Přihlásíte se v okně přímo na stránce WordPress.org. Glosa heslo nevidí, drží jen přihlašovací cookie.
   - Jádro WordPressu má čtyři podprojekty (web, administrace, síť webů, kontinenty a města). Glosa je otevře jako jeden soubor a při odeslání pošle každému podprojektu jen jeho řetězce.
   - Odesílají se jen hotové řetězce (ne ty ke kontrole). Projekt a jazyk si Glosa pamatuje v hlavičce souboru, takže jde soubor uložit a odeslat později.
@@ -149,6 +149,7 @@ E2E testy jsou ve složce `e2e/` (Playwright, Electron). Spouští sestavenou ap
 - `pravopis.spec.ts`: jazyk kontroly pravopisu podle nastavení a nabídka s opravami po pravém kliknutí.
 - `glosar-pluginu.spec.ts`: glosář pluginu platí jen pro soubory toho pluginu (místně i přes server).
 - `jadro.spec.ts`: otevření jádra WordPressu jako jednoho souboru a odeslání návrhů do správných podprojektů (napodobenina GlotPressu).
+- `schvaleni.spec.ts`: odeslání na WordPress.org rovnou jako schválené jen pro editora překladu, ostatní posílají návrhy.
 - `zpet.spec.ts`: Zpět/znovu přes celý soubor.
 - `export.spec.ts`: export do PO, MO, `.l10n.php`, JSON a CSV; do MO se nezapíše řetězec ke kontrole.
 - `sablona.spec.ts`: nový překlad ze šablony `.pot` (jazyk, Plural-Forms, převzetí shod z WordPress.org, název `ukazka-cs_CZ.po`).

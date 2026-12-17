@@ -92,11 +92,35 @@ export function projectOf(doc: PoDocument): { path: string; locale: string } | n
   return path && locale ? { path, locale } : null
 }
 
+async function importForm(path: string, locale: string) {
+  const pageUrl = `${BASE()}/projects/${path}/${locale}/default/import-translations/`
+  const page = await get(pageUrl)
+  if (page.status === 404) throw new Error(`Projekt „${path}“ v jazyce „${locale}“ na translate.wordpress.org není.`)
+  const html = await page.text()
+  if (page.url && !page.url.includes('/import-translations')) throw new Error('WordPress.org import nepovolil – přihlášení nejspíš vypršelo. Přihlaste se znovu.')
+  const form = parseImportForm(html, page.url || pageUrl)
+  if (!form) throw new Error('Na stránce pro import jsem nenašel formulář. Možná nemáte k projektu přístup, nebo se změnila stránka WordPress.org.')
+  return { form, pageUrl }
+}
+
+/** Smí přihlášený uživatel u projektu ukládat rovnou schválené překlady (editor překladu)? */
+export async function wporgCanApprove(project: { path: string; locale: string }): Promise<boolean> {
+  if (!(await wporgStatus()).loggedIn) return false
+  const first = project.path.split(',')[0].trim()
+  if (!first) return false
+  try {
+    return (await importForm(first, project.locale)).form.statuses.includes('current')
+  } catch {
+    return false
+  }
+}
+
 /**
- * Nahraje hotové řetězce jako návrhy (import-translations). Schvalují je validátoři jazyka.
- * Víc projektů (jádro: „wp/dev,wp/dev/admin,…“) dostane každý jen své řetězce.
+ * Nahraje hotové řetězce (import-translations): jako návrhy, nebo s approve rovnou schválené,
+ * pokud to WordPress.org přihlášenému dovolí. Víc projektů (jádro: „wp/dev,wp/dev/admin,…“)
+ * dostane každý jen své řetězce.
  */
-export async function wporgSubmit(doc: PoDocument, project?: { path: string; locale: string }): Promise<WporgResult> {
+export async function wporgSubmit(doc: PoDocument, project?: { path: string; locale: string }, approve = false): Promise<WporgResult> {
   const p = project ?? projectOf(doc)
   if (!p) throw new Error('Nevím, ke kterému projektu na WordPress.org soubor patří.')
   const st = await wporgStatus()
@@ -104,8 +128,8 @@ export async function wporgSubmit(doc: PoDocument, project?: { path: string; loc
   const done = finishedOnly(doc)
   if (!done.entries.length) throw new Error('Soubor nemá žádné hotové řetězce k odeslání.')
   const parts = p.path.split(',').map((s) => s.trim()).filter(Boolean)
-  const url = `${BASE()}/projects/${parts[0]}/${p.locale}/default/?filters[status]=waiting`
-  if (parts.length === 1) return { sent: done.entries.length, message: await importPart(parts[0], p.locale, done), url }
+  const url = `${BASE()}/projects/${parts[0]}/${p.locale}/default/${approve ? '' : '?filters[status]=waiting'}`
+  if (parts.length === 1) return { sent: done.entries.length, message: await importPart(parts[0], p.locale, done, approve), url }
 
   const sent = new Set<string>()
   const msgs: string[] = []
@@ -114,7 +138,7 @@ export async function wporgSubmit(doc: PoDocument, project?: { path: string; loc
     const mine = done.entries.filter((e) => keys.has(key(e)))
     if (!mine.length) continue
     try {
-      msgs.push(`${part}: ${await importPart(part, p.locale, { ...done, entries: mine })}`)
+      msgs.push(`${part}: ${await importPart(part, p.locale, { ...done, entries: mine }, approve)}`)
       for (const e of mine) sent.add(key(e))
     } catch (e) {
       // Část už mohla odejít: chybu ukážeme i s tím, co prošlo.
@@ -126,15 +150,12 @@ export async function wporgSubmit(doc: PoDocument, project?: { path: string; loc
   return { sent: sent.size, message: msgs.join(' · '), url }
 }
 
-async function importPart(path: string, locale: string, done: PoDocument): Promise<string> {
+async function importPart(path: string, locale: string, done: PoDocument, approve: boolean): Promise<string> {
   const p = { path, locale }
-  const pageUrl = `${BASE()}/projects/${p.path}/${p.locale}/default/import-translations/`
-  const page = await get(pageUrl)
-  if (page.status === 404) throw new Error(`Projekt „${p.path}“ v jazyce „${p.locale}“ na translate.wordpress.org není.`)
-  const html = await page.text()
-  if (page.url && !page.url.includes('/import-translations')) throw new Error('WordPress.org import nepovolil – přihlášení nejspíš vypršelo. Přihlaste se znovu.')
-  const form = parseImportForm(html, page.url || pageUrl)
-  if (!form) throw new Error('Na stránce pro import jsem nenašel formulář. Možná nemáte k projektu přístup, nebo se změnila stránka WordPress.org.')
+  const { form, pageUrl } = await importForm(path, locale)
+  // GlotPress má u editorů předvybrané „current“; bez výslovné volby posíláme jen návrhy.
+  const want = approve && form.statuses.includes('current') ? 'current' : 'waiting'
+  for (const f of form.fields) if (f[0] === 'status' && form.statuses.includes(want)) f[1] = want
 
   const headers = stampHeaders(done)
   delete headers[WPORG_HEADER]

@@ -130,7 +130,7 @@ export function WporgOpenDialog({ onClose, onOpened }: { onClose: () => void; on
   )
 }
 
-/** Odeslání hotových řetězců na translate.wordpress.org jako návrhy. */
+/** Odeslání hotových řetězců na translate.wordpress.org: jako návrhy, editoři překladu i rovnou schválené. */
 export function WporgSubmitDialog({ doc, onClose, onDone }: { doc: PoDocument; onClose: () => void; onDone: (msg: string) => void }) {
   const known = projectOf(doc)
   const [st, setSt] = useState<WporgStatus | null>(null)
@@ -139,10 +139,25 @@ export function WporgSubmitDialog({ doc, onClose, onDone }: { doc: PoDocument; o
   const [busy, setBusy] = useState('')
   const [err, setErr] = useState('')
   const [res, setRes] = useState<WporgResult | null>(null)
+  // null = nevíme; true = WordPress.org přihlášenému dovolí ukládat rovnou schválené.
+  const [canApprove, setCanApprove] = useState<boolean | null>(null)
+  const [approve, setApprove] = useState(true)
   useEffect(() => {
     api().wporgStatus().then(setSt, () => setSt({ loggedIn: false }))
     if (!known) api().getSettings().then((s) => setLocale((l) => l || s.locale))
   }, [])
+  useEffect(() => {
+    setCanApprove(null)
+    const pr = { path: path.trim().replace(/^\/|\/$/g, ''), locale: locale.trim() }
+    if (!st?.loggedIn || !pr.path || !pr.locale) return
+    let live = true
+    const t = setTimeout(() => api().wporgCanApprove(pr).then((v) => live && setCanApprove(v), () => live && setCanApprove(false)), 400)
+    return () => {
+      live = false
+      clearTimeout(t)
+    }
+  }, [st?.loggedIn, path, locale])
+  const approved = !!canApprove && approve
   const done = doc.entries.filter((e) => statusOf(e) === 'translated').length
   const fuzzy = doc.entries.filter((e) => statusOf(e) === 'fuzzy').length
 
@@ -150,9 +165,9 @@ export function WporgSubmitDialog({ doc, onClose, onDone }: { doc: PoDocument; o
     setBusy('send')
     setErr('')
     try {
-      const r = await api().wporgSubmit(doc, { path: path.trim().replace(/^\/|\/$/g, ''), locale: locale.trim() })
+      const r = await api().wporgSubmit(doc, { path: path.trim().replace(/^\/|\/$/g, ''), locale: locale.trim() }, approved)
       setRes(r)
-      onDone(`Odesláno: ${strings(r.sent)} na WordPress.org.`)
+      onDone(`Odesláno: ${strings(r.sent)} na WordPress.org${approved ? ' (schválené)' : ''}.`)
     } catch (e) {
       setErr(errMsg(e))
     } finally {
@@ -163,7 +178,7 @@ export function WporgSubmitDialog({ doc, onClose, onDone }: { doc: PoDocument; o
     <Modal
       eyebrow="WordPress.org"
       title="Odeslat překlad na WordPress.org"
-      sub="Odesílají se jen hotové řetězce; na WordPress.org se objeví jako návrhy ke schválení."
+      sub={approved ? 'Odesílají se jen hotové řetězce; na WordPress.org se uloží rovnou jako schválené.' : 'Odesílají se jen hotové řetězce; na WordPress.org se objeví jako návrhy ke schválení.'}
       onClose={onClose}
       closeDisabled={!!busy}
       footer={
@@ -196,12 +211,21 @@ export function WporgSubmitDialog({ doc, onClose, onDone }: { doc: PoDocument; o
         Hotových řetězců: <b>{done.toLocaleString('cs-CZ')}</b>
         {fuzzy > 0 && <> · {fuzzy.toLocaleString('cs-CZ')} ke kontrole se neodešle</>}. Překlady, které už na WordPress.org stejně jsou, GlotPress přeskočí.
       </small>
+      {canApprove && (
+        <>
+          <label className="field check">
+            <input type="checkbox" checked={approve} onChange={(e) => setApprove(e.target.checked)} disabled={!!busy || !!res} />
+            <span>Uložit rovnou jako schválené</span>
+          </label>
+          <small className="muted">Jste editor překladu tohoto projektu. Bez zaškrtnutí půjdou překlady jako návrhy ke schválení.</small>
+        </>
+      )}
       {res && (
         <div className="ok-box">
           <b>{res.message}</b>
           <div>
             <a href={res.url} target="_blank" rel="noreferrer">
-              Zobrazit čekající návrhy na translate.wordpress.org
+              {approved ? 'Zobrazit překlad na translate.wordpress.org' : 'Zobrazit čekající návrhy na translate.wordpress.org'}
             </a>
           </div>
         </div>
