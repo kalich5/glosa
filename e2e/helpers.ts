@@ -89,7 +89,12 @@ export async function launch(opts: { file?: string; env?: Record<string, string>
   })
   const page = await app.firstWindow()
   // Okno nesmí brát fokus: skutečné stisky kláves (uživatel píše jinde) by se jinak dostaly do testu.
-  await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0]?.setFocusable(false))
+  // Pevná velikost jako na GitHub Actions (menší okno odhalí překrývání rozvržení).
+  await app.evaluate(({ BrowserWindow }) => {
+    const w = BrowserWindow.getAllWindows()[0]
+    w?.setFocusable(false)
+    w?.setSize(1024, 768)
+  })
   await page.waitForLoadState('domcontentloaded')
   return { app, page, userData }
 }

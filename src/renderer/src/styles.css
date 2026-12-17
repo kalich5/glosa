@@ -160,7 +160,13 @@ kbd { font: 11px var(--mono); border: 1px solid #2f3541; border-radius: 5px; pad
 .entry-list .empty { padding: 30px; text-align: center; color: var(--muted); }
 
 .center-col { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.topbar { height: 64px; flex-shrink: 0; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; padding: 0 24px; }
+.topbar { min-height: 64px; flex-shrink: 0; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; padding: 10px 24px; flex-wrap: wrap; }
+/* Užší okno (notebook se zvětšením 125 %): sloupce se zúží, aby editor neztratil lištu pod panelem. */
+@media (max-width: 1280px) {
+  .list-col { width: 300px; }
+  .side { width: 280px; }
+  .topbar { padding: 10px 16px; }
+}
 .topbar > .muted { white-space: nowrap; }
 .editor { flex: 1; overflow: auto; padding: 28px 32px; display: flex; flex-direction: column; gap: 16px; }
 .tags { display: flex; gap: 8px; flex-wrap: wrap; }
