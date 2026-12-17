@@ -1,5 +1,7 @@
 # Podepsání instalátoru přes SignPath (U4)
 
+> **Odloženo** (prosinec 2026): Glosu zatím používá jen autor, varování SmartScreen stačí odkliknout. Postup platí pro chvíli, kdy ji bude používat víc lidí.
+
 Bez podpisu Windows SmartScreen u `Glosa-Setup-<verze>.exe` hlásí „neznámý vydavatel“. SignPath Foundation podepisuje open-source projekty zdarma. Tento postup vychází z jejich podmínek a dokumentace (prosinec 2026):
 
 - podmínky: https://signpath.org/terms

@@ -262,7 +262,7 @@ Body, které čekají na majitele projektu (účty, přihlášky), mají v pozn�
 | Priorita | Úkol | Poznámka |
 |---|---|---|
 | Vysoká | Ověřit na Windows s reálnými účty: DeepL glosář, odeslání na WordPress.org, aktualizace z GitHub Releases | Zatím testováno jen proti napodobeninám |
-| Vysoká | Podepsání instalátoru (U4) | Postup v [PODPIS.md](PODPIS.md); čeká na přihlášku do SignPath |
+| Odloženo | Podepsání instalátoru (U4) | Má smysl, až Glosu budou používat i další lidé. Postup v [PODPIS.md](PODPIS.md) |
 
 ## 10. Pravidla pro vývoj
 
