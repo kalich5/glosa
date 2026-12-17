@@ -257,7 +257,7 @@ Repozitář musí být veřejný, jinak automatické aktualizace nefungují.
 
 ## 9. Plán dalšího vývoje (backlog)
 
-Každý bod je připravený jako samostatné issue na GitHubu.
+Body, které čekají na majitele projektu (účty, přihlášky), mají v poznámce, na co čekají.
 
 | Priorita | Úkol | Poznámka |
 |---|---|---|
@@ -266,7 +266,7 @@ Každý bod je připravený jako samostatné issue na GitHubu.
 
 ## 10. Pravidla pro vývoj
 
-- Jazyk UI, dokumentace a commitů: čeština.
+- Jazyk UI, zadání a commitů: čeština. `README.md` a `PRIVACY.md` anglicky (repozitář je veřejný), česká verze README v `README.cs.md`.
 - Žádné tajné údaje v repozitáři ani v logu. Klíče se do aplikace nikdy neposílají ze serveru.
 - Před commitem `npm run typecheck`; nové funkce s E2E testem.
 - Velké změny nejdřív popsat v issue nebo v tomto dokumentu.

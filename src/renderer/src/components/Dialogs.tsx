@@ -257,7 +257,7 @@ export function SettingsDialog({
           {server ? (
             <div className="field">
               <span>Ollama</span>
-              <small>Běží na serveru vedle aplikace Glosa (služba ollama v docker-compose).</small>
+              <small>Běží na počítači s grafickou kartou; server se k ní připojuje přes adresu <code>OLLAMA_URL</code> v souboru <code>deploy/.env</code>.</small>
             </div>
           ) : (
             <label className="field">
@@ -294,7 +294,7 @@ export function SettingsDialog({
           {server ? (
             <ol>
               <li>
-                Na serveru stáhněte model: <code>docker compose exec ollama ollama pull gemma3:27b</code> (se 128 GB RAM klidně i <code>llama3.3:70b</code>).
+                Na počítači s Ollamou stáhněte model, např. <code>ollama pull gemma3:27b</code>. Adresu toho počítače má server v <code>OLLAMA_URL</code> (viz deploy/README.md).
               </li>
               <li>Klikněte na „Načíst modely“ a vyberte stažený model – volba se uloží na server a platí pro všechny vaše počítače.</li>
             </ol>
