@@ -48,7 +48,7 @@ Chytrý editor překladů `.po` / `.pot` pro Windows. Jde o něco jako Poedit, a
 - **Kontrola kvality**: chybějící nebo přebývající `%s`/`%1$s`/`{var}`, HTML značky, mezery na krajích, koncová interpunkce a nedodržení glosáře.
 
 - **Můj server** (volitelné): překladače (Claude přes Claude Code s předplatným, DeepL), glosář, paměť překladů a log běží na vašem serveru v Dockeru, za Cloudflare tunelem. Aplikace na každém počítači drží místní kopii dat a funguje i offline. Návod je v [deploy/README.md](deploy/README.md).
-- **Automatické aktualizace**: instalační verze si novou verzi z GitHub Releases stáhne na pozadí a nabídne **Restartovat a nainstalovat** (jinak se nainstaluje při zavření). Přenosná verze jen upozorní a nabídne odkaz ke stažení. Stav je v **Nastavení → Aktualizace**.
+- **Automatické aktualizace**: instalační verze si novou verzi z GitHub Releases stáhne na pozadí a nabídne **Restartovat a nainstalovat** (jinak se nainstaluje při zavření). Přenosná verze jen upozorní a nabídne odkaz ke stažení. Stav je v **Nastavení → Aktualizace**, kde jde automatickou kontrolu vypnout.
 - **Vlastní paměť**: při uložení se hotové překlady souboru přidají do zdroje „Vlastní: projekt“ (v režimu serveru se dostanou i na ostatní počítače).
 
 Aplikace je pouze 64bitová (Windows x64).
@@ -155,7 +155,7 @@ E2E testy jsou ve složce `e2e/` (Playwright, Electron). Spouští sestavenou ap
 - `offline.spec.ts`: v režimu „Můj server“ při vypnutém serveru čeká uložení ve frontě a po obnovení spojení odejde.
 - `statistika.spec.ts`: řetězce převzaté z paměti překladů se ukážou v měsíční statistice serveru.
 - `zaloha.spec.ts`: záloha serveru z aplikace a obnovení smazaného glosáře; v záloze není klíč zařízení.
-- `aktualizace.spec.ts`: kontrola nové verze proti napodobenině GitHub Releases (přenosná i instalační verze).
+- `aktualizace.spec.ts`: kontrola nové verze proti napodobenině GitHub Releases (přenosná i instalační verze); vypnutá automatická kontrola se GitHubu sama neptá.
 - `prekladace.spec.ts`: stažení glosáře WordPress.org a dávkový překlad přes DeepL, jednou v místním režimu a jednou přes skutečně spuštěný Glosa server (režim „Můj server“).
 
 Na Linuxu bez grafiky spusťte testy přes `xvfb-run npm run test:e2e`. Proměnné jen pro testy: `GLOSA_USER_DATA` (datová složka aplikace), `GLOSA_DEEPL_URL`, `GLOSA_WPORG_URL` (adresy napodobenin; u serveru stejné proměnné v jeho prostředí).
@@ -182,3 +182,7 @@ git tag v0.3.0 && git push --tags
 - Repozitář musí být **veřejný**, nebo aspoň jeho vydání. U soukromého repozitáře GitHub soubory bez tokenu nevydá a aktualizace neproběhnou (aplikace to v Nastavení napíše). Zdrojový kód může zůstat soukromý v jiném repozitáři a vydání publikovat do veřejného.
 - Aplikace sestavená mimo GitHub (např. `npm run dist` doma) aktualizace nehledá.
 - Nové vydání: zvyšte `version` v `package.json`, commitněte a pushněte tag `v<verze>`. Nainstalované aplikace si ho do několika hodin stáhnou (kontrolují po startu a pak každých 6 hodin).
+
+## Soukromí
+
+Žádná telemetrie. Co Glosa kam posílá (a jen na váš pokyn, kromě kontroly aktualizací, kterou jde vypnout), je v [PRIVACY.md](PRIVACY.md#zásady-ochrany-soukromí).

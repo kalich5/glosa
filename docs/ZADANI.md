@@ -140,6 +140,7 @@ Společná logika (PO, glosáře, paměť, překladače) je v `src/core` a použ
 |---|---|---|
 | U1 | Instalační verze: kontrola po startu a každých 6 hodin, stažení na pozadí, „Restartovat a nainstalovat“ | ✅ |
 | U2 | Přenosná verze: jen upozornění s odkazem ke stažení | ✅ |
+| U5 | Automatickou kontrolu aktualizací jde vypnout (Nastavení → Aktualizace); co se kam posílá, popisuje PRIVACY.md | ✅ |
 | U3 | Zdroj: GitHub Releases repozitáře, ze kterého byla aplikace sestavena (workflow doplní `repository` do `package.json`) | ✅ |
 | U4 | Podepsání instalátoru certifikátem (odstraní varování SmartScreen); postup přes SignPath Foundation v [PODPIS.md](PODPIS.md) | ⬜ |
 
@@ -227,7 +228,7 @@ Všechny cesty vyžadují ověření (kromě `/api/health`).
 
 ## 7. Testování a kritéria přijetí
 
-E2E testy jsou v `e2e/` a spouští se `npm run test:e2e` (sestaví aplikaci i server). Pomocné funkce v `e2e/helpers.ts` spustí aplikaci s dočasnou datovou složkou (`GLOSA_USER_DATA`), napodobeniny DeepL a translate.wordpress.org (`GLOSA_DEEPL_URL`, `GLOSA_WPORG_URL`) a skutečný Glosa server s klíčem zařízení. Pokrývají F1, F2, F4, F5, F7, E8, E9, E10, G1, G8, M1, M7, S3, S6, U1–U3, W1, W3 a W4 (překladače, glosáře a offline fronta v obou režimech). Nové funkce test mít musí.
+E2E testy jsou v `e2e/` a spouští se `npm run test:e2e` (sestaví aplikaci i server). Pomocné funkce v `e2e/helpers.ts` spustí aplikaci s dočasnou datovou složkou (`GLOSA_USER_DATA`), napodobeniny DeepL a translate.wordpress.org (`GLOSA_DEEPL_URL`, `GLOSA_WPORG_URL`) a skutečný Glosa server s klíčem zařízení. Pokrývají F1, F2, F4, F5, F7, E8, E9, E10, G1, G8, M1, M7, S3, S6, U1–U3, U5, W1, W3 a W4 (překladače, glosáře a offline fronta v obou režimech). Nové funkce test mít musí.
 
 Každá funkce je hotová, když:
 

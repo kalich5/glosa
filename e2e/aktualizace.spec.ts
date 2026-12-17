@@ -43,3 +43,30 @@ test('bez vydání na GitHubu ukáže srozumitelnou hlášku', async () => {
     await gh.close()
   }
 })
+
+test('automatická kontrola: zapnutá se GitHubu zeptá sama, vypnutá ne', async () => {
+  test.setTimeout(60000)
+  const gh = await feed('0.0.1')
+  const asked = () => gh.requests.filter((r) => r.path.startsWith('/latest.yml')).length
+  const on = await launch({ env: { GLOSA_UPDATE_URL: gh.url } })
+  try {
+    // Výchozí stav: první kontrola 8 s po startu.
+    await expect.poll(asked, { timeout: 15000 }).toBeGreaterThan(0)
+  } finally {
+    await on.app.close()
+  }
+  gh.requests.length = 0
+  const off = await launch({ env: { GLOSA_UPDATE_URL: gh.url } })
+  try {
+    await openSettings(off.page)
+    const box = off.page.getByRole('checkbox', { name: 'Kontrolovat aktualizace automaticky' })
+    await expect(box).toBeChecked()
+    await box.uncheck()
+    await off.page.getByRole('button', { name: 'Uložit nastavení' }).click()
+    await off.page.waitForTimeout(10000)
+    expect(asked()).toBe(0)
+  } finally {
+    await off.app.close()
+    await gh.close()
+  }
+})

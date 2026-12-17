@@ -15,7 +15,7 @@ import { deeplUsage } from '../core/mt/deepl'
 import { ollamaModels } from '../core/mt/ollama'
 import * as remote from './remote'
 import * as wporg from './wporg'
-import { checkUpdates, initUpdater, installUpdate, updateState } from './updater'
+import { checkUpdates, initUpdater, installUpdate, setAutoCheck, updateState } from './updater'
 
 let win: BrowserWindow | null = null
 let dirty = false
@@ -246,6 +246,7 @@ function registerIpc(): void {
         sec.deviceKey !== undefined ||
         sec.cfAccessClientId !== undefined ||
         sec.cfAccessClientSecret !== undefined
+      if (before.autoUpdate !== after.autoUpdate) setAutoCheck(after.autoUpdate)
       if (reconnect) activateMode()
       else if (after.mode === 'server') await remote.saveServerSettings(patch)
       applySpellLang()
@@ -470,7 +471,7 @@ else {
     const f = fileArg(process.argv)
     if (f) pendingOpen.push(f)
     createWindow()
-    initUpdater(win!)
+    initUpdater(win!, getLocalSettings().autoUpdate)
   })
   app.on('window-all-closed', () => app.quit())
 }

@@ -25,7 +25,7 @@ Bez podpisu Windows SmartScreen u `Glosa-Setup-<verze>.exe` hlásí „neznámý
 | Sestavení z kódu ověřitelné na GitHubu (jen GitHub-hosted runnery) | ✅ `build.yml` běží na `windows-latest` |
 | Produktový název = název projektu, verze stejná v celém sestavení | ✅ `productName: Glosa`, verze z `package.json` |
 | Odinstalace | ✅ NSIS instalátor má odinstalátor |
-| Zásady ochrany soukromí | ⚠️ viz níže |
+| Zásady ochrany soukromí | ✅ [PRIVACY.md](../PRIVACY.md), automatickou kontrolu aktualizací jde vypnout |
 | Stránka „Code signing policy“ | ⬜ doplnit (viz níže) |
 
 ### Soukromí: kontrola aktualizací
@@ -34,8 +34,7 @@ SignPath chce, aby software, který posílá data jinam, to popsal v zásadách 
 
 Překlady (DeepL, Claude, OpenAI), WordPress.org i vlastní server Glosa používá jen na pokyn uživatele. To té větě odpovídá. **Kontrola aktualizací ale běží sama** po startu a každých 6 hodin (dotaz na `github.com/kalich5/glosa/releases`). Je potřeba jedno z toho:
 
-1. Přidat v **Nastavení → Aktualizace** přepínač „Kontrolovat aktualizace automaticky“ (výchozí zapnuto) a do zásad soukromí napsat, že aplikace se ptá GitHubu na novou verzi a že to jde vypnout. *Doporučuji.*
-2. Nebo kontrolovat jen po kliknutí na „Zkontrolovat aktualizace“. Tím by se ale ztratily automatické aktualizace.
+Hotovo: v **Nastavení → Aktualizace** je přepínač „Kontrolovat aktualizace automaticky“ (výchozí zapnuto) a [PRIVACY.md](../PRIVACY.md) popisuje, co se kam posílá. Při instalaci to SignPath chce ukázat také; to doplním spolu s napojením podpisu (odkaz v instalátoru NSIS).
 
 ## Kroky
 
@@ -55,7 +54,7 @@ Do README (anglicky i česky) a do popisu každého vydání přidám oddíl „
 
 - věta „Free code signing provided by SignPath.io, certificate by SignPath Foundation“;
 - role v týmu s odkazy na profily: autoři (committers), kdo kontroluje cizí změny (reviewers), kdo schvaluje podpis (approvers). Dnes jste to všechno vy;
-- odkaz na zásady soukromí (`docs/PRIVACY.md`) podle zvolené varianty výše.
+- odkaz na zásady soukromí [PRIVACY.md](../PRIVACY.md).
 
 ### 3. Já: workflow
 

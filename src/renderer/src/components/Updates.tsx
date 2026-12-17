@@ -39,7 +39,7 @@ export function installNow(dirty: boolean): void {
   api().installUpdate()
 }
 
-export function UpdateSection({ dirty }: { dirty: boolean }) {
+export function UpdateSection({ dirty, auto, onAuto }: { dirty: boolean; auto: boolean; onAuto: (v: boolean) => void }) {
   const u = useUpdateState()
   if (!u) return null
   return (
@@ -56,6 +56,15 @@ export function UpdateSection({ dirty }: { dirty: boolean }) {
           </div>
         )}
       </div>
+      {u.status !== 'disabled' && (
+        <>
+          <label className="field check">
+            <input type="checkbox" checked={auto} onChange={(e) => onAuto(e.target.checked)} />
+            <span>Kontrolovat aktualizace automaticky</span>
+          </label>
+          <small className="muted">Glosa se po spuštění a pak každých 6 hodin zeptá GitHubu na novou verzi. Nic dalšího se neposílá. Vypnuté = jen po kliknutí na tlačítko.</small>
+        </>
+      )}
       <div className="row">
         {u.status === 'ready' ? (
           <button className="btn primary" onClick={() => installNow(dirty)}>

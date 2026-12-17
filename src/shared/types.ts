@@ -88,6 +88,8 @@ export interface Settings {
   ollamaBatchSize: number
   /** Úsporný režim: shody z paměti od této hranice (%) se použijí bez placeného překladu. */
   tmThreshold: number
+  /** Sama kontrolovat novou verzi na GitHubu (po startu a každých 6 hodin). */
+  autoUpdate: boolean
   /** local = vše na tomto počítači; server = překladače, glosář a logy na vlastním serveru. */
   mode: 'local' | 'server'
   /** Veřejná adresa serveru za Cloudflare tunelem, např. https://glosa.example.cz */

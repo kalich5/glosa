@@ -467,7 +467,7 @@ export function SettingsDialog({
           </div>
         </div>
       </div>
-      <UpdateSection dirty={dirty} />
+      <UpdateSection dirty={dirty} auto={s.autoUpdate} onAuto={(autoUpdate) => upd({ autoUpdate })} />
     </Modal>
   )
 }

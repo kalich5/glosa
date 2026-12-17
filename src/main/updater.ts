@@ -10,6 +10,7 @@ let state: UpdateState = { status: 'disabled', current: app.getVersion(), portab
 let win: BrowserWindow | null = null
 let feed = ''
 let started = false
+let timers: ReturnType<typeof setTimeout>[] = []
 
 function set(p: Partial<UpdateState>): void {
   state = { ...state, ...p }
@@ -35,7 +36,7 @@ export function updateState(): UpdateState {
   return state
 }
 
-export function initUpdater(w: BrowserWindow): void {
+export function initUpdater(w: BrowserWindow, auto: boolean): void {
   win = w
   if (started) return
   started = true
@@ -49,9 +50,16 @@ export function initUpdater(w: BrowserWindow): void {
   if (!feed) return set({ status: 'disabled', message: 'Aktualizace nejsou nastavené: aplikace nebyla sestavena z repozitáře na GitHubu.' })
   if (!app.isPackaged && !process.env.GLOSA_UPDATE_URL) return set({ status: 'disabled', message: 'Aktualizace fungují jen v sestavené aplikaci.' })
   set({ status: 'idle', message: undefined, url: repo ? `https://github.com/${repo}/releases/latest` : feed })
-  // Kontrola po startu a pak každých 6 hodin.
-  setTimeout(() => checkUpdates().catch(() => undefined), 8000)
-  setInterval(() => checkUpdates().catch(() => undefined), 6 * 3600_000)
+  setAutoCheck(auto)
+}
+
+/** Kontrola po startu a pak každých 6 hodin; vypnutá = Glosa se GitHubu sama neptá (jen po kliknutí). */
+export function setAutoCheck(on: boolean): void {
+  for (const t of timers) clearTimeout(t)
+  timers = []
+  if (!on || state.status === 'disabled') return
+  timers.push(setTimeout(() => checkUpdates().catch(() => undefined), 8000))
+  timers.push(setInterval(() => checkUpdates().catch(() => undefined), 6 * 3600_000))
 }
 
 /** Přenosná verze: jen přečte latest.yml a porovná verzi. */

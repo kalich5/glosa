@@ -50,7 +50,7 @@ The user interface is currently in Czech; translations can target any language s
 - **Quality checks**: missing or extra `%s`/`%1$s`/`{var}`, HTML tags, leading/trailing spaces, final punctuation and glossary violations.
 - **Own memory**: on save, the file's finished translations are added to the source "Own: project" (in server mode they reach your other computers too).
 - **My server** (optional): translators (Claude via Claude Code with a subscription, DeepL), glossary, translation memory and log run on your own server in Docker behind a Cloudflare Tunnel. The app keeps a local copy of the data on every computer and works offline too. See [deploy/README.md](deploy/README.md) (Czech).
-- **Automatic updates**: the installed version downloads new versions from GitHub Releases in the background and offers **Restart and install** (otherwise it installs on quit). The portable version only notifies you with a download link. Status is in **Settings → Updates**.
+- **Automatic updates**: the installed version downloads new versions from GitHub Releases in the background and offers **Restart and install** (otherwise it installs on quit). The portable version only notifies you with a download link. Status is in **Settings → Updates**, where the automatic check can be turned off.
 
 ## Interface
 
@@ -167,6 +167,10 @@ git tag v0.3.0 && git push --tags
 ## Roadmap
 
 See [docs/ZADANI.md](docs/ZADANI.md), chapter 9 (Czech).
+
+## Privacy
+
+No telemetry. What Glosa sends where (and only when you ask, except the update check you can turn off) is in [PRIVACY.md](PRIVACY.md).
 
 ## License
 
