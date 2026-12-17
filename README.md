@@ -166,7 +166,7 @@ Plán dalšího vývoje je v [docs/ZADANI.md](docs/ZADANI.md), kapitola 9.
 
 ## Sestavení na GitHubu
 
-V repozitáři je workflow `.github/workflows/build.yml`. Po každém pushi do `main` sestaví na Windows instalátor `Glosa-Setup-<verze>.exe` i přenosnou verzi a najdete je v záložce **Actions → Artifacts**.
+V repozitáři je workflow `.github/workflows/build.yml`. Po každém pushi do `main` nejdřív spustí typecheck a všechny E2E testy; když projdou, sestaví na Windows instalátor `Glosa-Setup-<verze>.exe` i přenosnou verzi a najdete je v záložce **Actions → Artifacts**.
 
 Pushnutím tagu se z nich automaticky vytvoří vydání (Release). Tag musí odpovídat verzi v `package.json`:
 

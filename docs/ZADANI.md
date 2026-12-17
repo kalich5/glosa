@@ -35,7 +35,7 @@ Hlavní myšlenky:
 | Server | Node 22, Hono, SQLite (`node:sqlite`), Docker (`node:22-bookworm-slim`) |
 | Spojení | Cloudflare Tunnel + Cloudflare Access (servisní token), volitelně přímo v domácí síti |
 | Překladače | DeepL API Free, Claude přes Claude Code s předplatným (`CLAUDE_CODE_OAUTH_TOKEN`), volitelně Claude API, OpenAI, Ollama |
-| Sestavení | GitHub Actions na `windows-latest`, vydání z tagů `v*` |
+| Sestavení | GitHub Actions na `windows-latest`: nejdřív E2E testy, pak sestavení; vydání z tagů `v*` |
 | Aktualizace | electron-updater, GitHub Releases |
 
 Společná logika (PO, glosáře, paměť, překladače) je v `src/core` a používá ji desktop i server.
@@ -248,7 +248,7 @@ Ruční test na Windows před vydáním:
 ## 8. Vydávání
 
 1. Zvýšit `version` v `package.json` a verzi serveru v `src/server/app.ts`.
-2. Commit, push do `main`; GitHub Actions sestaví instalátor a přenosnou verzi (Artifacts).
+2. Commit, push do `main`; GitHub Actions spustí E2E testy a sestaví instalátor a přenosnou verzi (Artifacts).
 3. `git tag v<verze> && git push --tags` vytvoří Release s `.exe`, `latest.yml` a `.blockmap`.
 4. Na serveru: `docker compose up -d --build`.
 
