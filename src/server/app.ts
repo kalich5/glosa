@@ -12,7 +12,7 @@ import { auth, type AppEnv } from './auth'
 import { config } from './config'
 import * as db from './db'
 
-export const VERSION = '0.3.0'
+export const VERSION = '0.3.1'
 
 const DEFAULTS: ServerSettings = {
   locale: 'cs',
