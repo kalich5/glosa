@@ -29,7 +29,8 @@ export function GlossarySection({
   const sources = (st?.glossarySources ?? []).filter((s) => s.locale === locale)
   const wporg = sources.find((s) => s.id === `wporg-${locale}`)
   const own = sources.find((s) => s.editable)
-  const others = sources.filter((s) => s !== wporg && s !== own)
+  const builtin = sources.find((s) => s.id.startsWith('builtin-'))
+  const others = sources.filter((s) => s !== wporg && s !== own && s !== builtin)
   const total = sources.reduce((a, s) => a + s.count, 0)
 
   const importFile = () =>
@@ -86,6 +87,14 @@ export function GlossarySection({
           Upravit
         </button>
       </div>
+      {builtin && (
+        <div className="tm-row">
+          <span className="kind">Glosa</span>
+          <span className="name">Vestavěná terminologie editora překladu</span>
+          <span className="num">{terms(builtin.count)}</span>
+          <span className="date">součást aplikace</span>
+        </div>
+      )}
       {others.map((s) => (
         <div key={s.id} className="tm-row">
           <span className="kind">{s.id.split('-')[0].toUpperCase()}</span>
@@ -106,7 +115,7 @@ export function GlossarySection({
         </div>
       ))}
       <div className="muted" style={{ paddingTop: 10 }}>
-        Termíny se zvýrazňují v originálu a ukazují v pravém panelu. Glosář pluginu platí jen pro soubory toho pluginu (podle textové domény). Kontrola kvality hlídá vlastní glosář, glosáře pluginů, WordPress.org a CSV; terminologie z TBX (např.
+        Termíny se zvýrazňují v originálu a ukazují v pravém panelu. Glosář pluginu platí jen pro soubory toho pluginu (podle textové domény). Vestavěná terminologie má přednost před WordPress.org a CSV, ale ustoupí vlastnímu glosáři a glosáři pluginu. Kontrola kvality hlídá všechny kromě TBX; terminologie z TBX (např.
         Microsoft) slouží jen jako nápověda. TBX z Microsoft Terminology si stáhnete na learn.microsoft.com/globalization/reference/microsoft-terminology.
       </div>
     </section>

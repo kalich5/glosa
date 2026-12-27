@@ -22,6 +22,9 @@ function stem(w: string): string {
   return w.toLowerCase().slice(0, Math.max(3, Math.min(5, w.length - 2)))
 }
 
+/** Glosář WordPress.org tak označuje slova, která se v češtině vynechávají (please, sorry, your). */
+export const NOT_TRANSLATED = /^nepřekládáme/i
+
 export function checkEntry(e: PoEntry, glossary: GlossaryHit[] = []): QaIssue[] {
   const issues: QaIssue[] = []
   if (!e.msgstr.some((s) => s)) return issues
@@ -55,7 +58,7 @@ export function checkEntry(e: PoEntry, glossary: GlossaryHit[] = []): QaIssue[] 
   // Stejný termín může být v glosáři víckrát (podstatné jméno, sloveso…) – stačí shoda s jednou variantou.
   const bySource = new Map<string, GlossaryHit[]>()
   for (const g of glossary) {
-    if (g.check === false) continue // jen nápověda (např. terminologie Microsoftu)
+    if (g.check === false || NOT_TRANSLATED.test(g.target)) continue // jen nápověda (např. terminologie Microsoftu)
     const k = g.source.toLowerCase()
     bySource.set(k, [...(bySource.get(k) ?? []), g])
   }

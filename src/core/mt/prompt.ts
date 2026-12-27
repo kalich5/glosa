@@ -13,10 +13,24 @@ export interface EnrichedItem extends TranslateItem {
   tm: TmMatch[]
 }
 
+// Obecná rozhodnutí editora překladu pro češtinu; termíny jsou v builtinTerms.ts.
+const CS_RULES = `Pravidla pro češtinu (mají přednost před glosářem):
+- Uživateli vykej. „Please“ nepřekládej („Please enter…“ → „Zadejte…“), slovo „prosím“ nepoužívej.
+- Má-li termín v glosáři víc možností oddělených „/“, vyber tu, která odpovídá významu v dané větě.
+- Theme je šablona i uvnitř pluginů. Slovo „motiv“ použij jen pro tmavý nebo světlý režim barev.
+- Tag je štítek u příspěvků, produktů a kontaktů, jinak (HTML, měření, šablony) značka. Category je rubrika u příspěvků, kategorie u produktů.
+- Slug je „název v URL“, když je součástí adresy, jinak „identifikátor“. Plan je u předplatného a ceníku „tarif“.
+- Name je u osoby „Jméno“, u věci „Název“. State je v adrese „Stát“ nebo „Kraj“, u záznamu „Stav“.
+- Názvy pluginů, produktů, tarifů a protokolů, hodnoty z kódu, názvy polí API a hodnoty CSS nepřekládej.
+- Neskloňuj, co se dosazuje za %s: dej to za dvojtečku nebo do závorky („Nastavení (%s) bylo uloženo.“, „Nové: %s“).
+- Číslo v řetězci bez množného čísla napiš tak, aby věta platila pro každé číslo („%s days“ → „Počet dní: %s“).
+- Vyhýbej se tvarům podle rodu uživatele i zápisu „(a)“. Samostatný stav bez předmětu dej do středního rodu (Cancelled → Zrušeno).
+- Piš české uvozovky „…“, desetinnou čárku, mezeru před % (20 %) a měnu za číslem (19 $). Částky ani měnu nepřepočítávej.`
+
 export function systemPrompt(ctx: LlmContext): string {
   return `Jsi profesionální překladatel softwaru. Cílový jazyk: ${ctx.languageName} (locale "${ctx.locale}").
 
-${ctx.stylePrompt}
+${ctx.locale.startsWith('cs') ? CS_RULES + '\n\n' : ''}${ctx.stylePrompt}
 
 Množná čísla: cílový jazyk má ${ctx.nplurals} tvarů podle pravidla "${ctx.pluralForms}". U položek se "source_plural" vrať v poli "forms" přesně ${ctx.nplurals} tvarů ve správném pořadí indexů. U ostatních položek vrať v "forms" právě jeden prvek.
 

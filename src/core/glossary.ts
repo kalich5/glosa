@@ -1,7 +1,9 @@
 // Glosáře: WordPress.org, vlastní (upravitelný), importované TBX (např. terminologie Microsoftu) a CSV.
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { NOT_TRANSLATED } from '@shared/qa'
 import type { GlossaryHit, GlossarySourceInfo, GlossaryTerm } from '@shared/types'
+import { BUILTIN_TERMS } from './builtinTerms'
 import { dataDir } from './paths'
 
 // GLOSA_WPORG_URL jen pro testy.
@@ -62,12 +64,25 @@ function variants(w: string): string[] {
   return out
 }
 
-// Vlastní > projektový glosář pluginu > WordPress.org > CSV > TBX.
-const prioOf = (s: GlossaryFile) => (s.editable ? 0 : s.project ? 1 : s.id.startsWith('wporg-') ? 2 : s.check ? 3 : 4)
+/** Vestavěné termíny jsou součástí aplikace i serveru, proto se neukládají, nesynchronizují ani nezálohují. */
+const BUILTIN: GlossaryFile[] = Object.entries(BUILTIN_TERMS).map(([locale, terms]) => ({
+  id: `builtin-${locale}`,
+  label: `Terminologie Glosy (${locale})`,
+  locale,
+  updatedAt: '',
+  check: true,
+  editable: false,
+  terms
+}))
+
+// Vlastní > projektový glosář pluginu > vestavěné termíny > WordPress.org > CSV > TBX.
+const BUILTIN_PRIO = 2
+const HINT = 5
+const prioOf = (s: GlossaryFile) => (s.editable ? 0 : s.project ? 1 : s.id.startsWith('builtin-') ? BUILTIN_PRIO : s.id.startsWith('wporg-') ? 3 : s.check ? 4 : HINT)
 
 function rebuild(): void {
   index = new Map()
-  for (const src of sources.values()) {
+  for (const src of [...BUILTIN, ...sources.values()]) {
     const prio = prioOf(src)
     for (const term of src.terms) {
       const k = firstWord(term.source)
@@ -97,7 +112,7 @@ export function glossaryFor(text: string, locale = 'cs', project?: string): Glos
   for (const w of text.toLowerCase().match(WORD) ?? []) for (const v of variants(w)) words.add(v)
   const cands: Entry[] = [...(index.get('') ?? [])]
   for (const w of words) cands.push(...(index.get(w) ?? []))
-  // Stejný termín ve více glosářích: ponecháme ten s vyšší prioritou (vlastní, WordPress.org, …).
+  // Stejný termín ve více glosářích: nejdřív ten s vyšší prioritou (vlastní, glosář pluginu, …).
   cands.sort((a, b) => a.prio - b.prio)
   const hits: (GlossaryHit & { prio: number })[] = []
   const seen = new Set<string>()
@@ -110,8 +125,12 @@ export function glossaryFor(text: string, locale = 'cs', project?: string): Glos
     seen.add(sig)
     hits.push({ ...term, matched: m[0], origin: src.label, check: src.check, prio })
   }
+  // Vestavěný termín nahrazuje odlišný překlad z WordPress.org a CSV (AI by jinak dostala oba)
+  // a sám ustoupí vlastnímu glosáři a glosáři pluginu.
+  const has = (h: { source: string }, ok: (prio: number) => boolean) => hits.some((x) => ok(x.prio) && x.source.toLowerCase() === h.source.toLowerCase())
+  const valid = hits.filter((h) => (h.prio === BUILTIN_PRIO ? !has(h, (p) => p < BUILTIN_PRIO) : h.prio < BUILTIN_PRIO || h.prio === HINT || !has(h, (p) => p === BUILTIN_PRIO)))
   // Delší termíny první (např. „custom field“ před „field“), pak vlastní, WordPress.org, ostatní.
-  return hits
+  return valid
     .sort((a, b) => b.source.length - a.source.length || a.prio - b.prio)
     .slice(0, 40)
     .map(({ prio: _p, ...h }) => h)
@@ -152,7 +171,7 @@ export function loadGlossary(): void {
 }
 
 export function glossarySources(): GlossarySourceInfo[] {
-  return [...sources.values()]
+  return [...BUILTIN, ...sources.values()]
     .sort((a, b) => prioOf(a) - prioOf(b) || a.label.localeCompare(b.label))
     .map(({ terms, ...g }) => ({ ...g, count: terms.length }))
 }
@@ -370,7 +389,7 @@ export function termsToCsv(terms: GlossaryTerm[]): string {
 }
 
 /**
- * Termíny pro glosář v DeepL: vlastní (+ volitelně WordPress.org). DeepL chce každý
+ * Termíny pro glosář v DeepL: vlastní a vestavěné (+ volitelně WordPress.org). DeepL chce každý
  * originál jen jednou a bez tabulátorů a nových řádků; z více variant překladu bere první.
  */
 export function deeplEntries(locale: string, includeWporg: boolean): [string, string][] {
@@ -379,11 +398,13 @@ export function deeplEntries(locale: string, includeWporg: boolean): [string, st
     for (const t of terms) {
       const s = t.source.replace(/\s+/g, ' ').trim()
       const target = t.target.split(/\s*[,;/]\s*/)[0]?.replace(/\s+/g, ' ').trim()
-      if (!s || !target || out.has(s.toLowerCase())) continue
+      if (!s || !target || NOT_TRANSLATED.test(target) || out.has(s.toLowerCase())) continue
       out.set(s.toLowerCase(), [s, target])
     }
   }
   add(ownTerms(locale))
+  // DeepL význam nerozliší, proto jen termíny s jediným překladem.
+  add((BUILTIN_TERMS[locale] ?? []).filter((t) => !t.target.includes(' / ')))
   if (includeWporg) add(sources.get(wporgId(locale))?.terms ?? [])
   return [...out.values()].sort((a, b) => a[0].localeCompare(b[0]))
 }
