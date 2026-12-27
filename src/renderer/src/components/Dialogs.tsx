@@ -1,3 +1,4 @@
+import { AI_SERVICES, aiName, sameService } from '@shared/aiServices'
 import { useEffect, useState } from 'react'
 import type { DeeplUsage, ExportFormat, MtEngine, PoDocument, ResourceStatus, SecretUpdate, ServerState, Settings } from '@shared/types'
 import { ServerTab } from './ServerTab'
@@ -85,6 +86,7 @@ export function SettingsDialog({
   const [accent, setAccent] = useState(loadAccent())
   const upd = (p: Partial<Settings>) => setS({ ...s, ...p })
   const server = s.mode === 'server'
+  const service = AI_SERVICES.find((x) => x.url === s.openaiUrl)
   // Volání na server jdou až po uložení režimu „Můj server“.
   const serverSaved = settings.mode === 'server'
   const [testing, setTesting] = useState(false)
@@ -342,7 +344,7 @@ export function SettingsDialog({
         </label>
         <label className="field check">
           <input type="checkbox" checked={s.deeplGlossary} onChange={(e) => upd({ deeplGlossary: e.target.checked })} />
-          <span>Používat vlastní glosář jako glosář DeepL (nahraje se do vašeho účtu DeepL)</span>
+          <span>Používat vlastní glosář a vestavěnou terminologii v DeepL (nahrají se do vašeho účtu DeepL)</span>
         </label>
         {s.deeplGlossary && (
           <label className="field check">
@@ -402,13 +404,50 @@ export function SettingsDialog({
       {!(server && serverSaved && !s.openaiKeySet) && (
       <div className="settings-section">
         <h3>
-          OpenAI <span className="badge amber">Placené API</span>
+          OpenAI, Gemini a další AI <span className="badge amber">Vlastní klíč</span>
         </h3>
+        {!server && (
+          <div className="grid2">
+            <label className="field">
+              <span>Služba</span>
+              <select
+                aria-label="Služba"
+                value={service?.url ?? ''}
+                onChange={(e) => {
+                  upd({ openaiUrl: e.target.value, openaiModel: '' })
+                  setSec({ ...sec, openaiKey: undefined })
+                }}
+              >
+                {AI_SERVICES.map((x) => (
+                  <option key={x.url} value={x.url}>
+                    {x.name}
+                  </option>
+                ))}
+                <option value="">Jiná (vlastní adresa)</option>
+              </select>
+            </label>
+            {!service && (
+              <label className="field">
+                <span>Adresa služby</span>
+                <input placeholder="např. http://localhost:1234/v1" value={s.openaiUrl} onChange={(e) => upd({ openaiUrl: e.target.value.trim() })} />
+                <small>Služba s rozhraním jako OpenAI, třeba LM Studio. Nechce-li klíč, napište do něj cokoli.</small>
+              </label>
+            )}
+          </div>
+        )}
         <div className="grid2">
-          {server ? onServer(s.openaiKeySet, 'OPENAI_API_KEY') : keyField('API klíč OpenAI', 'openaiKey', s.openaiKeySet, 'Získáte na platform.openai.com.')}
+          {server
+            ? onServer(s.openaiKeySet, 'OPENAI_API_KEY')
+            : keyField(
+                `API klíč ${aiName(s.openaiUrl)}`,
+                'openaiKey',
+                s.openaiKeySet && sameService(s.openaiUrl, settings.openaiUrl),
+                service ? `Získáte na ${service.site}. Klíč se posílá jen této službě.` : 'Klíč se posílá jen na tuto adresu.'
+              )}
           <label className="field">
             <span>Model</span>
-            <input value={s.openaiModel} onChange={(e) => upd({ openaiModel: e.target.value.trim() })} />
+            <input aria-label="Model služby AI" placeholder="přesný název modelu" value={s.openaiModel} onChange={(e) => upd({ openaiModel: e.target.value.trim() })} />
+            <small>Název modelu najdete v dokumentaci služby.</small>
           </label>
         </div>
       </div>
@@ -427,7 +466,7 @@ export function SettingsDialog({
         <h3>Práce se soubory</h3>
         <div className="grid2">
           <label className="field">
-            <span>Velikost dávky pro DeepL, Claude a OpenAI</span>
+            <span>Velikost dávky pro DeepL, Claude a další AI</span>
             <input type="number" min={1} max={100} value={s.batchSize} onChange={(e) => upd({ batchSize: Math.max(1, Number(e.target.value) || 1) })} />
           </label>
           <label className="field">
@@ -798,7 +837,7 @@ export function BatchDialog({
     claude: settings?.claudeSubscription
       ? { model: `${settings.claudeModel} · úsilí ${EFFORT[settings.claudeEffort]}`, cost: 'Claude Code s předplatným', tag: 'Předplatné', tagCls: 'green' }
       : { model: `${settings?.claudeModel ?? ''} · úsilí ${settings ? EFFORT[settings.claudeEffort] : ''}`, cost: `Tento měsíc ${usd(monthUsd)}`, tag: 'Placené', tagCls: 'amber' },
-    openai: { model: settings?.openaiModel ?? '', cost: 'Podle ceníku OpenAI', tag: 'Placené', tagCls: 'amber' }
+    openai: { model: settings?.openaiModel ?? '', cost: `Podle ceníku ${aiName(settings?.openaiUrl)}`, tag: 'Placené', tagCls: 'amber' }
   }
 
   let estimateText: React.ReactNode
@@ -814,7 +853,7 @@ export function BatchDialog({
   else if (o.engine === 'claude') {
     const c = estimate?.claudeCost(chars)
     estimateText = c !== undefined ? `Nejvýše asi ${usd(c)}` : 'Podle ceníku Anthropic'
-  } else estimateText = 'Podle ceníku OpenAI'
+  } else estimateText = `Podle ceníku ${aiName(settings?.openaiUrl)}`
 
   const pct = progress ? (progress.total ? Math.round((progress.done / progress.total) * 100) : 100) : 0
 

@@ -1,3 +1,4 @@
+import { aiName } from '@shared/aiServices'
 import { useCallback, useEffect, useState } from 'react'
 import type { DeviceInfo, LogEntry, ServerStatus, UsageSummary } from '@shared/api'
 import type { ResourceStatus, ServerState } from '@shared/types'
@@ -12,7 +13,7 @@ const SETTING: Record<string, string> = {
   deeplFormality: 'formálnost DeepL',
   claudeModel: 'model Claude',
   claudeEffort: 'úsilí Claude',
-  openaiModel: 'model OpenAI',
+  openaiModel: 'model OpenAI nebo jiné služby',
   ollamaModel: 'model lokální AI',
   tmThreshold: 'úsporný režim'
 }
@@ -20,7 +21,7 @@ const usd = (n: number) => '$' + (n > 0 && n < 0.01 ? '0,01' : n.toFixed(2).repl
 const when = (d: string | null | undefined) =>
   d ? new Date(d).toLocaleString('cs-CZ', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—'
 
-const ENGINE: Record<string, string> = { deepl: 'DeepL', claude: 'Claude', openai: 'OpenAI', ollama: 'Lokální AI' }
+const ENGINE: Record<string, string> = { deepl: 'DeepL', claude: 'Claude', openai: 'OpenAI a další', ollama: 'Lokální AI' }
 const TYPE: Record<string, string> = {
   translate: 'Překlad',
   save: 'Uložení',
@@ -186,7 +187,7 @@ export function ServerTab({ state, onSynced }: { state: ServerState | null; onSy
             <span className={`badge ${st.engines.claudeVia === 'subscription' ? 'green' : st.engines.claude ? 'amber' : 'gray'}`}>
               Claude: {st.engines.claude ? `${st.settings.claudeModel}${st.engines.claudeVia === 'subscription' ? ' · předplatné' : ' · API'}` : 'nenastaveno'}
             </span>
-            {st.engines.openai && <span className="badge amber">OpenAI: {st.settings.openaiModel}</span>}
+            {st.engines.openai && <span className="badge amber">{aiName(st.engines.openaiUrl)}: {st.settings.openaiModel}</span>}
             <span className="muted" style={{ marginLeft: 'auto' }}>
               Glosa server {st.version}
             </span>

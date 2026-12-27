@@ -3,6 +3,7 @@ import { net } from 'electron'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import type { ClientEvent, DeviceInfo, LogEntry, ServerSettings, ServerStatus, UsageSummary } from '@shared/api'
+import { OPENAI_URL } from '@shared/aiServices'
 import { SERVER_SETTING_KEYS } from '@shared/api'
 import type { DeeplGlossaryInfo, GlossaryTerm, MtEngine, ServerConnTest, ServerState, Settings, SyncResult, TranslateItem, TranslateResponse } from '@shared/types'
 import * as res from '../core/resources'
@@ -73,6 +74,7 @@ function applyOverlay(): void {
     deeplKeySet: st.engines.deepl,
     anthropicKeySet: st.engines.claude,
     openaiKeySet: st.engines.openai,
+    openaiUrl: st.engines.openaiUrl ?? OPENAI_URL,
     serverOllama: st.engines.ollama?.enabled ?? false,
     claudeSubscription: st.engines.claudeVia === 'subscription'
   })

@@ -11,7 +11,7 @@ Glosa has no telemetry, analytics or crash reporting, and no account with the Gl
 ## What is sent only to services you set up or use
 
 - **DeepL**: the strings you translate (with their context), your own glossary if DeepL glossaries are enabled, and a request for your remaining character quota (shown in the app). Sent to DeepL with your own API key.
-- **Claude (Anthropic) and OpenAI**: the strings you translate, with context, glossary terms, similar approved translations and your style instructions. Sent with your own API key, or via your own server.
+- **Claude (Anthropic), OpenAI or another AI service you choose** (e.g. Gemini, Mistral, OpenRouter): the strings you translate, with context, glossary terms, similar approved translations and your style instructions. Sent with your own API key, or via your own server.
 - **Local AI (Ollama)**: the same, but to the address you enter (usually your own computer).
 - **translate.wordpress.org**: downloading glossaries and translations, project statistics and waiting suggestions when you open the WordPress.org overview, the source text you look up in Consistency, and, only when you click, submitting your finished translations or approving and rejecting suggestions under your WordPress.org account. You sign in on the WordPress.org page itself; Glosa never sees your password and only keeps the login cookie on your computer.
 - **Your own Glosa server** ("My server" mode): translation requests, your glossary and translation memory, saved files' finished translations, and an event log (file names, string counts, translator used). The app syncs with it automatically while this mode is on. The server is yours; nothing goes to the Glosa project.
@@ -35,7 +35,7 @@ Glosa nemá telemetrii, analytiku ani hlášení pádů a nepotřebuje žádný 
 ## Co se posílá jen službám, které si nastavíte nebo použijete
 
 - **DeepL**: řetězce, které překládáte (s kontextem), váš vlastní glosář, pokud máte zapnutý glosář v DeepL, a dotaz na zbývající znaky (zobrazují se v aplikaci). Posílá se s vaším API klíčem.
-- **Claude (Anthropic) a OpenAI**: řetězce, které překládáte, s kontextem, termíny z glosáře, podobnými schválenými překlady a vašimi pokyny pro styl. S vaším API klíčem, nebo přes váš vlastní server.
+- **Claude (Anthropic), OpenAI nebo jiná služba AI, kterou zvolíte** (např. Gemini, Mistral, OpenRouter): řetězce, které překládáte, s kontextem, termíny z glosáře, podobnými schválenými překlady a vašimi pokyny pro styl. S vaším API klíčem, nebo přes váš vlastní server.
 - **Lokální AI (Ollama)**: totéž, ale na adresu, kterou zadáte (obvykle váš počítač).
 - **translate.wordpress.org**: stažení glosářů a překladů, po otevření přehledu WordPress.org také počty řetězců a čekající návrhy, při hledání konzistence hledaný originál, a jen když kliknete, odeslání vašich hotových překladů nebo schválení a odmítnutí návrhů pod vaším účtem WordPress.org. Přihlašujete se přímo na stránce WordPress.org; Glosa heslo nevidí a drží jen přihlašovací cookie ve vašem počítači.
 - **Váš vlastní Glosa server** (režim „Můj server“): požadavky na překlad, váš glosář a paměť překladů, hotové překlady z uložených souborů a log událostí (názvy souborů, počty řetězců, použitý překladač). V tomto režimu se aplikace se serverem synchronizuje sama. Server je váš; projektu Glosa nic nechodí.

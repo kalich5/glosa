@@ -41,7 +41,8 @@ Chytrý editor překladů `.po` / `.pot` pro Windows. Jde o něco jako Poedit, a
 - **Strojový překlad**, od nejlevnějšího:
   - **DeepL Free**: zdarma do 500 000 znaků měsíčně.
   - **Claude s předplatným** (Pro/Max) přes Claude Code na vlastním serveru, bez placení za API.
-  - Volitelně: **Claude API** a **OpenAI** (placené), **lokální AI (Ollama)** na počítači s výkonnou grafickou kartou.
+  - Volitelně: **Claude API**, **OpenAI** a každá služba se stejným rozhraním jako OpenAI (**Gemini, Mistral, OpenRouter, Groq, DeepSeek, xAI**, LM Studio nebo vlastní adresa) s vaším klíčem, **lokální AI (Ollama)** na počítači s výkonnou grafickou kartou.
+- **Vestavěná česká terminologie**: rozhodnutí editora českého překladu a pravidla pro AI (vykání, zástupné symboly, zápis čísel). Má přednost před odlišnými termíny z WordPress.org, ale ustoupí vašemu glosáři a glosáři pluginu.
 - **Úsporný režim**: dávkový překlad nejdřív použije paměť překladů. Práh shody je nastavitelný, například od 90 %, a shody pod 100 % se označí ke kontrole. AI dostane jen to, co zbude.
 - **Přehled útraty**: zbývající znaky DeepL, odhad ceny Claude před spuštěním dávky a útrata za AI ve stavovém řádku.
 - **AI překlad s kontextem**: AI dostane k řetězci i termíny z glosáře, podobné schválené překlady, kontext, poznámky vývojáře a vaše stylová pravidla.
@@ -93,7 +94,7 @@ Barvu zvýraznění lze změnit v Nastavení.
 3. **Nastavení** (ozubené kolo vlevo dole): vložte API klíče. Ukládají se zašifrované přes Windows DPAPI (Electron `safeStorage`).
    - **DeepL**: klíč končící `:fx` se automaticky použije s bezplatným API.
    - **Claude**: klíč z platform.claude.com. Předplatné claude.ai (Pro/Max) API nepokrývá, API se platí zvlášť. Místo klíče jde použít `ant auth login` (zaškrtněte „Použít systémové přihlášení“). Výchozí model je `claude-opus-5-5` s nízkým úsilím (rychlé). Model i úsilí jde změnit.
-   - **OpenAI**: klíč z platform.openai.com, model je nastavitelný.
+   - **OpenAI, Gemini a další AI**: vyberte službu, vložte její klíč a napište přesný název modelu. Klíč se posílá jen této službě a při změně služby se smaže.
    - **Lokální AI** (volitelné, má smysl jen s výkonnou grafickou kartou): nainstalujte Ollama z ollama.com, stáhněte model (`ollama pull …`) a v Nastavení ho vyberte přes „Načíst modely“.
    - **Claude s předplatným** (Pro/Max místo placeného API) jde přes vlastní server, kde ho volá Claude Code – viz [deploy/README.md](deploy/README.md).
 4. Upravte **pokyny pro AI překlad** (vykání/tykání, typografie…).
@@ -153,6 +154,7 @@ E2E testy jsou ve složce `e2e/` (Playwright, Electron). Spouští sestavenou ap
 - `schvaleni.spec.ts`: odeslání na WordPress.org rovnou jako schválené jen pro editora překladu, ostatní posílají návrhy.
 - `navrhy.spec.ts`: přehled WordPress.org a schválení nebo odmítnutí čekajících návrhů.
 - `prehled.spec.ts`: filtry přehledu WordPress.org, přechod k překladu s AI, konzistence a historie odeslání.
+- `terminologie.spec.ts`: vestavěná terminologie a pravidla pro AI, jiná služba AI a její klíč (místně i přes server).
 - `zpet.spec.ts`: Zpět/znovu přes celý soubor.
 - `export.spec.ts`: export do PO, MO, `.l10n.php`, JSON a CSV; do MO se nezapíše řetězec ke kontrole.
 - `sablona.spec.ts`: nový překlad ze šablony `.pot` (jazyk, Plural-Forms, převzetí shod z WordPress.org, název `ukazka-cs_CZ.po`).

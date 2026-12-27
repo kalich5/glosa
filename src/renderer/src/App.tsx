@@ -1,3 +1,4 @@
+import { aiName } from '@shared/aiServices'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { DeeplUsage, GlossaryHit, MtEngine, PoDocument, PoEntry, ResourceStatus, ServerState, Settings, TranslateItem, TranslateUsage } from '@shared/types'
 import { estimateClaudeCost } from '@shared/pricing'
@@ -310,7 +311,7 @@ export default function App() {
     () => [
       { id: 'deepl' as MtEngine, label: 'DeepL', enabled: !!settings?.deeplKeySet },
       { id: 'claude' as MtEngine, label: 'Claude', enabled: !!settings?.anthropicKeySet || !!settings?.claudeUseSystemAuth },
-      { id: 'openai' as MtEngine, label: 'OpenAI', enabled: !!settings?.openaiKeySet },
+      { id: 'openai' as MtEngine, label: aiName(settings?.openaiUrl), enabled: !!settings?.openaiKeySet },
       { id: 'ollama' as MtEngine, label: 'Lokální AI', enabled: !!settings?.ollamaModel }
     ].filter((e) => (e.id === 'ollama' ? !ollamaOff(settings) : e.id === 'openai' ? e.enabled : true)),
     [settings]

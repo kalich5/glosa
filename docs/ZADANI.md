@@ -86,11 +86,12 @@ Společná logika (PO, glosáře, paměť, překladače) je v `src/core` a použ
 | G1 | Glosář WordPress.org pro zvolený jazyk | ✅ |
 | G2 | Import **TBX** (Microsoft Terminology, TBX 2 i 3) a **CSV** (oddělovač tab/`;`/`,`, záhlaví se pozná) | ✅ |
 | G3 | **Vlastní glosář**: editor, rychlé přidání z editoru (+ Termín), export CSV | ✅ |
-| G4 | Priorita: vlastní > glosář pluginu > WordPress.org > CSV > TBX; u termínu je vidět původ | ✅ |
+| G4 | Priorita: vlastní > glosář pluginu > vestavěná terminologie > WordPress.org > CSV > TBX; u termínu je vidět původ | ✅ |
 | G5 | Kontrola kvality hlídá vlastní, WordPress.org a CSV; TBX je jen nápověda | ✅ |
 | G6 | **Glosář v DeepL**: vlastní glosář (volitelně i WordPress.org) se nahraje do účtu DeepL a používá při překladu; při změně se nahraje znovu | ✅ |
 | G7 | Termíny z glosáře dostává i AI v promptu | ✅ |
 | G8 | Projektové glosáře pluginů z translate.wordpress.org (podle slugu, verze stable, jinak dev); platí jen pro soubory s touto textovou doménou, prioritu mají hned po vlastním glosáři. Do glosáře v DeepL se nenahrávají. | ✅ |
+| G9 | **Vestavěná česká terminologie** z rozhodnutí editora překladu (`src/core/builtinTerms.ts`) a pravidla pro AI (`CS_RULES` v `mt/prompt.ts`): nahrazují odlišné termíny WordPress.org, ustoupí vlastnímu glosáři a glosáři pluginu; jednoznačné termíny jdou i do DeepL; jen pro češtinu | ✅ |
 
 ### 3.5 Strojový překlad
 
@@ -103,6 +104,7 @@ Společná logika (PO, glosáře, paměť, překladače) je v `src/core` a použ
 | M5 | Množná čísla: AI vrací všechny tvary podle Plural-Forms | ✅ |
 | M6 | Přehled útraty a spotřeby (DeepL znaky, tokeny, cena u placených API) | ✅ |
 | M7 | Statistika za měsíc (režim Můj server): kolik řetězců přišlo z paměti překladů (zdarma), z DeepL a z Claude | ✅ |
+| M8 | **Další AI** s rozhraním jako OpenAI: Gemini, Mistral, OpenRouter, Groq, DeepSeek, xAI nebo vlastní adresa (LM Studio); klíč platí jen pro zvolenou službu a při její změně se smaže; na serveru `OPENAI_BASE_URL` | ✅ |
 
 ### 3.6 Kontrola kvality
 

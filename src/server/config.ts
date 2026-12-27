@@ -1,3 +1,5 @@
+import { OPENAI_URL } from '@shared/aiServices'
+
 /** Konfigurace serveru z proměnných prostředí (.env v docker-compose). */
 const env = (k: string, d = '') => (process.env[k] ?? d).trim()
 
@@ -20,6 +22,8 @@ export const config = {
   claudeCodeToken: env('CLAUDE_CODE_OAUTH_TOKEN') || undefined,
   claudeBin: env('CLAUDE_BIN', 'claude'),
   openaiKey: env('OPENAI_API_KEY') || undefined,
+  /** Jiná služba se stejným rozhraním jako OpenAI (Gemini, Mistral, OpenRouter…). */
+  openaiUrl: env('OPENAI_BASE_URL') || OPENAI_URL,
   /** Lokální AI je vypnutá; zapne se jen adresou jiného počítače s Ollamou (např. s grafickou kartou). */
   ollamaUrl: env('OLLAMA_URL').replace(/\/+$/, ''),
   logDays: Number(env('GLOSA_LOG_DAYS', '365')) || 365

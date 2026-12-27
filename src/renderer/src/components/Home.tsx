@@ -1,3 +1,4 @@
+import { aiName } from '@shared/aiServices'
 import { useState } from 'react'
 import type { DeeplUsage, MtEngine, ResourceStatus, Settings } from '@shared/types'
 import type { RecentFile } from '../recent'
@@ -179,7 +180,8 @@ export function Home({
             <div className="engine-line">
               <span className="dot on" />
               <span className="t">
-                OpenAI<small>{settings?.openaiModel}</small>
+                {aiName(settings?.openaiUrl)}
+                <small>{settings?.openaiModel}</small>
               </span>
             </div>
           )}

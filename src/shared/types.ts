@@ -78,6 +78,8 @@ export interface Settings {
   claudeModel: string
   claudeEffort: 'low' | 'medium' | 'high'
   openaiModel: string
+  /** Adresa rozhraní OpenAI nebo jiné služby se stejným rozhraním. */
+  openaiUrl: string
   stylePrompt: string
   batchSize: number
   compileMoOnSave: boolean

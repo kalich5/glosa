@@ -3,6 +3,7 @@ import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { join } from 'node:path'
 import type { SecretName, SecretUpdate, Settings } from '@shared/types'
 
+import { OPENAI_URL, sameService } from '@shared/aiServices'
 import { DEFAULT_STYLE } from '@shared/defaults'
 export { DEFAULT_STYLE }
 
@@ -17,6 +18,7 @@ const defaults: Omit<Settings, Flags> = {
   claudeModel: 'claude-opus-5-5',
   claudeEffort: 'low',
   openaiModel: 'gpt-5',
+  openaiUrl: OPENAI_URL,
   stylePrompt: DEFAULT_STYLE,
   batchSize: 25,
   compileMoOnSave: true,
@@ -105,8 +107,10 @@ export function getSettings(): Settings {
 export function saveSettings(patch: Partial<Settings>, secrets: SecretUpdate): Settings {
   const s = read()
   const { deeplKeySet: _a, anthropicKeySet: _b, openaiKeySet: _c, deviceKeySet: _d, cfAccessSet: _e, ...clean } = patch
-  Object.assign(s, clean)
   s.secrets ??= {}
+  // Uložený klíč patří původní službě, nové adrese ho nikdy nepošleme.
+  if (clean.openaiUrl !== undefined && !sameService(clean.openaiUrl, s.openaiUrl)) delete s.secrets.openaiKey
+  Object.assign(s, clean)
   for (const [k, v] of Object.entries(secrets)) {
     if (v === undefined) continue
     if (v === '') delete s.secrets[k]

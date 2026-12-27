@@ -30,6 +30,8 @@ export interface ServerStatus {
     /** subscription = Claude Code s předplatným, api = placené API, null = nenastaveno */
     claudeVia: 'subscription' | 'api' | null
     openai: boolean
+    /** Chybí u serveru před verzí 0.3.4. */
+    openaiUrl?: string
     ollama: { enabled: boolean; ok: boolean; model: string; models: string[]; error?: string }
   }
   deepl: DeeplUsage | null

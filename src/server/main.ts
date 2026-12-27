@@ -1,3 +1,4 @@
+import { aiName } from '@shared/aiServices'
 import { serve } from '@hono/node-server'
 import { setDataDir } from '../core/paths'
 import * as res from '../core/resources'
@@ -58,7 +59,7 @@ if (!accessEnabled())
 if (!db.listDevices().some((d) => !d.revoked))
   console.warn('Zatím není vytvořeno žádné zařízení. Spusťte: docker compose exec glosa node server.js device add "Můj počítač"')
   const claude = config.claudeCodeToken ? 'Claude Code (předplatné)' : config.anthropicKey ? 'Claude API' : ''
-  const engines = [claude, config.deeplKey ? 'DeepL' : '', config.openaiKey ? 'OpenAI' : '', config.ollamaUrl ? 'lokální AI' : ''].filter(Boolean)
+  const engines = [claude, config.deeplKey ? 'DeepL' : '', config.openaiKey ? aiName(config.openaiUrl) : '', config.ollamaUrl ? 'lokální AI' : ''].filter(Boolean)
   if (engines.length) console.log(`Překladače: ${engines.join(', ')}`)
   else console.warn('POZOR: Není nastaven žádný překladač (CLAUDE_CODE_OAUTH_TOKEN, DEEPL_API_KEY v .env).')
 for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, () => process.exit(0))

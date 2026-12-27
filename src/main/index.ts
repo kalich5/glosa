@@ -237,6 +237,7 @@ function registerIpc(): void {
       if (nextMode === 'server' && before.mode === 'server') {
         // Nastavení překladačů patří serveru; tady zůstává jen to, co se týká tohoto počítače.
         for (const k of SERVER_SETTING_KEYS) delete local[k]
+        delete local.openaiUrl
       }
       saveSettings(local, sec)
       const after = getLocalSettings()

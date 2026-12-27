@@ -43,7 +43,8 @@ The user interface is currently in Czech; translations can target any language s
 - **Machine translation**, cheapest first:
   - **DeepL Free**: free up to 500,000 characters a month.
   - **Claude with a subscription** (Pro/Max) via Claude Code on your own server, without paying for the API.
-  - Optional: **Claude API** and **OpenAI** (paid), **local AI (Ollama)** on a computer with a powerful GPU.
+  - Optional: **Claude API**, **OpenAI** and any service with an OpenAI-compatible API (**Gemini, Mistral, OpenRouter, Groq, DeepSeek, xAI**, LM Studio or your own address) with your own key, **local AI (Ollama)** on a computer with a powerful GPU.
+- **Built-in Czech terminology**: decisions of the Czech translation editor plus rules for AI (forms of address, placeholders, number formats). It overrides differing WordPress.org terms; your own glossary and plugin glossaries win over it.
 - **Saving mode**: batch translation uses the translation memory first. The match threshold is configurable (e.g. from 90%) and matches below 100% are marked fuzzy. AI only gets what is left.
 - **Cost overview**: remaining DeepL characters, Claude cost estimate before a batch, and AI spending in the status bar.
 - **Context-aware AI translation**: along with each string the AI gets glossary terms, similar approved translations, context, developer comments and your style rules.
@@ -92,7 +93,7 @@ The highlight colour can be changed in Settings.
 3. **Settings** (gear at the bottom left): enter API keys. They are stored encrypted with Windows DPAPI (Electron `safeStorage`).
    - **DeepL**: a key ending in `:fx` automatically uses the free API.
    - **Claude**: a key from platform.claude.com. A claude.ai subscription (Pro/Max) does not cover the API, which is paid separately. Instead of a key you can use `ant auth login` (tick "Use system login"). The default model is `claude-opus-5-5` with low effort (fast); both can be changed.
-   - **OpenAI**: a key from platform.openai.com; the model is configurable.
+   - **OpenAI, Gemini and other AI**: pick the service, paste its key and type the exact model name. The key is only sent to that service and is deleted when you switch to another one.
    - **Local AI** (optional, only worth it with a powerful GPU): install Ollama from ollama.com, pull a model (`ollama pull …`) and pick it in Settings via "Load models".
    - **Claude with a subscription** (Pro/Max instead of the paid API) works through your own server, where Claude Code calls it; see [deploy/README.md](deploy/README.md).
 4. Adjust the **AI translation instructions** (formal/informal address, typography…).

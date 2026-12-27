@@ -1,33 +1,53 @@
+// OpenAI a služby se stejným rozhraním (Gemini, Mistral, OpenRouter, LM Studio…).
+import { aiName, aiUrlOk } from '@shared/aiServices'
 import type { TranslateResult } from '@shared/types'
 import { type EnrichedItem, type LlmContext, OUTPUT_SCHEMA, parseOutput, systemPrompt, userPayload } from './prompt'
 
 export async function openaiTranslate(
   items: EnrichedItem[],
   ctx: LlmContext,
-  opts: { key: string; model: string }
+  opts: { key: string; model: string; url: string }
 ): Promise<{ results: TranslateResult[]; inputTokens: number; outputTokens: number }> {
-  const res = await fetch('https://api.openai.com/v1/chat/completions', {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${opts.key}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      model: opts.model,
-      messages: [
-        { role: 'system', content: systemPrompt(ctx) },
-        { role: 'user', content: userPayload(items) }
-      ],
-      response_format: {
-        type: 'json_schema',
-        json_schema: { name: 'translations', strict: true, schema: OUTPUT_SCHEMA }
-      }
+  const name = aiName(opts.url)
+  if (!aiUrlOk(opts.url)) throw new Error('Adresa služby AI musí začínat https:// (http:// jde jen v tomto počítači a domácí síti).')
+  if (!opts.model) throw new Error(`${name}: v Nastavení chybí název modelu.`)
+  const send = (schema: boolean) =>
+    fetch(`${opts.url.replace(/\/+$/, '')}/chat/completions`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${opts.key}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: opts.model,
+        messages: [
+          { role: 'system', content: systemPrompt(ctx) + (schema ? '' : `\n\nOdpověz jen platným JSON podle tohoto schématu:\n${JSON.stringify(OUTPUT_SCHEMA)}`) },
+          { role: 'user', content: userPayload(items) }
+        ],
+        ...(schema ? { response_format: { type: 'json_schema', json_schema: { name: 'translations', strict: true, schema: OUTPUT_SCHEMA } } } : {})
+      })
+    }).catch((e) => {
+      throw new Error(`${name}: služba neodpovídá (${e instanceof Error ? e.message : e}).`)
     })
-  })
-  if (res.status === 401) throw new Error('OpenAI: neplatný API klíč.')
-  if (!res.ok) throw new Error(`OpenAI: chyba HTTP ${res.status} ${await res.text()}`)
-  const data = (await res.json()) as {
-    choices: { message: { content: string | null; refusal?: string } }[]
-    usage?: { prompt_tokens: number; completion_tokens: number }
+  let res = await send(true)
+  if (res.status === 400 || res.status === 422) {
+    // Některé modely schéma odpovědi neumí: zkusíme to jen s popisem v zadání.
+    const text = await res.text()
+    if (!/response_format|json_schema|schema|structured/i.test(text)) throw new Error(`${name}: chyba HTTP ${res.status} ${text.slice(0, 500)}`)
+    res = await send(false)
   }
-  const m = data.choices[0]?.message
-  if (!m?.content) throw new Error(`OpenAI: prázdná odpověď ${m?.refusal ?? ''}`)
-  return { results: parseOutput(m.content), inputTokens: data.usage?.prompt_tokens ?? 0, outputTokens: data.usage?.completion_tokens ?? 0 }
+  if (res.status === 401) throw new Error(`${name}: neplatný API klíč.`)
+  if (!res.ok) throw new Error(`${name}: chyba HTTP ${res.status} ${(await res.text()).slice(0, 500)}`)
+  const data = (await res.json()) as {
+    choices?: { message: { content: string | null; refusal?: string } }[]
+    usage?: { prompt_tokens?: number; completion_tokens?: number }
+  }
+  const m = data.choices?.[0]?.message
+  if (!m?.content) throw new Error(`${name}: prázdná odpověď ${m?.refusal ?? ''}`)
+  let results: TranslateResult[]
+  try {
+    // Bez schématu modely JSON často obalí do ```json … ```.
+    results = parseOutput(m.content.slice(m.content.indexOf('{'), m.content.lastIndexOf('}') + 1))
+    if (!Array.isArray(results)) throw new Error()
+  } catch {
+    throw new Error(`${name}: model nevrátil platný JSON. Zkuste menší dávku nebo jiný model.`)
+  }
+  return { results, inputTokens: data.usage?.prompt_tokens ?? 0, outputTokens: data.usage?.completion_tokens ?? 0 }
 }

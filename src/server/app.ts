@@ -44,6 +44,7 @@ function engineConfig(): EngineConfig {
     deeplKey: config.deeplKey,
     anthropicKey: config.anthropicKey,
     openaiKey: config.openaiKey,
+    openaiUrl: config.openaiUrl,
     claudeCodeToken: config.claudeCodeToken,
     claudeBin: config.claudeBin
   }
@@ -134,6 +135,7 @@ export function createApp() {
         claude: !!(config.claudeCodeToken || config.anthropicKey),
         claudeVia: config.claudeCodeToken ? 'subscription' : config.anthropicKey ? 'api' : null,
         openai: !!config.openaiKey,
+        openaiUrl: config.openaiUrl,
         ollama: await ollamaState()
       },
       deepl: await cachedDeepl(c.req.query('fresh') === '1'),

@@ -1,4 +1,5 @@
 import type { DeeplGlossaryInfo, MtEngine, TranslateItem, TranslateResponse, TranslateResult, Settings } from '@shared/types'
+import { aiName } from '@shared/aiServices'
 import { claudeCost } from '@shared/pricing'
 import { findLocale } from '@shared/locales'
 import * as res from './resources'
@@ -24,6 +25,7 @@ export type EngineConfig = Pick<
   | 'claudeEffort'
   | 'claudeUseSystemAuth'
   | 'openaiModel'
+  | 'openaiUrl'
   | 'ollamaUrl'
   | 'ollamaModel'
 > & {
@@ -116,8 +118,8 @@ export async function translate(
       r = await claudeTranslate(enriched, ctx, { key: c.anthropicKey, model: c.claudeModel, effort: c.claudeEffort })
       usage.costUsd = claudeCost(c.claudeModel, r.inputTokens, r.outputTokens)
     } else if (engine === 'openai') {
-      if (!c.openaiKey) throw new Error('Chybí API klíč pro OpenAI.')
-      r = await openaiTranslate(enriched, ctx, { key: c.openaiKey, model: c.openaiModel })
+      if (!c.openaiKey) throw new Error(`Chybí API klíč pro ${aiName(c.openaiUrl)}.`)
+      r = await openaiTranslate(enriched, ctx, { key: c.openaiKey, model: c.openaiModel, url: c.openaiUrl })
     } else {
       if (!c.ollamaModel) throw new Error('Není vybrán model pro lokální AI (Ollama).')
       r = await ollamaTranslate(enriched, ctx, { url: c.ollamaUrl, model: c.ollamaModel })

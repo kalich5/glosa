@@ -59,7 +59,11 @@ test('přehled WordPress.org: filtry, překlad s AI, konzistence, historie odesl
     await page.getByRole('button', { name: 'Přeložit s AI' }).click()
     const batch = page.getByRole('dialog', { name: /Přeložit 1 řetězců/ })
     await expect(batch).toBeVisible()
-    await page.keyboard.press('Escape')
+    // Okno začne klávesy poslouchat až chvilku po vykreslení.
+    await expect(async () => {
+      await page.keyboard.press('Escape')
+      await expect(batch).toBeHidden({ timeout: 500 })
+    }).toPass()
 
     // Odeslání se zapíše do historie, a to jen řetězec, který se proti webu změnil.
     await page.getByRole('listbox', { name: 'Řetězce' }).getByText('Cancel', { exact: true }).click()
