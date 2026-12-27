@@ -1,11 +1,11 @@
 // translate.wordpress.org: přihlášení, otevření překladu projektu a odeslání návrhů.
 import { BrowserWindow, session } from 'electron'
-import type { PoDocument, WporgResult, WporgStatus } from '../shared/types'
+import type { PoDocument, WporgList, WporgPart, WporgProjectRow, WporgResult, WporgStatus, WporgSuggestion } from '../shared/types'
 import { findLocale } from '../shared/locales'
 import { poFromText, poText, stampHeaders } from '../core/po'
 import { parsePoFile, serializePoFile } from '../core/pofile'
 import { CORE_PARTS } from '../core/resources'
-import { finishedOnly, multipart, parseImportForm, parseNotice, parseProject, userFromCookie } from './wporgForm'
+import { finishedOnly, multipart, parseImportForm, parseListing, parseNotice, parseParts, parseProject, parseStats, parseSuggestions, userFromCookie } from './wporgForm'
 
 // GLOSA_WPORG_URL jen pro testy.
 const BASE = () => process.env.GLOSA_WPORG_URL || 'https://translate.wordpress.org'
@@ -172,4 +172,55 @@ async function importPart(path: string, locale: string, done: PoDocument, approv
   if (!r.ok && !n) throw new Error(`translate.wordpress.org vrátil chybu ${r.status}.`)
   if (n && !n.ok) throw new Error(n.text)
   return n?.text ?? 'Odesláno.'
+}
+
+async function page(path: string): Promise<string> {
+  const r = await get(BASE() + path)
+  if (!r.ok) throw new Error(`translate.wordpress.org vrátil chybu ${r.status}.`)
+  return r.text()
+}
+
+function known<T>(v: T | null): T {
+  if (v === null) throw new Error('Stránka translate.wordpress.org má jinou podobu, než Glosa zná.')
+  return v
+}
+
+/** Přehled pluginů nebo motivů jazyka. Veřejná data, přihlášení není potřeba. */
+export async function wporgProjects(list: WporgList, kind: 'plugins' | 'themes', locale: string, n: number, search: string): Promise<{ rows: WporgProjectRow[]; more: boolean }> {
+  if (list === 'top') return { rows: known(parseStats(await page(`/locale/${locale}/default/stats/${kind}/`))), more: false }
+  const q = new URLSearchParams({ filter: list === 'waiting' ? 'strings-waiting-and-fuzzy-asc' : 'strings-remaining-asc' })
+  if (search) q.set('s', search)
+  if (n > 1) q.set('page', String(n))
+  return known(parseListing(await page(`/locale/${locale}/default/wp-${kind}/?${q}`)))
+}
+
+const PATH = /^[a-z0-9._-]+(\/[a-z0-9._-]+)*$/i
+const safe = (path: string) => {
+  if (!PATH.test(path)) throw new Error(`Neplatná cesta projektu „${path}“.`)
+  return path
+}
+
+export const wporgParts = async (path: string, locale: string): Promise<WporgPart[]> => known(parseParts(await page(`/locale/${locale}/default/${safe(path)}/`)))
+
+/** Čekající návrhy části projektu, po stránkách webu. */
+export async function wporgSuggestions(path: string, locale: string, n: number): Promise<{ items: WporgSuggestion[]; more: boolean }> {
+  const html = await page(`/projects/${safe(path)}/${locale}/default/?filters%5Bstatus%5D=waiting${n > 1 ? `&page=${n}` : ''}`)
+  return { items: known(parseSuggestions(html)), more: [...html.matchAll(/[?&;]page=(\d+)/g)].some((m) => +m[1] > n) }
+}
+
+/** Schválí nebo odmítne jeden návrh, stejně jako tlačítka na webu (autor návrhu zůstane zachovaný). */
+export async function wporgReview(path: string, locale: string, id: string, status: 'current' | 'rejected', nonce: string): Promise<void> {
+  if (status !== 'current' && status !== 'rejected') throw new Error('Neznámý stav návrhu.')
+  const base = `${BASE()}/projects/${safe(path)}/${locale}/default/`
+  const r = await ses().fetch(base + '-set-status/', {
+    method: 'POST',
+    credentials: 'include',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8', 'X-Requested-With': 'XMLHttpRequest', Referer: base, Origin: new URL(base).origin },
+    body: new URLSearchParams({ translation_id: id, status, _gp_route_nonce: nonce }).toString()
+  })
+  const out = await r.text()
+  // GlotPress vrací řádek překladu s novým stavem; cokoli jiného (např. přihlašovací stránka) není potvrzení.
+  if (r.ok && new RegExp(`<tr\\b[^>]*\\bstatus-${status}\\b[^>]*-${Number(id)}"`).test(out)) return
+  const msg = out.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 200)
+  throw new Error(r.ok ? 'WordPress.org změnu nepotvrdil. Načtěte návrhy znovu a zkontrolujte přihlášení.' : `WordPress.org změnu odmítl (${r.status})${msg ? `: ${msg}` : ''}. Zkuste načíst návrhy znovu.`)
 }

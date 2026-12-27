@@ -11,7 +11,7 @@ const projectOf = (doc: PoDocument | null) => {
   return path && locale ? { path, locale } : null
 }
 
-function Login({ st, setSt, busy, setBusy, setErr }: { st: WporgStatus | null; setSt: (s: WporgStatus) => void; busy: string; setBusy: (b: string) => void; setErr: (e: string) => void }) {
+export function Login({ st, setSt, busy, setBusy, setErr }: { st: WporgStatus | null; setSt: (s: WporgStatus) => void; busy: string; setBusy: (b: string) => void; setErr: (e: string) => void }) {
   const act = async (label: string, fn: () => Promise<WporgStatus>) => {
     setBusy(label)
     setErr('')

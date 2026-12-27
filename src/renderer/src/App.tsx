@@ -7,6 +7,7 @@ import { api, errMsg, ollamaOff, pluralLabels, statusOf, strings } from './util'
 import { EntryList } from './components/EntryList'
 import { EditorPanel } from './components/EditorPanel'
 import { WporgOpenDialog, WporgSubmitDialog } from './components/WporgDialog'
+import { WporgPage } from './components/WporgPage'
 import { describeUpdate, installNow, useUpdateState } from './components/Updates'
 import { SidePanel, type Suggestion, toSuggestions } from './components/SidePanel'
 import { NewTranslationDialog } from './components/NewTranslation'
@@ -19,7 +20,7 @@ const monthKey = () => 'glosa.spend.' + new Date().toISOString().slice(0, 7)
 const loadMonthUsd = () => Number(localStorage.getItem(monthKey()) ?? 0) || 0
 
 type Filter = 'all' | 'untranslated' | 'fuzzy' | 'issues' | 'translated'
-type View = 'home' | 'editor' | 'resources'
+type View = 'home' | 'editor' | 'resources' | 'wporg'
 
 const toItem = (e: PoEntry): TranslateItem => ({
   id: e.id,
@@ -513,6 +514,9 @@ export default function App() {
         >
           <Icon name="resources" size={22} />
         </button>
+        <button className={view === 'wporg' ? 'on' : ''} onClick={() => setView('wporg')} aria-label="Přehled WordPress.org" title="Přehled WordPress.org">
+          <Icon name="globe" size={22} />
+        </button>
         <span className="spacer" />
         {srv?.mode === 'server' && (
           <button
@@ -577,6 +581,8 @@ export default function App() {
             initialTab={resTab?.tab}
           />
         )}
+
+        {view === 'wporg' && settings && <WporgPage locale={settings.locale} confirmDiscard={confirmDiscard} onOpened={loaded} />}
 
         {view === 'editor' && doc && (
           <>

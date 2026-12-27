@@ -1,6 +1,12 @@
 /** Jednoduché čárové ikony (24×24, barva podle textu). */
 const P: Record<string, React.ReactNode> = {
   home: <path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />,
+  globe: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" />
+    </>
+  ),
   editor: <path d="M4 6h16M4 12h16M4 18h10" />,
   resources: <path d="M4 4h6v16H4zM14 4h6v16h-6z" />,
   settings: (

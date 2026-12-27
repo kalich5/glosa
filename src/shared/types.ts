@@ -219,6 +219,44 @@ export interface WporgStatus {
   user?: string
 }
 
+/** waiting = s čekajícími návrhy, remaining = nedokončené, top = nejpoužívanější. */
+export type WporgList = 'waiting' | 'remaining' | 'top'
+
+export interface WporgProjectRow {
+  /** Např. wp-plugins/akismet */
+  path: string
+  name: string
+  /** V seznamech waiting a remaining včetně řetězců ke kontrole (fuzzy), web je sčítá. */
+  waiting: number
+  untranslated: number
+  percent: number
+}
+
+export interface WporgPart {
+  /** Např. wp-plugins/akismet/stable */
+  path: string
+  name: string
+  untranslated: number
+  fuzzy: number
+  waiting: number
+}
+
+export interface WporgSuggestion {
+  id: string
+  originalId: string
+  msgctxt?: string
+  msgid: string
+  msgid_plural?: string
+  msgstr: string[]
+  comment?: string
+  author?: string
+  /** GlotPress u návrhu hlásí varování. */
+  warning: boolean
+  /** Jednorázové kódy tlačítek; chybí, když přihlášený nemá právo. */
+  approve?: string
+  reject?: string
+}
+
 export interface WporgResult {
   sent: number
   message: string
@@ -250,6 +288,10 @@ export interface GlosaApi {
   wporgOpen(input: string, kind: 'plugin' | 'theme' | 'core', track: 'stable' | 'dev'): Promise<PoDocument>
   wporgSubmit(doc: PoDocument, project?: { path: string; locale: string }, approve?: boolean): Promise<WporgResult>
   wporgCanApprove(project: { path: string; locale: string }): Promise<boolean>
+  wporgProjects(list: WporgList, kind: 'plugins' | 'themes', page: number, search: string): Promise<{ rows: WporgProjectRow[]; more: boolean }>
+  wporgParts(path: string): Promise<WporgPart[]>
+  wporgSuggestions(path: string, page: number): Promise<{ items: WporgSuggestion[]; more: boolean }>
+  wporgReview(path: string, id: string, status: 'current' | 'rejected', nonce: string): Promise<void>
   tmFor(msgid: string, msgctxt?: string, lang?: string): Promise<TmMatch[]>
   translate(engine: MtEngine, items: TranslateItem[], nplurals: number, pluralForms: string, lang?: string, file?: string, project?: string): Promise<TranslateResponse>
   exportPlan(doc: PoDocument): Promise<{ dir: string; base: string }>

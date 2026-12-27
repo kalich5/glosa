@@ -1,5 +1,5 @@
 // Pomocné funkce pro translate.wordpress.org bez závislosti na Electronu (kvůli testům).
-import type { PoDocument } from '../shared/types'
+import type { PoDocument, WporgPart, WporgProjectRow, WporgSuggestion } from '../shared/types'
 
 export interface WporgProject {
   /** Cesta projektu v GlotPressu, např. wp-plugins/akismet/stable */
@@ -131,4 +131,89 @@ export function userFromCookie(value: string): string | undefined {
   } catch {
     return undefined
   }
+}
+
+const plain = (s: string) => decode(s.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim()
+const num = (s: string | undefined) => Number((s ?? '').replace(/[^\d]/g, '')) || 0
+const hasClass = (tag: string, c: string) => (ATTR(tag, 'class') ?? '').split(/\s+/).includes(c)
+
+/** Seznam projektů jazyka (/locale/cs/default/wp-plugins/?filter=…): karty po 24 na stránku. null = neznámá stránka. */
+export function parseListing(html: string): { rows: WporgProjectRow[]; more: boolean } | null {
+  if (!/id="projects"/.test(html)) return null
+  const rows: WporgProjectRow[] = []
+  for (const card of html.split(/<div class="project project-/).slice(1)) {
+    const link = card.match(/class="project-name"[\s\S]*?<a href="[^"]*\/(wp-(?:plugins|themes)\/[^"/]+)\/"[^>]*>([\s\S]*?)<\/a>/)
+    if (!link) continue
+    const val = (name: string) => card.match(new RegExp(`project-status-${name}">[\\s\\S]*?project-status-value">([^<]*)<`))?.[1]
+    rows.push({ path: link[1], name: plain(link[2]), waiting: num(val('waiting')), untranslated: num(val('remaining')), percent: num(val('progress')) })
+  }
+  const page = num(html.match(/<span class="current">(\d+)<\/span>/)?.[1]) || 1
+  return { rows, more: [...html.matchAll(/[?&;]page=(\d+)/g)].some((m) => +m[1] > page) }
+}
+
+/** Nejpoužívanější pluginy/motivy (/locale/cs/default/stats/plugins/) seřazené podle počtu instalací. */
+export function parseStats(html: string): WporgProjectRow[] | null {
+  const table = html.match(/<table id="stats-table"[\s\S]*?<\/table>/)?.[0]
+  if (!table) return null
+  const rows: WporgProjectRow[] = []
+  for (const tr of table.split('<tr>').slice(1)) {
+    const link = tr.match(/<a href="\/projects\/(wp-(?:plugins|themes)\/[^"/]+)\/"[^>]*>([\s\S]*?)<\/a>/)
+    if (!link) continue
+    const val = (title: string) => tr.match(new RegExp(`data-column-title="${title}" data-sort-value="([\\d.]+)"`))?.[1]
+    rows.push({
+      path: link[1],
+      name: plain(link[2]),
+      waiting: Number(val('Waiting') ?? 0),
+      untranslated: Number(val('Untranslated') ?? 0),
+      percent: Math.min(100, Math.floor(Number(val('Translated Percent') ?? 0)))
+    })
+  }
+  return rows
+}
+
+/** Části projektu (stable, dev, readme…) s počty řetězců. */
+export function parseParts(html: string): WporgPart[] | null {
+  const table = html.match(/<table class="[^"]*locale-sub-projects[^"]*"[\s\S]*?<\/table>/)?.[0]
+  if (!table) return null
+  const parts: WporgPart[] = []
+  for (const tr of table.split(/<tr\b/).slice(1)) {
+    const link = tr.match(/class="set-name"[\s\S]*?<a href="\/projects\/([^"]+?)\/[^"/]+\/default\/"[^>]*>([\s\S]*?)<\/a>/)
+    if (!link) continue
+    const val = (c: string) => num(plain(tr.match(new RegExp(`class="stats ${c}">([\\s\\S]*?)</td>`))?.[1] ?? ''))
+    parts.push({ path: link[1], name: plain(link[2]), untranslated: val('untranslated'), fuzzy: val('fuzzy'), waiting: val('waiting') })
+  }
+  return parts
+}
+
+/** Čekající návrhy ze stránky překladu. Kódy pro schválení a odmítnutí tam GlotPress dává jen tomu, kdo na to má právo. */
+export function parseSuggestions(html: string): WporgSuggestion[] | null {
+  if (!html.includes('$gp_editor_options')) return null
+  const out: WporgSuggestion[] = []
+  for (const row of html.split(/(?=<tr\b[^>]*\bid="editor-)/).slice(1)) {
+    const open = row.match(/^<tr\b[^>]*>/)![0]
+    const id = open.match(/\bid="editor-(\d+)-(\d+)"/)
+    if (!id) continue
+    const src = [...row.matchAll(/<span\b[^>]*class="original-raw"[^>]*>([\s\S]*?)<\/span>/g)].map((m) => decode(m[1]))
+    const msgstr = [...row.matchAll(/<textarea\b([^>]*)>([\s\S]*?)<\/textarea>/g)].filter((m) => m[1].includes(`name="translation[${id[1]}][]"`)).map((m) => decode(m[2]))
+    if (!src.length || !msgstr.length) throw new Error('Stránka s návrhy na WordPress.org má jinou podobu, než Glosa zná.')
+    const buttons = row.match(/<button\b[^>]*>/g) ?? []
+    const nonce = (c: string) => ATTR(buttons.find((b) => hasClass(b, c)) ?? '', 'data-nonce')
+    const context = row.match(/<span class="context[^"]*"[^>]*>([\s\S]*?)<\/span>/)?.[1]
+    const comment = row.match(/class="source-details__comment"[\s\S]*?<p>([\s\S]*?)<\/p>/)?.[1]
+    const author = row.match(/Translated by:<\/dt>\s*<dd>([\s\S]*?)<\/dd>/)?.[1]
+    out.push({
+      id: id[2],
+      originalId: id[1],
+      msgctxt: context ? decode(context) : undefined,
+      msgid: src[0],
+      msgid_plural: src[1],
+      msgstr,
+      comment: comment ? plain(comment) : undefined,
+      author: author ? plain(author) : undefined,
+      warning: !hasClass(open, 'no-warnings'),
+      approve: nonce('approve'),
+      reject: nonce('reject')
+    })
+  }
+  return out
 }

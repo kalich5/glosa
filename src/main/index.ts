@@ -1,6 +1,6 @@
 import { app, BrowserWindow, dialog, ipcMain, Menu, shell } from 'electron'
 import { basename, join } from 'node:path'
-import type { ExportFormat, GlossaryTerm, MtEngine, PoDocument, SecretUpdate, ServerConnTest, Settings, TranslateItem } from '@shared/types'
+import type { ExportFormat, GlossaryTerm, MtEngine, PoDocument, SecretUpdate, ServerConnTest, Settings, TranslateItem, WporgList } from '@shared/types'
 import { SERVER_SETTING_KEYS } from '@shared/api'
 import { loadAny, savePo, stampHeaders, poText } from '../core/po'
 import { guessDomain, toCsv, toJed, toMo, toPhp } from '../core/export'
@@ -328,6 +328,13 @@ function registerIpc(): void {
     })
   )
   ipcMain.handle('wporg-can-approve', wrap((project: { path: string; locale: string }) => wporg.wporgCanApprove(project)))
+  ipcMain.handle(
+    'wporg-projects',
+    wrap((list: WporgList, kind: 'plugins' | 'themes', page: number, search: string) => wporg.wporgProjects(list, kind === 'themes' ? 'themes' : 'plugins', getSettings().locale, page, search))
+  )
+  ipcMain.handle('wporg-parts', wrap((path: string) => wporg.wporgParts(path, getSettings().locale)))
+  ipcMain.handle('wporg-suggestions', wrap((path: string, page: number) => wporg.wporgSuggestions(path, getSettings().locale, page)))
+  ipcMain.handle('wporg-review', wrap((path: string, id: string, status: 'current' | 'rejected', nonce: string) => wporg.wporgReview(path, getSettings().locale, id, status, nonce)))
   ipcMain.handle('own-glossary', wrap(() => gl.ownTerms(getSettings().locale)))
   ipcMain.handle(
     'save-own-glossary',
