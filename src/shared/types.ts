@@ -219,8 +219,44 @@ export interface WporgStatus {
   user?: string
 }
 
-/** waiting = s čekajícími návrhy, remaining = nedokončené, top = nejpoužívanější. */
-export type WporgList = 'waiting' | 'remaining' | 'top'
+/** S čekajícími návrhy; nedokončené (nejméně zbývá, nejvíc hotové, nejvíc zbývá); nejpoužívanější. */
+export type WporgList = 'waiting' | 'remaining' | 'percent' | 'most' | 'top'
+
+export interface WporgHistoryItem {
+  msgctxt?: string
+  msgid: string
+  msgid_plural?: string
+  msgstr: string[]
+  /** Jak se to na WordPress.org uložilo. */
+  status: 'current' | 'waiting' | 'rejected'
+  author?: string
+}
+
+export interface WporgHistoryEntry {
+  id: number
+  at: string
+  action: 'submit' | 'review'
+  path: string
+  locale: string
+  user?: string
+  /** Hláška WordPress.org po odeslání. */
+  message?: string
+  /** false = víme jen počet odeslaných, ne které se změnily. */
+  known: boolean
+  total: number
+  current: number
+  waiting: number
+  rejected: number
+}
+
+/** Jedna varianta překladu stejného originálu napříč WordPress.org. */
+export interface WporgVariant {
+  text: string
+  count: number
+  /** Používá ji jádro WordPressu. */
+  core: boolean
+  examples: { project: string; url: string }[]
+}
 
 export interface WporgProjectRow {
   /** Např. wp-plugins/akismet */
@@ -291,7 +327,10 @@ export interface GlosaApi {
   wporgProjects(list: WporgList, kind: 'plugins' | 'themes', page: number, search: string): Promise<{ rows: WporgProjectRow[]; more: boolean }>
   wporgParts(path: string): Promise<WporgPart[]>
   wporgSuggestions(path: string, page: number): Promise<{ items: WporgSuggestion[]; more: boolean }>
-  wporgReview(path: string, id: string, status: 'current' | 'rejected', nonce: string): Promise<void>
+  wporgReview(path: string, item: WporgSuggestion, status: 'current' | 'rejected'): Promise<void>
+  wporgConsistency(text: string): Promise<WporgVariant[]>
+  wporgHistory(search: string): Promise<WporgHistoryEntry[]>
+  wporgHistoryItems(id: number): Promise<WporgHistoryItem[]>
   tmFor(msgid: string, msgctxt?: string, lang?: string): Promise<TmMatch[]>
   translate(engine: MtEngine, items: TranslateItem[], nplurals: number, pluralForms: string, lang?: string, file?: string, project?: string): Promise<TranslateResponse>
   exportPlan(doc: PoDocument): Promise<{ dir: string; base: string }>

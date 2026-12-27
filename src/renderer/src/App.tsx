@@ -582,7 +582,16 @@ export default function App() {
           />
         )}
 
-        {view === 'wporg' && settings && <WporgPage locale={settings.locale} confirmDiscard={confirmDiscard} onOpened={loaded} />}
+        {view === 'wporg' && settings && (
+          <WporgPage
+            locale={settings.locale}
+            confirmDiscard={confirmDiscard}
+            onOpened={(d, ai) => {
+              loaded(d)
+              if (ai) setDialog('batch')
+            }}
+          />
+        )}
 
         {view === 'editor' && doc && (
           <>

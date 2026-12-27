@@ -1,5 +1,5 @@
 // Pomocné funkce pro translate.wordpress.org bez závislosti na Electronu (kvůli testům).
-import type { PoDocument, WporgPart, WporgProjectRow, WporgSuggestion } from '../shared/types'
+import type { PoDocument, WporgPart, WporgProjectRow, WporgSuggestion, WporgVariant } from '../shared/types'
 
 export interface WporgProject {
   /** Cesta projektu v GlotPressu, např. wp-plugins/akismet/stable */
@@ -216,4 +216,25 @@ export function parseSuggestions(html: string): WporgSuggestion[] | null {
     })
   }
   return out
+}
+
+/** Nástroj konzistence (/consistency/?search=…): varianty překladu od nejčastější. Bez nálezů tabulka chybí. */
+export function parseConsistency(html: string): WporgVariant[] | null {
+  const table = html.match(/<table class="[^"]*consistency-table[^"]*"[\s\S]*?<\/table>/)?.[0]
+  if (!table) return /consistency-form/.test(html) ? [] : null
+  const map = new Map<string, WporgVariant>()
+  for (const tr of table.split(/<tr\b/).slice(1)) {
+    const text = [...tr.matchAll(/<div class="string">([\s\S]*?)<\/div>/g)][1]?.[1]
+    const project = tr.match(/Project:\s*<a [^>]*>([\s\S]*?)<\/a>/)?.[1]
+    if (text === undefined || project === undefined) continue
+    const key = decode(text.replace(/<[^>]+>/g, ''))
+    const v = map.get(key) ?? { text: key, count: 0, core: false, examples: [] }
+    v.count++
+    const name = plain(project)
+    if (/^WordPress\b/.test(name)) v.core = true
+    const url = tr.match(/<a href="(\/projects\/[^"]+)">Source<\/a>/)?.[1]
+    if (url && v.examples.length < 3) v.examples.push({ project: name, url: decode(url) })
+    map.set(key, v)
+  }
+  return [...map.values()].sort((a, b) => b.count - a.count)
 }

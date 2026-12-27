@@ -1,11 +1,12 @@
 import { app, BrowserWindow, dialog, ipcMain, Menu, shell } from 'electron'
 import { basename, join } from 'node:path'
-import type { ExportFormat, GlossaryTerm, MtEngine, PoDocument, SecretUpdate, ServerConnTest, Settings, TranslateItem, WporgList } from '@shared/types'
+import type { ExportFormat, GlossaryTerm, MtEngine, PoDocument, SecretUpdate, ServerConnTest, Settings, TranslateItem, WporgList, WporgSuggestion } from '@shared/types'
 import { SERVER_SETTING_KEYS } from '@shared/api'
 import { loadAny, savePo, stampHeaders, poText } from '../core/po'
 import { guessDomain, toCsv, toJed, toMo, toPhp } from '../core/export'
 import { readFile, writeFile } from 'node:fs/promises'
 import { findLocale } from '@shared/locales'
+import { history, historyItems } from './wporgHistory'
 import { getLocalSettings, getSecret, getSettings, saveSettings } from './settings'
 import * as res from '../core/resources'
 import * as gl from '../core/glossary'
@@ -334,7 +335,10 @@ function registerIpc(): void {
   )
   ipcMain.handle('wporg-parts', wrap((path: string) => wporg.wporgParts(path, getSettings().locale)))
   ipcMain.handle('wporg-suggestions', wrap((path: string, page: number) => wporg.wporgSuggestions(path, getSettings().locale, page)))
-  ipcMain.handle('wporg-review', wrap((path: string, id: string, status: 'current' | 'rejected', nonce: string) => wporg.wporgReview(path, getSettings().locale, id, status, nonce)))
+  ipcMain.handle('wporg-review', wrap((path: string, item: WporgSuggestion, status: 'current' | 'rejected') => wporg.wporgReview(path, getSettings().locale, item, status)))
+  ipcMain.handle('wporg-consistency', wrap((text: string) => wporg.wporgConsistency(text, getSettings().locale)))
+  ipcMain.handle('wporg-history', wrap((search: string) => history(search)))
+  ipcMain.handle('wporg-history-items', wrap((id: number) => historyItems(id)))
   ipcMain.handle('own-glossary', wrap(() => gl.ownTerms(getSettings().locale)))
   ipcMain.handle(
     'save-own-glossary',

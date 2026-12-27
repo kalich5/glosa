@@ -352,5 +352,5 @@ table.data td.msg { color: var(--soft); max-width: 420px; overflow: hidden; text
 .btn.sm.wrap { height: auto; min-height: 30px; padding: 5px 10px; white-space: normal; text-align: left; }
 .sugg { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border-radius: 14px; background: var(--panel); border: 1px solid var(--border); }
 .sugg.done { opacity: 0.55; }
-.sugg .txt { white-space: pre-wrap; overflow-wrap: anywhere; }
+.sugg .txt, .sugg td.txt { white-space: pre-wrap; overflow-wrap: anywhere; }
 .sugg .acts { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }

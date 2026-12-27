@@ -1,11 +1,12 @@
 // translate.wordpress.org: přihlášení, otevření překladu projektu a odeslání návrhů.
 import { BrowserWindow, session } from 'electron'
-import type { PoDocument, WporgList, WporgPart, WporgProjectRow, WporgResult, WporgStatus, WporgSuggestion } from '../shared/types'
+import type { PoDocument, PoEntry, WporgHistoryItem, WporgList, WporgPart, WporgProjectRow, WporgResult, WporgStatus, WporgSuggestion, WporgVariant } from '../shared/types'
 import { findLocale } from '../shared/locales'
 import { poFromText, poText, stampHeaders } from '../core/po'
 import { parsePoFile, serializePoFile } from '../core/pofile'
 import { CORE_PARTS } from '../core/resources'
-import { finishedOnly, multipart, parseImportForm, parseListing, parseNotice, parseParts, parseProject, parseStats, parseSuggestions, userFromCookie } from './wporgForm'
+import { remember } from './wporgHistory'
+import { finishedOnly, multipart, parseConsistency, parseImportForm, parseListing, parseNotice, parseParts, parseProject, parseStats, parseSuggestions, userFromCookie } from './wporgForm'
 
 // GLOSA_WPORG_URL jen pro testy.
 const BASE = () => process.env.GLOSA_WPORG_URL || 'https://translate.wordpress.org'
@@ -129,16 +130,28 @@ export async function wporgSubmit(doc: PoDocument, project?: { path: string; loc
   if (!done.entries.length) throw new Error('Soubor nemá žádné hotové řetězce k odeslání.')
   const parts = p.path.split(',').map((s) => s.trim()).filter(Boolean)
   const url = `${BASE()}/projects/${parts[0]}/${p.locale}/default/${approve ? '' : '?filters[status]=waiting'}`
-  if (parts.length === 1) return { sent: done.entries.length, message: await importPart(parts[0], p.locale, done, approve), url }
+  const log = (message: string, items: WporgHistoryItem[], sent?: number) => remember({ action: 'submit', path: p.path, locale: p.locale, user: st.user, message, items, sent })
+  if (parts.length === 1) {
+    // Do historie patří jen to, co se proti webu mění; bez staženého stavu aspoň počet.
+    const before = await exportPo(parts[0], p.locale).then(parsePoFile, () => null)
+    const r = await importPart(parts[0], p.locale, done, approve)
+    if (before) log(r.message, changed(done.entries, before.entries, r.status))
+    else log(r.message, [], done.entries.length)
+    return { sent: done.entries.length, message: r.message, url }
+  }
 
   const sent = new Set<string>()
   const msgs: string[] = []
+  const items: WporgHistoryItem[] = []
   for (const part of parts) {
-    const keys = new Set(parsePoFile(await exportPo(part, p.locale)).entries.map(key))
+    const before = parsePoFile(await exportPo(part, p.locale)).entries
+    const keys = new Set(before.map(key))
     const mine = done.entries.filter((e) => keys.has(key(e)))
     if (!mine.length) continue
     try {
-      msgs.push(`${part}: ${await importPart(part, p.locale, { ...done, entries: mine }, approve)}`)
+      const r = await importPart(part, p.locale, { ...done, entries: mine }, approve)
+      msgs.push(`${part}: ${r.message}`)
+      items.push(...changed(mine, before, r.status))
       for (const e of mine) sent.add(key(e))
     } catch (e) {
       // Část už mohla odejít: chybu ukážeme i s tím, co prošlo.
@@ -147,10 +160,19 @@ export async function wporgSubmit(doc: PoDocument, project?: { path: string; loc
     }
   }
   if (!msgs.length) throw new Error('Žádný hotový řetězec nepatří do projektů na WordPress.org.')
+  log(msgs.join(' · '), items)
   return { sent: sent.size, message: msgs.join(' · '), url }
 }
 
-async function importPart(path: string, locale: string, done: PoDocument, approve: boolean): Promise<string> {
+/** Řetězce, které na webu ještě takto přeložené nejsou. */
+function changed(entries: PoEntry[], before: { msgctxt?: string; msgid: string; msgstr: string[] }[], status: 'current' | 'waiting'): WporgHistoryItem[] {
+  const old = new Map(before.map((e) => [key(e), e.msgstr.join('\u0000')]))
+  return entries
+    .filter((e) => old.get(key(e)) !== e.msgstr.join('\u0000'))
+    .map((e) => ({ msgctxt: e.msgctxt, msgid: e.msgid, msgid_plural: e.msgid_plural, msgstr: e.msgstr, status }))
+}
+
+async function importPart(path: string, locale: string, done: PoDocument, approve: boolean): Promise<{ message: string; status: 'current' | 'waiting' }> {
   const p = { path, locale }
   const { form, pageUrl } = await importForm(path, locale)
   // GlotPress má u editorů předvybrané „current“; bez výslovné volby posíláme jen návrhy.
@@ -171,7 +193,7 @@ async function importPart(path: string, locale: string, done: PoDocument, approv
   const n = parseNotice(out)
   if (!r.ok && !n) throw new Error(`translate.wordpress.org vrátil chybu ${r.status}.`)
   if (n && !n.ok) throw new Error(n.text)
-  return n?.text ?? 'Odesláno.'
+  return { message: n?.text ?? 'Odesláno.', status: want }
 }
 
 async function page(path: string): Promise<string> {
@@ -185,10 +207,12 @@ function known<T>(v: T | null): T {
   return v
 }
 
+const FILTERS = { waiting: 'strings-waiting-and-fuzzy-asc', remaining: 'strings-remaining-asc', most: 'strings-remaining', percent: 'percent-completed' }
+
 /** Přehled pluginů nebo motivů jazyka. Veřejná data, přihlášení není potřeba. */
 export async function wporgProjects(list: WporgList, kind: 'plugins' | 'themes', locale: string, n: number, search: string): Promise<{ rows: WporgProjectRow[]; more: boolean }> {
   if (list === 'top') return { rows: known(parseStats(await page(`/locale/${locale}/default/stats/${kind}/`))), more: false }
-  const q = new URLSearchParams({ filter: list === 'waiting' ? 'strings-waiting-and-fuzzy-asc' : 'strings-remaining-asc' })
+  const q = new URLSearchParams({ filter: FILTERS[list] })
   if (search) q.set('s', search)
   if (n > 1) q.set('page', String(n))
   return known(parseListing(await page(`/locale/${locale}/default/wp-${kind}/?${q}`)))
@@ -209,8 +233,11 @@ export async function wporgSuggestions(path: string, locale: string, n: number):
 }
 
 /** Schválí nebo odmítne jeden návrh, stejně jako tlačítka na webu (autor návrhu zůstane zachovaný). */
-export async function wporgReview(path: string, locale: string, id: string, status: 'current' | 'rejected', nonce: string): Promise<void> {
+export async function wporgReview(path: string, locale: string, item: WporgSuggestion, status: 'current' | 'rejected'): Promise<void> {
   if (status !== 'current' && status !== 'rejected') throw new Error('Neznámý stav návrhu.')
+  const id = item.id
+  const nonce = status === 'current' ? item.approve : item.reject
+  if (!nonce) throw new Error('K této změně nemáte na WordPress.org právo.')
   const base = `${BASE()}/projects/${safe(path)}/${locale}/default/`
   const r = await ses().fetch(base + '-set-status/', {
     method: 'POST',
@@ -220,7 +247,17 @@ export async function wporgReview(path: string, locale: string, id: string, stat
   })
   const out = await r.text()
   // GlotPress vrací řádek překladu s novým stavem; cokoli jiného (např. přihlašovací stránka) není potvrzení.
-  if (r.ok && new RegExp(`<tr\\b[^>]*\\bstatus-${status}\\b[^>]*-${Number(id)}"`).test(out)) return
+  if (r.ok && new RegExp(`<tr\\b[^>]*\\bstatus-${status}\\b[^>]*-${Number(id)}"`).test(out)) {
+    const { msgctxt, msgid, msgid_plural, msgstr, author } = item
+    remember({ action: 'review', path, locale, user: (await wporgStatus()).user, items: [{ msgctxt, msgid, msgid_plural, msgstr, author, status }] })
+    return
+  }
   const msg = out.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 200)
   throw new Error(r.ok ? 'WordPress.org změnu nepotvrdil. Načtěte návrhy znovu a zkontrolujte přihlášení.' : `WordPress.org změnu odmítl (${r.status})${msg ? `: ${msg}` : ''}. Zkuste načíst návrhy znovu.`)
+}
+
+/** Jak se přesně tento originál překládá napříč projekty WordPress.org (web vrací nejvýš asi 500 výskytů). */
+export async function wporgConsistency(text: string, locale: string): Promise<WporgVariant[]> {
+  const q = new URLSearchParams({ search: text, set: `${locale}/default`, search_case_sensitive: '1' })
+  return known(parseConsistency(await page(`/consistency/?${q}`)))
 }

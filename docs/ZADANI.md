@@ -124,6 +124,9 @@ Společná logika (PO, glosáře, paměť, překladače) je v `src/core` a použ
 | W5 | Editor překladu (PTE/GTE) může při odeslání zaškrtnout „Uložit rovnou jako schválené“; volba se ukáže jen tomu, komu ji WordPress.org nabídne ve formuláři importu, ostatní posílají návrhy | ✅ |
 | W6 | Přehled WordPress.org: pluginy a motivy s návrhy ke schválení (od nejmenšího počtu), nedokončené a nejpoužívanější; hledání, počty po částech projektu, otevření části v editoru | ✅ |
 | W7 | Odbavení čekajících návrhů: každý návrh s kontrolou zástupných znaků, značek a glosáře, tlačítka Schválit a Odmítnout po jednom (hromadně záměrně ne); tlačítka jen pro editora překladu, autor návrhu zůstane zachovaný | ✅ |
+| W8 | Výběr projektů k překladu: nejpoužívanější jen nedokončené a do zvoleného počtu řetězců, nedokončené podle zbývajících nebo hotovosti; „Přeložit s AI“ stáhne část projektu a rovnou otevře dávkový překlad | ✅ |
+| W9 | Historie: každé odeslání, schválení a odmítnutí z Glosy s projektem, časem, účtem, texty a výsledkem (schváleno, čeká, odmítnuto); hledání v projektech i textech; u projektu datum poslední práce. Soubor `wporg-historie.jsonl` v datové složce, jen v daném počítači | ✅ |
+| W10 | Konzistence: jak se stejný originál překládá na WordPress.org (varianty, výskyty, jádro) a co k němu říká glosář; i přímo u čekajícího návrhu | ✅ |
 
 ### 3.8 Můj server
 
@@ -231,7 +234,7 @@ Všechny cesty vyžadují ověření (kromě `/api/health`).
 
 ## 7. Testování a kritéria přijetí
 
-E2E testy jsou v `e2e/` a spouští se `npm run test:e2e` (sestaví aplikaci i server). Pomocné funkce v `e2e/helpers.ts` spustí aplikaci s dočasnou datovou složkou (`GLOSA_USER_DATA`), napodobeniny DeepL a translate.wordpress.org (`GLOSA_DEEPL_URL`, `GLOSA_WPORG_URL`) a skutečný Glosa server s klíčem zařízení. Pokrývají F1, F2, F4, F5, F7, E8, E9, E10, G1, G8, M1, M7, S3, S6, U1–U3, U5, W1 a W3–W7 (překladače, glosáře a offline fronta v obou režimech). Nové funkce test mít musí.
+E2E testy jsou v `e2e/` a spouští se `npm run test:e2e` (sestaví aplikaci i server). Pomocné funkce v `e2e/helpers.ts` spustí aplikaci s dočasnou datovou složkou (`GLOSA_USER_DATA`), napodobeniny DeepL a translate.wordpress.org (`GLOSA_DEEPL_URL`, `GLOSA_WPORG_URL`) a skutečný Glosa server s klíčem zařízení. Pokrývají F1, F2, F4, F5, F7, E8, E9, E10, G1, G8, M1, M7, S3, S6, U1–U3, U5, W1 a W3–W10 (překladače, glosáře a offline fronta v obou režimech). Nové funkce test mít musí.
 
 Každá funkce je hotová, když:
 

@@ -30,7 +30,7 @@ Chytrý editor překladů `.po` / `.pot` pro Windows. Jde o něco jako Poedit, a
   - **Vlastní glosář**: závazné termíny, které mají přednost před ostatními. Upravuje se v **Zdroje a AI → Vlastní glosář**, nebo rychle z editoru tlačítkem **+ Termín**. Jde exportovat do CSV.
   - **Glosář v DeepL**: vlastní glosář se nahraje do vašeho účtu DeepL jako glosář (i ve verzi Free) a DeepL ho dodrží při každém překladu. Při změně se nahraje znovu sám. Volitelně i s termíny WordPress.org (**Nastavení → DeepL**).
 - **WordPress.org přímo**: **Domů → Z WordPress.org…** stáhne aktuální překlad pluginu nebo motivu (slug nebo odkaz z translate.wordpress.org), nebo celého jádra WordPressu. Hotové řetězce se pak tlačítkem se šipkou nahoru v horní liště editoru odešlou zpět jako návrhy ke schválení. Editor překladu projektu (PTE/GTE) může zaškrtnout **Uložit rovnou jako schválené**; ostatním se tato volba neukáže.
-- **Přehled WordPress.org** (ikona zeměkoule): pluginy a motivy s návrhy ke schválení, nedokončené a nejpoužívanější. Každou část jde otevřít v editoru nebo projít její čekající návrhy: Glosa zkontroluje zástupné znaky, značky a glosář a editor překladu je po jednom schválí nebo odmítne.
+- **Přehled WordPress.org** (ikona zeměkoule): pluginy a motivy s návrhy ke schválení, nedokončené a nejpoužívanější. Každou část jde otevřít v editoru nebo projít její čekající návrhy: Glosa zkontroluje zástupné znaky, značky a glosář a editor překladu je po jednom schválí nebo odmítne. Nejpoužívanější projekty jde vyfiltrovat podle toho, kolik zbývá, a tlačítkem **Přeložit s AI** přejít rovnou k dávkovému překladu. **Konzistence** ukáže, jak se stejný originál překládá na celém WordPress.org a co k němu říká glosář. **Historie** si pamatuje, co se z tohoto počítače odeslalo, schválilo nebo odmítlo a jak se to uložilo.
   - Přihlásíte se v okně přímo na stránce WordPress.org. Glosa heslo nevidí, drží jen přihlašovací cookie.
   - Jádro WordPressu má čtyři podprojekty (web, administrace, síť webů, kontinenty a města). Glosa je otevře jako jeden soubor a při odeslání pošle každému podprojektu jen jeho řetězce.
   - Odesílají se jen hotové řetězce (ne ty ke kontrole). Projekt a jazyk si Glosa pamatuje v hlavičce souboru, takže jde soubor uložit a odeslat později.
@@ -152,6 +152,7 @@ E2E testy jsou ve složce `e2e/` (Playwright, Electron). Spouští sestavenou ap
 - `jadro.spec.ts`: otevření jádra WordPressu jako jednoho souboru a odeslání návrhů do správných podprojektů (napodobenina GlotPressu).
 - `schvaleni.spec.ts`: odeslání na WordPress.org rovnou jako schválené jen pro editora překladu, ostatní posílají návrhy.
 - `navrhy.spec.ts`: přehled WordPress.org a schválení nebo odmítnutí čekajících návrhů.
+- `prehled.spec.ts`: filtry přehledu WordPress.org, přechod k překladu s AI, konzistence a historie odeslání.
 - `zpet.spec.ts`: Zpět/znovu přes celý soubor.
 - `export.spec.ts`: export do PO, MO, `.l10n.php`, JSON a CSV; do MO se nezapíše řetězec ke kontrole.
 - `sablona.spec.ts`: nový překlad ze šablony `.pot` (jazyk, Plural-Forms, převzetí shod z WordPress.org, název `ukazka-cs_CZ.po`).
