@@ -79,6 +79,8 @@ export interface App {
 export async function launch(opts: { file?: string; env?: Record<string, string>; userData?: string } = {}): Promise<App> {
   const userData = opts.userData ?? tmp()
   const app = await _electron.launch({
+    // Bez vlastní cesty přidá Playwright na Linuxu --password-store=basic a klíče by nešlo uložit.
+    ...(process.platform === 'linux' ? { executablePath: require('electron') as string } : {}),
     cwd: ROOT,
     args: ['out/main/index.js', ...(opts.file ? [opts.file] : [])],
     env: { ...(process.env as Record<string, string>), GLOSA_USER_DATA: userData, ...opts.env }

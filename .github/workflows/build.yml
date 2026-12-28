@@ -80,7 +80,7 @@ jobs:
             set -e
             echo test | gnome-keyring-daemon --unlock --components=secrets
             echo x | secret-tool store --label=ci ci ci && echo "klíčenka: $(secret-tool lookup ci ci)"
-            timeout 60 xvfb-run -a npx electron --no-sandbox --enable-logging=stderr --vmodule="*os_crypt*=2,*key_storage*=2,*libsecret*=2,*secret*=2" e2e/klicenka.cjs
+            timeout 60 xvfb-run -a npx electron --no-sandbox e2e/klicenka.cjs
             xvfb-run -a npm run test:e2e'
       - name: Záznam selhaných testů
         if: failure()
