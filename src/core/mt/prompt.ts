@@ -18,8 +18,8 @@ const CS_RULES = `Pravidla pro češtinu (mají přednost před glosářem):
 - Uživateli vykej. „Please“ nepřekládej („Please enter…“ → „Zadejte…“), slovo „prosím“ nepoužívej.
 - Má-li termín v glosáři víc možností oddělených „/“, vyber tu, která odpovídá významu v dané větě.
 - Theme je šablona i uvnitř pluginů. Slovo „motiv“ použij jen pro tmavý nebo světlý režim barev.
-- Tag je štítek u příspěvků, produktů a kontaktů, jinak (HTML, měření, šablony) značka. Category je rubrika u příspěvků, kategorie u produktů.
-- Slug je „název v URL“, když je součástí adresy, jinak „identifikátor“. Plan je u předplatného a ceníku „tarif“.
+- Tag je štítek, i u HTML a šablon. Category je rubrika, jen product category je kategorie produktů.
+- Slug je „název v URL“. Plan je „plán“.
 - Name je u osoby „Jméno“, u věci „Název“. State je v adrese „Stát“ nebo „Kraj“, u záznamu „Stav“.
 - Názvy pluginů, produktů, tarifů a protokolů, hodnoty z kódu, názvy polí API a hodnoty CSS nepřekládej.
 - Neskloňuj, co se dosazuje za %s: dej to za dvojtečku nebo do závorky („Nastavení (%s) bylo uloženo.“, „Nové: %s“).
