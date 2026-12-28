@@ -301,6 +301,7 @@ msgid "After the update the file will have %s. Translations of removed strings s
 msgstr "Po aktualizaci bude mít soubor %s. Překlady odebraných řetězců zůstanou na konci souboru jako zastaralé. Soubor na disku se změní až po uložení; aktualizaci nejde vrátit přes Ctrl+Z."
 
 #: src/renderer/src/App.tsx
+#: src/renderer/src/components/WporgPage.tsx
 msgid "All"
 msgstr "Vše"
 
@@ -384,6 +385,10 @@ msgstr "Stažena záloha: %1$s glosářů, %2$s zdrojů paměti"
 msgid "Backup saved: %s"
 msgstr "Záloha uložena: %s"
 
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Bad quality (AI?)"
+msgstr "Nízká kvalita (AI?)"
+
 #: src/renderer/src/components/Dialogs.tsx
 msgid "Batch size for DeepL, Claude and other AI"
 msgstr "Velikost dávky pro DeepL, Claude a další AI"
@@ -391,6 +396,10 @@ msgstr "Velikost dávky pro DeepL, Claude a další AI"
 #: src/renderer/src/components/Dialogs.tsx
 msgid "Batch size for the local AI (strings per request)"
 msgstr "Velikost dávky pro lokální AI (řetězců na požadavek)"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Branding"
+msgstr "Název značky"
 
 #: src/renderer/src/components/Glossaries.tsx
 msgid "Built-in terminology of the translation editor"
@@ -410,6 +419,7 @@ msgstr "Tabulka CSV"
 #: src/renderer/src/components/SidePanel.tsx
 #: src/renderer/src/components/Tools.tsx
 #: src/renderer/src/components/WporgDialog.tsx
+#: src/renderer/src/components/WporgPage.tsx
 msgid "Cancel"
 msgstr "Zrušit"
 
@@ -437,6 +447,10 @@ msgstr "Změněno: %s"
 msgid "Characters / tokens"
 msgstr "Znaků / tokenů"
 
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Check approved"
+msgstr "Zkontrolovat schválené"
+
 #: src/renderer/src/components/Updates.tsx
 msgid "Check for updates"
 msgstr "Zkontrolovat aktualizace"
@@ -444,6 +458,14 @@ msgstr "Zkontrolovat aktualizace"
 #: src/renderer/src/components/Updates.tsx
 msgid "Check for updates automatically"
 msgstr "Kontrolovat aktualizace automaticky"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Check of approved translations"
+msgstr "Kontrola schválených překladů"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Checked: %1$s, something to look at: %2$s. Nothing changes on WordPress.org."
+msgstr "Zkontrolováno: %1$s, k posouzení: %2$s. Na WordPress.org se nic nemění."
 
 #: src/renderer/src/components/WporgDialog.tsx
 msgid "Checking sign-in…"
@@ -558,6 +580,14 @@ msgstr "Chybí nebo neplatné ověření Cloudflare Access."
 #: src/renderer/src/components/ServerTab.tsx
 msgid "Cloudflare tunnel"
 msgstr "Cloudflare tunel"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Comment for the author"
+msgstr "Komentář pro autora"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Comment for the author (optional)"
+msgstr "Komentář pro autora (nepovinný)"
 
 #: src/renderer/src/components/NewTranslation.tsx
 msgid "Compare with the project translations"
@@ -929,6 +959,10 @@ msgstr "Chyba"
 msgid "Error: "
 msgstr "Chyba: "
 
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Errors"
+msgstr "Chyby"
+
 #: src/renderer/src/components/Dialogs.tsx
 msgid "Estimate"
 msgstr "Odhad"
@@ -1027,6 +1061,7 @@ msgid "Filled in and marked for review: %s"
 msgstr "Vyplněno a označeno ke kontrole: %s"
 
 #: src/renderer/src/App.tsx
+#: src/renderer/src/components/WporgPage.tsx
 msgid "Filter"
 msgstr "Filtr"
 
@@ -1197,6 +1232,10 @@ msgstr "Projít ručně"
 #: src/renderer/src/components/WporgPage.tsx
 msgid "Go through suggestions"
 msgstr "Projít návrhy"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Grammar"
+msgstr "Gramatika"
 
 #: src/renderer/src/components/NewTranslation.tsx
 msgid "Guessed from the template header – please check."
@@ -1633,7 +1672,7 @@ msgstr "Poznámka"
 
 #: src/renderer/src/components/WporgPage.tsx
 msgid "Nothing found."
-msgstr "Nic jsem nenašel."
+msgstr "Nic se nenašlo."
 
 #: src/renderer/src/components/Tools.tsx
 msgid "Nothing to replace."
@@ -1743,6 +1782,10 @@ msgstr "OpenAI a další"
 msgid "OpenAI, Gemini and other AI"
 msgstr "OpenAI, Gemini a další AI"
 
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Other"
+msgstr "Ostatní"
+
 #: src/renderer/src/components/Dialogs.tsx
 msgid "Other (custom address)"
 msgstr "Jiná (vlastní adresa)"
@@ -1823,6 +1866,10 @@ msgstr "Projekt na WordPress.org"
 msgid "Project type"
 msgstr "Typ projektů"
 
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Punctuation"
+msgstr "Interpunkce"
+
 #: src/main/index.ts
 msgid "Quit Glosa"
 msgstr "Ukončit Glosu"
@@ -1858,6 +1905,14 @@ msgstr "Obnovit"
 #: src/renderer/src/components/WporgPage.tsx
 msgid "Reject"
 msgstr "Odmítnout"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Reject and send"
+msgstr "Odmítnout a odeslat"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Reject with a reason…"
+msgstr "Odmítnout s důvodem…"
 
 #: src/renderer/src/components/WporgPage.tsx
 msgid "Rejected"
@@ -2238,6 +2293,10 @@ msgid "Strings"
 msgstr "Řetězce"
 
 #: src/renderer/src/components/WporgPage.tsx
+msgid "Style Guide"
+msgstr "Pravidla stylu"
+
+#: src/renderer/src/components/WporgPage.tsx
 msgid "Submission"
 msgstr "Odeslání"
 
@@ -2434,6 +2493,10 @@ msgstr "Interpunkce na konci se liší%s."
 msgid "The first %1$s of %2$s are shown. Change them and run the tool again for the others."
 msgstr "Zobrazeno prvních %1$s z %2$s. Změňte je a pro další nástroj spusťte znovu."
 
+#: src/renderer/src/components/WporgPage.tsx
+msgid "The first %1$s of %2$s are shown. To go through all of them, open the project in the editor and use the Warnings filter."
+msgstr "Zobrazeno prvních %1$s z %2$s. Všechny projdete tak, že projekt otevřete v editoru a zapnete filtr Upozornění."
+
 #: src/renderer/src/components/Dialogs.tsx
 msgid "The glossary and similar translations are sent with every batch."
 msgstr "Glosář a podobné překlady se posílají s každou dávkou."
@@ -2510,6 +2573,10 @@ msgstr "Projekt „%1$s“ v jazyce „%2$s“ na translate.wordpress.org není.
 msgid "The project “%s” was not found on translate.wordpress.org."
 msgstr "Projekt \"%s\" nebyl na translate.wordpress.org nalezen."
 
+#: src/renderer/src/components/WporgPage.tsx
+msgid "The reason and the comment will be public on WordPress.org under your name."
+msgstr "Důvod i komentář budou na WordPress.org veřejně pod vaším jménem."
+
 #: src/main/wporg.ts
 msgid "The response is not a .po file (the project may have no strings)."
 msgstr "Odpověď není soubor .po (projekt možná nemá žádné řetězce)."
@@ -2584,6 +2651,10 @@ msgstr "Zdroj nenalezen."
 #: src/renderer/src/components/WporgPage.tsx
 msgid "The state of translations on translate.wordpress.org. Click a project to open its parts and waiting suggestions."
 msgstr "Stav překladů na translate.wordpress.org. Kliknutím na projekt otevřete jeho části a čekající návrhy."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "The suggestion is rejected, but the reason was not sent: %s"
+msgstr "Návrh je odmítnutý, ale důvod se neodeslal: %s"
 
 #: src/renderer/src/App.tsx
 msgid "The term was added to the custom glossary."
@@ -2801,6 +2872,14 @@ msgstr "Vypnuto v Nastavení → DeepL."
 msgid "Type"
 msgstr "Typ"
 
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Typo"
+msgstr "Překlep"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Typography"
+msgstr "Typografie"
+
 #: src/renderer/src/components/Tools.tsx
 msgid "Unchanged strings"
 msgstr "Beze změny"
@@ -2808,6 +2887,10 @@ msgstr "Beze změny"
 #: src/main/index.ts
 msgid "Undo"
 msgstr "Zpět"
+
+#: src/main/wporg.ts
+msgid "Unexpected address for the feedback."
+msgstr "Neočekávaná adresa pro odeslání důvodu."
 
 #: src/renderer/src/components/WporgPage.tsx
 msgid "Unfinished"

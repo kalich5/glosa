@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import type { GlossaryHit, PoDocument, WporgHistoryEntry, WporgHistoryItem, WporgList, WporgPart, WporgProjectRow, WporgStatus, WporgSuggestion, WporgVariant } from '@shared/types'
+import type { GlossaryHit, PoDocument, WporgFeedback, WporgFeedbackForm, WporgFinding, WporgHistoryEntry, WporgHistoryItem, WporgList, WporgPart, WporgProjectRow, WporgStatus, WporgSuggestion, WporgVariant } from '@shared/types'
 import { checkEntry } from '@shared/qa'
 import { api, day, errMsg, num, strings } from '../util'
 import { Highlight } from './Highlight'
@@ -202,6 +202,7 @@ function ProjectView({
 }) {
   const [parts, setParts] = useState<WporgPart[] | null>(null)
   const [part, setPart] = useState<WporgPart | null>(null)
+  const [audit, setAudit] = useState<WporgPart | null>(null)
   const [busy, setBusy] = useState('')
   const [err, setErr] = useState('')
   // After returning from the suggestions, the counts are loaded again.
@@ -231,6 +232,7 @@ function ProjectView({
     }
   }
   if (part) return <Review part={part} name={project.name} locale={locale} onBack={() => setPart(null)} />
+  if (audit) return <Audit part={audit} name={project.name} locale={locale} onBack={() => setAudit(null)} />
   return (
     <div className="page">
       <div className="page-head">
@@ -273,6 +275,9 @@ function ProjectView({
                       {__('Translate with AI')}
                     </button>
                   )}{' '}
+                  <button className="btn sm" onClick={() => setAudit(p)} disabled={!!busy}>
+                    {__('Check approved')}
+                  </button>{' '}
                   <button className="btn sm" onClick={() => open(p, false)} disabled={!!busy}>
                     {busy === p.path ? __('Downloading…') : __('Open in the editor')}
                   </button>
@@ -285,6 +290,141 @@ function ProjectView({
       <h2 className="section-label">{__('What was done here')}</h2>
       <History locale={locale} project={project.path} />
     </div>
+  )
+}
+
+const KINDS = [
+  ['all', N_('All')],
+  ['error', N_('Errors')],
+  ['glossary', N_('Glossary')],
+  ['typography', N_('Typography')],
+  ['other', N_('Other')]
+] as const
+const AUDIT_LIMIT = 300
+
+/** Quality check of what is already approved on the web. It only reads. */
+function Audit({ part, name, locale, onBack }: { part: WporgPart; name: string; locale: string; onBack: () => void }) {
+  const [res, setRes] = useState<{ checked: number; found: WporgFinding[] } | null>(null)
+  const [err, setErr] = useState('')
+  const [kind, setKind] = useState<(typeof KINDS)[number][0]>('all')
+  useEffect(() => {
+    let live = true
+    api()
+      .wporgAudit(part.path)
+      .then(
+        (r) => live && setRes(r),
+        (e) => live && setErr(errMsg(e))
+      )
+    return () => {
+      live = false
+    }
+  }, [part.path])
+  const of = (k: string) => (res?.found ?? []).filter((f) => k === 'all' || f.issues.some((i) => (k === 'error' ? i.level === 'error' : k === 'other' ? !i.kind && i.level !== 'error' : i.kind === k)))
+  const shown = of(kind)
+  return (
+    <div className="page">
+      <div className="page-head">
+        <div style={{ flex: 1 }}>
+          <h1>{__('Check of approved translations')}</h1>
+          <div className="sub">
+            {name} · {part.name}
+          </div>
+        </div>
+        <button className="btn" onClick={onBack}>
+          {__('Back to the project')}
+        </button>
+      </div>
+      {err && <div className="error-box">{err}</div>}
+      {!res && !err && <div className="muted">{__('Loading…')}</div>}
+      {res && (
+        <>
+          <div className="muted">{__('Checked: %1$s, something to look at: %2$s. Nothing changes on WordPress.org.', strings(res.checked), num(res.found.length))}</div>
+          <div className="filters" role="tablist" aria-label={__('Filter')}>
+            {KINDS.map(([k, label]) => (
+              <button key={k} role="tab" aria-selected={kind === k} className={`chip ${kind === k ? 'on' : ''}`} onClick={() => setKind(k)}>
+                {__(label)}
+                <span className="n">{num(of(k).length)}</span>
+              </button>
+            ))}
+          </div>
+          {shown.slice(0, AUDIT_LIMIT).map((f, n) => (
+            <article key={n} className="proposal" aria-label={f.msgid}>
+              <div className="txt">{f.msgid}</div>
+              {f.msgstr.map((t, k) => (
+                <div key={k} className="txt">
+                  <b>{t}</b>
+                </div>
+              ))}
+              {f.issues.map((x, k) => (
+                <div key={k} className={`issue ${x.level}`}>
+                  {x.message}
+                </div>
+              ))}
+              <small className="muted">
+                {f.msgctxt && __('Context: %s', f.msgctxt) + ' · '}
+                <a href={`${SITE}/projects/${part.path}/${locale}/default/?${new URLSearchParams({ 'filters[status]': 'current', 'filters[term]': f.msgid })}`} target="_blank" rel="noreferrer">
+                  {__('Edit on the web')}
+                </a>
+              </small>
+            </article>
+          ))}
+          {shown.length > AUDIT_LIMIT && <div className="muted">{__('The first %1$s of %2$s are shown. To go through all of them, open the project in the editor and use the Warnings filter.', num(AUDIT_LIMIT), num(shown.length))}</div>}
+          {!shown.length && <div className="muted">{__('Nothing found.')}</div>}
+        </>
+      )}
+    </div>
+  )
+}
+
+const REASONS: Record<string, string> = {
+  style: N_('Style Guide'),
+  grammar: N_('Grammar'),
+  branding: N_('Branding'),
+  glossary: N_('Glossary'),
+  punctuation: N_('Punctuation'),
+  typo: N_('Typo'),
+  ai: N_('Bad quality (AI?)')
+}
+
+/** Reasons offered by WordPress.org and a comment for the author of the suggestion. */
+function RejectForm({ form, onReject, onCancel }: { form: WporgFeedbackForm; onReject: (f: WporgFeedback) => void; onCancel: () => void }) {
+  const [reasons, setReasons] = useState<string[]>([])
+  const [comment, setComment] = useState('')
+  return (
+    <form
+      className="box"
+      onSubmit={(e) => {
+        e.preventDefault()
+        onReject({ form, reasons, comment: comment.trim() })
+      }}
+    >
+      <div className="acts">
+        {form.reasons.map((r) => (
+          <button
+            key={r.id}
+            type="button"
+            className={`chip ${reasons.includes(r.id) ? 'on' : ''}`}
+            aria-pressed={reasons.includes(r.id)}
+            title={r.explanation}
+            onClick={() => setReasons((x) => (x.includes(r.id) ? x.filter((y) => y !== r.id) : [...x, r.id]))}
+          >
+            {REASONS[r.id] ? __(REASONS[r.id]) : r.name}
+          </button>
+        ))}
+      </div>
+      <textarea rows={2} aria-label={__('Comment for the author')} placeholder={__('Comment for the author (optional)')} value={comment} onChange={(e) => setComment(e.target.value)} />
+      <div className="acts">
+        <small className="muted" style={{ flex: 1 }}>
+          {__('The reason and the comment will be public on WordPress.org under your name.')}
+        </small>
+        <button className="btn sm" type="button" onClick={onCancel}>
+          {__('Cancel')}
+        </button>
+        <button className="btn sm primary" disabled={!reasons.length && !comment.trim()}>
+          {__('Reject and send')}
+        </button>
+      </div>
+    </form>
   )
 }
 
@@ -491,6 +631,8 @@ function Review({ part, name, locale, onBack }: { part: WporgPart; name: string;
   const [busy, setBusy] = useState('')
   const [err, setErr] = useState('')
   const [compare, setCompare] = useState<string | null>(null)
+  const [form, setForm] = useState<WporgFeedbackForm | undefined>()
+  const [reasonFor, setReasonFor] = useState<string | null>(null)
   const pageSize = useRef(0)
   const slug = part.path.split('/')[1]
 
@@ -510,6 +652,7 @@ function Review({ part, name, locale, onBack }: { part: WporgPart; name: string;
       const add = r.items.filter((i) => !known.some((k) => k.id === i.id))
       setItems([...known, ...add])
       setMore(r.more)
+      setForm(r.feedback)
       const found = await Promise.all(
         add.map(async (i) => [i.id, await api().glossaryFor(i.msgid + (i.msgid_plural ? ' ' + i.msgid_plural : ''), undefined, slug)] as const)
       )
@@ -529,11 +672,13 @@ function Review({ part, name, locale, onBack }: { part: WporgPart; name: string;
   }, [st?.loggedIn])
 
   const drop = <T,>(o: Record<string, T>, id: string) => Object.fromEntries(Object.entries(o).filter(([k]) => k !== id))
-  const decide = async (i: WporgSuggestion, status: 'current' | 'rejected') => {
+  const decide = async (i: WporgSuggestion, status: 'current' | 'rejected', feedback?: WporgFeedback) => {
+    setReasonFor(null)
     setDone((d) => ({ ...d, [i.id]: 'busy' }))
     setErrs((x) => drop(x, i.id))
     try {
-      await api().wporgReview(part.path, i, status)
+      const r = await api().wporgReview(part.path, i, status, feedback)
+      if (r.feedbackError) setErrs((x) => ({ ...x, [i.id]: __('The suggestion is rejected, but the reason was not sent: %s', r.feedbackError) }))
       setDone((d) => ({ ...d, [i.id]: status }))
     } catch (e) {
       setDone((d) => drop(d, i.id))
@@ -606,6 +751,11 @@ function Review({ part, name, locale, onBack }: { part: WporgPart; name: string;
               </button>
               {d === 'current' && <span className="badge green">{__('Approved')}</span>}
               {d === 'rejected' && <span className="badge gray">{__('Rejected')}</span>}
+              {open && i.reject && form && (
+                <button className="btn sm" disabled={!!d || !!busy} aria-expanded={reasonFor === i.id} onClick={() => setReasonFor(reasonFor === i.id ? null : i.id)}>
+                  {__('Reject with a reason…')}
+                </button>
+              )}
               {open && i.reject && (
                 <button className="btn sm" disabled={!!d || !!busy} onClick={() => decide(i, 'rejected')}>
                   {__('Reject')}
@@ -617,6 +767,7 @@ function Review({ part, name, locale, onBack }: { part: WporgPart; name: string;
                 </button>
               )}
             </div>
+            {open && form && reasonFor === i.id && <RejectForm form={form} onReject={(f) => decide(i, 'rejected', f)} onCancel={() => setReasonFor(null)} />}
             {compare === i.id && <Variants text={i.msgid} />}
           </article>
         )

@@ -1,7 +1,7 @@
 import { app, BrowserWindow, dialog, ipcMain, Menu, nativeTheme, shell } from 'electron'
 import { basename, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import type { ExportFormat, GlossaryTerm, MtEngine, PoDocument, SecretUpdate, ServerConnTest, Settings, TranslateItem, WporgList, WporgSuggestion } from '@shared/types'
+import type { ExportFormat, GlossaryTerm, MtEngine, PoDocument, SecretUpdate, ServerConnTest, Settings, TranslateItem, WporgFeedback, WporgList, WporgSuggestion } from '@shared/types'
 import { SERVER_SETTING_KEYS } from '@shared/api'
 import { mergePot } from '../core/merge'
 import { loadAny, savePo, stampHeaders, poText } from '../core/po'
@@ -410,7 +410,8 @@ function registerIpc(): void {
   )
   ipcMain.handle('wporg-parts', wrap((path: string) => wporg.wporgParts(path, getSettings().locale)))
   ipcMain.handle('wporg-suggestions', wrap((path: string, page: number) => wporg.wporgSuggestions(path, getSettings().locale, page)))
-  ipcMain.handle('wporg-review', wrap((path: string, item: WporgSuggestion, status: 'current' | 'rejected') => wporg.wporgReview(path, getSettings().locale, item, status)))
+  ipcMain.handle('wporg-review', wrap((path: string, item: WporgSuggestion, status: 'current' | 'rejected', feedback?: WporgFeedback) => wporg.wporgReview(path, getSettings().locale, item, status, feedback)))
+  ipcMain.handle('wporg-audit', wrap((path: string) => wporg.wporgAudit(path, getSettings().locale)))
   ipcMain.handle('wporg-consistency', wrap((text: string) => wporg.wporgConsistency(text, getSettings().locale)))
   ipcMain.handle('wporg-history', wrap((search: string) => history(search)))
   ipcMain.handle('wporg-history-items', wrap((id: number) => historyItems(id)))

@@ -1,5 +1,5 @@
 // Helpers for translate.wordpress.org that do not depend on Electron (because of tests).
-import type { PoDocument, WporgPart, WporgProjectRow, WporgSuggestion, WporgVariant } from '../shared/types'
+import type { PoDocument, WporgFeedbackForm, WporgPart, WporgProjectRow, WporgSuggestion, WporgVariant } from '../shared/types'
 import { __ } from '@shared/i18n'
 
 export interface WporgProject {
@@ -221,6 +221,19 @@ export function parseSuggestions(html: string): WporgSuggestion[] | null {
     })
   }
   return out
+}
+
+/** Settings of the rejection form. Without a sign-in the page has them too, but with an empty code. */
+export function parseFeedbackForm(html: string): WporgFeedbackForm | undefined {
+  const json = html.match(/\$gp_comment_feedback_settings\s*=\s*(\{[\s\S]*?\});/)?.[1]
+  if (!json) return undefined
+  try {
+    const s = JSON.parse(json) as { url?: string; nonce?: string; locale_slug?: string; comment_reasons?: Record<string, { name: string; explanation: string }> }
+    if (!s.url || !s.nonce || !s.locale_slug || !s.comment_reasons) return undefined
+    return { url: s.url, nonce: s.nonce, locale: s.locale_slug, reasons: Object.entries(s.comment_reasons).map(([id, r]) => ({ id, name: r.name, explanation: r.explanation })) }
+  } catch {
+    return undefined
+  }
 }
 
 /** Consistency tool (/consistency/?search=…): translation variants from the most frequent one. Without results there is no table. */

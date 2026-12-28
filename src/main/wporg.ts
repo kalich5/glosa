@@ -1,12 +1,13 @@
 // translate.wordpress.org: sign-in, opening a project translation and submitting suggestions.
 import { BrowserWindow, session } from 'electron'
-import type { PoDocument, PoEntry, WporgHistoryItem, WporgList, WporgPart, WporgProjectRow, WporgResult, WporgStatus, WporgSuggestion, WporgVariant } from '../shared/types'
+import type { PoDocument, PoEntry, WporgFeedback, WporgFeedbackForm, WporgFinding, WporgHistoryItem, WporgList, WporgPart, WporgProjectRow, WporgResult, WporgStatus, WporgSuggestion, WporgVariant } from '../shared/types'
 import { findLocale } from '../shared/locales'
 import { poFromText, poText, stampHeaders } from '../core/po'
 import { parsePoFile, serializePoFile } from '../core/pofile'
-import { CORE_PARTS } from '../core/resources'
+import { CORE_PARTS, glossaryFor } from '../core/resources'
+import { checkEntry } from '../shared/qa'
 import { remember } from './wporgHistory'
-import { finishedOnly, multipart, parseConsistency, parseImportForm, parseListing, parseNotice, parseParts, parseProject, parseStats, parseSuggestions, userFromCookie } from './wporgForm'
+import { finishedOnly, multipart, parseConsistency, parseFeedbackForm, parseImportForm, parseListing, parseNotice, parseParts, parseProject, parseStats, parseSuggestions, userFromCookie } from './wporgForm'
 import { __ } from '@shared/i18n'
 
 // GLOSA_WPORG_URL is only for tests.
@@ -228,13 +229,45 @@ const safe = (path: string) => {
 export const wporgParts = async (path: string, locale: string): Promise<WporgPart[]> => known(parseParts(await page(`/locale/${locale}/default/${safe(path)}/`)))
 
 /** Waiting suggestions of a project part, by pages of the web. */
-export async function wporgSuggestions(path: string, locale: string, n: number): Promise<{ items: WporgSuggestion[]; more: boolean }> {
+export async function wporgSuggestions(path: string, locale: string, n: number): Promise<{ items: WporgSuggestion[]; more: boolean; feedback?: WporgFeedbackForm }> {
   const html = await page(`/projects/${safe(path)}/${locale}/default/?filters%5Bstatus%5D=waiting${n > 1 ? `&page=${n}` : ''}`)
-  return { items: known(parseSuggestions(html)), more: [...html.matchAll(/[?&;]page=(\d+)/g)].some((m) => +m[1] > n) }
+  return { items: known(parseSuggestions(html)), more: [...html.matchAll(/[?&;]page=(\d+)/g)].some((m) => +m[1] > n), feedback: parseFeedbackForm(html) }
+}
+
+/** Quality check of the approved translations: glossary, placeholders and typography, the same as in the editor. */
+export async function wporgAudit(path: string, locale: string): Promise<{ checked: number; found: WporgFinding[] }> {
+  const doc = poFromText(await exportPo(safe(path), locale), null, 'audit.po', findLocale(locale) ? 3 : 2)
+  const slug = path.split('/')[1]
+  const done = finishedOnly(doc).entries
+  const found = done.flatMap(({ msgctxt, msgid, msgid_plural, msgstr, ...e }) => {
+    const entry = { ...e, msgctxt, msgid, msgid_plural, msgstr }
+    const issues = checkEntry(entry, glossaryFor(msgid + (msgid_plural ? ' ' + msgid_plural : ''), locale, slug), [], locale)
+    return issues.length ? [{ msgctxt, msgid, msgid_plural, msgstr, issues }] : []
+  })
+  return { checked: done.length, found }
+}
+
+/** Sends the reason for a rejection to the author, the same way as the form on the web. */
+async function sendFeedback(item: WporgSuggestion, { form, reasons, comment }: WporgFeedback, referer: string): Promise<void> {
+  // The address comes from a page, so it must not lead anywhere else.
+  if (new URL(form.url).origin !== new URL(BASE()).origin) throw new Error(__('Unexpected address for the feedback.'))
+  const body = new URLSearchParams({ action: 'comment_with_feedback', _ajax_nonce: form.nonce, 'data[locale_slug]': form.locale, 'data[comment]': comment })
+  for (const r of reasons) body.append('data[reason][]', r)
+  body.append('data[original_id][]', item.originalId)
+  body.append('data[translation_id][]', item.id)
+  body.append('data[translation_status][]', 'rejected')
+  const r = await ses().fetch(form.url, {
+    method: 'POST',
+    credentials: 'include',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8', 'X-Requested-With': 'XMLHttpRequest', Referer: referer, Origin: new URL(form.url).origin },
+    body: body.toString()
+  })
+  const out = (await r.json().catch(() => null)) as { success?: boolean; data?: unknown } | null
+  if (!r.ok || !out?.success) throw new Error(typeof out?.data === 'string' ? out.data.slice(0, 200) : __('translate.wordpress.org returned error %s.', r.status))
 }
 
 /** Approves or rejects one suggestion, same as the buttons on the web (the author of the suggestion is kept). */
-export async function wporgReview(path: string, locale: string, item: WporgSuggestion, status: 'current' | 'rejected'): Promise<void> {
+export async function wporgReview(path: string, locale: string, item: WporgSuggestion, status: 'current' | 'rejected', feedback?: WporgFeedback): Promise<{ feedbackError?: string }> {
   if (status !== 'current' && status !== 'rejected') throw new Error(__('Unknown suggestion status.'))
   const id = item.id
   const nonce = status === 'current' ? item.approve : item.reject
@@ -251,7 +284,12 @@ export async function wporgReview(path: string, locale: string, item: WporgSugge
   if (r.ok && new RegExp(`<tr\\b[^>]*\\bstatus-${status}\\b[^>]*-${Number(id)}"`).test(out)) {
     const { msgctxt, msgid, msgid_plural, msgstr, author } = item
     remember({ action: 'review', path, locale, user: (await wporgStatus()).user, items: [{ msgctxt, msgid, msgid_plural, msgstr, author, status }] })
-    return
+    if (status !== 'rejected' || !feedback) return {}
+    // The rejection is already done, so a failed comment must not look like a failed rejection.
+    return sendFeedback(item, feedback, base).then(
+      () => ({}),
+      (e) => ({ feedbackError: (e as Error).message })
+    )
   }
   const msg = out.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 200)
   throw new Error(r.ok ? __('WordPress.org did not confirm the change. Load the suggestions again and check your sign-in.') : __('WordPress.org rejected the change (%1$s)%2$s. Try loading the suggestions again.', r.status, msg ? `: ${msg}` : ''))

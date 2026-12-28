@@ -324,6 +324,29 @@ export interface WporgSuggestion {
   reject?: string
 }
 
+/** Where WordPress.org accepts a reason for a rejection; missing when the signed-in user cannot give one. */
+export interface WporgFeedbackForm {
+  url: string
+  nonce: string
+  locale: string
+  reasons: { id: string; name: string; explanation: string }[]
+}
+
+export interface WporgFeedback {
+  form: WporgFeedbackForm
+  reasons: string[]
+  comment: string
+}
+
+/** An approved translation in which the quality check found something. */
+export interface WporgFinding {
+  msgctxt?: string
+  msgid: string
+  msgid_plural?: string
+  msgstr: string[]
+  issues: QaIssue[]
+}
+
 export interface WporgResult {
   sent: number
   message: string
@@ -361,8 +384,10 @@ export interface GlosaApi {
   wporgCanApprove(project: { path: string; locale: string }): Promise<boolean>
   wporgProjects(list: WporgList, kind: 'plugins' | 'themes', page: number, search: string): Promise<{ rows: WporgProjectRow[]; more: boolean }>
   wporgParts(path: string): Promise<WporgPart[]>
-  wporgSuggestions(path: string, page: number): Promise<{ items: WporgSuggestion[]; more: boolean }>
-  wporgReview(path: string, item: WporgSuggestion, status: 'current' | 'rejected'): Promise<void>
+  wporgSuggestions(path: string, page: number): Promise<{ items: WporgSuggestion[]; more: boolean; feedback?: WporgFeedbackForm }>
+  wporgReview(path: string, item: WporgSuggestion, status: 'current' | 'rejected', feedback?: WporgFeedback): Promise<{ feedbackError?: string }>
+  /** Quality check of the approved translations of a project part; nothing changes on the web. */
+  wporgAudit(path: string): Promise<{ checked: number; found: WporgFinding[] }>
   wporgConsistency(text: string): Promise<WporgVariant[]>
   wporgHistory(search: string): Promise<WporgHistoryEntry[]>
   wporgHistoryItems(id: number): Promise<WporgHistoryItem[]>
