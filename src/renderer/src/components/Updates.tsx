@@ -21,7 +21,7 @@ export function describeUpdate(u: UpdateState): string {
     case 'checking':
       return __('Looking for a new version…')
     case 'none':
-      // Hláška nese důvod, např. že na GitHubu zatím žádné vydání není.
+      // The message has no reason, e.g. that there is no release on GitHub yet.
       return u.message ?? __('You have the latest version.')
     case 'available':
       return __('Version %1$s is available.%2$s', u.version, u.portable ? __(' This installation does not update itself – download the new version from GitHub.') : '')
@@ -34,7 +34,7 @@ export function describeUpdate(u: UpdateState): string {
   }
 }
 
-/** Restart a instalace – s dotazem, pokud jsou neuložené změny. */
+/** Restart and installation – with a question if there are unsaved changes. */
 export function installNow(dirty: boolean): void {
   if (dirty && !window.confirm(__('You have unsaved changes. Restart without saving?'))) return
   api().installUpdate()

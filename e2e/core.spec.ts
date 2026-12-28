@@ -1,4 +1,4 @@
-// Jádro WordPressu (W4): otevření podprojektů jako jednoho souboru a odeslání návrhů do správných podprojektů.
+// WordPress core (W4): opening subprojects as one file and submitting suggestions to the right subprojects.
 import { expect, test } from '@playwright/test'
 import { launch, mock } from './helpers'
 
@@ -6,7 +6,7 @@ const po = (...ids: string[]) =>
   'msgid ""\nmsgstr ""\n"Content-Type: text/plain; charset=UTF-8\\n"\n"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\\n"\n\n' +
   ids.map((id) => `msgid "${id}"\nmsgstr ""\n`).join('\n')
 
-// „Settings“ je ve webu i v administraci, jako na skutečném translate.wordpress.org.
+// "Settings" is both in the front end and in the administration, as on the real translate.wordpress.org.
 const PARTS: Record<string, string[]> = {
   'wp/dev': ['Hello World', 'Settings'],
   'wp/dev/admin': ['Settings', 'Dashboard'],
@@ -14,7 +14,7 @@ const PARTS: Record<string, string[]> = {
   'wp/dev/cc': ['Prague']
 }
 
-test('jádro WordPressu: otevřít jako jeden soubor a odeslat do podprojektů', async () => {
+test('WordPress core: open as one file and submit to the subprojects', async () => {
   const glotpress = await mock((path) => {
     const m = path.match(/^\/projects\/(.+)\/cs\/default\/(export-translations|import-translations)\//)
     if (!m || !PARTS[m[1]]) return undefined
@@ -25,7 +25,7 @@ test('jádro WordPressu: otevřít jako jeden soubor a odeslat do podprojektů',
   })
   const { app, page } = await launch({ env: { GLOSA_WPORG_URL: glotpress.url } })
   try {
-    // Přihlášení k WordPress.org = cookie v oddělené relaci (heslo Glosa nikdy nevidí).
+    // WordPress.org sign-in = a cookie in a separate session (Glosa never sees the password).
     await app.evaluate(({ session }, url) => session.fromPartition('persist:wporg').cookies.set({ url, name: 'wordpress_logged_in_test', value: 'tester|1|t|s' }), glotpress.url)
 
     await page.getByRole('button', { name: 'Z WordPress.org…' }).click()

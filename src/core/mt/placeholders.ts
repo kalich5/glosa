@@ -1,4 +1,4 @@
-// Ochrana zástupných symbolů a HTML při strojovém překladu.
+// Protection of placeholders and HTML during machine translation.
 
 import { TOKEN_RE } from '@shared/qa'
 
@@ -6,7 +6,7 @@ const escXml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').rep
 const unescXml = (s: string) =>
   s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&')
 
-/** Převede text na XML, kde jsou zástupné symboly nahrazeny prázdnými značkami <x i="n"/>. */
+/** Converts the text to XML in which placeholders are replaced by empty tags <x i="n"/>. */
 export function protect(s: string): { xml: string; tokens: string[] } {
   const tokens: string[] = []
   let xml = ''

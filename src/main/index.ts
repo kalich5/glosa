@@ -26,11 +26,11 @@ const pendingOpen: string[] = []
 
 function fileArg(argv: string[]): string | undefined {
   const a = argv.slice(1).find((x) => /\.(pot?|mo)$/i.test(x))
-  // Správci souborů na Linuxu předávají adresu file://, ne cestu.
+  // File managers on Linux pass a file:// address, not a path.
   return a?.startsWith('file://') ? fileURLToPath(a) : a
 }
 
-/** Otevře soubor v okně; dokud se okno nenačte, soubor počká. */
+/** Opens a file in the window; until the window loads, the file waits. */
 function openFile(f: string): void {
   if (win && !win.webContents.isLoading()) win.webContents.send('open-request', f)
   else pendingOpen.push(f)
@@ -38,7 +38,7 @@ function openFile(f: string): void {
 
 const setMenu = () => Menu.setApplicationMenu(process.platform === 'darwin' ? macMenu() : null)
 
-/** Na Macu bez nabídky nefunguje ani Cmd+C, Cmd+V a Cmd+Q. */
+/** Without a menu, not even Cmd+C, Cmd+V and Cmd+Q work on a Mac. */
 function macMenu(): Menu {
   return Menu.buildFromTemplate([
     {
@@ -133,8 +133,8 @@ function createWindow(): void {
 }
 
 /**
- * Kontrola pravopisu v jazyce z nastavení (cs, pt-br → pt-BR, jinak aspoň pt).
- * shortcut: jazyk z nastavení, ne ze souboru; při překladu do víc jazyků řídit hlavičkou Language.
+ * Spell checking in the language from the settings (cs, pt-br → pt-BR, otherwise at least pt).
+ * shortcut: the language comes from the settings, not from the file; use the Language header when translating to several languages.
  */
 function applySpellLang(): void {
   const ses = win?.webContents.session
@@ -145,14 +145,14 @@ function applySpellLang(): void {
   ses.setSpellCheckerLanguages(lang ? [lang] : [])
 }
 
-/** Kód GlotPress (cs) z WP locale v hlavičce souboru, jinak výchozí jazyk z nastavení. */
+/** GlotPress code (cs) from the WP locale in the file header, otherwise the default language from the settings. */
 function gpOf(lang?: string): string {
   return findLocale(lang)?.gp ?? getSettings().locale
 }
 
 const serverMode = () => getLocalSettings().mode === 'server'
 
-/** Místní data: v režimu serveru zvláštní složka s kopií dat ze serveru, jinak vlastní data aplikace. */
+/** Local data: a separate folder with a copy of the server data in server mode, otherwise the app's own data. */
 let syncTimer: NodeJS.Timeout | undefined
 function activateMode(): void {
   const server = serverMode()
@@ -173,7 +173,7 @@ function engineConfig(): EngineConfig {
   return { ...s, deeplKey: getSecret('deeplKey'), anthropicKey: getSecret('anthropicKey'), openaiKey: getSecret('openaiKey') }
 }
 
-/** Hotové (ne fuzzy, všechny tvary vyplněné) řetězce souboru pro paměť překladů. */
+/** Finished strings of the file (not fuzzy, all forms filled in) for the translation memory. */
 function doneUnits(doc: PoDocument): res.TmUnit[] {
   return doc.entries
     .filter((e) => e.msgid && !e.fuzzy && e.msgstr.length && e.msgstr.every((t) => t))
@@ -260,7 +260,7 @@ function registerIpc(): void {
       }
       doc.headers['Language'] ||= findLocale(getSettings().locale)?.wp ?? getSettings().locale
       await savePo(doc, target!, getSettings().compileMoOnSave)
-      // Hotové překlady jdou do paměti „Vlastní: projekt“ (v režimu serveru i na server).
+      // Finished translations go to the memory "Custom: project" (in server mode also to the server).
       try {
         const units = doneUnits(doc)
         const domain = guessDomain(doc)
@@ -284,7 +284,7 @@ function registerIpc(): void {
       const nextMode = patch.mode ?? before.mode
       const local: Partial<Settings> = { ...patch }
       if (nextMode === 'server' && before.mode === 'server') {
-        // Nastavení překladačů patří serveru; tady zůstává jen to, co se týká tohoto počítače.
+        // Translator settings belong to the server; only what concerns this computer stays here.
         for (const k of SERVER_SETTING_KEYS) delete local[k]
         delete local.openaiUrl
       }
@@ -361,7 +361,7 @@ function registerIpc(): void {
   ipcMain.handle(
     'update-install',
     wrap(() => {
-      // Na neuložené změny se zeptal renderer.
+      // The renderer has already asked about unsaved changes.
       dirty = false
       return installUpdate()
     })
@@ -475,7 +475,7 @@ function registerIpc(): void {
     )
   )
 
-  // ---------- Můj server ----------
+  // ---------- My server ----------
   const needServer = () => {
     if (!serverMode()) throw new Error(__('The app is not in the “My server” mode.'))
   }
@@ -523,7 +523,7 @@ function registerIpc(): void {
   remote.onState((st) => win?.webContents.send('server-state', st))
 }
 
-// Jen pro testy: oddělená datová složka (i zámek jedné instance).
+// Only for tests: a separate data folder (and the single-instance lock).
 if (process.env.GLOSA_USER_DATA) app.setPath('userData', process.env.GLOSA_USER_DATA)
 const gotLock = app.requestSingleInstanceLock()
 if (!gotLock) app.quit()
@@ -534,7 +534,7 @@ else {
     if (win?.isMinimized()) win.restore()
     win?.focus()
   })
-  // Finder na Macu předává soubory touhle událostí, i před spuštěním okna.
+  // Finder on a Mac passes files through this event, even before the window opens.
   app.on('open-file', (e, f) => {
     e.preventDefault()
     openFile(f)

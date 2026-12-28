@@ -1,4 +1,4 @@
-// Přehled WordPress.org a odbavení čekajících návrhů. HTML odpovídá stránkám translate.wordpress.org.
+// WordPress.org overview and handling of waiting suggestions. The HTML matches the pages of translate.wordpress.org.
 import { expect, test } from '@playwright/test'
 import { launch, mock } from './helpers'
 
@@ -26,7 +26,7 @@ const row = (id: string, status: string, editor: boolean) => {
 ${editor ? btn('is-primary approve', 'current') + btn('reject', 'rejected') : ''}</td></tr>`
 }
 
-test('přehled WordPress.org: projekt, návrhy, schválit a odmítnout', async () => {
+test('WordPress.org overview: project, suggestions, approve and reject', async () => {
   let editor = true
   let expired = false
   const waiting = new Set(['11', '12', '13'])
@@ -73,20 +73,20 @@ test('přehled WordPress.org: projekt, návrhy, schválit a odmítnout', async (
       { translation_id: '12', status: 'rejected', _gp_route_nonce: 'n-rejected-12' }
     ])
 
-    // WordPress.org odmítne: návrh zůstane nevyřízený a chyba je vidět.
+    // WordPress.org refuses: the suggestion stays unhandled and the error is visible.
     expired = true
     await item('Cancel').getByRole('button', { name: 'Schválit' }).click()
     await expect(item('Cancel')).toContainText('odmítl (403)')
     await expect(item('Cancel').getByRole('button', { name: 'Schválit' })).toBeEnabled()
 
-    // Bez práva schvalovat: návrhy jen k prohlédnutí.
+    // Without permission to approve: suggestions are only for viewing.
     editor = false
     await page.getByRole('button', { name: 'Načíst znovu' }).click()
     await expect(page.getByText('nemáte právo schvalovat')).toBeVisible()
     await expect(page.getByRole('article')).toHaveCount(1)
     await expect(page.getByRole('button', { name: 'Schválit' })).toHaveCount(0)
 
-    // Historie: obě rozhodnutí v jednom záznamu i s texty; odmítnuté serverem v ní není.
+    // History: both decisions in one record including texts; the one refused by the server is not there.
     await page.getByRole('button', { name: 'Zpět na projekt' }).click()
     const entry = page.getByRole('article')
     await expect(entry).toHaveCount(1)

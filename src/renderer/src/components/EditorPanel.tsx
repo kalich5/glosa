@@ -19,7 +19,7 @@ interface Props {
   registerInsert: (fn: (text: string) => void) => void
 }
 
-/** Pořadí tlačítek: nejdřív zdarma, pak placené. */
+/** Order of the buttons: free ones first, then paid ones. */
 const ENGINE_ORDER: MtEngine[] = ['ollama', 'deepl', 'claude', 'openai']
 
 export function EditorPanel({ entry, labels, glossary, issues, engines, busy, onChange, onMt, onNext, registerInsert }: Props) {
@@ -140,7 +140,7 @@ export function EditorPanel({ entry, labels, glossary, issues, engines, busy, on
           onKeyDown={(e) => {
             if (e.key === 'Enter' && modKey(e)) {
               e.preventDefault()
-              // U množného čísla nejdřív projdeme všechny tvary.
+              // For a plural, go through all forms first.
               if (plural && form < entry.msgstr.length - 1 && !entry.msgstr[form + 1]) setForm(form + 1)
               else onNext()
             } else if (e.key === 'Tab' && plural && !e.shiftKey && form < entry.msgstr.length - 1) {

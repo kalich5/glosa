@@ -5,7 +5,7 @@ import type { PoDocument, PoEntry } from '@shared/types'
 import { toMo } from './export'
 import { type PoFile, type RawEntry, parsePoFile, serializePoFile } from './pofile'
 
-/** Části souboru, které UI neupravuje (komentáře hlavičky, zastaralé položky). */
+/** Parts of the file that the UI does not edit (header comments, obsolete entries). */
 const originals = new Map<string, PoFile>()
 
 export function parseNplurals(headers: Record<string, string>, fallback = 3): number {
@@ -13,7 +13,7 @@ export function parseNplurals(headers: Record<string, string>, fallback = 3): nu
   return m ? Number(m[1]) : fallback
 }
 
-/** Načte zkompilovaný .mo soubor (bez komentářů a odkazů – ty .mo neobsahuje). */
+/** Loads a compiled .mo file (without comments and references – .mo does not contain them). */
 export async function loadMo(path: string, defaultNplurals: number): Promise<PoDocument> {
   const data = mo.parse(await readFile(path), 'utf-8')
   const headers = { ...data.headers }
@@ -40,7 +40,7 @@ export async function loadPo(path: string, defaultNplurals: number): Promise<PoD
   return poFromText(new TextDecoder('utf-8').decode(await readFile(path)), path, basename(path), defaultNplurals)
 }
 
-/** Dokument z textu .po (path = null u souborů stažených z internetu). */
+/** Document from the text of a .po file (path = null for files downloaded from the internet). */
 export function poFromText(text: string, path: string | null, fileName: string, defaultNplurals: number): PoDocument {
   const file = parsePoFile(text)
   if (path) originals.set(path, file)
@@ -80,7 +80,7 @@ function toRaw(e: PoEntry, orig?: RawEntry): RawEntry {
     extracted: orig?.extracted ?? (e.extractedComment ? e.extractedComment.split('\n') : []),
     reference: orig?.reference ?? (e.reference ? e.reference.split(' ') : []),
     flags: [...(e.fuzzy ? ['fuzzy'] : []), ...e.flags],
-    // Předchozí zdroj (#|) má smysl jen u nejasných položek.
+    // The previous source (#|) makes sense only for fuzzy entries.
     previous: e.fuzzy ? (orig?.previous ?? []) : [],
     msgctxt: e.msgctxt,
     msgid: e.msgid,
@@ -99,12 +99,12 @@ export function stampHeaders(doc: PoDocument): Record<string, string> {
   return headers
 }
 
-/** Text .po souboru – zachová komentáře hlavičky a zastaralé položky z původního souboru. */
+/** Text of the .po file – keeps the header comments and obsolete entries of the original file. */
 export function poText(doc: PoDocument, headers: Record<string, string>): string {
   const orig = doc.path ? originals.get(doc.path) : undefined
   const file: PoFile = {
     headerComments: orig?.headerComments ?? [],
-    // Šablona .pot má v hlavičce "#, fuzzy" – u hotového překladu ho odstraníme.
+    // A .pot template has "#, fuzzy" in the header – it is removed from a finished translation.
     headerFlags: (orig?.headerFlags ?? []).filter((f) => !(doc.isTemplate && f === 'fuzzy')),
     headers: Object.entries(headers),
     entries: doc.entries.map((e) => toRaw(e, orig?.entries[e.id])),
@@ -128,7 +128,7 @@ function poDate(d: Date): string {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}${sign}${pad(Math.floor(Math.abs(off) / 60))}${pad(Math.abs(off) % 60)}`
 }
 
-/** Načte libovolný .po soubor jako seznam párů zdroj→překlad (pro paměť překladů). */
+/** Loads any .po file as a list of source→translation pairs (for the translation memory). */
 export function poToPairs(buf: Buffer | string): { ctx?: string; src: string; plural?: string; tgt: string[] }[] {
   const data = po.parse(buf, { defaultCharset: 'utf-8' })
   const out: { ctx?: string; src: string; plural?: string; tgt: string[] }[] = []

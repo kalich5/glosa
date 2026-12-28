@@ -16,7 +16,7 @@ win:
 mac:
   icon: build/icon-mac.png
   category: public.app-category.productivity
-  # Bez placeného účtu Apple: jen místní podpis, bez kterého se na Apple Silicon nespustí nic.
+  # Without a paid Apple account: only a local signature, nothing starts on Apple Silicon without one.
   identity: "-"
   hardenedRuntime: false
   artifactName: Glosa-${version}-mac-${arch}.${ext}
@@ -24,7 +24,7 @@ mac:
     - target: dmg
       arch: [arm64, x64]
 linux:
-  # Jedna velká ikona; menší velikosti si systém zmenší.
+  # One large icon; the system scales it down.
   icon: build/icon.png
   category: Development
   maintainer: kalich5 <8988898+kalich5@users.noreply.github.com>
@@ -35,7 +35,7 @@ linux:
       arch: [x64]
     - target: deb
       arch: [x64]
-# Novější AppImage: nepotřebuje libfuse2 a sandbox vypne jen tam, kde ho systém nedovolí.
+# Newer AppImage: does not need libfuse2 and turns the sandbox off only where the system does not allow it.
 toolsets:
   appimage: 1.0.3
 nsis:
@@ -50,15 +50,15 @@ portable:
 fileAssociations:
   - ext: po
     name: Gettext PO
-    description: Překlad gettext
+    description: Gettext translation
     mimeType: text/x-gettext-translation
   - ext: pot
     name: Gettext POT
-    description: Šablona překladu gettext
+    description: Gettext translation template
     mimeType: text/x-gettext-translation-template
-# Automatické aktualizace: aplikace si adresu odvodí z pole "repository" v package.json
-# (doplní ho sestavení na GitHubu) – https://github.com/<repo>/releases/latest/download.
-# Tahle položka jen zajistí, že sestavení vytvoří latest.yml pro aktualizace.
+# Automatic updates: the app derives the address from the "repository" field in package.json
+# (filled in by the build on GitHub) – https://github.com/<repo>/releases/latest/download.
+# This entry only makes the build create latest.yml for the updates.
 publish:
   provider: generic
   url: https://github.com/releases/latest/download

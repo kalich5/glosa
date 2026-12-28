@@ -1,7 +1,7 @@
 import type { GlossaryHit } from '@shared/types'
 import { TOKEN_RE } from '@shared/qa'
 
-/** Zvýrazní v textu glosářové termíny a zástupné symboly. */
+/** Highlights glossary terms and placeholders in the text. */
 export function Highlight({ text, glossary }: { text: string; glossary: GlossaryHit[] }) {
   type Mark = { s: number; e: number; kind: 'term' | 'ph'; title?: string }
   const marks: Mark[] = []

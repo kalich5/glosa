@@ -1,9 +1,9 @@
-// Exporty do formátů pro různé systémy: MO, JSON (Jed – WordPress JavaScript), PHP (WordPress 6.5+), CSV.
+// Exports to formats of various systems: MO, JSON (Jed – WordPress JavaScript), PHP (WordPress 6.5+), CSV.
 import { mo } from 'gettext-parser'
 import type { GetTextTranslations } from 'gettext-parser'
 import type { PoDocument, PoEntry } from '@shared/types'
 
-/** Do zkompilovaných formátů patří jen hotové (ne nejasné, ne prázdné) překlady. */
+/** Compiled formats contain only finished translations (not fuzzy, not empty). */
 const done = (e: PoEntry) => !e.fuzzy && e.msgstr.every((s) => s !== '')
 
 export function toMo(doc: PoDocument): Buffer {
@@ -18,7 +18,7 @@ export function toMo(doc: PoDocument): Buffer {
 
 const key = (e: PoEntry) => (e.msgctxt ? `${e.msgctxt}\u0004${e.msgid}` : e.msgid)
 
-/** Formát Jed 1.x, který používá WordPress pro překlady JavaScriptu (wp_set_script_translations). */
+/** The Jed 1.x format that WordPress uses for JavaScript translations (wp_set_script_translations). */
 export function toJed(doc: PoDocument, domain = 'messages'): string {
   const messages: Record<string, unknown> = {
     '': { domain, lang: doc.headers['Language'] ?? '', 'plural-forms': doc.headers['Plural-Forms'] ?? '' }
@@ -44,7 +44,7 @@ function phpStr(s: string): string {
   )
 }
 
-/** Soubor .l10n.php – rychlejší formát překladů, který WordPress používá od verze 6.5. */
+/** The .l10n.php file – a faster translation format used by WordPress since version 6.5. */
 export function toPhp(doc: PoDocument, domain?: string): string {
   const h = doc.headers
   const meta: [string, string][] = [
@@ -67,7 +67,7 @@ function csvCell(s: string): string {
   return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s
 }
 
-/** Tabulka pro Excel/Google Sheets (UTF-8 s BOM, aby Excel správně zobrazil češtinu). */
+/** Table for Excel/Google Sheets (UTF-8 with BOM so that Excel shows accented letters correctly). */
 export function toCsv(doc: PoDocument): string {
   const forms = Math.max(1, ...doc.entries.map((e) => e.msgstr.length))
   const head = ['context', 'source', 'source_plural', ...Array.from({ length: forms }, (_, i) => (forms > 1 ? `translation_${i}` : 'translation')), 'status', 'comment']
@@ -79,5 +79,5 @@ export function toCsv(doc: PoDocument): string {
   return '﻿' + [head, ...rows].map((r) => r.map(csvCell).join(',')).join('\r\n') + '\r\n'
 }
 
-/** Textová doména z hlavičky nebo z názvu souboru (např. "akismet-cs_CZ.po" → "akismet"). */
+/** Text domain from the header or from the file name (e.g. "akismet-cs_CZ.po" → "akismet"). */
 export { guessDomain } from '@shared/locales'

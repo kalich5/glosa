@@ -5,12 +5,12 @@ import { api, dateTime, errMsg, num } from '../util'
 import { Icon } from '../icons'
 import { __, _n } from '@shared/i18n'
 
-/** „1 termín“, „3 termíny“, „5 termínů“. */
+/** "1 term", "3 terms". */
 export const terms = (n: number) => _n('%s term', '%s terms', n)
 const fmt = (d: string | null | undefined) =>
   d ? dateTime(d) : __('never')
 
-/** Přehled glosářů v sekci Zdroje: WordPress.org, vlastní a importované (TBX/CSV). */
+/** Overview of glossaries in the Resources section: WordPress.org, custom and imported (TBX/CSV). */
 export function GlossarySection({
   st,
   locale,
@@ -125,7 +125,7 @@ type Row = GlossaryTerm & { key: number }
 let seq = 0
 const toRows = (t: GlossaryTerm[]): Row[] => t.map((x) => ({ ...x, key: ++seq }))
 
-/** Editor vlastního glosáře + stav glosáře v DeepL. */
+/** Editor of the custom glossary + state of the glossary in DeepL. */
 const termsLabel = terms
 
 export function OwnGlossaryDialog({ settings, onClose, onSaved }: { settings: Settings | null; onClose: () => void; onSaved: (r: ResourceStatus) => void }) {

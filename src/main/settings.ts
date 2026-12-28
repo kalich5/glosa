@@ -5,6 +5,7 @@ import type { SecretName, SecretUpdate, Settings } from '@shared/types'
 
 import { OPENAI_URL, sameService } from '@shared/aiServices'
 import { DEFAULT_STYLE } from '@shared/defaults'
+import { upgradeSettings } from '../core/legacySettings'
 import { __, matchLanguage } from '@shared/i18n'
 export { DEFAULT_STYLE }
 
@@ -12,7 +13,7 @@ type Flags = 'uiLang' | 'deeplKeySet' | 'anthropicKeySet' | 'openaiKeySet' | 'de
 
 const defaults: Omit<Settings, Flags> = {
   locale: 'cs',
-  targetLanguageName: 'čeština',
+  targetLanguageName: 'Czech',
   deeplFormality: 'default',
   deeplGlossary: true,
   deeplGlossaryWporg: false,
@@ -52,7 +53,7 @@ function read(): Stored {
   if (!existsSync(file())) return { ...defaults }
   try {
     // Installations from before the language choice were Czech only and stay Czech.
-    return { ...defaults, uiLanguage: 'cs', ...JSON.parse(readFileSync(file(), 'utf8')) }
+    return upgradeSettings({ ...defaults, uiLanguage: 'cs', ...JSON.parse(readFileSync(file(), 'utf8')) })
   } catch {
     return { ...defaults }
   }
@@ -62,7 +63,7 @@ function write(s: Stored): void {
   writeFileSync(file(), JSON.stringify(s, null, 2))
 }
 
-/** Bez systémového šifrování se klíč neuloží. Na Linuxu bez klíčenky šifruje Chromium jen veřejně známým heslem. */
+/** Without system encryption the key is not stored. On Linux without a keyring, Chromium encrypts only with a publicly known password. */
 function encrypt(v: string): string {
   if (!safeStorage.isEncryptionAvailable() || (process.platform === 'linux' && safeStorage.getSelectedStorageBackend() === 'basic_text'))
     throw new Error(__('The key cannot be stored safely: the system has no available keyring. On Linux, install and unlock GNOME Keyring or KWallet and start Glosa again. Nothing was saved.'))
@@ -74,7 +75,7 @@ function decrypt(v: string | undefined): string | undefined {
   try {
     return safeStorage.decryptString(Buffer.from(v.slice(4), 'base64'))
   } catch {
-    // Zamčená nebo vyměněná klíčenka: klíč chybí, ale aplikace se musí spustit.
+    // A locked or replaced keyring: the key is missing, but the app has to start.
     return undefined
   }
 }
@@ -84,15 +85,15 @@ export function getSecret(name: SecretName): string | undefined {
 }
 
 /**
- * V režimu „Můj server“ se nastavení překladačů a dostupnost klíčů berou ze serveru
- * (poslední známý stav je v místní kopii, takže platí i offline).
+ * In the "My server" mode, translator settings and key availability come from the server
+ * (the last known state is in the local copy, so it applies offline too).
  */
 let serverOverlay: Partial<Settings> | null = null
 export function setServerOverlay(o: Partial<Settings> | null): void {
   serverOverlay = o
 }
 
-/** Nastavení uložené jen na tomto počítači (bez údajů ze serveru). */
+/** Settings stored only on this computer (without data from the server). */
 export function getLocalSettings(): Settings {
   const s = read()
   const { secrets, ...rest } = s
@@ -110,7 +111,7 @@ export function getLocalSettings(): Settings {
 export function getSettings(): Settings {
   const s = getLocalSettings()
   if (s.mode !== 'server' || !serverOverlay) return s
-  // Systémové přihlášení Claude na tomto PC v režimu serveru nehraje roli.
+  // The system sign-in of Claude on this computer plays no role in server mode.
   return { ...s, ...serverOverlay, claudeUseSystemAuth: false }
 }
 
@@ -118,7 +119,7 @@ export function saveSettings(patch: Partial<Settings>, secrets: SecretUpdate): S
   const s = read()
   const { uiLang: _u, deeplKeySet: _a, anthropicKeySet: _b, openaiKeySet: _c, deviceKeySet: _d, cfAccessSet: _e, ...clean } = patch
   s.secrets ??= {}
-  // Uložený klíč patří původní službě, nové adrese ho nikdy nepošleme.
+  // A stored key belongs to the original service, it is never sent to a new address.
   if (clean.openaiUrl !== undefined && !sameService(clean.openaiUrl, s.openaiUrl)) delete s.secrets.openaiKey
   Object.assign(s, clean)
   for (const [k, v] of Object.entries(secrets)) {

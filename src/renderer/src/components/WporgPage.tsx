@@ -17,7 +17,7 @@ const TABS = [
 type Tab = (typeof TABS)[number][0]
 type Opened = (d: PoDocument, ai: boolean) => void
 
-/** Přehled překladů na translate.wordpress.org: projekty → části projektu → čekající návrhy. */
+/** Overview of translations on translate.wordpress.org: projects → project parts → waiting suggestions. */
 export function WporgPage({ locale, confirmDiscard, onOpened }: { locale: string; confirmDiscard: () => boolean; onOpened: Opened }) {
   const [tab, setTab] = useState<Tab>('waiting')
   const [sort, setSort] = useState<'remaining' | 'percent' | 'most'>('remaining')
@@ -34,7 +34,7 @@ export function WporgPage({ locale, confirmDiscard, onOpened }: { locale: string
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState('')
   const [project, setProject] = useState<WporgProjectRow | null>(null)
-  // Odpověď na starší dotaz (rychlé přepnutí záložky) se zahodí.
+  // A response to an older request (quick tab switching) is dropped.
   const seq = useRef(0)
   const webSearch = list === 'top' ? '' : search
 
@@ -62,7 +62,7 @@ export function WporgPage({ locale, confirmDiscard, onOpened }: { locale: string
   useEffect(() => {
     load(1)
   }, [list, kind, webSearch, locale])
-  // Kdy jste na projektu naposledy něco odeslali nebo schválili.
+  // When something was last submitted or approved in the project.
   useEffect(() => {
     if (project) return
     api()
@@ -70,7 +70,7 @@ export function WporgPage({ locale, confirmDiscard, onOpened }: { locale: string
       .then((h) => setLast(Object.fromEntries([...h].reverse().map((e) => [e.path.split('/').slice(0, 2).join('/'), e.at]))), () => {})
   }, [project])
 
-  // Nejpoužívanější přijdou celé najednou, hledá se v nich místně.
+  // The most popular ones come all at once, they are searched locally.
   const q = search.toLowerCase()
   const shown =
     list === 'top' ? rows.filter((r) => (!q || r.name.toLowerCase().includes(q) || r.path.includes(q)) && (!unfinished || r.untranslated > 0) && (!max || r.untranslated <= max)) : rows
@@ -204,7 +204,7 @@ function ProjectView({
   const [part, setPart] = useState<WporgPart | null>(null)
   const [busy, setBusy] = useState('')
   const [err, setErr] = useState('')
-  // Po návratu z návrhů se počty načtou znovu.
+  // After returning from the suggestions, the counts are loaded again.
   useEffect(() => {
     if (part) return
     let live = true
@@ -288,7 +288,7 @@ function ProjectView({
   )
 }
 
-/** Varianty překladu jednoho originálu na WordPress.org. */
+/** Translation variants of one source on WordPress.org. */
 function Variants({ text }: { text: string }) {
   const [v, setV] = useState<WporgVariant[] | null>(null)
   const [err, setErr] = useState('')
@@ -404,7 +404,7 @@ function result(e: WporgHistoryEntry): string {
   return parts.join(', ') || __('no change')
 }
 
-/** Co se na WordPress.org z této Glosy odeslalo, schválilo a odmítlo a jak se to uložilo. */
+/** What was submitted, approved and rejected on WordPress.org from this Glosa and how it was saved. */
 function History({ locale, project }: { locale: string; project?: string }) {
   const [input, setInput] = useState('')
   const [rows, setRows] = useState<WporgHistoryEntry[] | null>(null)
@@ -498,7 +498,7 @@ function Review({ part, name, locale, onBack }: { part: WporgPart; name: string;
     setBusy('load')
     setErr('')
     try {
-      // Vyřízené návrhy z webu zmizí a další se posunou, stránku proto počítáme z nevyřízených.
+      // Handled suggestions disappear from the web and the others move up, so the page is computed from the unhandled ones.
       const known = fresh ? [] : (items ?? [])
       const left = known.filter((i) => !done[i.id]).length
       const r = await api().wporgSuggestions(part.path, fresh ? 1 : Math.floor(left / (pageSize.current || 1)) + 1)
@@ -523,7 +523,7 @@ function Review({ part, name, locale, onBack }: { part: WporgPart; name: string;
   useEffect(() => {
     api().wporgStatus().then(setSt, () => setSt({ loggedIn: false }))
   }, [])
-  // Kódy pro schválení jsou na stránce jen po přihlášení, po změně přihlášení se tedy načte znovu.
+  // The approval codes are on the page only after sign-in, so it is loaded again when the sign-in changes.
   useEffect(() => {
     if (st) load(true)
   }, [st?.loggedIn])

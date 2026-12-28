@@ -1,10 +1,10 @@
-// Kontrola glosáře v celém souboru (Q3, Q4): filtr „Upozornění“ najde porušený termín i u neotevřeného řetězce.
+// Glossary check in the whole file (Q3, Q4): the "Warnings" filter finds a violated term even in a string that was not opened.
 import { expect, test } from '@playwright/test'
 import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { launch, tmp } from './helpers'
 
-test('filtr Upozornění najde porušený termín v celém souboru', async () => {
+test('the Warnings filter finds a violated term in the whole file', async () => {
   const file = join(tmp(), 'terminy-cs_CZ.po')
   const pair = (id: string, str: string) => `msgid "${id}"\nmsgstr "${str}"\n`
   writeFileSync(

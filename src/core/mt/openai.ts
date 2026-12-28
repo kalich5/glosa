@@ -1,4 +1,4 @@
-// OpenAI a služby se stejným rozhraním (Gemini, Mistral, OpenRouter, LM Studio…).
+// OpenAI and services with the same interface (Gemini, Mistral, OpenRouter, LM Studio…).
 import { aiName, aiUrlOk } from '@shared/aiServices'
 import type { TranslateResult } from '@shared/types'
 import { type EnrichedItem, type LlmContext, OUTPUT_SCHEMA, parseOutput, systemPrompt, userPayload } from './prompt'
@@ -19,7 +19,7 @@ export async function openaiTranslate(
       body: JSON.stringify({
         model: opts.model,
         messages: [
-          { role: 'system', content: systemPrompt(ctx) + (schema ? '' : `\n\nOdpověz jen platným JSON podle tohoto schématu:\n${JSON.stringify(OUTPUT_SCHEMA)}`) },
+          { role: 'system', content: systemPrompt(ctx) + (schema ? '' : `\n\nReply only with valid JSON that follows this schema:\n${JSON.stringify(OUTPUT_SCHEMA)}`) },
           { role: 'user', content: userPayload(items) }
         ],
         ...(schema ? { response_format: { type: 'json_schema', json_schema: { name: 'translations', strict: true, schema: OUTPUT_SCHEMA } } } : {})
@@ -29,7 +29,7 @@ export async function openaiTranslate(
     })
   let res = await send(true)
   if (res.status === 400 || res.status === 422) {
-    // Některé modely schéma odpovědi neumí: zkusíme to jen s popisem v zadání.
+    // Some models do not support a response schema: try it with only a description in the prompt.
     const text = await res.text()
     if (!/response_format|json_schema|schema|structured/i.test(text)) throw new Error(__('%1$s: HTTP error %2$s %3$s', name, res.status, text.slice(0, 500)))
     res = await send(false)
@@ -44,7 +44,7 @@ export async function openaiTranslate(
   if (!m?.content) throw new Error(__('%1$s: empty response %2$s', name, m?.refusal ?? ''))
   let results: TranslateResult[]
   try {
-    // Bez schématu modely JSON často obalí do ```json … ```.
+    // Without a schema, models often wrap JSON in ```json … ```.
     results = parseOutput(m.content.slice(m.content.indexOf('{'), m.content.lastIndexOf('}') + 1))
     if (!Array.isArray(results)) throw new Error()
   } catch {

@@ -23,7 +23,7 @@ export function loadRecent(): RecentFile[] {
   }
 }
 
-/** Uloží soubor do seznamu nedávných (jen soubory s cestou na disku, ne šablony). */
+/** Adds a file to the list of recent ones (only files with a path on the disk, not templates). */
 export function rememberRecent(doc: PoDocument): RecentFile[] {
   if (!doc.path || doc.isTemplate) return loadRecent()
   const c = { translated: 0, fuzzy: 0, untranslated: 0 }

@@ -68,7 +68,7 @@ const THRESHOLDS: [number, string][] = [
   [0, N_('Off')]
 ]
 
-// ---------------- Nastavení ----------------
+// ---------------- Settings ----------------
 
 export function SettingsDialog({
   settings,
@@ -90,7 +90,7 @@ export function SettingsDialog({
   const upd = (p: Partial<Settings>) => setS({ ...s, ...p })
   const server = s.mode === 'server'
   const service = AI_SERVICES.find((x) => x.url === s.openaiUrl)
-  // Volání na server jdou až po uložení režimu „Můj server“.
+  // Requests go to the server only after the "My server" mode is saved.
   const serverSaved = settings.mode === 'server'
   const [testing, setTesting] = useState(false)
   const [testRes, setTestRes] = useState<{ ok: boolean; text: string } | null>(null)
@@ -510,7 +510,7 @@ export function SettingsDialog({
   )
 }
 
-// ---------------- Zdroje a AI (stránka) ----------------
+// ---------------- Resources and AI (page) ----------------
 
 export function ResourcesPage({
   locale,
@@ -769,12 +769,12 @@ export function ResourcesPage({
   )
 }
 
-// ---------------- Dávkový překlad ----------------
+// ---------------- Batch translation ----------------
 
 export interface BatchOptions {
   engine: MtEngine
   includeFuzzy: boolean
-  /** 0 = nepoužívat paměť překladů */
+  /** 0 = do not use the translation memory */
   tmThreshold: number
   markFuzzy: boolean
 }

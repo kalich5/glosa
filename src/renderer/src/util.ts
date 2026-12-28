@@ -14,33 +14,33 @@ export function applyLanguage(code: string): void {
   document.documentElement.lang = code
 }
 
-/** Klávesa zkratek: na Macu Cmd, jinde Ctrl. */
+/** Shortcut key: Cmd on a Mac, Ctrl elsewhere. */
 export const MOD = MAC ? 'Cmd' : 'Ctrl'
 export const modKey = (e: { ctrlKey: boolean; metaKey: boolean }): boolean => (MAC ? e.metaKey : e.ctrlKey)
 
 export const api = (): GlosaApi => window.glosa
 
-/** „1 řetězec“, „3 řetězce“, „5 řetězců“. */
+/** "1 string", "3 strings". */
 export const strings = (n: number) => _n('%s string', '%s strings', n)
-/** Číslo podle jazyka prostředí. */
+/** Number formatted by the interface language. */
 export const num = (n: number) => n.toLocaleString(uiLocale())
 export const day = (d: string | number | Date) => new Date(d).toLocaleDateString(uiLocale())
 export const dateTime = (d: string | number | Date) => new Date(d).toLocaleString(uiLocale(), { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' })
 export const files = (n: number) => _n('%s file', '%s files', n)
 const usdFormat = (digits: number) => new Intl.NumberFormat(uiLocale(), { style: 'currency', currency: 'USD', currencyDisplay: 'narrowSymbol', minimumFractionDigits: digits, maximumFractionDigits: digits })
-/** Cena v dolarech; drobné částky se nezaokrouhlí na nulu. */
+/** Price in dollars; small amounts are not rounded to zero. */
 export const usd = (n: number) => usdFormat(2).format(n > 0 && n < 0.01 ? 0.01 : n)
 
-/** Odstraní technický prefix, který Electron přidává k chybám z hlavního procesu. */
+/** Removes the technical prefix that Electron adds to errors from the main process. */
 export function errMsg(e: unknown): string {
   const m = e instanceof Error ? e.message : String(e)
   return m.replace(/^Error invoking remote method '[^']+': (Error: )?/, '')
 }
 
-/** Lokální AI se nenabízí: server ji nemá zapnutou, nebo na tomto PC není vybraný model. */
+/** The local AI is not offered: the server has it turned off, or no model is selected on this computer. */
 export const ollamaOff = (s: Settings | null | undefined): boolean => (s?.mode === 'server' ? !s.serverOllama : !s?.ollamaModel)
 
-/** Originál, ve kterém se hledají termíny glosáře. */
+/** The source text in which glossary terms are searched. */
 export const sourceText = (e: { msgid: string; msgid_plural?: string }) => e.msgid + (e.msgid_plural ? ' ' + e.msgid_plural : '')
 
 export type EntryStatus = 'translated' | 'fuzzy' | 'untranslated'

@@ -1,7 +1,7 @@
-// Automatické aktualizace z GitHub Releases.
-// Instalační verze (NSIS): stáhne aktualizaci na pozadí a nabídne restart.
-// Na Linuxu se stejně aktualizuje AppImage.
-// Přenosná verze (portable), balíček .deb a macOS (bez podpisu to systém nedovolí) se samy neaktualizují: jen oznámí novou verzi s odkazem.
+// Automatic updates from GitHub Releases.
+// Installed version (NSIS): downloads the update in the background and offers a restart.
+// AppImage on Linux updates the same way.
+// The portable version, the .deb package and macOS (the system does not allow it without a signature) do not update themselves: they only announce the new version with a link.
 import { app, BrowserWindow, net } from 'electron'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -21,14 +21,14 @@ function set(p: Partial<UpdateState>): void {
   win?.webContents.send('update-state', state)
 }
 
-/** owner/repo z pole "repository" v package.json (doplní ho sestavení na GitHubu). */
+/** owner/repo from the "repository" field in package.json (filled in by the build on GitHub). */
 export function repoOf(pkg: { repository?: string | { url?: string } }): string | null {
   const r = typeof pkg.repository === 'string' ? pkg.repository : pkg.repository?.url
   const m = r?.match(/(?:github:|github\.com[/:])([\w.-]+)\/([\w.-]+?)(?:\.git)?\/?$/) ?? r?.match(/^([\w.-]+)\/([\w.-]+)$/)
   return m ? `${m[1]}/${m[2]}` : null
 }
 
-/** Porovná verze „1.2.3“: kladné číslo = a je novější. */
+/** Compares versions "1.2.3": a positive number = a is newer. */
 export function cmpVersion(a: string, b: string): number {
   const pa = a.replace(/^v/, '').split(/[.-]/).map((x) => parseInt(x) || 0)
   const pb = b.replace(/^v/, '').split(/[.-]/).map((x) => parseInt(x) || 0)
@@ -57,7 +57,7 @@ export function initUpdater(w: BrowserWindow, auto: boolean): void {
   setAutoCheck(auto)
 }
 
-/** Kontrola po startu a pak každých 6 hodin; vypnutá = Glosa se GitHubu sama neptá (jen po kliknutí). */
+/** Check after start and then every 6 hours; when off, Glosa does not ask GitHub by itself (only after a click). */
 export function setAutoCheck(on: boolean): void {
   for (const t of timers) clearTimeout(t)
   timers = []
@@ -66,7 +66,7 @@ export function setAutoCheck(on: boolean): void {
   timers.push(setInterval(() => checkUpdates().catch(() => undefined), 6 * 3600_000))
 }
 
-/** Ruční aktualizace: jen přečte verzi z latest.yml (vydání je pro všechny systémy společné) a porovná ji. */
+/** Manual update: only reads the version from latest.yml (a release is shared by all systems) and compares it. */
 async function checkPortable(): Promise<void> {
   const r = await net.fetch(`${feed}/latest.yml`, { cache: 'no-store' })
   if (r.status === 404) return set({ status: 'none', message: __('There is no release on GitHub yet.') })
@@ -83,7 +83,7 @@ async function getUpdater() {
   autoUpdater.setFeedURL({ provider: 'generic', url: feed })
   autoUpdater.autoDownload = true
   autoUpdater.autoInstallOnAppQuit = true
-  // Jen pro testy nesestavené aplikace (GLOSA_UPDATE_URL).
+  // Only for tests of an app that is not packaged (GLOSA_UPDATE_URL).
   if (!app.isPackaged) autoUpdater.forceDevUpdateConfig = true
   autoUpdater.on('checking-for-update', () => set({ status: 'checking', message: undefined }))
   autoUpdater.on('update-not-available', (i) => set({ status: 'none', version: i.version }))
@@ -116,6 +116,6 @@ export async function checkUpdates(): Promise<UpdateState> {
 
 export async function installUpdate(): Promise<void> {
   if (state.status !== 'ready' || !updater) return
-  // Okno se zavře bez dotazu na neuložené změny – na ty se ptá renderer předem.
+  // The window closes without asking about unsaved changes – the renderer asks about them beforehand.
   setImmediate(() => updater!.quitAndInstall(false, true))
 }

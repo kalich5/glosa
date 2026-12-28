@@ -1,8 +1,8 @@
-// Vestavěná česká terminologie: rozhodnutí editora překladu (GTE) pro WordPress, pluginy a šablony.
-// Jen to, v čem se liší od glosáře WordPress.org nebo co v něm chybí. Vlastní glosář má přednost.
+// Built-in Czech terminology: decisions of the translation editor (GTE) for WordPress, plugins and themes.
+// Only what differs from the WordPress.org glossary or is missing there. The custom glossary takes precedence.
 import type { GlossaryTerm } from '@shared/types'
 
-/** originál = překlad; víc možností podle významu odděluje „ / “. */
+/** source = translation; several options depending on the meaning are separated by " / ". */
 const CS = `
 abandoned cart = opuštěný košík
 ability = schopnost

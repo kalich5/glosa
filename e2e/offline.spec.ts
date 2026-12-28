@@ -1,9 +1,9 @@
-// Offline fronta (S3): bez serveru se uložení zařadí do fronty a po obnovení spojení odejde na server.
+// Offline queue (S3): without the server a save is queued and sent once the connection is back.
 import { expect, test } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import { connectServer, fixture, launch, startServer, type App, type Server } from './helpers'
 
-test('režim Můj server: uložení offline počká ve frontě a odejde po obnovení spojení', async () => {
+test('My server mode: an offline save waits in the queue and is sent after reconnecting', async () => {
   let server: Server | undefined
   let app: App | undefined
   try {
@@ -19,7 +19,7 @@ test('režim Můj server: uložení offline počká ve frontě a odejde po obnov
     await page.getByRole('listbox', { name: 'Řetězce' }).getByText('Welcome to %s').click()
     await page.getByRole('textbox', { name: 'Překlad', exact: true }).fill('Vítejte v %s')
     await page.keyboard.press('ControlOrMeta+s')
-    // Soubor se uloží i bez serveru; paměť překladů a záznam do logu čekají ve frontě.
+    // The file is saved even without the server; the translation memory and the log record wait in the queue.
     await expect.poll(() => readFileSync(file, 'utf8')).toContain('msgstr "Vítejte v %s"')
     await expect(rail).toHaveAttribute('title', /Server je nedostupný/)
     await rail.click()

@@ -1,4 +1,4 @@
-name: Sestavení
+name: Build
 
 on:
   push:
@@ -11,8 +11,8 @@ permissions:
   contents: read
 
 jobs:
-  # E2E testy (Playwright + Electron) proti napodobeninám DeepL, WordPress.org a GitHubu
-  # a skutečně spuštěnému Glosa serveru. Sestavení a vydání proběhne, jen když projdou.
+  # E2E tests (Playwright + Electron) against mocks of DeepL, WordPress.org and GitHub
+  # and a really running Glosa server. The build and release run only when they pass.
   e2e:
     runs-on: windows-latest
     steps:
@@ -24,11 +24,11 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm run test:e2e
-      - name: Záznam selhaných testů
+      - name: Record of failed tests
         if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: e2e-vysledky
+          name: e2e-results
           path: test-results
           retention-days: 7
 
@@ -42,9 +42,9 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      # Z tohoto repozitáře si aplikace stahuje aktualizace.
+      # The app downloads its updates from this repository.
       - run: npm pkg set repository=github:${{ github.repository }}
-      - name: Verze v tagu odpovídá package.json
+      - name: The tag version matches package.json
         if: startsWith(github.ref, 'refs/tags/v')
         shell: bash
         run: test "v$(node -p "require('./package.json').version")" = "${GITHUB_REF_NAME}"
@@ -70,29 +70,29 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y xvfb dbus gnome-keyring libsecret-tools fuse3
       - run: npm ci
       - run: npm run typecheck
-      # Klíče se ukládají jen do klíčenky, proto testy běží s odemčenou GNOME Keyring.
-      - name: E2E testy
+      # Keys are stored only in a keyring, so the tests run with an unlocked GNOME Keyring.
+      - name: E2E tests
         env:
           XDG_CURRENT_DESKTOP: GNOME
         run: |
           dbus-run-session -- bash -c '
             set -e
             echo test | gnome-keyring-daemon --unlock --components=secrets
-            echo x | secret-tool store --label=ci ci ci && echo "klíčenka: $(secret-tool lookup ci ci)"
-            timeout 60 xvfb-run -a npx electron --no-sandbox e2e/klicenka.cjs
+            echo x | secret-tool store --label=ci ci ci && echo "keyring: $(secret-tool lookup ci ci)"
+            timeout 60 xvfb-run -a npx electron --no-sandbox e2e/keyring.cjs
             xvfb-run -a npm run test:e2e'
-      - name: Záznam selhaných testů
+      - name: Record of failed tests
         if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: e2e-vysledky-linux
+          name: e2e-results-linux
           path: test-results
           retention-days: 7
       - run: npm pkg set repository=github:${{ github.repository }}
       - run: npx electron-vite build
       - run: npx electron-builder --linux AppImage deb --x64 --publish never
-      # E2E testy běží proti nesestavené aplikaci: tady se ověří, že jde nainstalovat a spustit obojí.
-      - name: Instalace a spuštění .deb a AppImage
+      # The E2E tests run against the app that is not packaged: this checks that both packages install and start.
+      - name: Install and start .deb and AppImage
         run: |
           sudo apt-get install -y ./dist/*.deb
           grep -H MimeType /usr/share/applications/glosa.desktop
@@ -105,7 +105,7 @@ jobs:
             if curl -s http://127.0.0.1:9333/json/list | grep '"title": "ukazka-cs_CZ.po'; then ok=1; break; fi
           done
           kill -- -$pid; wait
-          [ "$ok" = 1 ] && echo "Spuštěno: $1"
+          [ "$ok" = 1 ] && echo "Started: $1"
           EOF
           xvfb-run -a bash smoke.sh glosa
           sleep 2
@@ -129,43 +129,43 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run test:e2e
-      - name: Záznam selhaných testů
+      - name: Record of failed tests
         if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: e2e-vysledky-macos
+          name: e2e-results-macos
           path: test-results
           retention-days: 7
       - run: npm pkg set repository=github:${{ github.repository }}
       - run: npx electron-vite build
-      # U pull requestů se podepisování přeskakuje. Žádný tajný certifikát tu není, podpis je jen místní.
+      # Signing is skipped for pull requests. There is no secret certificate here, the signature is only local.
       - run: npx electron-builder --mac --publish never
         env:
           CSC_FOR_PULL_REQUEST: true
-      - name: Instalace a spuštění z .dmg
+      - name: Install and start from .dmg
         run: |
           hdiutil attach dist/*-mac-arm64.dmg -mountpoint /tmp/glosa-dmg -nobrowse -quiet
           cp -R /tmp/glosa-dmg/Glosa.app /Applications/
           for app in dist/mac*/Glosa.app /Applications/Glosa.app; do
             codesign --verify --deep --strict "$app"
-            echo "Podpis v pořádku: $app"
+            echo "Signature OK: $app"
           done
           /usr/libexec/PlistBuddy -c "Print LSMinimumSystemVersion" /Applications/Glosa.app/Contents/Info.plist
-          # Soubor se otevře stejně jako dvojklikem ve Finderu.
+          # The file opens the same way as by a double click in Finder.
           open --env GLOSA_USER_DATA="$(mktemp -d)" -a /Applications/Glosa.app e2e/fixtures/ukazka-cs_CZ.po --args --remote-debugging-port=9333
           for i in $(seq 30); do
             sleep 1
             if curl -s http://127.0.0.1:9333/json/list | grep '"title": "ukazka-cs_CZ.po'; then ok=1; break; fi
           done
           pkill -f /Applications/Glosa.app || true
-          [ "$ok" = 1 ] && echo "Spuštěno"
+          [ "$ok" = 1 ] && echo "Started"
       - uses: actions/upload-artifact@v7
         with:
           name: Glosa-macos
           path: dist/*.dmg
           if-no-files-found: error
 
-  # Vydání vznikne naráz ze všech souborů: neúplné by na chvíli rozbilo aktualizace.
+  # The release is created from all files at once: an incomplete one would break updates for a while.
   release:
     if: startsWith(github.ref, 'refs/tags/v')
     needs: [windows, linux, macos]
@@ -181,7 +181,7 @@ jobs:
       - uses: softprops/action-gh-release@v3
         with:
           fail_on_unmatched_files: true
-          # latest*.yml a .blockmap potřebují automatické aktualizace.
+          # latest*.yml and .blockmap are needed by automatic updates.
           files: |
             dist/*.exe
             dist/*.blockmap

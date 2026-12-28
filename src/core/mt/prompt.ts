@@ -13,34 +13,35 @@ export interface EnrichedItem extends TranslateItem {
   tm: TmMatch[]
 }
 
-// Obecná rozhodnutí editora překladu pro češtinu; termíny jsou v builtinTerms.ts.
-const CS_RULES = `Pravidla pro češtinu (mají přednost před glosářem):
-- Uživateli vykej. „Please“ nepřekládej („Please enter…“ → „Zadejte…“), slovo „prosím“ nepoužívej.
-- Má-li termín v glosáři víc možností oddělených „/“, vyber tu, která odpovídá významu v dané větě.
-- Theme je šablona i uvnitř pluginů. Slovo „motiv“ použij jen pro tmavý nebo světlý režim barev.
-- Tag je štítek, i u HTML a šablon. Category je rubrika, jen product category je kategorie produktů.
-- Slug je „název v URL“. Plan je „plán“.
-- Name je u osoby „Jméno“, u věci „Název“. State je v adrese „Stát“ nebo „Kraj“, u záznamu „Stav“.
-- Názvy pluginů, produktů, tarifů a protokolů, hodnoty z kódu, názvy polí API a hodnoty CSS nepřekládej.
-- Neskloňuj, co se dosazuje za %s: dej to za dvojtečku nebo do závorky („Nastavení (%s) bylo uloženo.“, „Nové: %s“).
-- Číslo v řetězci bez množného čísla napiš tak, aby věta platila pro každé číslo („%s days“ → „Počet dní: %s“).
-- Vyhýbej se tvarům podle rodu uživatele i zápisu „(a)“. Samostatný stav bez předmětu dej do středního rodu (Cancelled → Zrušeno).
-- Piš české uvozovky „…“, desetinnou čárku, mezeru před % (20 %) a měnu za číslem (19 $). Částky ani měnu nepřepočítávej.`
+// Decisions of the translation editor for Czech; the terms are in builtinTerms.ts.
+const CS_RULES = `Rules for Czech (they take precedence over the glossary):
+- Address the user formally (vykání). Do not translate "Please" ("Please enter…" → „Zadejte…“) and never use the word „prosím“.
+- Use the infinitive for buttons and menu items ("Save" → „Uložit“).
+- If a glossary term has several options separated by "/", choose the one that fits the meaning in the sentence.
+- Theme is „šablona“, also inside plugins. Use „motiv“ only for the dark or light color mode.
+- Tag is „štítek“, also for HTML and themes. Category is „rubrika“, only product category is „kategorie produktů“.
+- Slug is „název v URL“. Plan is „plán“.
+- Name is „Jméno“ for a person and „Název“ for a thing. State is „Stát“ or „Kraj“ in an address and „Stav“ for a record.
+- Do not translate names of plugins, products, plans and protocols, values from code, API field names and CSS values.
+- Do not decline what is substituted for %s: put it after a colon or in brackets („Nastavení (%s) bylo uloženo.“, „Nové: %s“).
+- Write a number in a string without plural forms so that the sentence works for every number ("%s days" → „Počet dní: %s“).
+- Avoid forms that depend on the gender of the user, and the „(a)“ notation. Put a status without a subject in the neuter (Cancelled → Zrušeno).
+- Use Czech quotation marks „…“, a decimal comma, a space before % (20 %) and the currency after the number (19 $). Do not convert amounts or currency.`
 
 export function systemPrompt(ctx: LlmContext): string {
-  return `Jsi profesionální překladatel softwaru. Cílový jazyk: ${ctx.languageName} (locale "${ctx.locale}").
+  return `You are a professional software translator. Target language: ${ctx.languageName} (locale "${ctx.locale}").
 
 ${ctx.locale.startsWith('cs') ? CS_RULES + '\n\n' : ''}${ctx.stylePrompt}
 
-Množná čísla: cílový jazyk má ${ctx.nplurals} tvarů podle pravidla "${ctx.pluralForms}". U položek se "source_plural" vrať v poli "forms" přesně ${ctx.nplurals} tvarů ve správném pořadí indexů. U ostatních položek vrať v "forms" právě jeden prvek.
+Plurals: the target language has ${ctx.nplurals} forms according to the rule "${ctx.pluralForms}". For items with "source_plural", return exactly ${ctx.nplurals} forms in the "forms" field, in the correct index order. For other items, return exactly one element in "forms".
 
-Každá položka může obsahovat:
-- "context": kontext (msgctxt) – pomáhá rozlišit význam,
-- "note": poznámku pro překladatele od vývojáře,
-- "glossary": závazné termíny (anglicky → přeloženo); skloňuj je podle potřeby, ale drž se jich,
-- "similar": podobné již přeložené řetězce z paměti překladů pro sjednocení stylu.
+Each item may contain:
+- "context": the context (msgctxt) – helps to tell the meaning,
+- "note": a note from the developer to translators,
+- "glossary": binding terms (English → translation); inflect them as needed, but use them,
+- "similar": similar strings already translated, from the translation memory, to keep the style consistent.
 
-Vrať překlad každé položky s jejím "id". Nic nevynechávej a nepřidávej vysvětlení.`
+Return the translation of every item with its "id". Do not leave anything out and do not add explanations.`
 }
 
 export function userPayload(items: EnrichedItem[]): string {
@@ -53,7 +54,7 @@ export function userPayload(items: EnrichedItem[]): string {
     if (it.tm.length) o.similar = it.tm.slice(0, 2).map((m) => ({ source: m.source, translation: m.target[0] }))
     return o
   })
-  return `Přelož tyto řetězce:\n\n${JSON.stringify(payload, null, 1)}`
+  return `Translate these strings:\n\n${JSON.stringify(payload, null, 1)}`
 }
 
 export const OUTPUT_SCHEMA = {

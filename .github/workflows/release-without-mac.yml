@@ -1,15 +1,15 @@
-name: Vydat bez Macu
+name: Release without Mac
 
-# Když GitHub nemá volný Mac: vydá Windows a Linux z hotového běhu „Sestavení“ dané značky.
-# Mac doplní job release původního běhu, jakmile job macos projde (Re-run failed jobs).
+# When GitHub has no free Mac: releases Windows and Linux from the finished "Build" run of the tag.
+# The release job of the original run adds the Mac once its macos job passes (Re-run failed jobs).
 on:
   workflow_dispatch:
     inputs:
       tag:
-        description: Značka verze (např. v0.4.1)
+        description: Version tag (e.g. v0.4.1)
         required: true
       run_id:
-        description: Číslo běhu Sestavení této značky (z adresy v Actions)
+        description: Number of the Build run of this tag (from its address in Actions)
         required: true
 
 permissions:
@@ -27,7 +27,7 @@ jobs:
           merge-multiple: true
           run-id: ${{ inputs.run_id }}
           github-token: ${{ github.token }}
-      # Překlep v čísle běhu nesmí vydat jinou verzi.
+      # A typo in the run number must not release another version.
       - run: |
           grep -qx "version: ${TAG#v}" dist/latest.yml
           grep -qx "version: ${TAG#v}" dist/latest-linux.yml

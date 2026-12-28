@@ -1,5 +1,5 @@
-# Glosa server: backend (Claude Code s předplatným, DeepL) + Cloudflare tunel.
-# Spuštění:  cp .env.example .env  →  upravit .env  →  docker compose up -d
+# Glosa server: backend (Claude Code with a subscription, DeepL) + Cloudflare tunnel.
+# Start:  cp .env.example .env  →  edit .env  →  docker compose up -d
 name: glosa
 
 services:
@@ -22,9 +22,9 @@ services:
       GLOSA_LOG_DAYS: ${GLOSA_LOG_DAYS:-365}
     volumes:
       - glosa-data:/data
-    # Port 8787 se NEzveřejňuje – přístup zvenku jde jen přes Cloudflare tunel.
-    # Přímý přístup z domácí sítě (volitelné): nastavte GLOSA_LAN_PORT=8788 v .env
-    # a odkomentujte řádek níže (IP adresa serveru v domácí síti).
+    # Port 8787 is NOT published – access from outside goes only through the Cloudflare tunnel.
+    # Direct access from the home network (optional): set GLOSA_LAN_PORT=8788 in .env
+    # and uncomment the line below (IP address of the server in the home network).
     # ports:
     #   - "192.168.1.10:8788:8788"
 
@@ -33,7 +33,7 @@ services:
     restart: unless-stopped
     command: tunnel --no-autoupdate run
     environment:
-      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:?Vyplňte CLOUDFLARE_TUNNEL_TOKEN v .env}
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:?Fill in CLOUDFLARE_TUNNEL_TOKEN in .env}
     depends_on:
       - glosa
 

@@ -153,24 +153,24 @@ Pokud `npm run dist` běží na Windows, nic dalšího není potřeba. Na Linuxu
 
 E2E testy jsou ve složce `e2e/` (Playwright, Electron). Spouští sestavenou aplikaci s vlastní dočasnou datovou složkou a externí služby nahrazují napodobeninami na `127.0.0.1`, takže nic nejde na internet:
 
-- `soubory.spec.ts`: otevření `.po` z příkazové řádky, úprava a uložení se zachováním struktury souboru.
-- `pravopis.spec.ts`: jazyk kontroly pravopisu podle nastavení a nabídka s opravami po pravém kliknutí.
-- `glosar-pluginu.spec.ts`: glosář pluginu platí jen pro soubory toho pluginu (místně i přes server).
-- `jadro.spec.ts`: otevření jádra WordPressu jako jednoho souboru a odeslání návrhů do správných podprojektů (napodobenina GlotPressu).
-- `schvaleni.spec.ts`: odeslání na WordPress.org rovnou jako schválené jen pro editora překladu, ostatní posílají návrhy.
-- `navrhy.spec.ts`: přehled WordPress.org a schválení nebo odmítnutí čekajících návrhů.
-- `prehled.spec.ts`: filtry přehledu WordPress.org, přechod k překladu s AI, konzistence a historie odeslání.
-- `terminologie.spec.ts`: vestavěná terminologie a pravidla pro AI, jiná služba AI a její klíč (místně i přes server).
-- `klice.spec.ts`: klíče se ukládají jen šifrovaně, bez systémové klíčenky vůbec; nečitelný klíč nezabrání spuštění.
-- `vzhled.spec.ts`: volba světlého a tmavého vzhledu se uloží a platí i po restartu.
-- `zpet.spec.ts`: Zpět/znovu přes celý soubor.
+- `files.spec.ts`: otevření `.po` z příkazové řádky, úprava a uložení se zachováním struktury souboru.
+- `spelling.spec.ts`: jazyk kontroly pravopisu podle nastavení a nabídka s opravami po pravém kliknutí.
+- `plugin-glossary.spec.ts`: glosář pluginu platí jen pro soubory toho pluginu (místně i přes server).
+- `core.spec.ts`: otevření jádra WordPressu jako jednoho souboru a odeslání návrhů do správných podprojektů (napodobenina GlotPressu).
+- `approval.spec.ts`: odeslání na WordPress.org rovnou jako schválené jen pro editora překladu, ostatní posílají návrhy.
+- `suggestions.spec.ts`: přehled WordPress.org a schválení nebo odmítnutí čekajících návrhů.
+- `overview.spec.ts`: filtry přehledu WordPress.org, přechod k překladu s AI, konzistence a historie odeslání.
+- `terminology.spec.ts`: vestavěná terminologie a pravidla pro AI, jiná služba AI a její klíč (místně i přes server).
+- `keys.spec.ts`: klíče se ukládají jen šifrovaně, bez systémové klíčenky vůbec; nečitelný klíč nezabrání spuštění.
+- `theme.spec.ts`: volba světlého a tmavého vzhledu se uloží a platí i po restartu.
+- `undo.spec.ts`: Zpět/znovu přes celý soubor.
 - `export.spec.ts`: export do PO, MO, `.l10n.php`, JSON a CSV; do MO se nezapíše řetězec ke kontrole.
-- `sablona.spec.ts`: nový překlad ze šablony `.pot` (jazyk, Plural-Forms, převzetí shod z WordPress.org, název `ukazka-cs_CZ.po`).
+- `template.spec.ts`: nový překlad ze šablony `.pot` (jazyk, Plural-Forms, převzetí shod z WordPress.org, název `ukazka-cs_CZ.po`).
 - `offline.spec.ts`: v režimu „Můj server“ při vypnutém serveru čeká uložení ve frontě a po obnovení spojení odejde.
-- `statistika.spec.ts`: řetězce převzaté z paměti překladů se ukážou v měsíční statistice serveru.
-- `zaloha.spec.ts`: záloha serveru z aplikace a obnovení smazaného glosáře; v záloze není klíč zařízení.
-- `aktualizace.spec.ts`: kontrola nové verze proti napodobenině GitHub Releases (přenosná i instalační verze); vypnutá automatická kontrola se GitHubu sama neptá.
-- `prekladace.spec.ts`: stažení glosáře WordPress.org a dávkový překlad přes DeepL, jednou v místním režimu a jednou přes skutečně spuštěný Glosa server (režim „Můj server“).
+- `statistics.spec.ts`: řetězce převzaté z paměti překladů se ukážou v měsíční statistice serveru.
+- `backup.spec.ts`: záloha serveru z aplikace a obnovení smazaného glosáře; v záloze není klíč zařízení.
+- `updates.spec.ts`: kontrola nové verze proti napodobenině GitHub Releases (přenosná i instalační verze); vypnutá automatická kontrola se GitHubu sama neptá.
+- `translators.spec.ts`: stažení glosáře WordPress.org a dávkový překlad přes DeepL, jednou v místním režimu a jednou přes skutečně spuštěný Glosa server (režim „Můj server“).
 
 Na Linuxu bez grafiky spusťte testy přes `xvfb-run npm run test:e2e`; potřebují odemčenou GNOME Keyring (viz workflow). Proměnné jen pro testy: `GLOSA_USER_DATA` (datová složka aplikace), `GLOSA_DEEPL_URL`, `GLOSA_WPORG_URL` (adresy napodobenin; u serveru stejné proměnné v jeho prostředí).
 

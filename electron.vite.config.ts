@@ -2,7 +2,7 @@ import { resolve } from 'node:path'
 import { defineConfig } from 'electron-vite'
 import react from '@vitejs/plugin-react'
 
-// Vše bundlujeme do výstupu, takže instalátor nepotřebuje node_modules.
+// Everything is bundled into the output, so the installer does not need node_modules.
 export default defineConfig({
   main: {
     build: { externalizeDeps: false },

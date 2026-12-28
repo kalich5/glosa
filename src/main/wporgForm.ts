@@ -1,16 +1,16 @@
-// Pomocné funkce pro translate.wordpress.org bez závislosti na Electronu (kvůli testům).
+// Helpers for translate.wordpress.org that do not depend on Electron (because of tests).
 import type { PoDocument, WporgPart, WporgProjectRow, WporgSuggestion, WporgVariant } from '../shared/types'
 import { __ } from '@shared/i18n'
 
 export interface WporgProject {
-  /** Cesta projektu v GlotPressu, např. wp-plugins/akismet/stable */
+  /** Project path in GlotPress, e.g. wp-plugins/akismet/stable */
   path: string
-  /** Kód jazyka na translate.wordpress.org, např. cs */
+  /** Language code on translate.wordpress.org, e.g. cs */
   locale: string
 }
 
 /**
- * Projekt z toho, co uživatel zadal: slug, nebo odkaz zkopírovaný z translate.wordpress.org
+ * Project from what the user entered: a slug, or a link copied from translate.wordpress.org
  * (https://translate.wordpress.org/projects/wp-plugins/akismet/stable/cs/default/).
  */
 export function parseProject(input: string, kind: 'plugin' | 'theme', track: 'stable' | 'dev', locale: string): WporgProject {
@@ -18,7 +18,7 @@ export function parseProject(input: string, kind: 'plugin' | 'theme', track: 'st
   const m = t.match(/projects\/(.+?)\/?(?:$|[?#])/)
   if (m) {
     const parts = m[1].split('/').filter(Boolean)
-    // …/{projekt}/{jazyk}/{sada}: jazyk je za cestou projektu, sada bývá "default".
+    // …/{project}/{language}/{set}: the language follows the project path, the set is usually "default".
     const di = parts.lastIndexOf('default')
     if (di >= 2) return { path: parts.slice(0, di - 1).join('/'), locale: parts[di - 1] }
     if (parts.length >= 1) return { path: parts.join('/'), locale }
@@ -56,11 +56,11 @@ export interface ImportForm {
   action: string
   fileField: string
   fields: [string, string][]
-  /** Stavy, které formulář dovolí (GlotPress ukáže „current“ jen tomu, kdo smí schvalovat). */
+  /** Statuses the form allows (GlotPress shows "current" only to those who may approve). */
   statuses: string[]
 }
 
-/** Najde formulář pro import (ten se souborovým polem) a jeho výchozí hodnoty. */
+/** Finds the import form (the one with a file field) and its default values. */
 export function parseImportForm(html: string, pageUrl: string): ImportForm | null {
   const forms = html.match(/<form\b[\s\S]*?<\/form>/gi) ?? []
   for (const f of forms) {
@@ -85,7 +85,7 @@ export function parseImportForm(html: string, pageUrl: string): ImportForm | nul
       const values = opts.map((o) => ATTR(o, 'value') ?? '')
       if (name === 'status') statuses.push(...values)
       let v = ATTR(opts.find((o) => /\sselected\b/i.test(o)) ?? opts[0] ?? '', 'value') ?? ''
-      // Formát souboru určíme sami.
+      // The file format is set by us.
       if (/format/i.test(name) && values.includes('po')) v = 'po'
       fields.push([name, v])
     }
@@ -94,13 +94,13 @@ export function parseImportForm(html: string, pageUrl: string): ImportForm | nul
   return null
 }
 
-/** Text hlášky GlotPressu po importu (zelená poznámka nebo chyba). */
+/** Text of the GlotPress message after an import (a green note or an error). */
 export function parseNotice(html: string): { ok: boolean; text: string } | null {
   const strip = (s: string) =>
     decode(s.replace(/<[^>]+>/g, ' '))
       .replace(/\s+/g, ' ')
       .trim()
-  // Stálé nápovědy (id="help-notice" apod.) přeskočíme; hlášky GlotPressu jsou class="error"/"notice".
+  // Permanent help (id="help-notice" etc.) is skipped; GlotPress messages have class="error"/"notice".
   const divs = [...html.matchAll(/<div\b([^>]*)>([\s\S]*?)<\/div>/gi)].filter(
     (m) => /class=["'][^"']*\b(error|notice)\b/i.test(m[1]) && !/id=["'][^"']*help/i.test(m[1]) && strip(m[2])
   )
@@ -111,7 +111,7 @@ export function parseNotice(html: string): { ok: boolean; text: string } | null 
   return null
 }
 
-/** Multipart tělo požadavku (formulář + soubor). */
+/** Multipart request body (form + file). */
 export function multipart(fields: [string, string][], fileField: string, fileName: string, content: string): { body: Buffer; type: string } {
   const b = '----GlosaBoundary' + Math.random().toString(36).slice(2)
   const parts: Buffer[] = []
@@ -122,12 +122,12 @@ export function multipart(fields: [string, string][], fileField: string, fileNam
   return { body: Buffer.concat(parts), type: `multipart/form-data; boundary=${b}` }
 }
 
-/** Jen hotové řetězce: nejsou ke kontrole a mají vyplněné všechny tvary. */
+/** Only finished strings: they do not need a review and have all forms filled in. */
 export function finishedOnly(doc: PoDocument): PoDocument {
   return { ...doc, entries: doc.entries.filter((e) => e.msgid && !e.fuzzy && e.msgstr.length && e.msgstr.every((t) => t)) }
 }
 
-/** Uživatelské jméno z cookie wordpress_logged_in (hodnota „jméno|platnost|token|podpis“). */
+/** User name from the wordpress_logged_in cookie (value "name|expiration|token|signature"). */
 export function userFromCookie(value: string): string | undefined {
   try {
     const v = decodeURIComponent(value)
@@ -142,7 +142,7 @@ const plain = (s: string) => decode(s.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, 
 const num = (s: string | undefined) => Number((s ?? '').replace(/[^\d]/g, '')) || 0
 const hasClass = (tag: string, c: string) => (ATTR(tag, 'class') ?? '').split(/\s+/).includes(c)
 
-/** Seznam projektů jazyka (/locale/cs/default/wp-plugins/?filter=…): karty po 24 na stránku. null = neznámá stránka. */
+/** List of projects of a language (/locale/cs/default/wp-plugins/?filter=…): cards, 24 per page. null = unknown page. */
 export function parseListing(html: string): { rows: WporgProjectRow[]; more: boolean } | null {
   if (!/id="projects"/.test(html)) return null
   const rows: WporgProjectRow[] = []
@@ -156,7 +156,7 @@ export function parseListing(html: string): { rows: WporgProjectRow[]; more: boo
   return { rows, more: [...html.matchAll(/[?&;]page=(\d+)/g)].some((m) => +m[1] > page) }
 }
 
-/** Nejpoužívanější pluginy/motivy (/locale/cs/default/stats/plugins/) seřazené podle počtu instalací. */
+/** Most popular plugins/themes (/locale/cs/default/stats/plugins/) sorted by the number of installations. */
 export function parseStats(html: string): WporgProjectRow[] | null {
   const table = html.match(/<table id="stats-table"[\s\S]*?<\/table>/)?.[0]
   if (!table) return null
@@ -176,7 +176,7 @@ export function parseStats(html: string): WporgProjectRow[] | null {
   return rows
 }
 
-/** Části projektu (stable, dev, readme…) s počty řetězců. */
+/** Parts of a project (stable, dev, readme…) with string counts. */
 export function parseParts(html: string): WporgPart[] | null {
   const table = html.match(/<table class="[^"]*locale-sub-projects[^"]*"[\s\S]*?<\/table>/)?.[0]
   if (!table) return null
@@ -190,7 +190,7 @@ export function parseParts(html: string): WporgPart[] | null {
   return parts
 }
 
-/** Čekající návrhy ze stránky překladu. Kódy pro schválení a odmítnutí tam GlotPress dává jen tomu, kdo na to má právo. */
+/** Waiting suggestions from a translation page. GlotPress puts the codes for approving and rejecting there only for those with permission. */
 export function parseSuggestions(html: string): WporgSuggestion[] | null {
   if (!html.includes('$gp_editor_options')) return null
   const out: WporgSuggestion[] = []
@@ -223,7 +223,7 @@ export function parseSuggestions(html: string): WporgSuggestion[] | null {
   return out
 }
 
-/** Nástroj konzistence (/consistency/?search=…): varianty překladu od nejčastější. Bez nálezů tabulka chybí. */
+/** Consistency tool (/consistency/?search=…): translation variants from the most frequent one. Without results there is no table. */
 export function parseConsistency(html: string): WporgVariant[] | null {
   const table = html.match(/<table class="[^"]*consistency-table[^"]*"[\s\S]*?<\/table>/)?.[0]
   if (!table) return /consistency-form/.test(html) ? [] : null

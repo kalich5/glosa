@@ -1,4 +1,4 @@
-// Projektový glosář pluginu (G8): stáhne se podle slugu a platí jen pro soubory toho pluginu.
+// Project glossary of a plugin (G8): downloaded by slug and applied only to files of that plugin.
 import { expect, test, type Page } from '@playwright/test'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { connectServer, fixture, launch, startServer, wporgMock, type App, type Mock, type Server } from './helpers'
@@ -9,7 +9,7 @@ test.beforeEach(async () => {
 })
 test.afterEach(async () => wporg.close())
 
-/** Kopie testovacího souboru jiného pluginu (jiná textová doména). */
+/** Copy of the test file for another plugin (a different text domain). */
 function otherPlugin(): string {
   const src = fixture('ukazka-cs_CZ.po')
   const p = src.replace(/ukazka-cs_CZ\.po$/, 'jiny-plugin-cs_CZ.po')
@@ -29,7 +29,7 @@ async function downloadGlossaries(page: Page): Promise<void> {
   await expect(page.locator('.tm-row', { hasText: 'Plugin ukazka (cs)' })).toContainText('1 termín')
 }
 
-/** Otevře soubor a vrátí text pravého panelu u řetězce „Open the <strong>dashboard</strong>“. */
+/** Opens a file and returns the text of the right panel for the string "Open the <strong>dashboard</strong>". */
 async function termsFor(app: App, file: string): Promise<string> {
   await app.app.evaluate(({ BrowserWindow }, p) => BrowserWindow.getAllWindows()[0].webContents.send('open-request', p), file)
   await app.page.getByRole('listbox', { name: 'Řetězce' }).getByText('dashboard').click()
@@ -45,19 +45,19 @@ async function checkScope(app: App): Promise<void> {
   expect(await termsFor(app, otherPlugin())).not.toContain('přehled')
 }
 
-test('místní režim: glosář pluginu jen pro jeho soubory', async () => {
+test('local mode: plugin glossary only for its files', async () => {
   const app = await launch({ env: { GLOSA_WPORG_URL: wporg.url } })
   await downloadGlossaries(app.page)
   await checkScope(app)
   await app.app.close()
 })
 
-test('režim Můj server: glosář pluginu stáhne server', async () => {
+test('My server mode: the server downloads the plugin glossary', async () => {
   let server: Server | undefined
   let app: App | undefined
   try {
     server = await startServer({ GLOSA_WPORG_URL: wporg.url })
-    // Aplikace adresu napodobeniny nezná: glosář stahuje jen server.
+    // The app does not know the address of the mock: only the server downloads the glossary.
     app = await launch()
     await connectServer(app.page, server)
     await downloadGlossaries(app.page)

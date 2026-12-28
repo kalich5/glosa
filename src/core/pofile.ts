@@ -1,11 +1,11 @@
-// Vlastní čtení/zápis PO souborů se zachováním pořadí řetězců, komentářů hlavičky a zastaralých (#~) položek.
+// Own reading/writing of PO files that keeps the order of strings, header comments and obsolete (#~) entries.
 
 export interface RawEntry {
   translator: string[]
   extracted: string[]
   reference: string[]
   flags: string[]
-  previous: string[] // řádky "#| ..." bez prefixu
+  previous: string[] // "#| ..." lines without the prefix
   msgctxt?: string
   msgid: string
   msgid_plural?: string
@@ -13,11 +13,11 @@ export interface RawEntry {
 }
 
 export interface PoFile {
-  headerComments: string[] // řádky komentářů nad hlavičkou (včetně "#")
+  headerComments: string[] // comment lines above the header (including "#")
   headerFlags: string[]
   headers: [string, string][]
   entries: RawEntry[]
-  obsolete: string // zastaralé položky ponecháme doslovně
+  obsolete: string // obsolete entries are kept verbatim
 }
 
 const UNESC: Record<string, string> = { n: '\n', t: '\t', r: '\r', '"': '"', '\\': '\\', a: '\x07', b: '\b', f: '\f', v: '\v' }
@@ -32,7 +32,7 @@ function quote(s: string): string {
   return '"' + s.replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\t/g, '\\t').replace(/\r/g, '\\r').replace(/\n/g, '\\n') + '"'
 }
 
-/** Řetězec s \n rozdělíme na více řádků (stejně jako Poedit a GlotPress). */
+/** A string with \n is split into several lines (same as Poedit and GlotPress). */
 function field(keyword: string, value: string): string {
   const parts = value.split(/(?<=\n)/)
   if (parts.length <= 1 || (parts.length === 2 && parts[1] === '')) return `${keyword} ${quote(value)}`
@@ -107,7 +107,7 @@ export function parsePoFile(text: string): PoFile {
   }
   flush()
 
-  // Hlavička = první položka s prázdným msgid bez kontextu.
+  // Header = the first entry with an empty msgid and no context.
   let headerComments: string[] = []
   let headerFlags: string[] = []
   let headers: [string, string][] = []

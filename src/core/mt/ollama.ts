@@ -5,7 +5,7 @@ import { __ } from '@shared/i18n'
 const base = (url: string) => url.trim().replace(/\/+$/, '') || 'http://localhost:11434'
 
 function connError(url: string, e: unknown): Error {
-  // fetch hlásí nedostupný server jako TypeError ("fetch failed").
+  // fetch reports an unavailable server as a TypeError ("fetch failed").
   if (e instanceof TypeError)
     return new Error(__('Ollama is not running at %s. Start the Ollama app (icon in the system tray) and try again.', base(url)))
   return e instanceof Error ? e : new Error(String(e))
@@ -36,7 +36,7 @@ export async function ollamaTranslate(
       body: JSON.stringify({
         model: opts.model,
         stream: true,
-        // Strukturovaný výstup: model musí vrátit JSON podle schématu.
+        // Structured output: the model has to return JSON that follows the schema.
         format: OUTPUT_SCHEMA,
         options: { temperature: 0.2, num_ctx: 16384 },
         keep_alive: '30m',
@@ -52,7 +52,7 @@ export async function ollamaTranslate(
   if (res.status === 404) throw new Error(__('Ollama: the model “%1$s” is not downloaded. Run in a terminal: ollama pull %2$s', opts.model, opts.model))
   if (!res.ok || !res.body) throw new Error(__('Ollama: HTTP error %1$s %2$s', res.status, await res.text()))
 
-  // Odpověď chodí jako NDJSON (jeden JSON objekt na řádek).
+  // The response comes as NDJSON (one JSON object per line).
   const decoder = new TextDecoder()
   let buf = ''
   let content = ''

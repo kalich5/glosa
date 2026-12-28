@@ -11,7 +11,7 @@ export class DeeplError extends Error {
   }
 }
 
-// GLOSA_DEEPL_URL jen pro testy.
+// GLOSA_DEEPL_URL is only for tests.
 const endpointBase = (key: string) => process.env.GLOSA_DEEPL_URL || (key.endsWith(':fx') ? 'https://api-free.deepl.com' : 'https://api.deepl.com')
 
 export async function deeplUsage(key: string): Promise<{ count: number; limit: number }> {
@@ -30,7 +30,7 @@ export async function deeplTranslate(
   const endpoint = `${endpointBase(opts.key)}/v2/translate`
   const target = opts.target
 
-  // Každou položku rozložíme na singulár (+ plurál) a přeložíme v jednom požadavku.
+  // Every item is split into singular (+ plural) and translated in one request.
   const texts: { xml: string; tokens: string[] }[] = []
   for (const it of items) {
     texts.push(protect(it.msgid))
@@ -63,11 +63,11 @@ export async function deeplTranslate(
     if (it.msgid_plural) {
       const plur = restore(data.translations[k].text, texts[k].tokens)
       k++
-      // DeepL nezná množná čísla: 1. tvar = singulár, ostatní = plurál. Nutná kontrola překladatelem.
+      // DeepL does not know plural forms: form 1 = singular, the others = plural. A translator has to check them.
       out.push({ id: it.id, forms: Array.from({ length: nplurals }, (_, i) => (i === 0 ? sing : plur)) })
     } else out.push({ id: it.id, forms: [sing] })
   }
-  // DeepL účtuje znaky zdrojového textu (bez našich značek).
+  // DeepL charges the characters of the source text (without our tags).
   const chars = items.reduce((a, it) => a + it.msgid.length + (it.msgid_plural?.length ?? 0), 0)
   return { results: out, chars }
 }

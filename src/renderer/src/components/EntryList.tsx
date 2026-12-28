@@ -12,7 +12,7 @@ interface Props {
   onSelect: (id: number) => void
 }
 
-/** Virtualizovaný seznam řetězců – i s desítkami tisíc položek vykreslí jen viditelné karty. */
+/** Virtualized list of strings – renders only the visible cards even with tens of thousands of items. */
 export function EntryList({ entries, selectedId, errorIds, onSelect }: Props) {
   const ref = useRef<HTMLDivElement>(null)
   const [scroll, setScroll] = useState(0)

@@ -13,7 +13,7 @@ import { openaiTranslate } from './mt/openai'
 import type { EnrichedItem, LlmContext } from './mt/prompt'
 import { __ } from '@shared/i18n'
 
-/** Vše, co překlad potřebuje: nastavení a klíče. Desktop je bere ze svého nastavení, server z .env a databáze. */
+/** Everything a translation needs: settings and keys. The desktop app takes them from its settings, the server from .env and the database. */
 export type EngineConfig = Pick<
   Settings,
   | 'locale'
@@ -33,18 +33,18 @@ export type EngineConfig = Pick<
   deeplKey?: string
   anthropicKey?: string
   openaiKey?: string
-  /** Token z `claude setup-token`: Claude jde přes Claude Code a předplatné místo placeného API. */
+  /** Token from `claude setup-token`: Claude runs through Claude Code and the subscription instead of the paid API. */
   claudeCodeToken?: string
   claudeBin?: string
 }
 
-/** Nahraje vlastní glosář (a volitelně WordPress.org) do DeepL, pokud se od minula změnil. */
+/** Uploads the custom glossary (and optionally WordPress.org) to DeepL if it has changed since last time. */
 export function syncDeeplGlossary(c: EngineConfig, gpLocale: string, deeplTarget: string, force = false) {
   if (!c.deeplKey) throw new Error(__('The DeepL API key is missing.'))
   return ensureDeeplGlossary(c.deeplKey, deeplTarget, deeplEntries(gpLocale, c.deeplGlossaryWporg), force)
 }
 
-/** Stav glosáře v DeepL; s upload=true ho hned nahraje. */
+/** State of the glossary in DeepL; upload=true uploads it right away. */
 export async function deeplGlossaryInfo(c: EngineConfig, upload: boolean): Promise<DeeplGlossaryInfo> {
   const loc = findLocale(c.locale)
   const target = loc?.deepl ?? c.locale.toUpperCase()
@@ -57,7 +57,7 @@ export async function deeplGlossaryInfo(c: EngineConfig, upload: boolean): Promi
   return { enabled: c.deeplGlossary, entries, state: deeplGlossaryState(target) }
 }
 
-/** Model, který daný překladač použije (pro logy a ceník). */
+/** The model a translator will use (for logs and pricing). */
 export function modelOf(engine: MtEngine, c: EngineConfig): string {
   return engine === 'claude' ? c.claudeModel : engine === 'openai' ? c.openaiModel : engine === 'ollama' ? c.ollamaModel : 'deepl'
 }
@@ -69,10 +69,10 @@ export async function translate(
   nplurals: number,
   pluralForms: string,
   lang?: string,
-  /** Textová doména souboru: zapne projektový glosář pluginu. */
+  /** Text domain of the file: turns on the project glossary of the plugin. */
   project?: string
 ): Promise<TranslateResponse> {
-  // Jazyk překladu bereme z hlavičky souboru, jinak z nastavení.
+  // The translation language is taken from the file header, otherwise from the settings.
   const loc = findLocale(lang) ?? findLocale(c.locale)
   let raw: TranslateResult[]
   let usage: TranslateResponse['usage'] = { engine }
@@ -82,14 +82,14 @@ export async function translate(
     const opts = { key: c.deeplKey, target, formality: c.deeplFormality }
     let glossaryId: string | undefined
     if (c.deeplGlossary) {
-      // Glosář v DeepL se aktualizuje jen při změně termínů; chyba glosáře překlad nezastaví.
+      // The DeepL glossary is updated only when the terms change; a glossary error does not stop the translation.
       glossaryId = (await syncDeeplGlossary(c, loc?.gp ?? c.locale, target).catch(() => undefined))?.id
     }
     let r: Awaited<ReturnType<typeof deeplTranslate>>
     try {
       r = await deeplTranslate(items, nplurals, { ...opts, glossaryId })
     } catch (e) {
-      // Glosář mezitím někdo smazal v účtu DeepL → vytvoříme ho znovu, jinak přeložíme bez něj.
+      // Someone deleted the glossary in the DeepL account meanwhile → create it again, or translate without it.
       if (!glossaryId || !(e instanceof DeeplError) || (e.status !== 404 && e.status !== 400)) throw e
       forgetDeeplGlossary(target)
       glossaryId = (await syncDeeplGlossary(c, loc?.gp ?? c.locale, target).catch(() => undefined))?.id
@@ -113,7 +113,7 @@ export async function translate(
     let r: { results: TranslateResult[]; inputTokens: number; outputTokens: number }
     if (engine === 'claude' && c.claudeCodeToken) {
       r = await claudeCodeTranslate(enriched, ctx, { token: c.claudeCodeToken, model: c.claudeModel, effort: c.claudeEffort, bin: c.claudeBin })
-      usage.costUsd = 0 // v rámci předplatného
+      usage.costUsd = 0 // covered by the subscription
     } else if (engine === 'claude') {
       if (!c.anthropicKey && !c.claudeUseSystemAuth) throw new Error(__('The Claude API key is missing.'))
       r = await claudeTranslate(enriched, ctx, { key: c.anthropicKey, model: c.claudeModel, effort: c.claudeEffort })
@@ -129,7 +129,7 @@ export async function translate(
     raw = r.results
     usage = { ...usage, inputTokens: r.inputTokens, outputTokens: r.outputTokens }
   }
-  // Pojistka: tvary doplníme/ořízneme na správný počet a zahodíme neznámá id.
+  // Safeguard: pad/trim the forms to the right number and drop unknown ids.
   const byId = new Map(items.map((i) => [i.id, i]))
   const results = raw
     .filter((r) => byId.has(r.id))

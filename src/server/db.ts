@@ -36,7 +36,7 @@ export function openDb(dir: string): void {
 const now = () => new Date().toISOString()
 export const hashToken = (t: string) => createHash('sha256').update(t).digest('hex')
 
-// ---------- Zařízení ----------
+// ---------- Devices ----------
 
 export function addDevice(name: string): { id: number; token: string } {
   const token = 'glosa_' + randomBytes(32).toString('base64url')
@@ -67,7 +67,7 @@ export function revokeDevice(id: number): boolean {
   return Number(db.prepare('UPDATE devices SET revoked_at = ? WHERE id = ? AND revoked_at IS NULL').run(now(), id).changes) > 0
 }
 
-// ---------- Nastavení ----------
+// ---------- Settings ----------
 
 export function getSettingValues(): Record<string, unknown> {
   const out: Record<string, unknown> = {}
@@ -180,7 +180,7 @@ export function usage(month = now().slice(0, 7)): UsageSummary {
   }
 }
 
-/** Smaže staré logy (výchozí 365 dní), ať databáze neroste donekonečna. */
+/** Deletes old logs (365 days by default) so that the database does not grow forever. */
 export function pruneEvents(days: number): void {
   const cutoff = new Date(Date.now() - days * 86400000).toISOString()
   db.prepare('DELETE FROM events WHERE ts < ?').run(cutoff)

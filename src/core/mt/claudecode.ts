@@ -1,15 +1,15 @@
-// Claude přes Claude Code v neinteraktivním režimu (claude -p) – platí se z předplatného Claude (Pro/Max).
+// Claude through Claude Code in non-interactive mode (claude -p) – paid from the Claude subscription (Pro/Max).
 import { spawn } from 'node:child_process'
 import type { TranslateResult } from '@shared/types'
 import { type EnrichedItem, type LlmContext, OUTPUT_SCHEMA, parseOutput, systemPrompt, userPayload } from './prompt'
 import { __ } from '@shared/i18n'
 
 export interface ClaudeCodeOpts {
-  /** Dlouhodobý token z příkazu `claude setup-token`. */
+  /** Long-lived token from the `claude setup-token` command. */
   token: string
   model: string
   effort: 'low' | 'medium' | 'high'
-  /** Cesta k programu claude (výchozí: z PATH). */
+  /** Path to the claude program (default: from PATH). */
   bin?: string
   timeoutMs?: number
 }
@@ -23,7 +23,7 @@ interface CliResult {
   usage?: { input_tokens?: number; output_tokens?: number; cache_read_input_tokens?: number; cache_creation_input_tokens?: number }
 }
 
-/** Spustí Claude Code bez nástrojů a bez ukládání relace a vrátí jeho výsledek ve formátu JSON. */
+/** Runs Claude Code without tools and without saving the session and returns its result as JSON. */
 function runCli(prompt: string, system: string, opts: ClaudeCodeOpts): Promise<CliResult> {
   const args = [
     '-p',
@@ -42,7 +42,7 @@ function runCli(prompt: string, system: string, opts: ClaudeCodeOpts): Promise<C
     '--no-session-persistence',
     '--strict-mcp-config'
   ]
-  // Přihlášení jen tokenem z předplatného; API klíč z prostředí by měl přednost, proto ho odebereme.
+  // Sign in only with the subscription token; an API key from the environment would take precedence, so it is removed.
   const env: NodeJS.ProcessEnv = { ...process.env, CLAUDE_CODE_OAUTH_TOKEN: opts.token, DISABLE_AUTOUPDATER: '1', CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1' }
   delete env.ANTHROPIC_API_KEY
   delete env.ANTHROPIC_AUTH_TOKEN

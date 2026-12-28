@@ -1,6 +1,6 @@
 import type { DeeplUsage, MtEngine, Settings } from './types'
 
-/** Nastavení překladačů, která drží server (klíče jsou jen v jeho .env). */
+/** Translator settings kept by the server (keys are only in its .env). */
 export type ServerSettings = Pick<
   Settings,
   'locale' | 'targetLanguageName' | 'stylePrompt' | 'deeplFormality' | 'deeplGlossary' | 'deeplGlossaryWporg' | 'claudeModel' | 'claudeEffort' | 'openaiModel' | 'ollamaModel' | 'tmThreshold'
@@ -27,10 +27,10 @@ export interface ServerStatus {
   engines: {
     deepl: boolean
     claude: boolean
-    /** subscription = Claude Code s předplatným, api = placené API, null = nenastaveno */
+    /** subscription = Claude Code with a subscription, api = paid API, null = not set up */
     claudeVia: 'subscription' | 'api' | null
     openai: boolean
-    /** Chybí u serveru před verzí 0.3.4. */
+    /** Missing on a server older than version 0.3.4. */
     openaiUrl?: string
     ollama: { enabled: boolean; ok: boolean; model: string; models: string[]; error?: string }
   }
@@ -59,10 +59,10 @@ export interface LogEntry {
   message?: string | null
 }
 
-/** Událost, kterou posílá aplikace (uložení, export…); může přijít i se zpožděním z offline fronty. */
+/** Event sent by the app (save, export…); it may arrive late from the offline queue. */
 export interface ClientEvent {
   ts: string
-  /** memory = řetězce převzaté z paměti překladů (bez placeného překladače). */
+  /** memory = strings reused from the translation memory (without a paid translator). */
   type: 'save' | 'export' | 'wporg' | 'memory'
   file?: string
   items?: number
@@ -82,7 +82,7 @@ export interface UsageRow {
 export interface UsageSummary {
   month: string
   rows: UsageRow[]
-  /** Řetězce převzaté z paměti překladů. */
+  /** Strings reused from the translation memory. */
   memory: number
 }
 

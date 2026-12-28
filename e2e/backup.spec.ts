@@ -1,10 +1,10 @@
-// Záloha a obnovení dat serveru z aplikace (záložka Server).
+// Backup and restore of the server data from the app (Server tab).
 import { expect, test } from '@playwright/test'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { connectServer, launch, startServer, tmp, wporgMock, type App, type Mock, type Server } from './helpers'
 
-test('režim Můj server: stáhnout zálohu a obnovit z ní smazaný glosář', async () => {
+test('My server mode: download a backup and restore a deleted glossary from it', async () => {
   let wporg: Mock | undefined
   let server: Server | undefined
   let app: App | undefined
@@ -37,7 +37,7 @@ test('režim Můj server: stáhnout zálohu a obnovit z ní smazaný glosář', 
     await expect(page.getByText(`Záloha uložena: ${file}`)).toBeVisible()
     const backup = readFileSync(file, 'utf8')
     expect(JSON.parse(backup).glossaries.map((g: { id: string }) => g.id)).toContain('plugin-ukazka-cs')
-    // Klíč zařízení ani jeho otisk v záloze nesmí být.
+    // Neither the device key nor its fingerprint may be in the backup.
     expect(backup).not.toContain(s.deviceKey)
     expect(backup).not.toContain('token')
 

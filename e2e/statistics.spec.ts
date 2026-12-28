@@ -1,8 +1,8 @@
-// Statistika: řetězce převzaté z paměti překladů se na serveru započtou do měsíčního přehledu (záložka Server).
+// Statistics: strings reused from the translation memory count towards the monthly overview on the server (Server tab).
 import { expect, test } from '@playwright/test'
 import { connectServer, fixture, launch, startServer, wporgMock, type App, type Mock, type Server } from './helpers'
 
-test('režim Můj server: převzetí z paměti se ukáže ve statistice', async () => {
+test('My server mode: reuse from the memory shows in the statistics', async () => {
   let wporg: Mock | undefined
   let server: Server | undefined
   let app: App | undefined
@@ -13,7 +13,7 @@ test('režim Můj server: převzetí z paměti se ukáže ve statistice', async 
     const { page } = app
     await connectServer(page, server)
 
-    // Nový překlad ze šablony: „Save Changes“ se převezme z WordPress.org.
+    // New translation from a template: "Save Changes" is reused from WordPress.org.
     await app.app.evaluate(({ BrowserWindow }, p) => BrowserWindow.getAllWindows()[0].webContents.send('open-request', p), fixture('ukazka.pot'))
     const dlg = page.getByRole('dialog')
     await dlg.getByRole('button', { name: 'Vytvořit a převzít překlady' }).click()

@@ -1,16 +1,16 @@
-// Typy sdílené mezi hlavním procesem a UI.
+// Types shared by the main process and the UI.
 import type { DeviceInfo, LogEntry, ServerStatus, UsageSummary } from './api'
 
 
 export interface PoEntry {
-  /** Pořadové číslo v souboru, slouží jako identifikátor. */
+  /** Sequence number in the file, used as an identifier. */
   id: number
   msgctxt?: string
   msgid: string
   msgid_plural?: string
   msgstr: string[]
   fuzzy: boolean
-  /** Ostatní příznaky kromě fuzzy (např. php-format). */
+  /** Other flags except fuzzy (e.g. php-format). */
   flags: string[]
   translatorComment?: string
   extractedComment?: string
@@ -36,9 +36,9 @@ export interface GlossaryTerm {
 
 export interface GlossaryHit extends GlossaryTerm {
   matched: string
-  /** Název glosáře, odkud termín je. */
+  /** Name of the glossary the term comes from. */
   origin?: string
-  /** false = jen nápověda, kontrola kvality ho nehlídá (např. terminologie Microsoftu). */
+  /** false = only a hint, the quality check does not watch it (e.g. Microsoft terminology). */
   check?: boolean
 }
 
@@ -65,50 +65,50 @@ export type ExportFormat = 'po' | 'mo' | 'json' | 'php' | 'csv'
 export type MtEngine = 'deepl' | 'claude' | 'openai' | 'ollama'
 
 export interface Settings {
-  locale: string // kód GlotPress, např. "cs"
-  targetLanguageName: string // název jazyka pro LLM, např. "čeština"
+  locale: string // GlotPress code, e.g. "cs"
+  targetLanguageName: string // language name for the LLM, e.g. "Czech"
   deeplKeySet: boolean
   anthropicKeySet: boolean
   openaiKeySet: boolean
   deeplFormality: 'default' | 'more' | 'less' | 'prefer_more' | 'prefer_less'
-  /** Posílat vlastní glosář do DeepL (glosář DeepL se vytvoří a aktualizuje automaticky). */
+  /** Send the custom glossary to DeepL (the DeepL glossary is created and updated automatically). */
   deeplGlossary: boolean
-  /** Přidat do glosáře DeepL i glosář WordPress.org. */
+  /** Add the WordPress.org glossary to the DeepL glossary too. */
   deeplGlossaryWporg: boolean
   claudeModel: string
   claudeEffort: 'low' | 'medium' | 'high'
   openaiModel: string
-  /** Adresa rozhraní OpenAI nebo jiné služby se stejným rozhraním. */
+  /** Address of the OpenAI interface or of another service with the same interface. */
   openaiUrl: string
   stylePrompt: string
   batchSize: number
   compileMoOnSave: boolean
-  /** Když není zadán klíč, použije se ANTHROPIC_API_KEY nebo přihlášení `ant auth login`. */
+  /** Without a key, ANTHROPIC_API_KEY or the `ant auth login` sign-in is used. */
   claudeUseSystemAuth: boolean
   ollamaUrl: string
   ollamaModel: string
   ollamaBatchSize: number
-  /** Úsporný režim: shody z paměti od této hranice (%) se použijí bez placeného překladu. */
+  /** Saving mode: memory matches from this threshold (%) are used without a paid translation. */
   tmThreshold: number
-  /** Sama kontrolovat novou verzi na GitHubu (po startu a každých 6 hodin). */
+  /** Check for a new version on GitHub automatically (after start and every 6 hours). */
   autoUpdate: boolean
-  /** Vzhled aplikace; platí jen na tomto počítači. */
+  /** Appearance of the app; applies only to this computer. */
   theme: 'system' | 'light' | 'dark'
   /** Language of the app itself: 'system' or a code from UI_LANGUAGES; applies only to this computer. */
   uiLanguage: string
   /** The language actually used (computed from uiLanguage). */
   uiLang: string
-  /** local = vše na tomto počítači; server = překladače, glosář a logy na vlastním serveru. */
+  /** local = everything on this computer; server = translators, glossary and logs on the user's own server. */
   mode: 'local' | 'server'
-  /** Veřejná adresa serveru za Cloudflare tunelem, např. https://glosa.example.cz */
+  /** Public address of the server behind a Cloudflare tunnel, e.g. https://glosa.example.com */
   serverUrl: string
-  /** Volitelná adresa v domácí síti (rychlejší, bez Cloudflare), např. http://192.168.1.10:8788 */
+  /** Optional address in the home network (faster, without Cloudflare), e.g. http://192.168.1.10:8788 */
   serverLanUrl: string
   deviceKeySet: boolean
   cfAccessSet: boolean
-  /** Jen v režimu serveru: server má zapnutou lokální AI (OLLAMA_URL). */
+  /** Only in server mode: the server has the local AI turned on (OLLAMA_URL). */
   serverOllama?: boolean
-  /** Jen v režimu serveru: Claude jde přes Claude Code a předplatné (ne přes placené API). */
+  /** Only in server mode: Claude runs through Claude Code and the subscription (not the paid API). */
   claudeSubscription?: boolean
 }
 
@@ -123,14 +123,14 @@ export interface SecretUpdate {
 
 export type SecretName = keyof SecretUpdate
 
-/** Stav spojení se serverem, jak ho vidí aplikace. */
+/** State of the connection to the server as the app sees it. */
 export interface ServerState {
   mode: 'local' | 'server'
   online: boolean
   via?: 'tunnel' | 'lan'
   lastSync: string | null
   error?: string
-  /** Počet událostí a příspěvků čekajících na odeslání (offline fronta). */
+  /** Number of events and contributions waiting to be sent (offline queue). */
   pending: number
 }
 
@@ -142,7 +142,7 @@ export interface SyncResult {
 }
 
 export interface TmSource {
-  id: string // např. "wp-core", "plugin:woocommerce", "file:..."
+  id: string // e.g. "wp-core", "plugin:woocommerce", "file:..."
   label: string
   count: number
   updatedAt: string
@@ -173,7 +173,7 @@ export interface TranslateUsage {
   inputTokens?: number
   outputTokens?: number
   chars?: number
-  /** Odhad ceny v USD (jen u placených služeb se známým ceníkem). */
+  /** Estimated price in USD (only for paid services with known pricing). */
   costUsd?: number
 }
 
@@ -182,7 +182,7 @@ export interface TranslateResponse {
   usage: TranslateUsage
 }
 
-/** Údaje pro test spojení; prázdné klíče = použít uložené. */
+/** Data for the connection test; empty keys = use the stored ones. */
 export interface ServerConnTest {
   serverUrl: string
   serverLanUrl: string
@@ -191,10 +191,10 @@ export interface ServerConnTest {
   cfAccessClientSecret?: string
 }
 
-/** Stav glosáře v DeepL pro aktuální jazyk. */
+/** State of the glossary in DeepL for the current language. */
 export interface DeeplGlossaryInfo {
   enabled: boolean
-  /** Kolik termínů by se nahrálo (vlastní + případně WordPress.org). */
+  /** How many terms would be uploaded (custom + possibly WordPress.org). */
   entries: number
   state: { id?: string; count: number; at: string; error?: string } | null
 }
@@ -212,12 +212,12 @@ export interface QaIssue {
 export interface UpdateState {
   status: 'disabled' | 'idle' | 'checking' | 'none' | 'available' | 'downloading' | 'ready' | 'error'
   current: string
-  /** Přenosná verze, balíček .deb nebo macOS: aktualizaci si stáhnete ručně. */
+  /** Portable version, .deb package or macOS: the update has to be downloaded by hand. */
   portable: boolean
   version?: string
   percent?: number
   message?: string
-  /** Stránka vydání na GitHubu. */
+  /** Release page on GitHub. */
   url?: string
   checkedAt?: string
 }
@@ -227,7 +227,7 @@ export interface WporgStatus {
   user?: string
 }
 
-/** S čekajícími návrhy; nedokončené (nejméně zbývá, nejvíc hotové, nejvíc zbývá); nejpoužívanější. */
+/** With waiting suggestions; unfinished (least left, most complete, most left); most popular. */
 export type WporgList = 'waiting' | 'remaining' | 'percent' | 'most' | 'top'
 
 export interface WporgHistoryItem {
@@ -235,7 +235,7 @@ export interface WporgHistoryItem {
   msgid: string
   msgid_plural?: string
   msgstr: string[]
-  /** Jak se to na WordPress.org uložilo. */
+  /** How it was saved on WordPress.org. */
   status: 'current' | 'waiting' | 'rejected'
   author?: string
 }
@@ -247,9 +247,9 @@ export interface WporgHistoryEntry {
   path: string
   locale: string
   user?: string
-  /** Hláška WordPress.org po odeslání. */
+  /** Message from WordPress.org after submitting. */
   message?: string
-  /** false = víme jen počet odeslaných, ne které se změnily. */
+  /** false = only the number of submitted strings is known, not which ones changed. */
   known: boolean
   total: number
   current: number
@@ -257,27 +257,27 @@ export interface WporgHistoryEntry {
   rejected: number
 }
 
-/** Jedna varianta překladu stejného originálu napříč WordPress.org. */
+/** One translation variant of the same source across WordPress.org. */
 export interface WporgVariant {
   text: string
   count: number
-  /** Používá ji jádro WordPressu. */
+  /** Used by the WordPress core. */
   core: boolean
   examples: { project: string; url: string }[]
 }
 
 export interface WporgProjectRow {
-  /** Např. wp-plugins/akismet */
+  /** E.g. wp-plugins/akismet */
   path: string
   name: string
-  /** V seznamech waiting a remaining včetně řetězců ke kontrole (fuzzy), web je sčítá. */
+  /** In the waiting and remaining lists including strings that need review (fuzzy), the web adds them up. */
   waiting: number
   untranslated: number
   percent: number
 }
 
 export interface WporgPart {
-  /** Např. wp-plugins/akismet/stable */
+  /** E.g. wp-plugins/akismet/stable */
   path: string
   name: string
   untranslated: number
@@ -294,9 +294,9 @@ export interface WporgSuggestion {
   msgstr: string[]
   comment?: string
   author?: string
-  /** GlotPress u návrhu hlásí varování. */
+  /** GlotPress reports a warning for the suggestion. */
   warning: boolean
-  /** Jednorázové kódy tlačítek; chybí, když přihlášený nemá právo. */
+  /** One-time codes of the buttons; missing when the signed-in user has no permission. */
   approve?: string
   reject?: string
 }
@@ -304,7 +304,7 @@ export interface WporgSuggestion {
 export interface WporgResult {
   sent: number
   message: string
-  /** Stránka projektu (u návrhů filtrovaná na čekající). */
+  /** Project page (filtered to waiting ones for suggestions). */
   url: string
 }
 
@@ -321,7 +321,7 @@ export interface GlosaApi {
   importTmFile(): Promise<ResourceStatus>
   removeTmSource(id: string): Promise<ResourceStatus>
   glossaryFor(text: string, lang?: string, project?: string): Promise<GlossaryHit[]>
-  /** Závazné termíny pro všechny řetězce souboru najednou (pro kontrolu kvality). */
+  /** Binding terms for all strings of the file at once (for the quality check). */
   glossaryForAll(texts: string[], lang?: string, project?: string): Promise<GlossaryHit[][]>
   importGlossaryFile(): Promise<{ status: ResourceStatus; added: number }>
   removeGlossarySource(id: string): Promise<ResourceStatus>
@@ -355,11 +355,11 @@ export interface GlosaApi {
   serverSync(): Promise<SyncResult>
   serverLogs(limit?: number, type?: string): Promise<LogEntry[]>
   serverUsage(month?: string): Promise<UsageSummary>
-  /** Statistika: kolik řetězců se převzalo z paměti překladů (zapíše se jen v režimu Můj server). */
+  /** Statistics: how many strings were reused from the translation memory (recorded only in the My server mode). */
   logMemory(n: number, file: string): Promise<void>
-  /** Stáhne zálohu serveru do zvoleného souboru; null = zrušeno. */
+  /** Downloads a server backup to the selected file; null = cancelled. */
   serverBackup(): Promise<string | null>
-  /** Nahradí data serveru zálohou ze zvoleného souboru; null = zrušeno. */
+  /** Replaces the server data with a backup from the selected file; null = cancelled. */
   serverRestore(): Promise<{ glossaries: number; tm: number } | null>
   serverDevices(): Promise<DeviceInfo[]>
   serverRevoke(id: number): Promise<void>

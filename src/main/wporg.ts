@@ -1,4 +1,4 @@
-// translate.wordpress.org: přihlášení, otevření překladu projektu a odeslání návrhů.
+// translate.wordpress.org: sign-in, opening a project translation and submitting suggestions.
 import { BrowserWindow, session } from 'electron'
 import type { PoDocument, PoEntry, WporgHistoryItem, WporgList, WporgPart, WporgProjectRow, WporgResult, WporgStatus, WporgSuggestion, WporgVariant } from '../shared/types'
 import { findLocale } from '../shared/locales'
@@ -9,7 +9,7 @@ import { remember } from './wporgHistory'
 import { finishedOnly, multipart, parseConsistency, parseImportForm, parseListing, parseNotice, parseParts, parseProject, parseStats, parseSuggestions, userFromCookie } from './wporgForm'
 import { __ } from '@shared/i18n'
 
-// GLOSA_WPORG_URL jen pro testy.
+// GLOSA_WPORG_URL is only for tests.
 const BASE = () => process.env.GLOSA_WPORG_URL || 'https://translate.wordpress.org'
 const LOGIN = 'https://login.wordpress.org/?redirect_to=https%3A%2F%2Ftranslate.wordpress.org%2F'
 export const WPORG_HEADER = 'X-Glosa-Wporg'
@@ -21,7 +21,7 @@ export async function wporgStatus(): Promise<WporgStatus> {
   return c ? { loggedIn: true, user: userFromCookie(c.value) } : { loggedIn: false }
 }
 
-/** Okno s přihlášením na WordPress.org; heslo zadáváte přímo na jejich stránce, Glosa ho nevidí. */
+/** Window with the WordPress.org sign-in; the password is entered directly on their page, Glosa does not see it. */
 export function wporgLogin(parent: BrowserWindow | null): Promise<WporgStatus> {
   return new Promise((resolve) => {
     const w = new BrowserWindow({
@@ -51,7 +51,7 @@ export async function wporgLogout(): Promise<WporgStatus> {
 
 const get = (url: string) => ses().fetch(url, { credentials: 'include', redirect: 'follow' })
 
-/** Aktuální překlad projektu jako text .po (i s nepřeloženými řetězci). */
+/** Current translation of a project as .po text (including untranslated strings). */
 async function exportPo(path: string, locale: string): Promise<string> {
   const r = await get(`${BASE()}/projects/${path}/${locale}/default/export-translations/?format=po`)
   if (r.status === 404) throw new Error(__('The project “%1$s” in the language “%2$s” is not on translate.wordpress.org.', path, locale))
@@ -63,7 +63,7 @@ async function exportPo(path: string, locale: string): Promise<string> {
 
 const key = (e: { msgctxt?: string; msgid: string }) => (e.msgctxt ?? '') + '\u0004' + e.msgid
 
-/** Jádro WordPressu: podprojekty spojené do jednoho souboru, každý řetězec jen jednou. */
+/** WordPress core: subprojects merged into one file, every string only once. */
 async function coreText(locale: string): Promise<string> {
   const [first, ...rest] = (await Promise.all(CORE_PARTS.map((p) => exportPo(p, locale)))).map(parsePoFile)
   const seen = new Set(first.entries.map(key))
@@ -105,7 +105,7 @@ async function importForm(path: string, locale: string) {
   return { form, pageUrl }
 }
 
-/** Smí přihlášený uživatel u projektu ukládat rovnou schválené překlady (editor překladu)? */
+/** May the signed-in user save approved translations directly in the project (translation editor)? */
 export async function wporgCanApprove(project: { path: string; locale: string }): Promise<boolean> {
   if (!(await wporgStatus()).loggedIn) return false
   const first = project.path.split(',')[0].trim()
@@ -118,9 +118,9 @@ export async function wporgCanApprove(project: { path: string; locale: string })
 }
 
 /**
- * Nahraje hotové řetězce (import-translations): jako návrhy, nebo s approve rovnou schválené,
- * pokud to WordPress.org přihlášenému dovolí. Víc projektů (jádro: „wp/dev,wp/dev/admin,…“)
- * dostane každý jen své řetězce.
+ * Uploads finished strings (import-translations): as suggestions, or directly approved with approve,
+ * if WordPress.org allows it to the signed-in user. With several projects (core: "wp/dev,wp/dev/admin,…")
+ * each gets only its own strings.
  */
 export async function wporgSubmit(doc: PoDocument, project?: { path: string; locale: string }, approve = false): Promise<WporgResult> {
   const p = project ?? projectOf(doc)
@@ -133,7 +133,7 @@ export async function wporgSubmit(doc: PoDocument, project?: { path: string; loc
   const url = `${BASE()}/projects/${parts[0]}/${p.locale}/default/${approve ? '' : '?filters[status]=waiting'}`
   const log = (message: string, items: WporgHistoryItem[], sent?: number) => remember({ action: 'submit', path: p.path, locale: p.locale, user: st.user, message, items, sent })
   if (parts.length === 1) {
-    // Do historie patří jen to, co se proti webu mění; bez staženého stavu aspoň počet.
+    // Only what changes against the web belongs to the history; without a downloaded state at least the count.
     const before = await exportPo(parts[0], p.locale).then(parsePoFile, () => null)
     const r = await importPart(parts[0], p.locale, done, approve)
     if (before) log(r.message, changed(done.entries, before.entries, r.status))
@@ -155,7 +155,7 @@ export async function wporgSubmit(doc: PoDocument, project?: { path: string; loc
       items.push(...changed(mine, before, r.status))
       for (const e of mine) sent.add(key(e))
     } catch (e) {
-      // Část už mohla odejít: chybu ukážeme i s tím, co prošlo.
+      // A part may already have been sent: show the error together with what went through.
       if (!sent.size) throw e
       msgs.push(__('%1$s: ERROR – %2$s', part, (e as Error).message))
     }
@@ -165,7 +165,7 @@ export async function wporgSubmit(doc: PoDocument, project?: { path: string; loc
   return { sent: sent.size, message: msgs.join(' · '), url }
 }
 
-/** Řetězce, které na webu ještě takto přeložené nejsou. */
+/** Strings that are not translated this way on the web yet. */
 function changed(entries: PoEntry[], before: { msgctxt?: string; msgid: string; msgstr: string[] }[], status: 'current' | 'waiting'): WporgHistoryItem[] {
   const old = new Map(before.map((e) => [key(e), e.msgstr.join('\u0000')]))
   return entries
@@ -176,7 +176,7 @@ function changed(entries: PoEntry[], before: { msgctxt?: string; msgid: string; 
 async function importPart(path: string, locale: string, done: PoDocument, approve: boolean): Promise<{ message: string; status: 'current' | 'waiting' }> {
   const p = { path, locale }
   const { form, pageUrl } = await importForm(path, locale)
-  // GlotPress má u editorů předvybrané „current“; bez výslovné volby posíláme jen návrhy.
+  // GlotPress preselects "current" for editors; without an explicit choice only suggestions are sent.
   const want = approve && form.statuses.includes('current') ? 'current' : 'waiting'
   for (const f of form.fields) if (f[0] === 'status' && form.statuses.includes(want)) f[1] = want
 
@@ -210,7 +210,7 @@ function known<T>(v: T | null): T {
 
 const FILTERS = { waiting: 'strings-waiting-and-fuzzy-asc', remaining: 'strings-remaining-asc', most: 'strings-remaining', percent: 'percent-completed' }
 
-/** Přehled pluginů nebo motivů jazyka. Veřejná data, přihlášení není potřeba. */
+/** Overview of plugins or themes of a language. Public data, no sign-in needed. */
 export async function wporgProjects(list: WporgList, kind: 'plugins' | 'themes', locale: string, n: number, search: string): Promise<{ rows: WporgProjectRow[]; more: boolean }> {
   if (list === 'top') return { rows: known(parseStats(await page(`/locale/${locale}/default/stats/${kind}/`))), more: false }
   const q = new URLSearchParams({ filter: FILTERS[list] })
@@ -227,13 +227,13 @@ const safe = (path: string) => {
 
 export const wporgParts = async (path: string, locale: string): Promise<WporgPart[]> => known(parseParts(await page(`/locale/${locale}/default/${safe(path)}/`)))
 
-/** Čekající návrhy části projektu, po stránkách webu. */
+/** Waiting suggestions of a project part, by pages of the web. */
 export async function wporgSuggestions(path: string, locale: string, n: number): Promise<{ items: WporgSuggestion[]; more: boolean }> {
   const html = await page(`/projects/${safe(path)}/${locale}/default/?filters%5Bstatus%5D=waiting${n > 1 ? `&page=${n}` : ''}`)
   return { items: known(parseSuggestions(html)), more: [...html.matchAll(/[?&;]page=(\d+)/g)].some((m) => +m[1] > n) }
 }
 
-/** Schválí nebo odmítne jeden návrh, stejně jako tlačítka na webu (autor návrhu zůstane zachovaný). */
+/** Approves or rejects one suggestion, same as the buttons on the web (the author of the suggestion is kept). */
 export async function wporgReview(path: string, locale: string, item: WporgSuggestion, status: 'current' | 'rejected'): Promise<void> {
   if (status !== 'current' && status !== 'rejected') throw new Error(__('Unknown suggestion status.'))
   const id = item.id
@@ -247,7 +247,7 @@ export async function wporgReview(path: string, locale: string, item: WporgSugge
     body: new URLSearchParams({ translation_id: id, status, _gp_route_nonce: nonce }).toString()
   })
   const out = await r.text()
-  // GlotPress vrací řádek překladu s novým stavem; cokoli jiného (např. přihlašovací stránka) není potvrzení.
+  // GlotPress returns the translation row with the new status; anything else (e.g. a sign-in page) is not a confirmation.
   if (r.ok && new RegExp(`<tr\\b[^>]*\\bstatus-${status}\\b[^>]*-${Number(id)}"`).test(out)) {
     const { msgctxt, msgid, msgid_plural, msgstr, author } = item
     remember({ action: 'review', path, locale, user: (await wporgStatus()).user, items: [{ msgctxt, msgid, msgid_plural, msgstr, author, status }] })
@@ -257,7 +257,7 @@ export async function wporgReview(path: string, locale: string, item: WporgSugge
   throw new Error(r.ok ? __('WordPress.org did not confirm the change. Load the suggestions again and check your sign-in.') : __('WordPress.org rejected the change (%1$s)%2$s. Try loading the suggestions again.', r.status, msg ? `: ${msg}` : ''))
 }
 
-/** Jak se přesně tento originál překládá napříč projekty WordPress.org (web vrací nejvýš asi 500 výskytů). */
+/** How exactly this source is translated across WordPress.org projects (the web returns about 500 occurrences at most). */
 export async function wporgConsistency(text: string, locale: string): Promise<WporgVariant[]> {
   const q = new URLSearchParams({ search: text, set: `${locale}/default`, search_case_sensitive: '1' })
   return known(parseConsistency(await page(`/consistency/?${q}`)))

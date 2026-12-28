@@ -17,7 +17,7 @@ interface Props {
   tmLoaded: boolean
   onApply: (s: Suggestion) => void
   onInsert: (text: string) => void
-  /** Návrh pro rychlé přidání termínu (krátký originál a překlad aktuálního řetězce). */
+  /** Proposal for adding a term quickly (a short source and translation of the current string). */
   draft?: { source: string; target: string }
   onTermAdded?: (r: ResourceStatus) => void
 }

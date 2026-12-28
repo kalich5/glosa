@@ -52,7 +52,7 @@ export function Login({ st, setSt, busy, setBusy, setErr }: { st: WporgStatus | 
   )
 }
 
-/** Otevření překladu projektu z translate.wordpress.org. */
+/** Opening a project translation from translate.wordpress.org. */
 export function WporgOpenDialog({ onClose, onOpened }: { onClose: () => void; onOpened: (d: PoDocument) => void }) {
   const [input, setInput] = useState('')
   const [kind, setKind] = useState<'plugin' | 'theme' | 'core'>('plugin')
@@ -132,7 +132,7 @@ export function WporgOpenDialog({ onClose, onOpened }: { onClose: () => void; on
   )
 }
 
-/** Odeslání hotových řetězců na translate.wordpress.org: jako návrhy, editoři překladu i rovnou schválené. */
+/** Submitting finished strings to translate.wordpress.org: as suggestions, translation editors also directly as approved. */
 export function WporgSubmitDialog({ doc, onClose, onDone }: { doc: PoDocument; onClose: () => void; onDone: (msg: string) => void }) {
   const known = projectOf(doc)
   const [st, setSt] = useState<WporgStatus | null>(null)
@@ -141,7 +141,7 @@ export function WporgSubmitDialog({ doc, onClose, onDone }: { doc: PoDocument; o
   const [busy, setBusy] = useState('')
   const [err, setErr] = useState('')
   const [res, setRes] = useState<WporgResult | null>(null)
-  // null = nevíme; true = WordPress.org přihlášenému dovolí ukládat rovnou schválené.
+  // null = unknown; true = WordPress.org allows the signed-in user to save directly as approved.
   const [canApprove, setCanApprove] = useState<boolean | null>(null)
   const [approve, setApprove] = useState(true)
   useEffect(() => {

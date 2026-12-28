@@ -1,7 +1,7 @@
 import { contextBridge, ipcRenderer, webUtils } from 'electron'
 import type { GlosaApi, UpdateState } from '../shared/types'
 
-// Soubor z příkazové řádky přijde dřív, než si React zaregistruje posluchače: do té doby čeká ve frontě.
+// A file from the command line arrives before React registers its listener: until then it waits in a queue.
 const pendingOpen: string[] = []
 let openCb: ((p: string) => void) | null = null
 ipcRenderer.on('open-request', (_e, p: string) => (openCb ? openCb(p) : pendingOpen.push(p)))

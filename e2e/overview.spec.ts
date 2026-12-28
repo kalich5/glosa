@@ -1,4 +1,4 @@
-// Přehled WordPress.org: filtry, přechod k překladu s AI, konzistence a historie odeslání.
+// WordPress.org overview: filters, going to AI translation, consistency and the history of submissions.
 import { expect, test, type Locator } from '@playwright/test'
 import { launch, mock } from './helpers'
 
@@ -10,7 +10,7 @@ const stat = (slug: string, name: string, pct: number, left: number) => {
 const found = (cs: string, project: string) =>
   `<tr class="project-plugins"><td><div class="string">Settings</div><div class="meta">Project: <a href="${SET}">${project}</a></div></td><td><div class="string">${cs}</div><div class="meta"><a href="${SET}?filters%5Bstatus%5D=either&#038;x=1">Source</a> | Added: 2026</div></td></tr>`
 
-test('přehled WordPress.org: filtry, překlad s AI, konzistence, historie odeslání', async () => {
+test('WordPress.org overview: filters, translation with AI, consistency, submission history', async () => {
   const wp = await mock((path) => {
     if (path === '/locale/cs/default/stats/plugins/')
       return [200, `<table id="stats-table" class="table"><tbody>${stat('hotovy', 'Hotový', 100.02, 0)}${stat('maly', 'Malý', 90.5, 2)}${stat('velky', 'Velký', 10, 900)}</tbody></table>`]
@@ -42,7 +42,7 @@ test('přehled WordPress.org: filtry, překlad s AI, konzistence, historie odesl
     await page.getByLabel('Nejvýš nepřeložených').selectOption('50')
     await expect(page.getByRole('button', { name: 'Velký' })).toHaveCount(0)
 
-    // Konzistence: nejčastější varianta první, jádro označené.
+    // Consistency: the most frequent variant first, the core is marked.
     await page.getByRole('tab', { name: 'Konzistence' }).click()
     await page.getByLabel('Anglický originál').fill('Settings')
     await page.getByRole('button', { name: 'Hledat' }).click()
@@ -53,13 +53,13 @@ test('přehled WordPress.org: filtry, překlad s AI, konzistence, historie odesl
     await page.getByRole('button', { name: 'Hledat' }).click()
     await expect(page.getByText('zatím přeložený není')).toBeVisible()
 
-    // Z projektu rovnou k překladu s AI.
+    // From a project straight to translation with AI.
     await page.getByRole('tab', { name: 'Nejpoužívanější' }).click()
     await page.getByRole('button', { name: 'Malý' }).click()
     await page.getByRole('button', { name: 'Přeložit s AI' }).click()
     const batch = page.getByRole('dialog', { name: /Přeložit 1 řetězec/ })
     await expect(batch).toBeVisible()
-    // Okno začne klávesy poslouchat až chvilku po vykreslení.
+    // The window starts listening to keys only a moment after rendering.
     const escape = (dlg: Locator) =>
       expect(async () => {
         await page.keyboard.press('Escape')
@@ -67,7 +67,7 @@ test('přehled WordPress.org: filtry, překlad s AI, konzistence, historie odesl
       }).toPass()
     await escape(batch)
 
-    // Odeslání se zapíše do historie, a to jen řetězec, který se proti webu změnil.
+    // A submission is recorded in the history, and only the string that changed against the web.
     await page.getByRole('listbox', { name: 'Řetězce' }).getByText('Cancel', { exact: true }).click()
     await page.getByRole('textbox', { name: 'Překlad', exact: true }).fill('Zrušit')
     await page.getByRole('button', { name: 'Odeslat na WordPress.org' }).click()

@@ -1,14 +1,14 @@
-// Procenta v běžném textu („50% off“) nejsou zástupný symbol (Q1, M1): bez falešné chyby a do DeepL celá.
+// A percentage in ordinary text ("50% off") is not a placeholder (Q1, M1): no false error and sent to DeepL whole.
 import { expect, test } from '@playwright/test'
 import { deeplMock, fixture, launch, openSettings } from './helpers'
 
-test('procenta v textu: kontrola je nehlásí a DeepL dostane celé slovo', async () => {
+test('percentages in text: not reported by the check and DeepL gets the whole word', async () => {
   const deepl = await deeplMock()
   const { app, page } = await launch({ file: fixture('procenta-cs_CZ.po'), env: { GLOSA_DEEPL_URL: deepl.url } })
   try {
     const list = page.getByRole('listbox', { name: 'Řetězce' })
     await page.getByRole('tab', { name: /Upozornění/ }).click()
-    // Skutečně chybějící %s se hlásí dál.
+    // A %s that is really missing is still reported.
     await expect(list.getByRole('option')).toHaveCount(1)
     await expect(list.getByRole('option')).toContainText('Hello %s')
     await page.getByRole('tab', { name: /Vše/ }).click()

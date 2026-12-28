@@ -15,7 +15,7 @@ export function guessProject(doc: PoDocument): { kind: 'plugin' | 'theme'; slug:
   return { kind: /theme|twenty/.test(slug) ? 'theme' : 'plugin', slug }
 }
 
-/** Připraví dokument pro zvolený jazyk: hlavičky a správný počet tvarů množného čísla. */
+/** Prepares the document for the selected language: headers and the right number of plural forms. */
 export function retarget(doc: PoDocument, wp: string): PoDocument {
   const loc = findLocale(wp)!
   const n = npluralsOf(loc.plural)
@@ -96,7 +96,7 @@ export function NewTranslationDialog({
           const src = r.tmSources.find((s) => s.id.startsWith(`${kind}-${slug.trim().toLowerCase()}`))
           setTask(i, { state: 'done', meta: src ? strings(src.count) : __('downloaded') })
         } catch (e) {
-          // Projekt nemusí mít překlad do tohoto jazyka – pokračujeme s ostatními zdroji.
+          // The project may have no translation into this language – continue with the other sources.
           setTask(i, { state: 'fail', meta: __('not found') })
           setErr(errMsg(e) + ' ' + __('Continuing without them.'))
         }

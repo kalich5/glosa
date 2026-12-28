@@ -1,4 +1,4 @@
-// Rozdělaná práce se neztratí (F6, 5.3): otevření z Průzkumníka, psaní během ukládání a během překladu.
+// Unfinished work is not lost (F6, 5.3): opening from the file manager, typing while saving and during a translation.
 import { expect, test, type ElectronApplication, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import { deeplMock, fixture, launch, openSettings } from './helpers'
@@ -7,11 +7,11 @@ const list = (page: Page) => page.getByRole('listbox', { name: 'Řetězce' })
 const field = (page: Page) => page.getByRole('textbox', { name: 'Překlad', exact: true })
 const title = (page: Page) => page.locator('.file-title')
 
-/** Dvojklik na soubor v Průzkumníku, když už Glosa běží. */
+/** Double click on a file in the file manager while Glosa is already running. */
 const openFromExplorer = (app: ElectronApplication, file: string) =>
   app.evaluate(({ app }, f) => void app.emit('second-instance', {}, ['glosa', f]), file)
 
-/** Pozdrží odpověď hlavního procesu na daném kanálu, dokud se nezavolá release(). */
+/** Holds the reply of the main process on the given channel until release() is called. */
 async function hold(app: ElectronApplication, channel: string): Promise<{ started: () => Promise<boolean>; release: () => Promise<void> }> {
   await app.evaluate(({ ipcMain }, ch) => {
     const g = globalThis as unknown as { started: boolean; release: () => void }
@@ -32,7 +32,7 @@ async function hold(app: ElectronApplication, channel: string): Promise<{ starte
   }
 }
 
-test('otevření z Průzkumníka se zeptá na neuložené změny', async () => {
+test('opening from the file manager asks about unsaved changes', async () => {
   const { app, page } = await launch({ file: fixture('ukazka-cs_CZ.po') })
   const other = fixture('procenta-cs_CZ.po')
   await list(page).getByText('Welcome to %s').click()
@@ -51,7 +51,7 @@ test('otevření z Průzkumníka se zeptá na neuložené změny', async () => {
   await app.close()
 })
 
-test('text napsaný během ukládání zůstane a dá se uložit', async () => {
+test('text typed while saving stays and can be saved', async () => {
   const file = fixture('ukazka-cs_CZ.po')
   const { app, page } = await launch({ file })
   await list(page).getByText('Welcome to %s').click()
@@ -80,7 +80,7 @@ async function launchWithDeepl() {
   return { app, page, deepl, button: page.getByRole('button', { name: 'DeepL', exact: true }) }
 }
 
-test('pozdní odpověď překladače nepřepíše mezitím napsaný text', async () => {
+test('a late response of the translator does not overwrite text typed meanwhile', async () => {
   const { app, page, deepl, button } = await launchWithDeepl()
   await list(page).getByText('Welcome to %s').click()
   const mt = await hold(app, 'translate')
@@ -88,14 +88,14 @@ test('pozdní odpověď překladače nepřepíše mezitím napsaný text', async
   await expect.poll(mt.started).toBe(true)
   await field(page).fill('Vítejte v %s')
   await mt.release()
-  // Překlad přišel, ale je jen v návrzích.
+  // The translation arrived, but it is only among the suggestions.
   await expect(page.getByText('[cs] Welcome to %s').first()).toBeVisible()
   await expect(field(page)).toHaveValue('Vítejte v %s')
   await app.close()
   await deepl.close()
 })
 
-test('pozdní odpověď překladače se nezapíše do jiného, mezitím otevřeného souboru', async () => {
+test('a late response of the translator is not written into another file opened meanwhile', async () => {
   const { app, page, deepl, button } = await launchWithDeepl()
   await list(page).getByText('dashboard').click()
   const mt = await hold(app, 'translate')

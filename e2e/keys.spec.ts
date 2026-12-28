@@ -1,10 +1,10 @@
-// Uložení klíčů: vždy šifrovaně, bez systémové klíčenky vůbec; nečitelný klíč nesmí zabránit spuštění.
+// Storing keys: always encrypted, not at all without a system keyring; an unreadable key must not prevent the start.
 import { expect, test } from '@playwright/test'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { launch, openSettings } from './helpers'
 
-test('klíč se uloží jen šifrovaně, bez klíčenky se neuloží nic', async () => {
+test('a key is stored only encrypted, nothing without a keyring', async () => {
   const { app, page, userData } = await launch()
   const file = join(userData, 'settings.json')
   const save = () => page.getByRole('button', { name: 'Uložit nastavení' }).click()
@@ -28,7 +28,7 @@ test('klíč se uloží jen šifrovaně, bez klíčenky se neuloží nic', async
   await app.close()
 })
 
-test('nečitelné klíče: aplikace se i tak spustí', async () => {
+test('unreadable keys: the app starts anyway', async () => {
   const first = await launch()
   await first.app.close()
   writeFileSync(join(first.userData, 'settings.json'), JSON.stringify({ mode: 'server', serverUrl: 'http://127.0.0.1:9', secrets: { deviceKey: 'enc:AAAA' } }))

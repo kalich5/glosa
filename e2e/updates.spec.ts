@@ -1,12 +1,12 @@
-// Aktualizace (U1–U3): kontrola nové verze proti napodobenině GitHub Releases (GLOSA_UPDATE_URL).
+// Updates (U1–U3): checking for a new version against a mock of GitHub Releases (GLOSA_UPDATE_URL).
 import { expect, test } from '@playwright/test'
 import { launch, mock, openSettings } from './helpers'
 
-// Na Linuxu se electron-updater ptá na latest-linux.yml.
+// On Linux, electron-updater asks for latest-linux.yml.
 const YML = /^\/latest(-linux)?\.yml/
 const feed = (version: string) => mock((path) => (YML.test(path) ? [200, `version: ${version}\npath: Glosa-Setup-${version}.exe\nsha512: x\n`] : undefined))
 
-test('přenosná verze: najde novější vydání a nabídne stažení z GitHubu', async () => {
+test('portable version: finds a newer release and offers a download from GitHub', async () => {
   const gh = await feed('99.0.0')
   const { app, page } = await launch({ env: { GLOSA_UPDATE_URL: gh.url, PORTABLE_EXECUTABLE_DIR: 'C:\\Glosa' } })
   try {
@@ -20,7 +20,7 @@ test('přenosná verze: najde novější vydání a nabídne stažení z GitHubu
   }
 })
 
-test('instalační verze: stejná nebo starší verze na GitHubu = nejnovější', async () => {
+test('installed version: the same or an older version on GitHub = up to date', async () => {
   const gh = await feed('0.0.1')
   const { app, page } = await launch({ env: { GLOSA_UPDATE_URL: gh.url } })
   try {
@@ -33,7 +33,7 @@ test('instalační verze: stejná nebo starší verze na GitHubu = nejnovější
   }
 })
 
-test('bez vydání na GitHubu ukáže srozumitelnou hlášku', async () => {
+test('without a release on GitHub shows a clear message', async () => {
   const gh = await mock(() => undefined)
   const { app, page } = await launch({ env: { GLOSA_UPDATE_URL: gh.url, PORTABLE_EXECUTABLE_DIR: 'C:\\Glosa' } })
   try {
@@ -46,13 +46,13 @@ test('bez vydání na GitHubu ukáže srozumitelnou hlášku', async () => {
   }
 })
 
-test('automatická kontrola: zapnutá se GitHubu zeptá sama, vypnutá ne', async () => {
+test('automatic check: asks GitHub by itself when on, never when off', async () => {
   test.setTimeout(60000)
   const gh = await feed('0.0.1')
   const asked = () => gh.requests.filter((r) => YML.test(r.path)).length
   const on = await launch({ env: { GLOSA_UPDATE_URL: gh.url } })
   try {
-    // Výchozí stav: první kontrola 8 s po startu.
+    // Default state: the first check 8 s after start.
     await expect.poll(asked, { timeout: 15000 }).toBeGreaterThan(0)
   } finally {
     await on.app.close()

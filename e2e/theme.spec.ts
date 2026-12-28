@@ -1,8 +1,8 @@
-// Volba vzhledu: uloží se, hned se použije a platí i po novém spuštění.
+// Choice of appearance: it is saved, applied at once and stays after a restart.
 import { expect, test } from '@playwright/test'
 import { launch, openSettings } from './helpers'
 
-test('vzhled: výchozí podle Windows, volba Tmavý vydrží i po restartu', async () => {
+test('appearance: follows Windows by default, the Dark choice survives a restart', async () => {
   let a = await launch()
   const theme = () => a.app.evaluate(({ nativeTheme }) => nativeTheme.themeSource)
   try {

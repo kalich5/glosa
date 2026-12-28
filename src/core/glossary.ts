@@ -1,4 +1,4 @@
-// Glosáře: WordPress.org, vlastní (upravitelný), importované TBX (např. terminologie Microsoftu) a CSV.
+// Glossaries: WordPress.org, custom (editable), imported TBX (e.g. Microsoft terminology) and CSV.
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { NOT_TRANSLATED } from '@shared/qa'
@@ -7,20 +7,20 @@ import { BUILTIN_TERMS } from './builtinTerms'
 import { dataDir } from './paths'
 import { __ } from '@shared/i18n'
 
-// GLOSA_WPORG_URL jen pro testy.
+// GLOSA_WPORG_URL is only for tests.
 const WPORG = process.env.GLOSA_WPORG_URL || 'https://translate.wordpress.org'
 
 export interface GlossaryFile {
   id: string
   label: string
-  /** Kód GlotPress (cs, de, pt-br) */
+  /** GlotPress code (cs, de, pt-br) */
   locale: string
   updatedAt: string
-  /** Kontrolovat dodržení termínů v kontrole kvality. */
+  /** Whether the quality check watches these terms. */
   check: boolean
-  /** Vlastní glosář lze upravovat v aplikaci. */
+  /** The custom glossary can be edited in the app. */
   editable: boolean
-  /** Projektový glosář pluginu: platí jen pro soubory s touto textovou doménou (slugem). */
+  /** Project glossary of a plugin: applies only to files with this text domain (slug). */
   project?: string
   terms: GlossaryTerm[]
 }
@@ -52,11 +52,11 @@ export const wporgId = (locale: string) => `wporg-${locale}`
 export const ownId = (locale: string) => `own-${locale}`
 export const pluginId = (slug: string, locale: string) => `plugin-${slug}-${locale}`
 
-// ---------- Index pro rychlé hledání (i desítky tisíc termínů) ----------
+// ---------- Index for fast lookup (even tens of thousands of terms) ----------
 
 const WORD = /[\p{L}\p{N}]+/gu
 const firstWord = (s: string) => (s.toLowerCase().match(WORD) ?? [''])[0]
-/** Varianty slova bez běžných anglických koncovek, ať „posts“ najde termín „post“. */
+/** Word variants without common English endings, so that "posts" finds the term "post". */
 function variants(w: string): string[] {
   const out = [w]
   for (const suf of ['ing', 'es', 'ed', 's', 'd']) if (w.length > suf.length + 2 && w.endsWith(suf)) out.push(w.slice(0, -suf.length))
@@ -65,7 +65,7 @@ function variants(w: string): string[] {
   return out
 }
 
-/** Vestavěné termíny jsou součástí aplikace i serveru, proto se neukládají, nesynchronizují ani nezálohují. */
+/** Built-in terms are part of both the app and the server, so they are not stored, synchronized or backed up. */
 const BUILTIN: GlossaryFile[] = Object.entries(BUILTIN_TERMS).map(([locale, terms]) => ({
   id: `builtin-${locale}`,
   // Evaluated when read, so it follows the current UI language.
@@ -79,7 +79,7 @@ const BUILTIN: GlossaryFile[] = Object.entries(BUILTIN_TERMS).map(([locale, term
   terms
 }))
 
-// Vlastní > projektový glosář pluginu > vestavěné termíny > WordPress.org > CSV > TBX.
+// Custom > project glossary of the plugin > built-in terms > WordPress.org > CSV > TBX.
 const BUILTIN_PRIO = 2
 const HINT = 5
 const prioOf = (s: GlossaryFile) => (s.editable ? 0 : s.project ? 1 : s.id.startsWith('builtin-') ? BUILTIN_PRIO : s.id.startsWith('wporg-') ? 3 : s.check ? 4 : HINT)
@@ -102,7 +102,7 @@ function termRegex(term: string): RegExp {
   let re = termRegexCache.get(term)
   if (!re) {
     const esc = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-    // Toleruje běžné anglické koncovky (s, es, ed, ing).
+    // Tolerates common English endings (s, es, ed, ing).
     re = new RegExp(`(?<![\\p{L}\\p{N}])${esc}(?:s|es|ed|d|ing)?(?![\\p{L}\\p{N}])`, 'iu')
     if (termRegexCache.size > 50000) termRegexCache.clear()
     termRegexCache.set(term, re)
@@ -116,7 +116,7 @@ export function glossaryFor(text: string, locale = 'cs', project?: string): Glos
   for (const w of text.toLowerCase().match(WORD) ?? []) for (const v of variants(w)) words.add(v)
   const cands: Entry[] = [...(index.get('') ?? [])]
   for (const w of words) cands.push(...(index.get(w) ?? []))
-  // Stejný termín ve více glosářích: nejdřív ten s vyšší prioritou (vlastní, glosář pluginu, …).
+  // The same term in several glossaries: the one with a higher priority first (custom, plugin glossary, …).
   cands.sort((a, b) => a.prio - b.prio)
   const hits: (GlossaryHit & { prio: number })[] = []
   const seen = new Set<string>()
@@ -129,18 +129,18 @@ export function glossaryFor(text: string, locale = 'cs', project?: string): Glos
     seen.add(sig)
     hits.push({ ...term, matched: m[0], origin: src.label, check: src.check, prio })
   }
-  // Vestavěný termín nahrazuje odlišný překlad z WordPress.org a CSV (AI by jinak dostala oba)
-  // a sám ustoupí vlastnímu glosáři a glosáři pluginu.
+  // A built-in term replaces a different translation from WordPress.org and CSV (AI would get both otherwise)
+  // and itself gives way to the custom glossary and the plugin glossary.
   const has = (h: { source: string }, ok: (prio: number) => boolean) => hits.some((x) => ok(x.prio) && x.source.toLowerCase() === h.source.toLowerCase())
   const valid = hits.filter((h) => (h.prio === BUILTIN_PRIO ? !has(h, (p) => p < BUILTIN_PRIO) : h.prio < BUILTIN_PRIO || h.prio === HINT || !has(h, (p) => p === BUILTIN_PRIO)))
-  // Delší termíny první (např. „custom field“ před „field“), pak vlastní, WordPress.org, ostatní.
+  // Longer terms first (e.g. "custom field" before "field"), then custom, WordPress.org, others.
   return valid
     .sort((a, b) => b.source.length - a.source.length || a.prio - b.prio)
     .slice(0, 40)
     .map(({ prio: _p, ...h }) => h)
 }
 
-// ---------- Načtení a uložení ----------
+// ---------- Loading and saving ----------
 
 function store(g: GlossaryFile): void {
   writeFileSync(fileFor(g.id), JSON.stringify(g))
@@ -150,7 +150,7 @@ function store(g: GlossaryFile): void {
 
 export function loadGlossary(): void {
   sources.clear()
-  // Převod starého jediného glosáře (verze 0.1–0.2) na zdroj WordPress.org.
+  // Converts the old single glossary (versions 0.1–0.2) to the WordPress.org source.
   const old = join(dataDir(), 'glossary.json')
   if (existsSync(old)) {
     try {
@@ -159,7 +159,7 @@ export function loadGlossary(): void {
       writeFileSync(fileFor(g.id), JSON.stringify(g))
       renameSync(old, old + '.bak')
     } catch {
-      /* poškozený soubor ignorujeme */
+      /* ignore a damaged file */
     }
   }
   for (const f of readdirSync(dir())) {
@@ -168,7 +168,7 @@ export function loadGlossary(): void {
       const g = JSON.parse(readFileSync(join(dir(), f), 'utf8')) as GlossaryFile
       if (g.id && Array.isArray(g.terms)) sources.set(g.id, g)
     } catch {
-      /* poškozený soubor přeskočíme */
+      /* skip a damaged file */
     }
   }
   rebuild()
@@ -197,7 +197,7 @@ export function removeGlossarySource(id: string): void {
   rebuild()
 }
 
-/** Uloží glosář pod daným id (import nebo kopie ze serveru). */
+/** Saves a glossary under the given id (an import or a copy from the server). */
 export function storeGlossary(g: Omit<GlossaryFile, 'updatedAt'> & { updatedAt?: string }): GlossaryFile {
   const full: GlossaryFile = { ...g, updatedAt: g.updatedAt ?? new Date().toISOString() }
   store(full)
@@ -206,7 +206,7 @@ export function storeGlossary(g: Omit<GlossaryFile, 'updatedAt'> & { updatedAt?:
 
 // ---------- WordPress.org ----------
 
-/** Jednoduchý CSV parser (uvozovky, zdvojené uvozovky, nové řádky v poli). */
+/** Simple CSV parser (quotes, doubled quotes, new lines inside a field). */
 export function parseCsv(text: string, sep = ','): string[][] {
   const rows: string[][] = []
   let row: string[] = []
@@ -250,7 +250,7 @@ export async function downloadGlossary(locale: string): Promise<void> {
 
 export const SLUG_RE = /^[a-z0-9][a-z0-9-]{0,99}$/
 
-/** Projektový glosář pluginu z translate.wordpress.org (ne každý plugin ho v každém jazyce má). */
+/** Project glossary of a plugin from translate.wordpress.org (not every plugin has one in every language). */
 export async function downloadPluginGlossary(slug: string, locale: string): Promise<GlossaryFile> {
   if (!SLUG_RE.test(slug)) throw new Error(__('Enter a plugin slug, e.g. woocommerce.'))
   for (const track of ['stable', 'dev']) {
@@ -268,7 +268,7 @@ export async function downloadPluginGlossary(slug: string, locale: string): Prom
 
 const HEADER_RE = /^(en|en[-_]\w+|source|zdroj|term|termín|original|originál|english)$/i
 
-/** CSV/TSV: zdroj, překlad, [slovní druh], [popis]. První řádek s hlavičkou se přeskočí. */
+/** CSV/TSV: source, translation, [part of speech], [description]. A header row is skipped. */
 export function csvTerms(text: string): GlossaryTerm[] {
   const first = text.split(/\r?\n/, 1)[0] ?? ''
   const sep = first.includes('\t') ? '\t' : first.split(';').length > first.split(',').length ? ';' : ','
@@ -296,7 +296,7 @@ const decode = (s: string) =>
 
 const langOf = (attrs: string) => (attrs.match(/xml:lang\s*=\s*["']([^"']+)["']/i)?.[1] ?? '').toLowerCase().replace('_', '-')
 
-/** Jazyk z TBX (cs-CZ) odpovídá kódu GlotPress (cs, pt-br)? */
+/** Does the TBX language (cs-CZ) match the GlotPress code (cs, pt-br)? */
 function langMatches(tbxLang: string, gp: string): boolean {
   const g = gp.toLowerCase()
   if (tbxLang === g) return true
@@ -336,7 +336,7 @@ export function tbxTerms(xml: string, locale: string): { terms: GlossaryTerm[]; 
   return { terms, langs: [...langs] }
 }
 
-/** Načte soubor glosáře (.tbx/.xml nebo .csv/.tsv) a vrátí termíny pro daný jazyk. */
+/** Reads a glossary file (.tbx/.xml or .csv/.tsv) and returns the terms for the given language. */
 export function parseGlossaryFile(name: string, data: string, locale: string): { kind: 'tbx' | 'csv'; terms: GlossaryTerm[] } {
   const isXml = /\.(tbx|xml)$/i.test(name) || /^\s*(<\?xml|<martif|<tbx)/i.test(data.slice(0, 500))
   if (isXml) {
@@ -358,14 +358,14 @@ export function importGlossary(name: string, kind: 'tbx' | 'csv', locale: string
     id: `${kind}-${slug(base)}-${locale}`,
     label: `${base} (${locale})`,
     locale,
-    // Velké terminologie (Microsoft) jen napovídají; kontrolují se jen menší vlastní CSV.
+    // Large terminologies (Microsoft) only give hints; only smaller custom CSV files are checked.
     check: kind === 'csv',
     editable: false,
     terms
   })
 }
 
-// ---------- Vlastní glosář ----------
+// ---------- Custom glossary ----------
 
 export function ownTerms(locale: string): GlossaryTerm[] {
   return sources.get(ownId(locale))?.terms ?? []
@@ -393,8 +393,8 @@ export function termsToCsv(terms: GlossaryTerm[]): string {
 }
 
 /**
- * Termíny pro glosář v DeepL: vlastní a vestavěné (+ volitelně WordPress.org). DeepL chce každý
- * originál jen jednou a bez tabulátorů a nových řádků; z více variant překladu bere první.
+ * Terms for the DeepL glossary: custom and built-in (+ optionally WordPress.org). DeepL wants every
+ * source only once and without tabs and new lines; it takes the first of several translation variants.
  */
 export function deeplEntries(locale: string, includeWporg: boolean): [string, string][] {
   const out = new Map<string, [string, string]>()
@@ -407,13 +407,13 @@ export function deeplEntries(locale: string, includeWporg: boolean): [string, st
     }
   }
   add(ownTerms(locale))
-  // DeepL význam nerozliší, proto jen termíny s jediným překladem.
+  // DeepL cannot tell the meanings apart, so only terms with a single translation.
   add((BUILTIN_TERMS[locale] ?? []).filter((t) => !t.target.includes(' / ')))
   if (includeWporg) add(sources.get(wporgId(locale))?.terms ?? [])
   return [...out.values()].sort((a, b) => a[0].localeCompare(b[0]))
 }
 
-// ---------- Synchronizace se serverem ----------
+// ---------- Synchronization with the server ----------
 
 export function glossaryManifest(): { id: string; label: string; updatedAt: string; count: number }[] {
   return [...sources.values()].map((g) => ({ id: g.id, label: g.label, updatedAt: g.updatedAt, count: g.terms.length }))
@@ -424,7 +424,7 @@ export function rawGlossarySource(id: string): string | null {
   return sources.has(id) && existsSync(f) ? readFileSync(f, 'utf8') : null
 }
 
-/** Zapíše kopii glosáře ze serveru (index se obnoví až loadGlossary). */
+/** Writes a copy of a glossary from the server (the index is refreshed only by loadGlossary). */
 export function writeRawGlossarySource(text: string): void {
   const g = JSON.parse(text) as GlossaryFile
   writeFileSync(fileFor(g.id), text)

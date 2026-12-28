@@ -1,15 +1,15 @@
-// Kontrola pravopisu (E9): jazyk kontroly podle nastavení a nabídka s opravami po pravém kliknutí.
+// Spell checking (E9): the language follows the settings and a right click offers corrections.
 import { expect, test } from '@playwright/test'
 import { launch, openSettings } from './helpers'
 
-test('kontrola pravopisu: jazyk z nastavení a nabídka s opravami', async () => {
+test('spell checking: language from the settings and a menu with corrections', async () => {
   const { app, page } = await launch()
   const langs = () => app.evaluate(({ session }) => session.defaultSession.getSpellCheckerLanguages())
-  // Na Macu jazyk pozná systém sám a nastavit nejde.
+  // On a Mac the system detects the language itself and it cannot be set.
   const mac = process.platform === 'darwin'
   if (!mac) await expect.poll(langs).toEqual(['cs'])
 
-  // Nativní nabídku test nevidí: zachytíme, co z ní aplikace sestaví.
+  // The test cannot see a native menu: it captures what the app builds from it.
   const menu = await app.evaluate(({ Menu, webContents }) => {
     let labels: string[] = []
     Menu.buildFromTemplate = ((t: Electron.MenuItemConstructorOptions[]) => {
@@ -22,7 +22,7 @@ test('kontrola pravopisu: jazyk z nastavení a nabídka s opravami', async () =>
   })
   expect(menu).toEqual(['překlad', 'Přidat „překlda“ do slovníku', 'separator', 'Vyjmout', 'Kopírovat', 'Vložit', 'Vybrat vše'])
 
-  // Změna jazyka v nastavení přepne i kontrolu pravopisu.
+  // Changing the language in the settings switches the spell checker too.
   await openSettings(page)
   await page.getByLabel('Jazyk (kód na translate.wordpress.org)').fill('sk')
   await page.getByRole('button', { name: 'Uložit nastavení' }).click()

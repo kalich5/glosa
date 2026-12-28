@@ -1,10 +1,10 @@
-// Odeslání na WordPress.org: editor překladu smí uložit rovnou schválené, ostatní jen návrhy.
+// Submitting to WordPress.org: a translation editor may save directly as approved, others only as suggestions.
 import { expect, test } from '@playwright/test'
 import { launch, mock } from './helpers'
 
 const PO = 'msgid ""\nmsgstr ""\n"Content-Type: text/plain; charset=UTF-8\\n"\n\nmsgid "Hello"\nmsgstr ""\n'
 
-// Formulář jako v GlotPressu: editor má výběr stavu (předvybrané „current“), ostatní skryté „waiting“.
+// A form like in GlotPress: an editor has a status choice (preselected "current"), others a hidden "waiting".
 const form = (editor: boolean) =>
   `<form method="post" enctype="multipart/form-data" action="/projects/wp-plugins/demo/stable/cs/default/import-translations/?done"><input type="file" name="import-file">` +
   (editor
@@ -12,7 +12,7 @@ const form = (editor: boolean) =>
     : '<input type="hidden" name="status" value="waiting" />') +
   '<input type="hidden" name="_gp_route_nonce" value="n1"><input type="submit"></form>'
 
-test('odeslání na WordPress.org: schválené jen pro editora překladu', async () => {
+test('submitting to WordPress.org: approved only for a translation editor', async () => {
   let editor = true
   const glotpress = await mock((path) => {
     if (!path.startsWith('/projects/wp-plugins/demo/stable/cs/default/')) return undefined
@@ -30,7 +30,7 @@ test('odeslání na WordPress.org: schválené jen pro editora překladu', async
     await page.getByRole('listbox', { name: 'Řetězce' }).getByText('Hello', { exact: true }).click()
     await page.getByRole('textbox', { name: 'Překlad', exact: true }).fill('Ahoj')
 
-    // Editor: volba je vidět a zaškrtnutá → status=current.
+    // Editor: the choice is visible and checked → status=current.
     await page.getByRole('button', { name: 'Odeslat na WordPress.org' }).click()
     let dlg = page.getByRole('dialog')
     await expect(dlg.getByLabel('Uložit rovnou jako schválené')).toBeChecked()
@@ -39,7 +39,7 @@ test('odeslání na WordPress.org: schválené jen pro editora překladu', async
     expect(sentStatus()).toEqual(['current'])
     await dlg.getByText('Zavřít', { exact: true }).click()
 
-    // Editor bez zaškrtnutí → jen návrh, i když GlotPress předvybírá „current“.
+    // Editor without the check → only a suggestion, even though GlotPress preselects "current".
     await page.getByRole('button', { name: 'Odeslat na WordPress.org' }).click()
     dlg = page.getByRole('dialog')
     await dlg.getByLabel('Uložit rovnou jako schválené').uncheck()
@@ -48,7 +48,7 @@ test('odeslání na WordPress.org: schválené jen pro editora překladu', async
     expect(sentStatus()).toEqual(['current', 'waiting'])
     await dlg.getByText('Zavřít', { exact: true }).click()
 
-    // Bez oprávnění: volba se neukáže, posílá se návrh.
+    // Without permission: the choice is not shown, a suggestion is sent.
     editor = false
     await page.getByRole('button', { name: 'Odeslat na WordPress.org' }).click()
     dlg = page.getByRole('dialog')

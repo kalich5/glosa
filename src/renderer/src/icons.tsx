@@ -1,4 +1,4 @@
-/** Jednoduché čárové ikony (24×24, barva podle textu). */
+/** Simple line icons (24×24, color of the text). */
 const P: Record<string, React.ReactNode> = {
   home: <path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />,
   globe: (

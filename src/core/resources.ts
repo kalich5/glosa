@@ -6,26 +6,26 @@ import { dataDir } from './paths'
 import { poToPairs } from './po'
 import { __ } from '@shared/i18n'
 
-// GLOSA_WPORG_URL jen pro testy.
+// GLOSA_WPORG_URL is only for tests.
 const WPORG = process.env.GLOSA_WPORG_URL || 'https://translate.wordpress.org'
 
-// ---------- Glosář (viz glossary.ts) ----------
+// ---------- Glossary (see glossary.ts) ----------
 
 export { downloadGlossary, glossaryFor, loadGlossary, parseCsv } from './glossary'
 
-// ---------- Paměť překladů (TM) ----------
+// ---------- Translation memory (TM) ----------
 
 export interface TmUnit {
   c?: string // kontext
   s: string // zdroj
-  p?: string // množné číslo zdroje
-  t: string[] // překlad
+  p?: string // plural of the source
+  t: string[] // translation
 }
 
 interface TmFile {
   id: string
   label: string
-  locale?: string // kód GlotPress (cs); starší soubory bez kódu = cs
+  locale?: string // GlotPress code (cs); older files without a code = cs
   updatedAt: string
   units: TmUnit[]
 }
@@ -75,7 +75,7 @@ export function loadTm(): void {
       const d: TmFile = JSON.parse(readFileSync(join(tmDir(), f), 'utf8'))
       sources.set(d.id, d)
     } catch {
-      /* poškozený soubor přeskočíme */
+      /* skip a damaged file */
     }
   }
   rebuildIndex()
@@ -99,7 +99,7 @@ async function fetchPo(path: string): Promise<string | null> {
   return res.text()
 }
 
-/** Podprojekty jádra WordPressu na translate.wordpress.org. */
+/** Subprojects of the WordPress core on translate.wordpress.org. */
 export const CORE_PARTS = ['wp/dev', 'wp/dev/admin', 'wp/dev/admin/network', 'wp/dev/cc']
 
 export async function downloadTm(kind: 'core' | 'plugin' | 'theme', locale: string, slug?: string): Promise<void> {
@@ -153,7 +153,7 @@ export function status(): ResourceStatus {
   return { glossaryCount: g.count, glossaryUpdatedAt: g.updatedAt, glossarySources: glossarySources(), tmSources }
 }
 
-/** Podobnost dvou řetězců 0–1 (Levenshtein, omezený na rozumnou délku). */
+/** Similarity of two strings 0–1 (Levenshtein, limited to a reasonable length). */
 function similarity(a: string, b: string): number {
   if (a === b) return 1
   if (Math.abs(a.length - b.length) / Math.max(a.length, b.length) > 0.5) return 0
@@ -183,17 +183,17 @@ export function tmFor(msgid: string, msgctxt?: string, limit = 6, locale = 'cs')
   }
   for (const r of exact.get(key) ?? []) {
     if (r.locale !== locale) continue
-    // Shoda včetně kontextu a velikosti písmen = 100 %, jinak 99 %.
+    // A match including context and letter case = 100 %, otherwise 99 %.
     const perfect = r.unit.s === msgid && (r.unit.c ?? '') === (msgctxt ?? '')
     push(r.unit, r.origin, perfect ? 100 : 99)
   }
-  // Fuzzy: kandidáti podle společných slov.
+  // Fuzzy: candidates by shared words.
   const toks = tokens(msgid)
   if (toks.length) {
     const counts = new Map<Ref, number>()
     for (const tok of toks) {
       const list = tokenIndex.get(tok)
-      if (!list || list.length > 5000) continue // příliš častá slova ignorujeme
+      if (!list || list.length > 5000) continue // ignore words that are too common
       for (const r of list) if (r.locale === locale) counts.set(r, (counts.get(r) ?? 0) + 1)
     }
     const cands = [...counts.entries()]
@@ -209,13 +209,13 @@ export function tmFor(msgid: string, msgctxt?: string, limit = 6, locale = 'cs')
   return results.sort((a, b) => b.score - a.score).slice(0, limit)
 }
 
-// ---------- Vlastní překlady a synchronizace se serverem ----------
+// ---------- Own translations and synchronization with the server ----------
 
 const unitKey = (u: TmUnit) => (u.c ?? '') + '\u0004' + u.s
 
 /**
- * Uloží hotové překlady z uloženého souboru do zdroje „Vlastní: projekt“.
- * Existující řetězce se přepíšou novějším překladem, ostatní zůstanou.
+ * Stores finished translations of a saved file in the source "Custom: project".
+ * Existing strings are overwritten by the newer translation, the others stay.
  */
 export function contribute(domain: string, locale: string, units: TmUnit[]): number {
   const safe = domain.toLowerCase().replace(/[^a-z0-9_.-]+/g, '-').slice(0, 80) || 'projekt'
@@ -227,7 +227,7 @@ export function contribute(domain: string, locale: string, units: TmUnit[]): num
   return merged.size
 }
 
-/** Uloží zdroj přesně pod daným id (import ze serveru nebo nahraný soubor). */
+/** Stores a source exactly under the given id (an import from the server or an uploaded file). */
 export function storeUnits(id: string, label: string, locale: string, units: TmUnit[]): void {
   storeSource(id, label, units, locale)
 }
@@ -249,7 +249,7 @@ export function rawSource(id: string): string | null {
   return sources.has(id) && existsSync(f) ? readFileSync(f, 'utf8') : null
 }
 
-/** Zapíše kopii dat ze serveru (bez přepočtu indexu – zavolejte pak loadTm/loadGlossary). */
+/** Writes a copy of data from the server (without rebuilding the index – call loadTm/loadGlossary afterwards). */
 export function writeRawSource(text: string): void {
   const d: TmFile = JSON.parse(text)
   writeFileSync(fileFor(d.id), text)

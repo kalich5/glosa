@@ -264,7 +264,7 @@ Ruční test na Windows před vydáním:
 3. `git tag v<verze> && git push --tags` vytvoří Release s `.exe`, `.dmg`, `.deb`, `.AppImage`, `latest.yml`, `latest-linux.yml` a `.blockmap`.
 4. Na serveru: `docker compose up -d --build`.
 
-Když GitHub nemá volný Mac, job `macos` po 15 minutách zruší a vydání nevznikne: v Actions stačí dát **Re-run failed jobs**. Kdo nechce čekat, spustí v Actions **Vydat bez Macu** (značka a číslo běhu): vydá Windows a Linux a `.dmg` doplní původní běh, až jeho job `macos` projde.
+Když GitHub nemá volný Mac, job `macos` po 15 minutách zruší a vydání nevznikne: v Actions stačí dát **Re-run failed jobs**. Kdo nechce čekat, spustí v Actions **Release without Mac** (značka a číslo běhu): vydá Windows a Linux a `.dmg` doplní původní běh, až jeho job `macos` projde.
 
 Repozitář musí být veřejný, jinak automatické aktualizace nefungují.
 

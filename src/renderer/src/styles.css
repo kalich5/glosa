@@ -1,7 +1,7 @@
 @import '@fontsource/jetbrains-mono/500.css';
 
-/* Barvy: první hodnota světlý vzhled, druhá tmavý. Režim určuje nativeTheme v hlavním procesu.
-   Žlutá (--mark) patří jen termínům z glosáře a logu. */
+/* Colors: the first value is the light theme, the second the dark one. nativeTheme in the main process decides.
+   Yellow (--mark) belongs only to glossary terms and the logo. */
 :root {
   color-scheme: light dark;
   --bg: light-dark(#ffffff, #1b2423);
@@ -45,7 +45,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 5px; border: 3px solid transparent; background-clip: padding-box; }
 ::-webkit-scrollbar-track { background: transparent; }
 
-/* ---------- Tlačítka a pole ---------- */
+/* ---------- Buttons and fields ---------- */
 .btn {
   height: 36px; padding: 0 14px; border-radius: 8px; background: var(--raised); border: 1px solid transparent; font-weight: 500;
   display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; white-space: nowrap; font-size: 13.5px;
@@ -99,7 +99,7 @@ kbd { font: inherit; font-size: 12px; color: var(--muted); white-space: nowrap; 
 .warn { color: var(--amber-text); }
 .ok { color: var(--green-text); }
 
-/* ---------- Rozvržení ---------- */
+/* ---------- Layout ---------- */
 .app { display: flex; height: 100vh; }
 .rail { width: 204px; flex-shrink: 0; background: var(--rail); display: flex; flex-direction: column; padding: 14px 10px; gap: 3px; }
 .rail .logo { align-self: flex-start; margin: 2px 0 16px 12px; padding: 0 3px; color: #fff; font: 600 19px/1.4 var(--display); letter-spacing: -0.01em; background: linear-gradient(transparent 62%, var(--mark-logo) 62%, var(--mark-logo) 88%, transparent 88%); }
@@ -111,7 +111,7 @@ kbd { font: inherit; font-size: 12px; color: var(--muted); white-space: nowrap; 
 .rail button.on { background: rgba(255, 255, 255, 0.13); color: #fff; font-weight: 600; }
 .view { flex: 1; min-width: 0; display: flex; margin: 8px 8px 8px 0; border-radius: 12px; overflow: hidden; background: var(--bg); }
 
-/* ---------- Domů ---------- */
+/* ---------- Home ---------- */
 .home { flex: 1; overflow: auto; padding: 32px 36px; display: flex; gap: 44px; }
 .home-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 22px; }
 .page-head { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
@@ -321,7 +321,7 @@ button.term .desc { font-size: 12px; color: var(--muted); margin-top: 3px; }
 .chip.miss { border: 1px dashed var(--border2); }
 .chip.miss.on { border-style: solid; }
 
-/* ---------- Můj server ---------- */
+/* ---------- My server ---------- */
 .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .seg.three { grid-template-columns: repeat(3, 1fr); }
 .seg button { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 12px 14px; border-radius: 10px; border: 1.5px solid transparent; background: var(--panel); cursor: pointer; text-align: left; }
@@ -361,11 +361,11 @@ button.term .origin { font-size: 11px; color: var(--muted); margin-top: 4px; opa
 .proposal.done { opacity: 0.55; }
 .proposal .txt, .proposal td.txt { white-space: pre-wrap; overflow-wrap: anywhere; }
 .proposal .acts { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-/* Název projektu v tabulce: celý řádek textu, ne tlačítko. */
+/* Project name in a table: a whole line of text, not a button. */
 .btn.name { height: auto; padding: 0; background: none; border: 0; border-radius: 3px; font-size: 14.5px; font-weight: 600; white-space: normal; text-align: left; }
 .btn.name:hover:not(:disabled) { background: none; color: var(--accent); text-decoration: underline; }
 table.data tbody tr:hover td { background: var(--panel); }
-/* Užší okno (notebook se zvětšením 125 %): menu se zúží na ikony, aby editor neztratil místo. */
+/* Narrow window (a laptop with 125% scaling): the menu shrinks to icons so that the editor keeps its space. */
 @media (max-width: 1240px) {
   .rail { width: 60px; }
   .rail .logo { margin-left: 8px; }

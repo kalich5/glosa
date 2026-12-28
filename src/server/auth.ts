@@ -9,7 +9,7 @@ export type AppEnv = { Bindings: { via: Via }; Variables: { device: { id: number
 
 let jwks: ReturnType<typeof createRemoteJWKSet> | null = null
 
-/** Ověří JWT, který Cloudflare Access přidá ke každému povolenému požadavku. */
+/** Verifies the JWT that Cloudflare Access adds to every allowed request. */
 async function verifyAccess(token: string | undefined): Promise<boolean> {
   if (!token) return false
   jwks ??= createRemoteJWKSet(new URL(config.cfCertsUrl || `https://${config.cfTeam}/cdn-cgi/access/certs`))
@@ -24,9 +24,9 @@ async function verifyAccess(token: string | undefined): Promise<boolean> {
 const deny = (msg: string, status: 401 | 403) => new Response(JSON.stringify({ error: msg }), { status, headers: { 'content-type': 'application/json' } })
 
 /**
- * Dvě vrstvy:
- * 1. Požadavek přes tunel musí nést platný JWT od Cloudflare Access (pokud je Access nastaven).
- * 2. Každý požadavek musí nést klíč zařízení (Authorization: Bearer glosa_…), který lze zvlášť zneplatnit.
+ * Two layers:
+ * 1. A request through the tunnel must carry a valid JWT from Cloudflare Access (if Access is set up).
+ * 2. Every request must carry a device key (Authorization: Bearer glosa_…), which can be revoked separately.
  */
 export const auth: MiddlewareHandler<AppEnv> = async (c, next) => {
   const via = c.env?.via ?? 'tunnel'

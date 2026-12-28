@@ -3,7 +3,7 @@ import { __ } from '@shared/i18n'
 
 let dir = ''
 
-/** Složka s daty (glosář, paměť překladů). Desktop i server ji nastaví při startu. */
+/** Data folder (glossary, translation memory). Both the desktop app and the server set it at start. */
 export function setDataDir(d: string): void {
   mkdirSync(d, { recursive: true })
   dir = d

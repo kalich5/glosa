@@ -8,13 +8,13 @@ export async function claudeTranslate(
   ctx: LlmContext,
   opts: { key?: string; model: string; effort: 'low' | 'medium' | 'high' }
 ): Promise<{ results: TranslateResult[]; inputTokens: number; outputTokens: number }> {
-  // Bez klíče SDK samo použije ANTHROPIC_API_KEY nebo přihlášení z `ant auth login`.
+  // Without a key the SDK itself uses ANTHROPIC_API_KEY or the sign-in from `ant auth login`.
   try {
     const client = opts.key ? new Anthropic({ apiKey: opts.key }) : new Anthropic()
     const stream = client.beta.messages.stream({
       model: opts.model,
       max_tokens: 32000,
-      // Při odmítnutí požadavku API automaticky zkusí záložní model.
+      // When a request is refused, the API automatically tries a fallback model.
       betas: ['server-side-fallback-2026-07-01'],
       fallbacks: 'default',
       output_config: { effort: opts.effort, format: { type: 'json_schema', schema: OUTPUT_SCHEMA } },

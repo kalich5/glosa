@@ -1,4 +1,4 @@
-// Spojení aplikace s vlastním serverem Glosa: požadavky, synchronizace místní kopie a offline fronta.
+// Connection of the app to its own Glosa server: requests, synchronization of the local copy and the offline queue.
 import { net } from 'electron'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -24,7 +24,7 @@ interface Outbox {
   events: ClientEvent[]
   contributions: { id: string; domain: string; locale: string; units: res.TmUnit[] }[]
   settings: Partial<ServerSettings> | null
-  /** Upravené vlastní glosáře podle jazyka, které čekají na odeslání. */
+  /** Edited custom glossaries by language, waiting to be sent. */
   ownGlossary?: Record<string, GlossaryTerm[]>
 }
 
@@ -46,7 +46,7 @@ export function savedConn(): Conn {
   }
 }
 
-// ---------- Místní soubory (ve složce místní kopie) ----------
+// ---------- Local files (in the folder of the local copy) ----------
 
 const cacheFile = () => join(dataDir(), 'server.json')
 const outboxFile = () => join(dataDir(), 'outbox.json')
@@ -64,7 +64,7 @@ const writeCache = (c: Cache) => writeFileSync(cacheFile(), JSON.stringify(c))
 const readOutbox = () => readJson<Outbox>(outboxFile(), { events: [], contributions: [], settings: null })
 const writeOutbox = (o: Outbox) => writeFileSync(outboxFile(), JSON.stringify(o))
 
-/** Přenese nastavení a dostupnost překladačů ze serveru do nastavení aplikace. */
+/** Passes the settings and availability of translators from the server to the app settings. */
 function applyOverlay(): void {
   const st = readCache().status
   const pending = readOutbox().settings
@@ -81,7 +81,7 @@ function applyOverlay(): void {
   })
 }
 
-// ---------- Stav spojení ----------
+// ---------- Connection state ----------
 
 let state: ServerState = { mode: 'local', online: false, lastSync: null, pending: 0 }
 let listener: ((s: ServerState) => void) | null = null
@@ -121,7 +121,7 @@ type Base = { url: string; lan: boolean }
 let lanOkUntil = 0
 let lanUrlChecked = ''
 
-/** Zkusí adresu v domácí síti (krátký limit); když neodpoví, jde se přes Cloudflare. */
+/** Tries the address in the home network (short timeout); if it does not respond, Cloudflare is used. */
 async function pickBase(c: Conn): Promise<Base> {
   if (c.serverLanUrl) {
     if (lanUrlChecked === c.serverLanUrl && Date.now() < lanOkUntil) return { url: c.serverLanUrl, lan: true }
@@ -133,7 +133,7 @@ async function pickBase(c: Conn): Promise<Base> {
         return { url: c.serverLanUrl, lan: true }
       }
     } catch {
-      /* domácí síť není dostupná */
+      /* the home network is not available */
     }
   }
   if (!c.serverUrl) throw new ServerError(c.serverLanUrl ? __('The server is not responding in the home network and no public address is set.') : __('The server address is not set (Settings → Connection).'), 0, true)
@@ -162,7 +162,7 @@ async function errorOf(r: Response, b: Base): Promise<ServerError> {
     const j = (await r.json()) as { error?: string }
     if (j.error) msg = j.error
   } catch {
-    /* odpověď není JSON (např. stránka Cloudflare) */
+    /* the response is not JSON (e.g. a Cloudflare page) */
   }
   if (r.status === 502 || r.status === 503 || r.status === 530) return new ServerError(__('The server is unavailable (the tunnel is running, but the Glosa app is not responding).'), r.status, true)
   return new ServerError(msg, r.status)
@@ -202,7 +202,7 @@ async function call<T>(path: string, init: { method?: string; body?: unknown; ti
   }
 }
 
-// ---------- Veřejné operace ----------
+// ---------- Public operations ----------
 
 export async function test(t: ServerConnTest): Promise<{ via: 'tunnel' | 'lan'; device: string; version: string; lanError?: string }> {
   const saved = savedConn()
@@ -215,7 +215,7 @@ export async function test(t: ServerConnTest): Promise<{ via: 'tunnel' | 'lan'; 
   }
   lanOkUntil = 0
   let lanError: string | undefined
-  // Obě cesty ověříme zvlášť, ať je hned vidět, která nefunguje.
+  // Both routes are tested separately so that it is clear at once which one does not work.
   if (c.serverLanUrl && c.serverUrl) {
     try {
       await raw({ ...c, serverUrl: '' }, '/api/status', { timeout: 5000 })
@@ -238,13 +238,13 @@ export async function status(fresh = false): Promise<ServerStatus> {
 }
 
 export const logs = (limit = 100, type?: string) => call<LogEntry[]>(`/api/logs?limit=${limit}${type ? '&type=' + encodeURIComponent(type) : ''}`)
-/** Záloha serveru jako text JSON (nastavení, glosáře, paměť). */
+/** Server backup as JSON text (settings, glossaries, memory). */
 export async function backup(): Promise<string> {
   const { r } = await raw(savedConn(), '/api/backup', { timeout: 300000 })
   return r.text()
 }
 
-/** Obnoví server ze zálohy a stáhne nová data do místní kopie. */
+/** Restores the server from a backup and downloads the new data to the local copy. */
 export async function restoreBackup(data: unknown): Promise<{ glossaries: number; tm: number }> {
   const out = await call<{ glossaries: number; tm: number }>('/api/backup/restore', { method: 'POST', body: data, timeout: 300000 })
   await sync()
@@ -264,7 +264,7 @@ export const deeplUsage = async () => {
 export const deeplGlossary = (upload: boolean) =>
   call<DeeplGlossaryInfo>('/api/deepl/glossary', upload ? { method: 'POST', timeout: 60000 } : {})
 
-/** Změny v glosáři a paměti jdou na server; místní kopie se pak srovná synchronizací. */
+/** Changes in the glossary and memory go to the server; the local copy is then aligned by synchronization. */
 export async function refreshGlossary(locale: string): Promise<void> {
   await call('/api/glossary/refresh', { method: 'POST', body: { locale }, timeout: 120000 })
   await sync()
@@ -285,7 +285,7 @@ export async function removeGlossary(id: string): Promise<void> {
   await sync()
 }
 
-/** Vlastní glosář: uloží se hned do místní kopie, na server odejde přes frontu (funguje i offline). */
+/** Custom glossary: saved to the local copy at once, sent to the server through the queue (works offline too). */
 export function saveOwnGlossary(locale: string, terms: GlossaryTerm[]): void {
   gl.setOwnTerms(locale, terms)
   const o = readOutbox()
@@ -309,11 +309,11 @@ export async function removeTm(id: string): Promise<void> {
   await sync()
 }
 
-/** Nastavení překladačů pošle na server; offline je uloží do fronty a ukáže hned. */
+/** Sends translator settings to the server; when offline, queues them and shows them at once. */
 export async function saveServerSettings(patch: Partial<Settings>): Promise<void> {
   const p: Partial<ServerSettings> = {}
   const cur = readCache().status?.settings
-  // Posíláme jen to, co se opravdu změnilo (dialog posílá celé nastavení).
+  // Only what has really changed is sent (the dialog passes all settings).
   for (const k of SERVER_SETTING_KEYS) if (k in patch && (!cur || cur[k] !== patch[k])) (p as Record<string, unknown>)[k] = patch[k]
   if (!Object.keys(p).length) return
   const o = readOutbox()
@@ -323,7 +323,7 @@ export async function saveServerSettings(patch: Partial<Settings>): Promise<void
   await flush().catch(() => undefined)
 }
 
-/** Zapíše událost (uložení, export) – odejde hned, nebo až bude server dostupný. */
+/** Records an event (save, export) – sent at once, or when the server is available. */
 export function logEvent(e: Omit<ClientEvent, 'ts'>): void {
   const o = readOutbox()
   o.events.push({ ...e, ts: new Date().toISOString() })
@@ -332,10 +332,10 @@ export function logEvent(e: Omit<ClientEvent, 'ts'>): void {
   flush().catch(() => undefined)
 }
 
-/** Hotové překlady z uloženého souboru pro paměť překladů na serveru. */
+/** Finished translations from a saved file for the translation memory on the server. */
 export function contribute(domain: string, locale: string, units: res.TmUnit[]): void {
   if (!units.length) return
-  // Hned i do místní kopie, ať jsou návrhy k dispozici i bez serveru.
+  // Also into the local copy at once, so that suggestions are available without the server.
   res.contribute(domain, locale, units)
   const o = readOutbox()
   o.contributions = o.contributions.filter((x) => !(x.domain === domain && x.locale === locale))
@@ -347,7 +347,7 @@ export function contribute(domain: string, locale: string, units: res.TmUnit[]):
 let flushing: Promise<void> | null = null
 let again = false
 
-/** Odešle offline frontu. Když během odesílání přibude něco nového, proběhne znovu. */
+/** Sends the offline queue. If something new arrives while sending, it runs again. */
 export function flush(): Promise<void> {
   if (getLocalSettings().mode !== 'server') return Promise.resolve()
   if (flushing) {
@@ -373,7 +373,7 @@ async function flushOnce(): Promise<void> {
   for (const [locale, terms] of Object.entries(o.ownGlossary ?? {})) {
     await call('/api/glossary/own', { method: 'PUT', body: { locale, terms }, timeout: 120000 })
     o = readOutbox()
-    // Mezitím mohla přijít další úprava – smažeme jen tu odeslanou.
+    // Another edit may have arrived meanwhile – delete only the one that was sent.
     if (o.ownGlossary && JSON.stringify(o.ownGlossary[locale]) === JSON.stringify(terms)) delete o.ownGlossary[locale]
     writeOutbox(o)
   }
@@ -406,7 +406,7 @@ async function flushOnce(): Promise<void> {
 
 let syncing: Promise<SyncResult> | null = null
 
-/** Stáhne ze serveru změněný glosář a paměť překladů do místní kopie. */
+/** Downloads the changed glossary and translation memory from the server to the local copy. */
 export function sync(): Promise<SyncResult> {
   syncing ??= (async () => {
     try {
@@ -437,7 +437,7 @@ export function sync(): Promise<SyncResult> {
         out.tmUpdated++
       }
       const keep = new Set(m.tm.map((s) => s.id))
-      // Vlastní příspěvky, které ještě čekají na odeslání, nemažeme.
+      // Own contributions still waiting to be sent are not deleted.
       const waiting = new Set(readOutbox().contributions.map((c) => c.domain))
       for (const id of dates.keys()) {
         if (keep.has(id) || (id.startsWith('own-') && waiting.size)) continue
@@ -459,13 +459,13 @@ export function sync(): Promise<SyncResult> {
   return syncing
 }
 
-/** Po přepnutí režimu nebo při startu: načte místní kopii a nastavení serveru. */
+/** After switching the mode or at start: loads the local copy and the server settings. */
 export function activate(): void {
   applyOverlay()
   setState({ online: false })
 }
 
-// ---------- Překlad přes server ----------
+// ---------- Translation through the server ----------
 
 export async function translate(
   engine: MtEngine,
@@ -476,7 +476,7 @@ export async function translate(
   file?: string,
   project?: string
 ): Promise<TranslateResponse> {
-  // Nejdřív odešleme čekající změny nastavení (např. právě vybraný model).
+  // Send waiting changes of settings first (e.g. a model selected just now).
   await flush().catch(() => undefined)
   const ctrl = new AbortController()
   let r: Response
@@ -490,7 +490,7 @@ export async function translate(
     throw e
   }
   if (!r.body) throw new ServerError(__('The server sent no response.'))
-  // Server posílá každých 10 s „ping“; když nepřijde nic 60 s, spojení je mrtvé.
+  // The server sends a "ping" every 10 s; if nothing arrives for 60 s, the connection is dead.
   let idle: NodeJS.Timeout | undefined
   const arm = () => {
     clearTimeout(idle)

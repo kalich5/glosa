@@ -1,4 +1,4 @@
-// Glosář WordPress.org (G1) a dávkový překlad přes DeepL (E8, M1) v místním režimu i v režimu „Můj server“.
+// WordPress.org glossary (G1) and batch translation with DeepL (E8, M1) in the local mode and in the "My server" mode.
 import { expect, test, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import { deeplMock, fixture, launch, openSettings, startServer, wporgMock, type App, type Mock, type Server } from './helpers'
@@ -33,13 +33,13 @@ async function translateWithDeepl(page: Page, file: string): Promise<void> {
   const po = readFileSync(file, 'utf8')
   expect(po).toContain('msgstr[2] "[cs] %d items"')
   expect(po).toContain('msgstr "[cs] Open the <strong>dashboard</strong>"')
-  // Zástupné symboly jdou do DeepL schované v XML značkách.
+  // Placeholders go to DeepL hidden in XML tags.
   const sent = deepl.requests.find((r) => r.path.startsWith('/v2/translate'))
   expect(sent?.body).toContain('<x')
   expect(sent?.body).not.toContain('%s')
 }
 
-test('místní režim: glosář a dávkový překlad přes DeepL', async () => {
+test('local mode: glossary and batch translation with DeepL', async () => {
   const file = fixture('ukazka-cs_CZ.po')
   const { app, page }: App = await launch({ file, env: { GLOSA_DEEPL_URL: deepl.url, GLOSA_WPORG_URL: wporg.url } })
 
@@ -52,13 +52,13 @@ test('místní režim: glosář a dávkový překlad přes DeepL', async () => {
   await app.close()
 })
 
-test('režim Můj server: glosář a překlad přes server', async () => {
+test('My server mode: glossary and translation through the server', async () => {
   let server: Server | undefined
   let app: App | undefined
   try {
     server = await startServer({ DEEPL_API_KEY: 'test-klic:fx', GLOSA_DEEPL_URL: deepl.url, GLOSA_WPORG_URL: wporg.url })
     const file = fixture('ukazka-cs_CZ.po')
-    // Aplikace adresy napodobenin nezná: DeepL i WordPress.org volá jen server.
+    // The app does not know the addresses of the mocks: only the server calls DeepL and WordPress.org.
     app = await launch({ file })
     const { page } = app
 

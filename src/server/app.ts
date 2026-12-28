@@ -4,6 +4,7 @@ import type { ClientEvent, ServerSettings, ServerStatus } from '@shared/api'
 import { SERVER_SETTING_KEYS } from '@shared/api'
 import type { DeeplUsage, GlossaryTerm, MtEngine, TranslateItem } from '@shared/types'
 import { DEFAULT_STYLE } from '@shared/defaults'
+import { upgradeSettings } from '../core/legacySettings'
 import * as res from '../core/resources'
 import * as gl from '../core/glossary'
 import { deeplGlossaryInfo, modelOf, translate, type EngineConfig } from '../core/translate'
@@ -18,7 +19,7 @@ export const VERSION = '0.4.1'
 
 const DEFAULTS: ServerSettings = {
   locale: 'cs',
-  targetLanguageName: 'čeština',
+  targetLanguageName: 'Czech',
   stylePrompt: DEFAULT_STYLE,
   deeplFormality: 'default',
   deeplGlossary: true,
@@ -34,7 +35,7 @@ export function serverSettings(): ServerSettings {
   const stored = db.getSettingValues()
   const out = { ...DEFAULTS }
   for (const k of SERVER_SETTING_KEYS) if (k in stored) (out as Record<string, unknown>)[k] = stored[k]
-  return out
+  return upgradeSettings(out)
 }
 
 function engineConfig(): EngineConfig {
@@ -85,7 +86,7 @@ function checkUnits(u: unknown): res.TmUnit[] {
   })
 }
 
-// Krátké cache, ať každý pohled na stav neklepe na DeepL a Ollamu.
+// Short cache, so that not every look at the status asks DeepL and Ollama.
 let deeplCache: { at: number; v: DeeplUsage | null } = { at: 0, v: null }
 async function cachedDeepl(force = false): Promise<DeeplUsage | null> {
   if (!config.deeplKey) return null
@@ -153,7 +154,7 @@ export function createApp() {
     return c.json(st)
   })
 
-  // ---------- Nastavení ----------
+  // ---------- Settings ----------
 
   app.get('/api/settings', (c) => c.json(serverSettings()))
   const checkSettings = (body: Record<string, unknown>) => {
@@ -175,9 +176,9 @@ export function createApp() {
     return c.json(serverSettings())
   })
 
-  // ---------- Záloha ----------
-  // Nastavení, glosáře a paměť překladů v jednom JSON. Klíče zařízení a log v záloze nejsou:
-  // obnovení by jinak mohlo vrátit zneplatněné klíče.
+  // ---------- Backup ----------
+  // Settings, glossaries and the translation memory in one JSON. Device keys and the log are not included:
+  // restoring could bring back revoked keys otherwise.
 
   app.get('/api/backup', (c) => {
     const m = res.manifest()
@@ -197,7 +198,7 @@ export function createApp() {
       list.every((x) => isObj(x) && typeof x.id === 'string' && /^[a-z0-9_.-]{1,200}$/i.test(x.id) && Array.isArray(x[key]))
     if (!valid(b.glossaries, 'terms') || !valid(b.tm, 'units')) throw new BadRequest(__('The backup is damaged (the glossary or memory has an invalid form).'))
     const settings = checkSettings(b.settings)
-    // Obnovení nahradí současná data: co v záloze není, zmizí.
+    // Restoring replaces the current data: what is not in the backup disappears.
     const m = res.manifest()
     for (const x of m.glossaries) gl.dropRawGlossarySource(x.id)
     for (const x of m.tm) res.dropRawSource(x.id)
@@ -210,7 +211,7 @@ export function createApp() {
     return c.json({ glossaries: b.glossaries.length, tm: b.tm.length })
   })
 
-  // ---------- Synchronizace dat do aplikací ----------
+  // ---------- Synchronization of data to the apps ----------
 
   app.get('/api/sync/manifest', (c) => c.json(res.manifest()))
   app.get('/api/sync/glossary/:id', (c) => {
@@ -222,7 +223,7 @@ export function createApp() {
     return t ? c.body(t, 200, { 'content-type': 'application/json' }) : c.json({ error: __('The source was not found.') }, 404)
   })
 
-  // ---------- Správa glosáře a paměti ----------
+  // ---------- Management of the glossary and memory ----------
 
   app.post('/api/glossary/refresh', async (c) => {
     const b = (await c.req.json().catch(() => ({}))) as { locale?: string }
@@ -309,7 +310,7 @@ export function createApp() {
     return c.json(res.manifest())
   })
 
-  // ---------- Překlad ----------
+  // ---------- Translation ----------
 
   app.get('/api/ollama/models', async (c) => {
     if (!config.ollamaUrl) throw new BadRequest(__('The local AI is not enabled on the server (OLLAMA_URL).'))
@@ -330,8 +331,8 @@ export function createApp() {
   })
 
   /**
-   * Odpověď se posílá jako NDJSON proud: hned hlavičky a každých 10 s „ping“,
-   * aby dlouhý překlad lokální AI neukončil časový limit Cloudflare (100 s).
+   * The response is sent as an NDJSON stream: headers at once and a "ping" every 10 s,
+   * so that a long translation by the local AI does not hit the Cloudflare time limit (100 s).
    */
   app.post('/api/translate', async (c) => {
     const b = (await c.req.json()) as { engine?: MtEngine; items?: TranslateItem[]; nplurals?: number; pluralForms?: string; lang?: string; file?: string; project?: string }
@@ -383,7 +384,7 @@ export function createApp() {
     return new Response(stream, { headers: { 'content-type': 'application/x-ndjson; charset=utf-8', 'cache-control': 'no-store', 'x-accel-buffering': 'no' } })
   })
 
-  // ---------- Logy a útrata ----------
+  // ---------- Logs and spending ----------
 
   app.get('/api/logs', (c) => c.json(db.listEvents(Number(c.req.query('limit') ?? 100), c.req.query('type') || undefined)))
   app.get('/api/usage', (c) => {

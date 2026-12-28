@@ -38,7 +38,7 @@ export default function App() {
   const [doc, setDoc] = useState<PoDocument | null>(null)
   const [dirty, setDirty] = useState(false)
   const [selectedId, setSelectedId] = useState<number | null>(null)
-  // Zpět/znovu přes celý soubor: snímky řetězců (sdílí nezměněné položky, takže jsou levné).
+  // Undo/redo across the whole file: snapshots of strings (they share unchanged entries, so they are cheap).
   const docRef = useRef(doc)
   docRef.current = doc
   const selRef = useRef(selectedId)
@@ -65,9 +65,9 @@ export default function App() {
   const [srv, setSrv] = useState<ServerState | null>(null)
   const [resTab, setResTab] = useState<{ tab: 'data' | 'ai' | 'server' } | undefined>()
   const cancelBatch = useRef(false)
-  // Pořadí otevřeného souboru: překlad, který dorazí po otevření jiného souboru, se zahodí.
+  // Sequence number of the opened file: a translation that arrives after another file was opened is dropped.
   const opened = useRef(0)
-  // Mění se jen s novou sadou originálů, ne při psaní překladu.
+  // Changes only with a new set of sources, not while typing a translation.
   const [fileRev, setFileRev] = useState(0)
   const [terms, setTerms] = useState<Map<number, GlossaryHit[]>>(new Map())
   const insertFn = useRef<(t: string) => void>(() => {})
@@ -79,7 +79,7 @@ export default function App() {
     api().serverState().then(setSrv)
   }, [])
 
-  // Po synchronizaci se serverem obnovíme nastavení (stav klíčů, modely) a počty v glosáři a paměti.
+  // After a synchronization with the server, refresh the settings (key states, models) and the counts in the glossary and memory.
   const lastSync = useRef<string | null>(null)
   useEffect(
     () =>
@@ -111,7 +111,7 @@ export default function App() {
       deeplChars: s.deeplChars + (u.chars ?? 0),
       localTokens: s.localTokens + (u.engine === 'ollama' ? (u.inputTokens ?? 0) + (u.outputTokens ?? 0) : 0)
     }))
-    // Lokálně odečteme, ať je počítadlo aktuální i bez dalšího dotazu na DeepL.
+    // Subtract locally so that the counter is up to date without another request to DeepL.
     if (u.costUsd) {
       const v = loadMonthUsd() + u.costUsd
       localStorage.setItem(monthKey(), String(v))
@@ -147,10 +147,10 @@ export default function App() {
     setSearch('')
     setSelectedId(d.entries.find((e) => statusOf(e) !== 'translated')?.id ?? d.entries[0]?.id ?? null)
     setRecent(rememberRecent(d))
-    // Šablona .pot → nabídnout vytvoření překladu pro zvolený jazyk.
+    // A .pot template → offer to create a translation for the selected language.
     if (d.isTemplate) setDialog('new')
     else {
-      setDialog((x) => (x === 'settings' ? x : null)) // ostatní dialogy patří předchozímu souboru
+      setDialog((x) => (x === 'settings' ? x : null)) // other dialogs belong to the previous file
       setView('editor')
     }
   }
@@ -176,7 +176,7 @@ export default function App() {
     [notify]
   )
 
-  // Soubor otevřený z Průzkumníka, když už Glosa běží.
+  // A file opened from the file manager while Glosa is already running.
   useEffect(() => api().onOpenRequest((p) => confirmDiscard() && openPath(p)), [openPath, dirty])
 
   const save = async (saveAs = false) => {
@@ -187,7 +187,7 @@ export default function App() {
       if (!r || file !== opened.current) return
       const fileName = r.path.split(/[\\/]/).pop()!
       const saved = { path: r.path, fileName, isTemplate: false }
-      // Co uživatel napsal během ukládání, zůstane a dál se počítá jako neuložené.
+      // What the user typed while saving stays and still counts as unsaved.
       setDoc((d) => (d ? { ...d, ...saved } : d))
       hist.current.saved = doc.entries
       setRecent(rememberRecent({ ...doc, ...saved }))
@@ -198,11 +198,11 @@ export default function App() {
     }
   }
 
-  // ---------- Odvozená data ----------
+  // ---------- Derived data ----------
 
   const project = doc ? guessDomain(doc) : undefined
 
-  // Termíny glosáře pro celý soubor, aby je hlídal i filtr „Upozornění“.
+  // Glossary terms for the whole file, so that the "Warnings" filter watches them too.
   useEffect(() => {
     setTerms(new Map())
     if (!doc) return
@@ -217,7 +217,7 @@ export default function App() {
     }
   }, [fileRev, res, project])
 
-  // Nezměněné řetězce se při psaní nekontrolují znovu.
+  // Unchanged strings are not checked again while typing.
   const labels = useMemo(() => (doc ? pluralLabels(doc.headers['Language'] || settings?.locale || 'cs', doc.nplurals) : []), [doc?.headers, doc?.nplurals, settings?.locale, settings?.uiLang])
   const checked = useMemo(() => new WeakMap<PoEntry, QaIssue[]>(), [terms, labels])
   const issuesById = useMemo(() => {
@@ -259,7 +259,7 @@ export default function App() {
   }, [doc])
 
   const current = doc?.entries.find((e) => e.id === selectedId) ?? null
-  // Glosář a paměť překladů pro aktuální řetězec.
+  // Glossary and translation memory for the current string.
   useEffect(() => {
     if (!current) {
       setGlossary([])
@@ -279,9 +279,9 @@ export default function App() {
   const suggestions = useMemo(() => [...(current ? mtSugg[current.id] ?? [] : []), ...tmSugg], [current?.id, mtSugg, tmSugg])
   const currentIssues = useMemo(() => (current ? checkEntry(current, glossary, labels) : []), [current, glossary, labels])
 
-  // ---------- Úpravy ----------
+  // ---------- Editing ----------
 
-  /** Uloží stav před změnou. Rychlé úpravy téhož řetězce (psaní) tvoří jeden krok. */
+  /** Stores the state before a change. Quick edits of the same string (typing) form one step. */
   const record = (id?: number) => {
     const d = docRef.current
     const h = hist.current
@@ -338,7 +338,7 @@ export default function App() {
     if (next) setSelectedId(next.id)
   }
 
-  // ---------- Strojový překlad ----------
+  // ---------- Machine translation ----------
 
   const engines = useMemo(
     () => [
@@ -364,7 +364,7 @@ export default function App() {
       if (!r) throw new Error(__('The translator returned no result.'))
       const label = engines.find((e) => e.id === engine)!.label
       setMtSugg((m) => ({ ...m, [entry.id]: [{ label, forms: r.forms, kind: 'mt' }, ...(m[entry.id] ?? []).filter((s) => s.label !== label)] }))
-      // Aktuální stav, ne ten před odesláním: co uživatel mezitím napsal, se nepřepíše.
+      // The current state, not the one before sending: what the user typed meanwhile is not overwritten.
       const now = docRef.current?.entries.find((x) => x.id === entry.id)
       if (now && !now.msgstr.some((s) => s)) updateEntry({ ...now, msgstr: r.forms })
     } catch (e) {
@@ -384,7 +384,7 @@ export default function App() {
       return st === 'untranslated' || (o.includeFuzzy && st === 'fuzzy')
     })
     const prog = { done: 0, total: targets.length, tm: 0, usd: 0 }
-    record() // celá dávka je jeden krok zpět
+    record() // the whole batch is one undo step
     setBatch({ ...prog })
     const apply = (updates: Map<number, { forms: string[]; fuzzy: boolean }>) => {
       setDoc((d) =>
@@ -403,7 +403,7 @@ export default function App() {
 
     let remaining = targets
     if (o.tmThreshold > 0) {
-      // Úsporný režim: co najdeme v paměti překladů, za to neplatíme.
+      // Saving mode: what is found in the translation memory is not paid for.
       remaining = []
       const updates = new Map<number, { forms: string[]; fuzzy: boolean }>()
       for (const e of targets) {
@@ -411,7 +411,7 @@ export default function App() {
         const [top] = await api().tmFor(e.msgid, e.msgctxt, doc.headers['Language'])
         const n = e.msgid_plural ? doc.nplurals : 1
         if (top && top.score >= o.tmThreshold && top.target.length === n && top.target.every((s) => s)) {
-          // Neúplná shoda se vždy označí jako nejasná, aby ji překladatel zkontroloval.
+          // An incomplete match is always marked as fuzzy so that a translator checks it.
           updates.set(e.id, { forms: top.target, fuzzy: top.score < 100 })
           prog.tm++
           prog.done++
@@ -458,13 +458,13 @@ export default function App() {
     }
   }, [doc, settings, deepl])
 
-  // ---------- Klávesové zkratky ----------
+  // ---------- Keyboard shortcuts ----------
 
   useEffect(() => {
     const h = (e: KeyboardEvent) => {
       if (!modKey(e) || dialog) return
       const k = e.key.toLowerCase()
-      // Ve vyhledávání zůstává obyčejné Zpět; jinde (i v poli překladu) se vrací změny souboru.
+      // The search field keeps the ordinary Undo; elsewhere (also in the translation field) file changes are undone.
       if ((k === 'z' || k === 'y') && doc && e.target !== searchRef.current) {
         e.preventDefault()
         if (k === 'y' || e.shiftKey) redo()
@@ -503,7 +503,7 @@ export default function App() {
     return () => window.removeEventListener('keydown', h)
   })
 
-  // ---------- Vykreslení ----------
+  // ---------- Rendering ----------
 
   const pct = counts.total ? Math.round((counts.translated / counts.total) * 100) : 0
   const tmTotal = res?.tmSources.reduce((a, s) => a + s.count, 0) ?? 0
@@ -571,7 +571,7 @@ export default function App() {
             aria-label={__('My server')}
             title={
               srv.online
-                ? __('The server is available (%s)', srv.via === 'lan' ? 'domácí síť' : 'Cloudflare')
+                ? __('The server is available (%s)', srv.via === 'lan' ? __('home network') : 'Cloudflare')
                 : __('The server is unavailable – you are working with the local copy%s', srv.error ? ` (${srv.error})` : '')
             }
           >

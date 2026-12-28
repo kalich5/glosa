@@ -1,8 +1,8 @@
-# Glosa server – sestavení a běh v jednom obrazu.
+# Glosa server – build and run in one image.
 FROM node:22-bookworm-slim AS build
 WORKDIR /app
 COPY package.json ./
-# Jen balíčky, které server potřebuje (verze z package.json) – bez Electronu a Reactu.
+# Only the packages the server needs (versions from package.json) – without Electron and React.
 RUN node -e "const p=require('./package.json'),d={...p.dependencies,...p.devDependencies}; \
       const want=['hono','@hono/node-server','jose','esbuild','@anthropic-ai/sdk','gettext-parser']; \
       require('fs').writeFileSync('package.json',JSON.stringify({name:'glosa-server',private:true, \
@@ -13,8 +13,8 @@ COPY src ./src
 RUN npx esbuild src/server/main.ts --bundle --platform=node --target=node22 --format=cjs --outfile=dist/server.js
 
 FROM node:22-bookworm-slim
-# Claude Code (CLI) – Claude se volá s předplatným přes token z `claude setup-token`.
-# Ověřená verze; novější: docker compose build --build-arg CLAUDE_CODE_VERSION=latest
+# Claude Code (CLI) – Claude is called with the subscription through the token from `claude setup-token`.
+# Verified version; newer: docker compose build --build-arg CLAUDE_CODE_VERSION=latest
 ARG CLAUDE_CODE_VERSION=2.1.350
 RUN npm install -g --no-audit --no-fund @anthropic-ai/claude-code@${CLAUDE_CODE_VERSION} \
  && npm cache clean --force

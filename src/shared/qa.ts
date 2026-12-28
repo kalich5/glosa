@@ -1,7 +1,7 @@
 import type { GlossaryHit, PoEntry, QaIssue } from './types'
 import { __ } from '@shared/i18n'
 
-// Mezera za % se nebere jako příznak: „50% off“ není zástupný symbol.
+// A space after % is not taken as a flag: "50% off" is not a placeholder.
 export const TOKEN_RE =
   /%(?:\d+\$)?[-+0#']*(?:\d+|\*)?(?:\.\d+)?[bcdeEfFgGiosuxX%]|\{\{?[\w.-]+\}?\}|<\/?[a-zA-Z][^<>]*>|&(?:[a-zA-Z]+|#\d+|#x[0-9a-fA-F]+);/g
 
@@ -12,7 +12,7 @@ const BRACE_RE = /\{\{?[\w.-]+\}?\}/g
 const sorted = (a: string[]) => [...a].sort().join('\u0001')
 
 function printfSig(s: string): string {
-  // Číslované (%1$s) lze přeházet, nečíslované musí sedět počtem a typem.
+  // Numbered ones (%1$s) can be reordered, unnumbered ones have to match in count and type.
   return sorted((s.match(PRINTF_RE) ?? []).map((t) => t.replace(/^(%(?:\d+\$)?)[-+0#'\d.]*/, '$1')))
 }
 
@@ -24,7 +24,7 @@ function stem(w: string): string {
   return w.toLowerCase().slice(0, Math.max(3, Math.min(5, w.length - 2)))
 }
 
-/** Glosář WordPress.org tak označuje slova, která se v češtině vynechávají (please, sorry, your). */
+/** This is how the Czech WordPress.org glossary marks words that are left out in Czech (please, sorry, your). */
 export const NOT_TRANSLATED = /^nepřekládáme/i
 
 export function checkEntry(e: PoEntry, glossary: GlossaryHit[] = [], forms: string[] = []): QaIssue[] {
@@ -38,7 +38,7 @@ export function checkEntry(e: PoEntry, glossary: GlossaryHit[] = [], forms: stri
       return
     }
     const src = sources[Math.min(i, sources.length - 1)]
-    // U množných čísel může singulár vynechat číslo (%d → "jeden").
+    // In plurals, the singular may leave out the number (%d → "one").
     const pf = printfSig(t)
     if (pf !== printfSig(src) && !(e.msgid_plural && sources.some((s) => printfSig(s) === pf))) {
       if (!(e.msgid_plural && i === 0 && pf === ''))
@@ -57,10 +57,10 @@ export function checkEntry(e: PoEntry, glossary: GlossaryHit[] = [], forms: stri
       issues.push({ level: 'warning', message: __('The translation is the same as the source.') })
   })
   const all = e.msgstr.join(' ').toLowerCase()
-  // Stejný termín může být v glosáři víckrát (podstatné jméno, sloveso…) – stačí shoda s jednou variantou.
+  // The same term can be in the glossary several times (noun, verb…) – a match with one variant is enough.
   const bySource = new Map<string, GlossaryHit[]>()
   for (const g of glossary) {
-    if (g.check === false || NOT_TRANSLATED.test(g.target)) continue // jen nápověda (např. terminologie Microsoftu)
+    if (g.check === false || NOT_TRANSLATED.test(g.target)) continue // only a hint (e.g. Microsoft terminology)
     const k = g.source.toLowerCase()
     bySource.set(k, [...(bySource.get(k) ?? []), g])
   }
