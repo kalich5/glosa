@@ -1,0 +1,44 @@
+name: Vydat bez Macu
+
+# Když GitHub nemá volný Mac: vydá Windows a Linux z hotového běhu „Sestavení“ dané značky.
+# Mac doplní job release původního běhu, jakmile job macos projde (Re-run failed jobs).
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Značka verze (např. v0.4.1)
+        required: true
+      run_id:
+        description: Číslo běhu Sestavení této značky (z adresy v Actions)
+        required: true
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: Glosa-*
+          path: dist
+          merge-multiple: true
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+      # Překlep v čísle běhu nesmí vydat jinou verzi.
+      - run: grep -qx "version: ${TAG#v}" dist/latest.yml && grep -qx "version: ${TAG#v}" dist/latest-linux.yml
+        env:
+          TAG: ${{ inputs.tag }}
+      - uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ inputs.tag }}
+          fail_on_unmatched_files: true
+          files: |
+            dist/*.exe
+            dist/*.blockmap
+            dist/latest.yml
+            dist/*.AppImage
+            dist/*.deb
+            dist/latest-linux.yml
