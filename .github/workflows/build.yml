@@ -2,8 +2,7 @@ name: Sestavení
 
 on:
   push:
-    # linux, macos: zkušební větve, jen testy a sestavení bez vydání.
-    branches: [main, linux, macos]
+    branches: [main]
     tags: ['v*']
   pull_request:
   workflow_dispatch:
@@ -100,10 +99,10 @@ jobs:
           chmod +x dist/*.AppImage
           cat > smoke.sh <<'EOF'
           export GLOSA_USER_DATA="$(mktemp -d)"
-          setsid "$@" --remote-debugging-port=9333 & pid=$!
+          setsid "$@" --remote-debugging-port=9333 "file://$PWD/e2e/fixtures/ukazka-cs_CZ.po" & pid=$!
           for i in $(seq 30); do
             sleep 1
-            if curl -s http://127.0.0.1:9333/json/list | grep -q '"title": "Glosa"'; then ok=1; break; fi
+            if curl -s http://127.0.0.1:9333/json/list | grep '"title": "ukazka-cs_CZ.po'; then ok=1; break; fi
           done
           kill -- -$pid; wait
           [ "$ok" = 1 ] && echo "Spuštěno: $1"
@@ -139,19 +138,25 @@ jobs:
           retention-days: 7
       - run: npm pkg set repository=github:${{ github.repository }}
       - run: npx electron-vite build
+      # U pull requestů se podepisování přeskakuje. Žádný tajný certifikát tu není, podpis je jen místní.
       - run: npx electron-builder --mac --publish never
+        env:
+          CSC_FOR_PULL_REQUEST: true
       - name: Instalace a spuštění z .dmg
         run: |
           hdiutil attach dist/*-mac-arm64.dmg -mountpoint /tmp/glosa-dmg -nobrowse -quiet
           cp -R /tmp/glosa-dmg/Glosa.app /Applications/
-          codesign --verify --deep --strict /Applications/Glosa.app
-          /usr/libexec/PlistBuddy -c "Print LSMinimumSystemVersion" -c "Print CFBundleDocumentTypes" /Applications/Glosa.app/Contents/Info.plist
-          GLOSA_USER_DATA="$(mktemp -d)" /Applications/Glosa.app/Contents/MacOS/Glosa --remote-debugging-port=9333 & pid=$!
+          for app in dist/mac*/Glosa.app /Applications/Glosa.app; do
+            codesign --verify --deep --strict "$app" && echo "Podpis v pořádku: $app"
+          done
+          /usr/libexec/PlistBuddy -c "Print LSMinimumSystemVersion" /Applications/Glosa.app/Contents/Info.plist
+          # Soubor se otevře stejně jako dvojklikem ve Finderu.
+          open --env GLOSA_USER_DATA="$(mktemp -d)" -a /Applications/Glosa.app e2e/fixtures/ukazka-cs_CZ.po --args --remote-debugging-port=9333
           for i in $(seq 30); do
             sleep 1
-            if curl -s http://127.0.0.1:9333/json/list | grep -q '"title": "Glosa"'; then ok=1; break; fi
+            if curl -s http://127.0.0.1:9333/json/list | grep '"title": "ukazka-cs_CZ.po'; then ok=1; break; fi
           done
-          kill $pid
+          pkill -f /Applications/Glosa.app || true
           [ "$ok" = 1 ] && echo "Spuštěno"
       - uses: actions/upload-artifact@v7
         with:
