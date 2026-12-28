@@ -147,7 +147,8 @@ jobs:
           hdiutil attach dist/*-mac-arm64.dmg -mountpoint /tmp/glosa-dmg -nobrowse -quiet
           cp -R /tmp/glosa-dmg/Glosa.app /Applications/
           for app in dist/mac*/Glosa.app /Applications/Glosa.app; do
-            codesign --verify --deep --strict "$app" && echo "Podpis v pořádku: $app"
+            codesign --verify --deep --strict "$app"
+            echo "Podpis v pořádku: $app"
           done
           /usr/libexec/PlistBuddy -c "Print LSMinimumSystemVersion" /Applications/Glosa.app/Contents/Info.plist
           # Soubor se otevře stejně jako dvojklikem ve Finderu.
