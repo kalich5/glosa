@@ -1,6 +1,6 @@
 {
   "name": "glosa",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Chytrý editor překladů .po/.pot s glosáři WordPress.org a strojovým překladem",
   "homepage": "https://github.com/kalich5/glosa",
   "desktopName": "glosa.desktop",
