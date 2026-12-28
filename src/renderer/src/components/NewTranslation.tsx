@@ -232,7 +232,7 @@ export function NewTranslationDialog({
 
       {step === 3 && result && (
         <div style={{ display: 'flex', alignItems: 'center', gap: 28 }}>
-          <div className="donut" style={{ background: `conic-gradient(var(--green) 0 ${pct}%, #262b35 ${pct}% 100%)` }}>
+          <div className="donut" style={{ background: `conic-gradient(var(--green) 0 ${pct}%, var(--border) ${pct}% 100%)` }}>
             <div>
               <b>{pct} %</b>
               <span>hotovo</span>

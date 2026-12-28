@@ -1,4 +1,4 @@
-import { app, BrowserWindow, dialog, ipcMain, Menu, shell } from 'electron'
+import { app, BrowserWindow, dialog, ipcMain, Menu, nativeTheme, shell } from 'electron'
 import { basename, join } from 'node:path'
 import type { ExportFormat, GlossaryTerm, MtEngine, PoDocument, SecretUpdate, ServerConnTest, Settings, TranslateItem, WporgList, WporgSuggestion } from '@shared/types'
 import { SERVER_SETTING_KEYS } from '@shared/api'
@@ -33,7 +33,7 @@ function createWindow(): void {
     minWidth: 900,
     minHeight: 600,
     title: 'Glosa',
-    backgroundColor: '#0f1115',
+    backgroundColor: nativeTheme.shouldUseDarkColors ? '#101716' : '#123c3a',
     webPreferences: {
       preload: join(__dirname, '../preload/index.js'),
       contextIsolation: true,
@@ -249,6 +249,7 @@ function registerIpc(): void {
         sec.cfAccessClientId !== undefined ||
         sec.cfAccessClientSecret !== undefined
       if (before.autoUpdate !== after.autoUpdate) setAutoCheck(after.autoUpdate)
+      nativeTheme.themeSource = after.theme
       if (reconnect) activateMode()
       else if (after.mode === 'server') await remote.saveServerSettings(patch)
       applySpellLang()
@@ -479,6 +480,7 @@ else {
     win?.focus()
   })
   app.whenReady().then(() => {
+    nativeTheme.themeSource = getLocalSettings().theme
     registerIpc()
     activateMode()
     const f = fileArg(process.argv)

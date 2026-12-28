@@ -28,6 +28,7 @@ const defaults: Omit<Settings, Flags> = {
   ollamaBatchSize: 10,
   tmThreshold: 100,
   autoUpdate: true,
+  theme: 'system',
   mode: 'local',
   serverUrl: '',
   serverLanUrl: ''

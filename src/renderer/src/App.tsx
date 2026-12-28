@@ -15,7 +15,7 @@ import { NewTranslationDialog } from './components/NewTranslation'
 import { BatchDialog, type BatchOptions, ExportDialog, ResourcesPage, SettingsDialog } from './components/Dialogs'
 import { Home } from './components/Home'
 import { Icon } from './icons'
-import { forgetRecent, loadAccent, loadRecent, rememberRecent, saveAccent, type RecentFile } from './recent'
+import { forgetRecent, loadRecent, rememberRecent, type RecentFile } from './recent'
 
 const monthKey = () => 'glosa.spend.' + new Date().toISOString().slice(0, 7)
 const loadMonthUsd = () => Number(localStorage.getItem(monthKey()) ?? 0) || 0
@@ -68,7 +68,6 @@ export default function App() {
   const searchRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
-    saveAccent(loadAccent())
     api().getSettings().then(setSettings)
     api().resourceStatus().then(setRes)
     api().serverState().then(setSrv)
@@ -491,9 +490,12 @@ export default function App() {
       }}
     >
       <nav className="rail" aria-label="Hlavní navigace">
-        <div className="logo">G</div>
+        <div className="logo">
+          G<span>losa</span>
+        </div>
         <button className={view === 'home' ? 'on' : ''} onClick={() => setView('home')} aria-label="Domů" title="Domů">
-          <Icon name="home" size={22} />
+          <Icon name="home" size={18} />
+          <span className="label">Domů</span>
         </button>
         <button
           className={view === 'editor' ? 'on' : ''}
@@ -502,7 +504,8 @@ export default function App() {
           aria-label="Editor"
           title={doc ? `Editor – ${doc.fileName}` : 'Editor (nejdřív otevřete soubor)'}
         >
-          <Icon name="editor" size={22} />
+          <Icon name="editor" size={18} />
+          <span className="label">Editor</span>
         </button>
         <button
           className={view === 'resources' ? 'on' : ''}
@@ -513,10 +516,12 @@ export default function App() {
           aria-label="Zdroje a AI"
           title="Zdroje a AI"
         >
-          <Icon name="resources" size={22} />
+          <Icon name="resources" size={18} />
+          <span className="label">Zdroje a AI</span>
         </button>
         <button className={view === 'wporg' ? 'on' : ''} onClick={() => setView('wporg')} aria-label="Přehled WordPress.org" title="Přehled WordPress.org">
-          <Icon name="globe" size={22} />
+          <Icon name="globe" size={18} />
+          <span className="label">Přehled WordPress.org</span>
         </button>
         <span className="spacer" />
         {srv?.mode === 'server' && (
@@ -533,7 +538,8 @@ export default function App() {
                 : `Server je nedostupný – pracujete s místní kopií${srv.error ? ` (${srv.error})` : ''}`
             }
           >
-            <Icon name="server" size={22} />
+            <Icon name="server" size={18} />
+            <span className="label">Můj server</span>
             <span className={`dot ${srv.online ? (srv.pending ? 'wait' : 'on') : 'off'}`} />
           </button>
         )}
@@ -544,12 +550,14 @@ export default function App() {
             title={describeUpdate(upd)}
             aria-label={describeUpdate(upd)}
           >
-            <Icon name="download" size={20} />
+            <Icon name="download" size={18} />
+            <span className="label">Aktualizace</span>
             <span className={`dot ${upd.status === 'ready' ? 'on' : 'wait'}`} />
           </button>
         )}
         <button onClick={() => setDialog('settings')} aria-label="Nastavení" title="Nastavení">
-          <Icon name="settings" size={22} />
+          <Icon name="settings" size={18} />
+          <span className="label">Nastavení</span>
         </button>
       </nav>
 
@@ -680,7 +688,7 @@ export default function App() {
                 </span>
                 <SpendInfo spend={spend} deepl={deepl} />
                 <span className="spacer" />
-                <span>Ctrl+Enter potvrdit · Ctrl+1–4 návrh · Ctrl+↑↓ pohyb</span>
+                <span className="keys">Ctrl+Enter potvrdit · Ctrl+1–4 návrh · Ctrl+↑↓ pohyb</span>
               </footer>
             </main>
 

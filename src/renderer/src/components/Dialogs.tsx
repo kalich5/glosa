@@ -6,7 +6,6 @@ import { GlossarySection, OwnGlossaryDialog } from './Glossaries'
 import { UpdateSection } from './Updates'
 import { api, errMsg, ollamaOff, strings } from '../util'
 import { Icon } from '../icons'
-import { ACCENTS, loadAccent, saveAccent } from '../recent'
 
 const cz = (n: number) => n.toLocaleString('cs-CZ')
 const EFFORT = { low: 'nízké', medium: 'střední', high: 'vysoké' } as const
@@ -56,7 +55,12 @@ export function Modal({
   )
 }
 
-export const THRESHOLDS: [number, string][] = [
+export const THEMES: [Settings['theme'], string][] = [
+  ['system', 'Podle Windows'],
+  ['light', 'Světlý'],
+  ['dark', 'Tmavý']
+]
+const THRESHOLDS: [number, string][] = [
   [100, '100 %'],
   [95, '95 %'],
   [90, '90 %'],
@@ -83,7 +87,6 @@ export function SettingsDialog({
   const [deepl, setDeepl] = useState<DeeplUsage | string | null>(null)
   const [models, setModels] = useState<string[] | null>(null)
   const [modelsErr, setModelsErr] = useState('')
-  const [accent, setAccent] = useState(loadAccent())
   const upd = (p: Partial<Settings>) => setS({ ...s, ...p })
   const server = s.mode === 'server'
   const service = AI_SERVICES.find((x) => x.url === s.openaiUrl)
@@ -167,7 +170,6 @@ export function SettingsDialog({
     try {
       const clean: SecretUpdate = {}
       for (const [k, v] of Object.entries(sec)) if (v !== undefined) clean[k as keyof SecretUpdate] = v
-      saveAccent(accent)
       onSaved(await api().saveSettings(s, clean))
       onClose()
     } catch (e) {
@@ -179,10 +181,7 @@ export function SettingsDialog({
     <Modal
       title="Nastavení"
       wide
-      onClose={() => {
-        saveAccent(loadAccent())
-        onClose()
-      }}
+      onClose={onClose}
       footer={
         <>
           {err && <div className="error-box">{err}</div>}
@@ -488,22 +487,12 @@ export function SettingsDialog({
 
       <div className="settings-section">
         <h3>Vzhled</h3>
-        <div className="field">
-          <span>Barva zvýraznění</span>
-          <div className="swatches">
-            {ACCENTS.map((a) => (
-              <button
-                key={a}
-                aria-label={`Barva ${a}`}
-                className={accent === a ? 'on' : ''}
-                style={{ background: a }}
-                onClick={() => {
-                  setAccent(a)
-                  document.documentElement.style.setProperty('--accent', a)
-                }}
-              />
-            ))}
-          </div>
+        <div className="seg three" role="radiogroup" aria-label="Vzhled">
+          {THEMES.map(([v, l]) => (
+            <button key={v} type="button" role="radio" aria-checked={s.theme === v} className={s.theme === v ? 'on' : ''} onClick={() => upd({ theme: v })}>
+              {l}
+            </button>
+          ))}
         </div>
       </div>
       <UpdateSection dirty={dirty} auto={s.autoUpdate} onAuto={(autoUpdate) => upd({ autoUpdate })} />

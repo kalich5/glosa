@@ -162,7 +162,7 @@ export function WporgPage({ locale, confirmDiscard, onOpened }: { locale: string
                 {shown.map((r) => (
                   <tr key={r.path}>
                     <td>
-                      <button className="btn sm wrap" onClick={() => setProject(r)} title={r.path}>
+                      <button className="btn name" onClick={() => setProject(r)} title={r.path}>
                         {r.name}
                       </button>
                       {last[r.path] && <small className="muted"> naposledy {day(last[r.path])}</small>}
@@ -441,7 +441,7 @@ function History({ locale, project }: { locale: string; project?: string }) {
       {err && <div className="error-box">{err}</div>}
       {shown && !shown.length && <div className="muted">{input ? 'Nic jsem nenašel.' : 'Zatím nic. Zapisuje se sem každé odeslání, schválení a odmítnutí z této Glosy.'}</div>}
       {shown?.map((e) => (
-        <article key={e.id} className="sugg" aria-label={`${e.path} ${day(e.at)}`}>
+        <article key={e.id} className="proposal" aria-label={`${e.path} ${day(e.at)}`}>
           <div className="acts">
             <span style={{ flex: 1 }}>
               <b>{e.path}</b> · {e.action === 'submit' ? 'Odeslání' : 'Kontrola návrhů'}: {result(e)}
@@ -569,7 +569,7 @@ function Review({ part, name, locale, onBack }: { part: WporgPart; name: string;
         const d = done[i.id]
         const open = !d || d === 'busy'
         return (
-          <article key={i.id} className={`sugg ${open ? '' : 'done'}`} aria-label={i.msgid}>
+          <article key={i.id} className={`proposal ${open ? '' : 'done'}`} aria-label={i.msgid}>
             <div className="txt">
               <Highlight text={i.msgid} glossary={h} />
             </div>

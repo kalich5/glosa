@@ -46,15 +46,3 @@ export function forgetRecent(path: string): RecentFile[] {
   localStorage.setItem(KEY, JSON.stringify(list))
   return list
 }
-
-export const ACCENTS = ['#8b9bff', '#5ec2b7', '#f0a45a', '#e88bd0']
-
-export function loadAccent(): string {
-  const a = localStorage.getItem('glosa.accent')
-  return a && ACCENTS.includes(a) ? a : ACCENTS[0]
-}
-
-export function saveAccent(a: string) {
-  localStorage.setItem('glosa.accent', a)
-  document.documentElement.style.setProperty('--accent', a)
-}

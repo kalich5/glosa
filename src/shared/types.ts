@@ -92,6 +92,8 @@ export interface Settings {
   tmThreshold: number
   /** Sama kontrolovat novou verzi na GitHubu (po startu a každých 6 hodin). */
   autoUpdate: boolean
+  /** Vzhled aplikace; platí jen na tomto počítači. */
+  theme: 'system' | 'light' | 'dark'
   /** local = vše na tomto počítači; server = překladače, glosář a logy na vlastním serveru. */
   mode: 'local' | 'server'
   /** Veřejná adresa serveru za Cloudflare tunelem, např. https://glosa.example.cz */

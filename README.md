@@ -56,7 +56,7 @@ The user interface is currently in Czech; translations can target any language s
 
 ## Interface
 
-Dark interface with a navigation rail on the left:
+Light and dark appearance with a labelled menu on the left (icons only in a narrow window):
 
 - **Home**: recent files with translation progress, the "New translation from template" button, and the status of glossary, memory and translators.
 - **Editor**:
@@ -69,7 +69,7 @@ Dark interface with a navigation rail on the left:
   - batch translation with translator choice and cost estimate
   - export of several formats at once into a chosen folder
 
-The highlight colour can be changed in Settings.
+The appearance follows Windows; **Settings → Appearance** can force light or dark.
 
 ## Keyboard shortcuts
 

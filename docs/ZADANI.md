@@ -154,8 +154,10 @@ Společná logika (PO, glosáře, paměť, překladače) je v `src/core` a použ
 
 ## 4. Rozhraní (UX)
 
-- Tmavý vzhled, nastavitelná barva zvýraznění, písmo Inter a JetBrains Mono.
-- Levá lišta: Domů, Editor, Zdroje a AI, Můj server (jen v režimu serveru, s barevným stavem), aktualizace (jen když je co nabídnout), Nastavení.
+- ✅ Světlý a tmavý vzhled podle Windows, nebo podle volby v Nastavení → Vzhled (platí jen na tomto počítači). Písmo Segoe UI Variable (na Windows 10 Segoe UI) a JetBrains Mono.
+- Barvy jsou proměnné na začátku `styles.css`, text má kontrast aspoň 4,5 : 1. Zelená je pro ovládání, žlutý „zvýrazňovač“ patří jen termínům z glosáře a logu. Místo karet se používají rozestupy a linky; rámeček má pole pro překlad.
+- V užším okně se menu zúží na ikony.
+- Levé menu s popisky: Domů, Editor, Zdroje a AI, Přehled WordPress.org, Můj server (jen v režimu serveru, s barevným stavem), aktualizace (jen když je co nabídnout), Nastavení.
 - **Domů**: nedávné soubory s průběhem, „Nový překlad ze šablony“, „Otevřít“, „Z WordPress.org…“, stav glosáře, paměti a překladačů.
 - **Editor**: viz 3.2; horní lišta Přeložit zbývající, Export, Odeslat na WordPress.org (jen u souborů z WordPress.org), Uložit jako, Uložit.
 - **Zdroje a AI**: záložky Glosář a paměť, Překladače, Server.

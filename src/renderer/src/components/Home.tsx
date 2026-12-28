@@ -48,7 +48,7 @@ export function Home({
     <div className="home">
       <div className="home-main">
         <div className="page-head">
-          <div style={{ flex: 1 }}>
+          <div style={{ flex: '1 1 100%' }}>
             <h1>Vaše překlady</h1>
             <div className="sub">Otevřete rozpracovaný soubor, nebo založte nový překlad ze šablony .pot.</div>
           </div>
@@ -80,7 +80,6 @@ export function Home({
                 onKeyDown={(e) => e.key === 'Enter' && onOpenPath(r.path)}
                 title={r.path}
               >
-                <span className="av">{r.fileName[0]?.toUpperCase()}</span>
                 <span style={{ flex: 1, minWidth: 0 }}>
                   <div className="name">{r.fileName}</div>
                   <div className="meta">

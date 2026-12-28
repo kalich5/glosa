@@ -57,7 +57,7 @@ Aplikace je pouze 64bitová (Windows x64).
 
 ## Rozhraní
 
-Tmavé rozhraní s navigační lištou vlevo:
+Světlý a tmavý vzhled s popsaným menu vlevo (v úzkém okně jen ikony):
 
 - **Domů**: nedávné soubory s průběhem překladu, tlačítko „Nový překlad ze šablony“ a stav glosáře, paměti i překladačů.
 - **Editor**:
@@ -70,7 +70,7 @@ Tmavé rozhraní s navigační lištou vlevo:
   - dávkový překlad s výběrem překladače a odhadem ceny
   - export více formátů najednou do zvolené složky
 
-Barvu zvýraznění lze změnit v Nastavení.
+Vzhled se řídí podle Windows; v **Nastavení → Vzhled** jde zvolit trvale světlý nebo tmavý.
 
 ## Klávesové zkratky
 
@@ -155,6 +155,7 @@ E2E testy jsou ve složce `e2e/` (Playwright, Electron). Spouští sestavenou ap
 - `navrhy.spec.ts`: přehled WordPress.org a schválení nebo odmítnutí čekajících návrhů.
 - `prehled.spec.ts`: filtry přehledu WordPress.org, přechod k překladu s AI, konzistence a historie odeslání.
 - `terminologie.spec.ts`: vestavěná terminologie a pravidla pro AI, jiná služba AI a její klíč (místně i přes server).
+- `vzhled.spec.ts`: volba světlého a tmavého vzhledu se uloží a platí i po restartu.
 - `zpet.spec.ts`: Zpět/znovu přes celý soubor.
 - `export.spec.ts`: export do PO, MO, `.l10n.php`, JSON a CSV; do MO se nezapíše řetězec ke kontrole.
 - `sablona.spec.ts`: nový překlad ze šablony `.pot` (jazyk, Plural-Forms, převzetí shod z WordPress.org, název `ukazka-cs_CZ.po`).

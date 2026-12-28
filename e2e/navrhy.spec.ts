@@ -33,7 +33,7 @@ test('přehled WordPress.org: projekt, návrhy, schválit a odmítnout', async (
   const wp = await mock((path, body) => {
     if (path.startsWith('/locale/cs/default/wp-plugins/?')) {
       const page2 = path.includes('page=2')
-      return [200, `<div id="projects" class="projects">${page2 ? card('dalsi', 'Další plugin', '7') : card('demo', 'Demo &#8211; plugin', '3')}</div><span class="current">${page2 ? 2 : 1}</span>${page2 ? '' : '<a href="?filter=x&#038;page=2">2</a>'}`]
+      return [200, `<div id="projects" class="projects">${page2 ? card('dalsi', 'Další plugin&hellip;', '7') : card('demo', 'Demo &#8211; plugin', '3')}</div><span class="current">${page2 ? 2 : 1}</span>${page2 ? '' : '<a href="?filter=x&#038;page=2">2</a>'}`]
     }
     if (path === '/locale/cs/default/wp-plugins/demo/')
       return [200, `<table class="gp-table locale-sub-projects"><tbody><tr>\n<td class="set-name"><strong><a href="${SET}">Stable (latest release)</a></strong></td>${stat('fuzzy', 0)}${stat('untranslated', 5)}${stat('waiting', waiting.size)}</tr></tbody></table>`]
@@ -55,7 +55,7 @@ test('přehled WordPress.org: projekt, návrhy, schválit a odmítnout', async (
     await page.getByRole('button', { name: 'Přehled WordPress.org' }).click()
     await expect(page.getByRole('row', { name: /Demo – plugin/ })).toContainText('92 %')
     await page.getByRole('button', { name: 'Načíst další' }).click()
-    await expect(page.getByRole('button', { name: 'Další plugin' })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Další plugin…' })).toBeVisible()
     await page.getByRole('button', { name: 'Demo – plugin' }).click()
     await page.getByRole('button', { name: 'Projít návrhy' }).click()
 
