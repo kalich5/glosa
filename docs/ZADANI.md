@@ -31,7 +31,7 @@ Hlavní myšlenky:
 | Oblast | Volba |
 |---|---|
 | Desktop | Electron + electron-vite, React 19, TypeScript |
-| Cíl sestavení | **Windows x64**: instalátor NSIS a přenosná verze (portable). 🔶 **Linux x64**: `.deb` a AppImage; sestavení i testy připravené, čeká na první běh na GitHubu. 🔶 **macOS** (Apple Silicon i Intel): `.dmg` bez podpisu Applu, také čeká na první běh |
+| Cíl sestavení | **Windows x64**: instalátor NSIS a přenosná verze (portable). ✅ **Linux x64**: `.deb` a AppImage. ✅ **macOS 13+** (Apple Silicon i Intel): `.dmg` bez podpisu Applu. Testy a otevření souboru v nainstalované aplikaci prochází na GitHubu (na Macu jen Apple Silicon); ruční zkouška viz kapitola 9 |
 | Server | Node 22, Hono, SQLite (`node:sqlite`), Docker (`node:22-bookworm-slim`) |
 | Spojení | Cloudflare Tunnel + Cloudflare Access (servisní token), volitelně přímo v domácí síti |
 | Překladače | DeepL API Free, Claude přes Claude Code s předplatným (`CLAUDE_CODE_OAUTH_TOKEN`), volitelně Claude API, OpenAI, Ollama |
@@ -262,6 +262,8 @@ Ruční test na Windows před vydáním:
 2. Commit, push do `main`; GitHub Actions spustí E2E testy a sestaví instalátor a přenosnou verzi (Artifacts).
 3. `git tag v<verze> && git push --tags` vytvoří Release s `.exe`, `.dmg`, `.deb`, `.AppImage`, `latest.yml`, `latest-linux.yml` a `.blockmap`.
 4. Na serveru: `docker compose up -d --build`.
+
+Když GitHub nemá volný Mac, job `macos` po 15 minutách zruší a vydání nevznikne: v Actions stačí dát **Re-run failed jobs**.
 
 Repozitář musí být veřejný, jinak automatické aktualizace nefungují.
 

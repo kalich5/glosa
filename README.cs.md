@@ -57,7 +57,7 @@ Aplikace je pouze 64bitová. Ke stažení v [posledním vydání](https://github
 
 - **Windows**: instalátor `Glosa-Setup-<verze>.exe` nebo přenosná verze.
 - **Linux**: `Glosa-<verze>-linux.deb` (Debian, Ubuntu, Mint) nebo `Glosa-<verze>-linux.AppImage` pro ostatní distribuce (nastavte ho jako spustitelný a spusťte). Pro API klíče musí běžet GNOME Keyring nebo KWallet, bez nich je Glosa odmítne uložit. Na Ubuntu 24.04 a novějším použijte raději `.deb`: systém tam AppImage nedovolí sandbox, takže běží bez něj.
-- **macOS**: `Glosa-<verze>-mac-arm64.dmg` (Apple Silicon, M1 a novější) nebo `-mac-x64.dmg` (Intel). Otevřete ho a přetáhněte Glosu do Aplikací. Glosa není podepsaná placeným účtem Apple, takže macOS první spuštění zablokuje: zkuste ji jednou otevřít a pak v **Nastavení systému → Soukromí a zabezpečení** klikněte na **Přesto otevřít**. Po aktualizaci se to může opakovat.
+- **macOS 13 nebo novější**: `Glosa-<verze>-mac-arm64.dmg` (Apple Silicon, M1 a novější) nebo `-mac-x64.dmg` (Intel). Otevřete ho a přetáhněte Glosu do Aplikací. Glosa není podepsaná placeným účtem Apple, takže macOS první spuštění zablokuje: zkuste ji jednou otevřít a pak v **Nastavení systému → Soukromí a zabezpečení** klikněte na **Přesto otevřít**. Po aktualizaci se to může opakovat.
 
 ## Rozhraní
 

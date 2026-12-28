@@ -10,7 +10,7 @@ The user interface is currently in Czech; translations can target any language s
 
 - **Windows**: installer `Glosa-Setup-<version>.exe` or the portable version.
 - **Linux**: `Glosa-<version>-linux.deb` (Debian, Ubuntu, Mint) or `Glosa-<version>-linux.AppImage` for other distributions (make it executable, then run it). API keys need a running GNOME Keyring or KWallet; without one Glosa refuses to save them. On Ubuntu 24.04 and newer prefer the `.deb`: the system blocks the sandbox for AppImages, so the AppImage runs without it.
-- **macOS**: `Glosa-<version>-mac-arm64.dmg` (Apple Silicon, M1 and newer) or `-mac-x64.dmg` (Intel). Open it and drag Glosa to Applications. Glosa is not signed with a paid Apple account, so macOS blocks the first start: try to open it once, then go to **System Settings → Privacy & Security** and click **Open Anyway**. macOS may ask again after an update.
+- **macOS 13 or newer**: `Glosa-<version>-mac-arm64.dmg` (Apple Silicon, M1 and newer) or `-mac-x64.dmg` (Intel). Open it and drag Glosa to Applications. Glosa is not signed with a paid Apple account, so macOS blocks the first start: try to open it once, then go to **System Settings → Privacy & Security** and click **Open Anyway**. macOS may ask again after an update.
 
 ## Features
 
