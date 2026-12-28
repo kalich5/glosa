@@ -1,0 +1,21 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Procenta 1.0\n"
+"Language: cs_CZ\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+"X-Domain: procenta\n"
+
+msgid "Get 50% off today"
+msgstr "Získejte dnes slevu 50 %"
+
+msgid "Hello %s, welcome"
+msgstr "Ahoj, vítejte"
+
+msgid "Written by %1$s"
+msgstr "Napsal %1$s"
+
+msgid "100% free for %s"
+msgstr ""

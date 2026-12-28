@@ -1,9 +1,10 @@
 import type { GlossaryHit, PoEntry, QaIssue } from './types'
 
+// Mezera za % se nebere jako příznak: „50% off“ není zástupný symbol.
 export const TOKEN_RE =
-  /%(?:\d+\$)?[-+ 0#']*(?:\d+|\*)?(?:\.\d+)?[bcdeEfFgGiosuxX%]|\{\{?[\w.-]+\}?\}|<\/?[a-zA-Z][^<>]*>|&(?:[a-zA-Z]+|#\d+|#x[0-9a-fA-F]+);/g
+  /%(?:\d+\$)?[-+0#']*(?:\d+|\*)?(?:\.\d+)?[bcdeEfFgGiosuxX%]|\{\{?[\w.-]+\}?\}|<\/?[a-zA-Z][^<>]*>|&(?:[a-zA-Z]+|#\d+|#x[0-9a-fA-F]+);/g
 
-const PRINTF_RE = /%(?:\d+\$)?[-+ 0#']*(?:\d+|\*)?(?:\.\d+)?[bcdeEfFgGiosuxX]/g
+const PRINTF_RE = /%(?:\d+\$)?[-+0#']*(?:\d+|\*)?(?:\.\d+)?[bcdeEfFgGiosuxX]/g
 const TAG_RE = /<\/?([a-zA-Z][\w-]*)[^<>]*>/g
 const BRACE_RE = /\{\{?[\w.-]+\}?\}/g
 
@@ -11,7 +12,7 @@ const sorted = (a: string[]) => [...a].sort().join('\u0001')
 
 function printfSig(s: string): string {
   // Číslované (%1$s) lze přeházet, nečíslované musí sedět počtem a typem.
-  return sorted((s.match(PRINTF_RE) ?? []).map((t) => t.replace(/[-+ 0#']|\d+(?!\$)|\.\d+/g, '')))
+  return sorted((s.match(PRINTF_RE) ?? []).map((t) => t.replace(/^(%(?:\d+\$)?)[-+0#'\d.]*/, '$1')))
 }
 
 function tagSig(s: string): string {
