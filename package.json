@@ -1,6 +1,6 @@
 {
   "name": "glosa",
-  "version": "0.3.5",
+  "version": "0.3.6",
   "description": "Chytrý editor překladů .po/.pot s glosáři WordPress.org a strojovým překladem",
   "main": "./out/main/index.js",
   "scripts": {
