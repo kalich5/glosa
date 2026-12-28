@@ -2,7 +2,7 @@
 
 [English](README.md) · **Česky**
 
-Chytrý editor překladů `.po` / `.pot` pro Windows a Linux. Jde o něco jako Poedit, ale napojený na glosáře a schválené překlady z translate.wordpress.org a se strojovým překladem přes DeepL, Claude nebo OpenAI.
+Chytrý editor překladů `.po` / `.pot` pro Windows, macOS a Linux. Jde o něco jako Poedit, ale napojený na glosáře a schválené překlady z translate.wordpress.org a se strojovým překladem přes DeepL, Claude nebo OpenAI.
 
 Úplné zadání projektu (cíle, požadavky se stavem, architektura, API, testování a plán dalšího vývoje) je v [docs/ZADANI.md](docs/ZADANI.md).
 
@@ -46,17 +46,18 @@ Chytrý editor překladů `.po` / `.pot` pro Windows a Linux. Jde o něco jako P
 - **Úsporný režim**: dávkový překlad nejdřív použije paměť překladů. Práh shody je nastavitelný, například od 90 %, a shody pod 100 % se označí ke kontrole. AI dostane jen to, co zbude.
 - **Přehled útraty**: zbývající znaky DeepL, odhad ceny Claude před spuštěním dávky a útrata za AI ve stavovém řádku.
 - **AI překlad s kontextem**: AI dostane k řetězci i termíny z glosáře, podobné schválené překlady, kontext, poznámky vývojáře a vaše stylová pravidla.
-- **Kontrola pravopisu**: chyby v překladu se podtrhnou, pravým tlačítkem myši jsou návrhy oprav a „Přidat do slovníku“. Jazyk kontroly se řídí jazykem v Nastavení. Ve Windows se používá kontrola pravopisu systému. Pokud chyby nepodtrhává, přidejte jazyk ve Windows (**Nastavení → Čas a jazyk → Jazyk a oblast**). Na Linuxu se slovník pro váš jazyk stáhne při prvním použití.
+- **Kontrola pravopisu**: chyby v překladu se podtrhnou, pravým tlačítkem myši jsou návrhy oprav a „Přidat do slovníku“. Jazyk kontroly se řídí jazykem v Nastavení. Ve Windows se používá kontrola pravopisu systému. Pokud chyby nepodtrhává, přidejte jazyk ve Windows (**Nastavení → Čas a jazyk → Jazyk a oblast**). Na Linuxu se slovník pro váš jazyk stáhne při prvním použití. macOS používá vlastní kontrolu a jazyk pozná sám.
 - **Kontrola kvality**: chybějící nebo přebývající `%s`/`%1$s`/`{var}`, HTML značky, mezery na krajích, koncová interpunkce a nedodržení glosáře.
 
 - **Můj server** (volitelné): překladače (Claude přes Claude Code s předplatným, DeepL), glosář, paměť překladů a log běží na vašem serveru v Dockeru, za Cloudflare tunelem. Aplikace na každém počítači drží místní kopii dat a funguje i offline. Návod je v [deploy/README.md](deploy/README.md).
-- **Automatické aktualizace**: instalační verze si novou verzi z GitHub Releases stáhne na pozadí a nabídne **Restartovat a nainstalovat** (jinak se nainstaluje při zavření). Na Linuxu to platí pro AppImage. Přenosná verze a balíček `.deb` jen upozorní a nabídnou odkaz ke stažení. Stav je v **Nastavení → Aktualizace**, kde jde automatickou kontrolu vypnout.
+- **Automatické aktualizace**: instalační verze si novou verzi z GitHub Releases stáhne na pozadí a nabídne **Restartovat a nainstalovat** (jinak se nainstaluje při zavření). Na Linuxu to platí pro AppImage. Přenosná verze, balíček `.deb` a verze pro macOS jen upozorní a nabídnou odkaz ke stažení. Stav je v **Nastavení → Aktualizace**, kde jde automatickou kontrolu vypnout.
 - **Vlastní paměť**: při uložení se hotové překlady souboru přidají do zdroje „Vlastní: projekt“ (v režimu serveru se dostanou i na ostatní počítače).
 
 Aplikace je pouze 64bitová. Ke stažení v [posledním vydání](https://github.com/kalich5/glosa/releases/latest):
 
 - **Windows**: instalátor `Glosa-Setup-<verze>.exe` nebo přenosná verze.
 - **Linux**: `Glosa-<verze>-linux.deb` (Debian, Ubuntu, Mint) nebo `Glosa-<verze>-linux.AppImage` pro ostatní distribuce (nastavte ho jako spustitelný a spusťte). Pro API klíče musí běžet GNOME Keyring nebo KWallet, bez nich je Glosa odmítne uložit. Na Ubuntu 24.04 a novějším použijte raději `.deb`: systém tam AppImage nedovolí sandbox, takže běží bez něj.
+- **macOS**: `Glosa-<verze>-mac-arm64.dmg` (Apple Silicon, M1 a novější) nebo `-mac-x64.dmg` (Intel). Otevřete ho a přetáhněte Glosu do Aplikací. Glosa není podepsaná placeným účtem Apple, takže macOS první spuštění zablokuje: zkuste ji jednou otevřít a pak v **Nastavení systému → Soukromí a zabezpečení** klikněte na **Přesto otevřít**. Po aktualizaci se to může opakovat.
 
 ## Rozhraní
 
@@ -77,6 +78,8 @@ Vzhled se řídí podle systému; v **Nastavení → Vzhled** jde zvolit trvale 
 
 ## Klávesové zkratky
 
+Na Macu používejte Cmd místo Ctrl.
+
 | Zkratka | Akce |
 |---|---|
 | Ctrl+O / Ctrl+S / Ctrl+Shift+S | Otevřít / Uložit / Uložit jako |
@@ -94,7 +97,7 @@ Vzhled se řídí podle systému; v **Nastavení → Vzhled** jde zvolit trvale 
 
 1. **Zdroje a AI → Glosář WordPress.org → Stáhnout.**
 2. **Zdroje a AI → Jádro WordPressu** (asi 12 tisíc schválených překladů). Případně přidejte pluginy nebo šablony podle slugu (např. `woocommerce`).
-3. **Nastavení** (ozubené kolo vlevo dole): vložte API klíče. Ukládají se zašifrované přes Windows DPAPI, na Linuxu přes systémovou klíčenku (Electron `safeStorage`).
+3. **Nastavení** (ozubené kolo vlevo dole): vložte API klíče. Ukládají se zašifrované přes Windows DPAPI, na macOS přes Klíčenku, na Linuxu přes systémovou klíčenku (Electron `safeStorage`).
    - **DeepL**: klíč končící `:fx` se automaticky použije s bezplatným API.
    - **Claude**: klíč z platform.claude.com. Předplatné claude.ai (Pro/Max) API nepokrývá, API se platí zvlášť. Místo klíče jde použít `ant auth login` (zaškrtněte „Použít systémové přihlášení“). Výchozí model je `claude-opus-5-5` s nízkým úsilím (rychlé). Model i úsilí jde změnit.
    - **OpenAI, Gemini a další AI**: vyberte službu, vložte její klíč a napište přesný název modelu. Klíč se posílá jen této službě a při změně služby se smaže.
@@ -102,7 +105,7 @@ Vzhled se řídí podle systému; v **Nastavení → Vzhled** jde zvolit trvale 
    - **Claude s předplatným** (Pro/Max místo placeného API) jde přes vlastní server, kde ho volá Claude Code – viz [deploy/README.md](deploy/README.md).
 4. Upravte **pokyny pro AI překlad** (vykání/tykání, typografie…).
 
-Data (nastavení, glosář, paměť) jsou v `%APPDATA%\Glosa` (na Linuxu `~/.config/glosa`). V režimu „Můj server“ je místní kopie dat ze serveru v `%APPDATA%\Glosa\server-cache`.
+Data (nastavení, glosář, paměť) jsou v `%APPDATA%\Glosa` (macOS: `~/Library/Application Support/glosa`, Linux: `~/.config/glosa`). V režimu „Můj server“ je místní kopie dat ze serveru v `%APPDATA%\Glosa\server-cache`.
 
 ### S vlastním serverem
 
@@ -120,7 +123,7 @@ npm run test:e2e   # sestaví aplikaci i server a spustí E2E testy (Playwright)
 npm run dist       # vytvoří instalátor dist/Glosa-Setup-<verze>.exe
 ```
 
-Pokud `npm run dist` běží na Windows, nic dalšího není potřeba. Na Linuxu je potřeba Wine. Balíčky pro Linux vytvoří `npm run dist:linux` (spusťte ho na Linuxu).
+Pokud `npm run dist` běží na Windows, nic dalšího není potřeba. Na Linuxu je potřeba Wine. Balíčky pro Linux vytvoří `npm run dist:linux` (spusťte ho na Linuxu). Pro macOS `npm run dist:mac` (jen na Macu).
 
 ## Architektura
 
@@ -179,7 +182,7 @@ Plán dalšího vývoje je v [docs/ZADANI.md](docs/ZADANI.md), kapitola 9.
 
 ## Sestavení na GitHubu
 
-V repozitáři je workflow `.github/workflows/build.yml`. Po každém pushi do `main` nejdřív spustí typecheck a všechny E2E testy; když projdou, sestaví na Windows instalátor `Glosa-Setup-<verze>.exe` i přenosnou verzi. Na Linuxu spustí stejné testy, sestaví `.deb` a AppImage a obojí zkusí spustit. Soubory najdete v záložce **Actions → Artifacts**.
+V repozitáři je workflow `.github/workflows/build.yml`. Po každém pushi do `main` nejdřív spustí typecheck a všechny E2E testy; když projdou, sestaví na Windows instalátor `Glosa-Setup-<verze>.exe` i přenosnou verzi. Na Linuxu spustí stejné testy, sestaví `.deb` a AppImage a obojí zkusí spustit; na macOS totéž s `.dmg`. Soubory najdete v záložce **Actions → Artifacts**.
 
 Pushnutím tagu se z nich automaticky vytvoří vydání (Release). Tag musí odpovídat verzi v `package.json`:
 

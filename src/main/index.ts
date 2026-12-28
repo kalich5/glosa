@@ -29,6 +29,49 @@ function fileArg(argv: string[]): string | undefined {
   return a?.startsWith('file://') ? fileURLToPath(a) : a
 }
 
+/** Otevře soubor v okně; dokud se okno nenačte, soubor počká. */
+function openFile(f: string): void {
+  if (win && !win.webContents.isLoading()) win.webContents.send('open-request', f)
+  else pendingOpen.push(f)
+}
+
+/** Na Macu bez nabídky nefunguje ani Cmd+C, Cmd+V a Cmd+Q. */
+function macMenu(): Menu {
+  return Menu.buildFromTemplate([
+    {
+      label: 'Glosa',
+      submenu: [
+        { label: 'O aplikaci Glosa', role: 'about' },
+        { type: 'separator' },
+        { label: 'Skrýt Glosu', role: 'hide' },
+        { label: 'Skrýt ostatní', role: 'hideOthers' },
+        { type: 'separator' },
+        { label: 'Ukončit Glosu', role: 'quit' }
+      ]
+    },
+    {
+      label: 'Úpravy',
+      submenu: [
+        { label: 'Zpět', role: 'undo' },
+        { label: 'Znovu', role: 'redo' },
+        { type: 'separator' },
+        { label: 'Vyjmout', role: 'cut' },
+        { label: 'Kopírovat', role: 'copy' },
+        { label: 'Vložit', role: 'paste' },
+        { label: 'Vybrat vše', role: 'selectAll' }
+      ]
+    },
+    {
+      label: 'Okno',
+      submenu: [
+        { label: 'Minimalizovat', role: 'minimize' },
+        { label: 'Na celou obrazovku', role: 'togglefullscreen' },
+        { label: 'Zavřít', role: 'close' }
+      ]
+    }
+  ])
+}
+
 function createWindow(): void {
   win = new BrowserWindow({
     width: 1400,
@@ -44,7 +87,7 @@ function createWindow(): void {
       sandbox: true
     }
   })
-  Menu.setApplicationMenu(null)
+  Menu.setApplicationMenu(process.platform === 'darwin' ? macMenu() : null)
   win.on('close', (e) => {
     if (!dirty) return
     const choice = dialog.showMessageBoxSync(win!, {
@@ -478,9 +521,14 @@ if (!gotLock) app.quit()
 else {
   app.on('second-instance', (_e, argv) => {
     const f = fileArg(argv)
-    if (f) win?.webContents.send('open-request', f)
+    if (f) openFile(f)
     if (win?.isMinimized()) win.restore()
     win?.focus()
+  })
+  // Finder na Macu předává soubory touhle událostí, i před spuštěním okna.
+  app.on('open-file', (e, f) => {
+    e.preventDefault()
+    openFile(f)
   })
   app.whenReady().then(() => {
     nativeTheme.themeSource = getLocalSettings().theme

@@ -28,7 +28,7 @@ async function translateWithDeepl(page: Page, file: string): Promise<void> {
   await dlg.getByRole('radiogroup', { name: 'Překladač' }).getByText('DeepL', { exact: false }).first().click()
   await dlg.getByRole('button', { name: 'Spustit překlad' }).click()
   await dlg.getByRole('button', { name: 'Zkontrolovat výsledky' }).click()
-  await page.keyboard.press('Control+s')
+  await page.keyboard.press('ControlOrMeta+s')
   await expect.poll(() => readFileSync(file, 'utf8')).toContain('msgstr "[cs] Welcome to %s"')
   const po = readFileSync(file, 'utf8')
   expect(po).toContain('msgstr[2] "[cs] %d items"')

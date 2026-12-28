@@ -13,7 +13,7 @@ test('otevře .po, uloží překlad a zachová strukturu souboru', async () => {
   await page.getByRole('tab', { name: /Nepřeložené/ }).click()
   await page.getByRole('listbox', { name: 'Řetězce' }).getByText('Welcome to %s').click()
   await page.getByRole('textbox', { name: 'Překlad', exact: true }).fill('Vítejte v %s')
-  await page.keyboard.press('Control+s')
+  await page.keyboard.press('ControlOrMeta+s')
 
   await expect.poll(() => readFileSync(file, 'utf8')).toContain('msgstr "Vítejte v %s"')
   const after = readFileSync(file, 'utf8')

@@ -5,7 +5,9 @@ import { launch, openSettings } from './helpers'
 test('kontrola pravopisu: jazyk z nastavení a nabídka s opravami', async () => {
   const { app, page } = await launch()
   const langs = () => app.evaluate(({ session }) => session.defaultSession.getSpellCheckerLanguages())
-  await expect.poll(langs).toEqual(['cs'])
+  // Na Macu jazyk pozná systém sám a nastavit nejde.
+  const mac = process.platform === 'darwin'
+  if (!mac) await expect.poll(langs).toEqual(['cs'])
 
   // Nativní nabídku test nevidí: zachytíme, co z ní aplikace sestaví.
   const menu = await app.evaluate(({ Menu, webContents }) => {
@@ -24,6 +26,6 @@ test('kontrola pravopisu: jazyk z nastavení a nabídka s opravami', async () =>
   await openSettings(page)
   await page.getByLabel('Jazyk (kód na translate.wordpress.org)').fill('sk')
   await page.getByRole('button', { name: 'Uložit nastavení' }).click()
-  await expect.poll(langs).toEqual(['sk'])
+  if (!mac) await expect.poll(langs).toEqual(['sk'])
   await app.close()
 })

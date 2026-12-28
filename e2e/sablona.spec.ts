@@ -26,7 +26,7 @@ test('nový překlad ze šablony převezme hotové překlady a uloží se jako u
     await expect(dlg).toContainText('Zbývá přeložit: 2 řetězce.')
     await dlg.getByRole('button', { name: 'Projít ručně' }).click()
 
-    await page.keyboard.press('Control+s')
+    await page.keyboard.press('ControlOrMeta+s')
     await expect.poll(() => app.evaluate(() => (globalThis as { suggested?: string }).suggested)).toMatch(/ukazka-cs_CZ\.po$/)
     await expect.poll(() => readFileSync(target, 'utf8')).toContain('msgstr "Uložit změny"')
     const po = readFileSync(target, 'utf8')

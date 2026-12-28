@@ -2,8 +2,8 @@ name: Sestavení
 
 on:
   push:
-    # linux: zkušební větev, jen testy a sestavení bez vydání.
-    branches: [main, linux]
+    # linux, macos: zkušební větve, jen testy a sestavení bez vydání.
+    branches: [main, linux, macos]
     tags: ['v*']
   pull_request:
   workflow_dispatch:
@@ -117,10 +117,49 @@ jobs:
             dist/latest-linux.yml
           if-no-files-found: error
 
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run test:e2e
+      - name: Záznam selhaných testů
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: e2e-vysledky-macos
+          path: test-results
+          retention-days: 7
+      - run: npm pkg set repository=github:${{ github.repository }}
+      - run: npx electron-vite build
+      - run: npx electron-builder --mac --publish never
+      - name: Instalace a spuštění z .dmg
+        run: |
+          hdiutil attach dist/*-mac-arm64.dmg -mountpoint /tmp/glosa-dmg -nobrowse -quiet
+          cp -R /tmp/glosa-dmg/Glosa.app /Applications/
+          codesign --verify --deep --strict /Applications/Glosa.app
+          /usr/libexec/PlistBuddy -c "Print LSMinimumSystemVersion" -c "Print CFBundleDocumentTypes" /Applications/Glosa.app/Contents/Info.plist
+          GLOSA_USER_DATA="$(mktemp -d)" /Applications/Glosa.app/Contents/MacOS/Glosa --remote-debugging-port=9333 & pid=$!
+          for i in $(seq 30); do
+            sleep 1
+            if curl -s http://127.0.0.1:9333/json/list | grep -q '"title": "Glosa"'; then ok=1; break; fi
+          done
+          kill $pid
+          [ "$ok" = 1 ] && echo "Spuštěno"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Glosa-macos
+          path: dist/*.dmg
+          if-no-files-found: error
+
   # Vydání vznikne naráz ze všech souborů: neúplné by na chvíli rozbilo aktualizace.
   release:
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: [windows, linux]
+    needs: [windows, linux, macos]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -141,3 +180,4 @@ jobs:
             dist/*.AppImage
             dist/*.deb
             dist/latest-linux.yml
+            dist/*.dmg
