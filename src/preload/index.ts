@@ -9,6 +9,7 @@ ipcRenderer.on('open-request', (_e, p: string) => (openCb ? openCb(p) : pendingO
 const api: GlosaApi = {
   openFile: () => ipcRenderer.invoke('open-file'),
   openPath: (p) => ipcRenderer.invoke('open-path', p),
+  mergeTemplate: (doc) => ipcRenderer.invoke('merge-template', doc),
   saveFile: (doc, saveAs) => ipcRenderer.invoke('save-file', doc, saveAs),
   getSettings: () => ipcRenderer.invoke('get-settings'),
   saveSettings: (s, sec) => ipcRenderer.invoke('save-settings', s, sec),

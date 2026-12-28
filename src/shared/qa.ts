@@ -1,5 +1,6 @@
 import type { GlossaryHit, PoEntry, QaIssue } from './types'
 import { __ } from '@shared/i18n'
+import { typographyIssues } from './typography'
 
 // A space after % is not taken as a flag: "50% off" is not a placeholder.
 export const TOKEN_RE =
@@ -27,7 +28,9 @@ function stem(w: string): string {
 /** This is how the Czech WordPress.org glossary marks words that are left out in Czech (please, sorry, your). */
 export const NOT_TRANSLATED = /^nepřekládáme/i
 
-export function checkEntry(e: PoEntry, glossary: GlossaryHit[] = [], forms: string[] = []): QaIssue[] {
+export const isCzech = (lang: string) => /^cs\b|^cs_/i.test(lang)
+
+export function checkEntry(e: PoEntry, glossary: GlossaryHit[] = [], forms: string[] = [], lang = ''): QaIssue[] {
   const issues: QaIssue[] = []
   if (!e.msgstr.some((s) => s)) return issues
   const sources = e.msgid_plural ? [e.msgid, e.msgid_plural] : [e.msgid]
@@ -56,6 +59,7 @@ export function checkEntry(e: PoEntry, glossary: GlossaryHit[] = [], forms: stri
     if (i === 0 && t === src && src.includes(' ') && /[a-z]{4,}/i.test(src))
       issues.push({ level: 'warning', message: __('The translation is the same as the source.') })
   })
+  if (isCzech(lang)) for (const message of new Set(e.msgstr.flatMap(typographyIssues))) issues.push({ level: 'warning', kind: 'typography', message })
   const all = e.msgstr.join(' ').toLowerCase()
   // The same term can be in the glossary several times (noun, verb…) – a match with one variant is enough.
   const bySource = new Map<string, GlossaryHit[]>()
@@ -68,7 +72,7 @@ export function checkEntry(e: PoEntry, glossary: GlossaryHit[] = [], forms: stri
     const variants = group.flatMap((g) => g.target.split(/[,;/]/)).map((v) => v.trim()).filter(Boolean)
     if (variants.some((v) => v.toLowerCase() === src)) continue
     const ok = variants.some((v) => v.split(/\s+/).every((w) => all.includes(stem(w))))
-    if (!ok) issues.push({ level: 'warning', message: __('Glossary: “%1$s” → %2$s', group[0].source, [...new Set(variants)].map((v) => `„${v}“`).join(' / ')) })
+    if (!ok) issues.push({ level: 'warning', kind: 'glossary', message: __('Glossary: “%1$s” → %2$s', group[0].source, [...new Set(variants)].map((v) => `„${v}“`).join(' / ')) })
   }
   return issues
 }

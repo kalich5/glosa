@@ -30,6 +30,7 @@ const P: Record<string, React.ReactNode> = {
     </>
   ),
   bolt: <path d="M13 2L4 14h7l-1 8 9-12h-7z" />,
+  more: <path d="M5 12h.01M12 12h.01M19 12h.01" strokeWidth={3} />,
   plus: <path d="M12 5v14M5 12h14" />,
   upload: <path d="M12 16V4M7 9l5-5 5 5M4 20h16" />,
   folder: <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />,

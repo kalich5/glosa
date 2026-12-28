@@ -3,7 +3,8 @@ import type { GlossaryHit, MtEngine, PoEntry, QaIssue } from '@shared/types'
 import { Highlight } from './Highlight'
 import { Icon } from '../icons'
 import { MOD, modKey } from '../util'
-import { __ } from '@shared/i18n'
+import { fixTypography } from '@shared/typography'
+import { __, _n } from '@shared/i18n'
 import { rich } from '../rich'
 
 interface Props {
@@ -16,13 +17,16 @@ interface Props {
   onChange: (e: PoEntry) => void
   onMt: (engine: MtEngine) => void
   onNext: () => void
+  /** How many untranslated strings have the same source. */
+  same: number
+  onFillSame: () => void
   registerInsert: (fn: (text: string) => void) => void
 }
 
 /** Order of the buttons: free ones first, then paid ones. */
 const ENGINE_ORDER: MtEngine[] = ['ollama', 'deepl', 'claude', 'openai']
 
-export function EditorPanel({ entry, labels, glossary, issues, engines, busy, onChange, onMt, onNext, registerInsert }: Props) {
+export function EditorPanel({ entry, labels, glossary, issues, engines, busy, onChange, onMt, onNext, same, onFillSame, registerInsert }: Props) {
   const area = useRef<HTMLTextAreaElement>(null)
   const [form, setForm] = useState(0)
   const caret = useRef<number | null>(null)
@@ -171,6 +175,19 @@ export function EditorPanel({ entry, labels, glossary, issues, engines, busy, on
           {i.message}
         </div>
       ))}
+      {issues.some((i) => i.kind === 'typography') && (
+        <button className="btn sm" style={{ alignSelf: 'flex-start' }} onClick={() => onChange({ ...entry, msgstr: entry.msgstr.map(fixTypography) })}>
+          {__('Correct the typography')}
+        </button>
+      )}
+      {same > 0 && complete && !entry.fuzzy && (
+        <div className="same">
+          <span>{_n('The same text is untranslated in %s more place.', 'The same text is untranslated in %s more places.', same)}</span>
+          <button className="btn sm" onClick={onFillSame} title={__('The copies will be marked for review, the context may differ.')}>
+            {__('Use there too')}
+          </button>
+        </div>
+      )}
       {entry.fuzzy && hasText && <div className="issue warning">{__('The translation is marked for review – confirming it saves it as finished.')}</div>}
 
       <input

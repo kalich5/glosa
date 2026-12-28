@@ -33,7 +33,7 @@ function quote(s: string): string {
 }
 
 /** A string with \n is split into several lines (same as Poedit and GlotPress). */
-function field(keyword: string, value: string): string {
+export function field(keyword: string, value: string): string {
   const parts = value.split(/(?<=\n)/)
   if (parts.length <= 1 || (parts.length === 2 && parts[1] === '')) return `${keyword} ${quote(value)}`
   return [`${keyword} ""`, ...parts.filter((p) => p !== '').map(quote)].join('\n')
@@ -49,11 +49,13 @@ export function parsePoFile(text: string): PoFile {
   let hasMsgid = false
   let hasStr = false
   let inObsolete = false
+  let comments: string[] = [] // of the entry being read; they may turn out to belong to an obsolete one
   let last: { key: 'msgctxt' | 'msgid' | 'msgid_plural' | 'msgstr'; idx: number } | null = null
 
   const flush = () => {
     if (hasMsgid) entries.push(cur)
     cur = emptyEntry()
+    comments = []
     hasMsgid = false
     hasStr = false
     last = null
@@ -69,12 +71,16 @@ export function parsePoFile(text: string): PoFile {
     if (t.startsWith('#~')) {
       if (hasMsgid) flush()
       inObsolete = true
+      obsolete.push(...comments)
+      cur = emptyEntry()
+      comments = []
       obsolete.push(line)
       continue
     }
     inObsolete = false
     if (t.startsWith('#')) {
       if (hasStr) flush()
+      comments.push(line)
       if (t.startsWith('#,')) cur.flags.push(...t.slice(2).split(',').map((f) => f.trim()).filter(Boolean))
       else if (t.startsWith('#.')) cur.extracted.push(t.slice(2).trim())
       else if (t.startsWith('#:')) cur.reference.push(t.slice(2).trim())
@@ -137,21 +143,23 @@ export function serializePoFile(f: PoFile): string {
   for (const [k, v] of f.headers) head.push(quote(`${k}: ${v}\n`))
   out.push(head.join('\n'))
 
-  for (const e of f.entries) {
-    const b: string[] = []
-    for (const c of e.translator) b.push(c ? `# ${c}` : '#')
-    for (const c of e.extracted) b.push(`#. ${c}`)
-    for (const c of e.reference) b.push(`#: ${c}`)
-    if (e.flags.length) b.push(`#, ${e.flags.join(', ')}`)
-    for (const c of e.previous) b.push(`#| ${c}`)
-    if (e.msgctxt !== undefined) b.push(field('msgctxt', e.msgctxt))
-    b.push(field('msgid', e.msgid))
-    if (e.msgid_plural !== undefined) {
-      b.push(field('msgid_plural', e.msgid_plural))
-      e.msgstr.forEach((s, i) => b.push(field(`msgstr[${i}]`, s)))
-    } else b.push(field('msgstr', e.msgstr[0] ?? ''))
-    out.push(b.join('\n'))
-  }
+  for (const e of f.entries) out.push(entryText(e))
   if (f.obsolete.trim()) out.push(f.obsolete.trim())
   return out.join('\n\n') + '\n'
+}
+
+export function entryText(e: RawEntry): string {
+  const b: string[] = []
+  for (const c of e.translator) b.push(c ? `# ${c}` : '#')
+  for (const c of e.extracted) b.push(`#. ${c}`)
+  for (const c of e.reference) b.push(`#: ${c}`)
+  if (e.flags.length) b.push(`#, ${e.flags.join(', ')}`)
+  for (const c of e.previous) b.push(`#| ${c}`)
+  if (e.msgctxt !== undefined) b.push(field('msgctxt', e.msgctxt))
+  b.push(field('msgid', e.msgid))
+  if (e.msgid_plural !== undefined) {
+    b.push(field('msgid_plural', e.msgid_plural))
+    e.msgstr.forEach((s, i) => b.push(field(`msgstr[${i}]`, s)))
+  } else b.push(field('msgstr', e.msgstr[0] ?? ''))
+  return b.join('\n')
 }

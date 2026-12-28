@@ -81,7 +81,7 @@ function toRaw(e: PoEntry, orig?: RawEntry): RawEntry {
     reference: orig?.reference ?? (e.reference ? e.reference.split(' ') : []),
     flags: [...(e.fuzzy ? ['fuzzy'] : []), ...e.flags],
     // The previous source (#|) makes sense only for fuzzy entries.
-    previous: e.fuzzy ? (orig?.previous ?? []) : [],
+    previous: e.fuzzy ? (orig?.previous ?? e.previous?.split('\n') ?? []) : [],
     msgctxt: e.msgctxt,
     msgid: e.msgid,
     msgid_plural: e.msgid_plural,
@@ -107,8 +107,9 @@ export function poText(doc: PoDocument, headers: Record<string, string>): string
     // A .pot template has "#, fuzzy" in the header – it is removed from a finished translation.
     headerFlags: (orig?.headerFlags ?? []).filter((f) => !(doc.isTemplate && f === 'fuzzy')),
     headers: Object.entries(headers),
-    entries: doc.entries.map((e) => toRaw(e, orig?.entries[e.id])),
-    obsolete: orig?.obsolete ?? ''
+    // After an update from a template the entries do not match the file on the disk any more.
+    entries: doc.entries.map((e) => toRaw(e, doc.merged ? undefined : orig?.entries[e.id])),
+    obsolete: [orig?.obsolete, doc.merged?.obsolete].filter(Boolean).join('\n\n')
   }
   return serializePoFile(file)
 }

@@ -564,7 +564,7 @@ function Review({ part, name, locale, onBack }: { part: WporgPart; name: string;
       {noRight && <div className="muted">{__('You do not have permission to approve suggestions of this project, you can only view them.')}</div>}
       {items?.map((i) => {
         const h = hits[i.id] ?? []
-        const issues = checkEntry({ id: 0, msgctxt: i.msgctxt, msgid: i.msgid, msgid_plural: i.msgid_plural, msgstr: i.msgstr, fuzzy: false, flags: [] }, h)
+        const issues = checkEntry({ id: 0, msgctxt: i.msgctxt, msgid: i.msgid, msgid_plural: i.msgid_plural, msgstr: i.msgstr, fuzzy: false, flags: [] }, h, [], locale)
         const d = done[i.id]
         const open = !d || d === 'busy'
         return (

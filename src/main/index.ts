@@ -3,6 +3,7 @@ import { basename, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { ExportFormat, GlossaryTerm, MtEngine, PoDocument, SecretUpdate, ServerConnTest, Settings, TranslateItem, WporgList, WporgSuggestion } from '@shared/types'
 import { SERVER_SETTING_KEYS } from '@shared/api'
+import { mergePot } from '../core/merge'
 import { loadAny, savePo, stampHeaders, poText } from '../core/po'
 import { guessDomain, toCsv, toJed, toMo, toPhp } from '../core/export'
 import { readFile, writeFile } from 'node:fs/promises'
@@ -201,6 +202,21 @@ function registerIpc(): void {
       })
       if (r.canceled || !r.filePaths[0]) return null
       return loadAny(r.filePaths[0], 3)
+    })
+  )
+  ipcMain.handle(
+    'merge-template',
+    wrap(async (doc: PoDocument) => {
+      const r = await dialog.showOpenDialog(win!, {
+        title: __('Select the new template'),
+        filters: [
+          { name: __('Templates (POT, PO)'), extensions: ['pot', 'po'] },
+          { name: __('All files'), extensions: ['*'] }
+        ],
+        properties: ['openFile']
+      })
+      if (r.canceled || !r.filePaths[0]) return null
+      return { name: basename(r.filePaths[0]), ...mergePot(doc, await loadAny(r.filePaths[0], doc.nplurals)) }
     })
   )
   ipcMain.handle('open-path', wrap((p: string) => loadAny(p, 3)))

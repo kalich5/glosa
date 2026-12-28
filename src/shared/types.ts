@@ -25,6 +25,20 @@ export interface PoDocument {
   headers: Record<string, string>
   nplurals: number
   entries: PoEntry[]
+  /** Updated from a template and not saved yet: removed translations to add among the obsolete entries. */
+  merged?: { obsolete: string }
+}
+
+/** Result of an update from a template (numbers of strings). */
+export interface MergeStats {
+  total: number
+  kept: number
+  added: number
+  /** New ones that got a similar older translation. */
+  similar: number
+  /** The plural changed. */
+  changed: number
+  removed: number
 }
 
 export interface GlossaryTerm {
@@ -206,6 +220,7 @@ export interface DeeplUsage {
 
 export interface QaIssue {
   level: 'error' | 'warning'
+  kind?: 'glossary' | 'typography'
   message: string
 }
 
@@ -311,6 +326,8 @@ export interface WporgResult {
 export interface GlosaApi {
   openFile(): Promise<PoDocument | null>
   openPath(path: string): Promise<PoDocument>
+  /** Lets the user pick a template and returns the updated document; null = cancelled. */
+  mergeTemplate(doc: PoDocument): Promise<{ name: string; doc: PoDocument; stats: MergeStats } | null>
   saveFile(doc: PoDocument, saveAs: boolean): Promise<{ path: string } | null>
   getSettings(): Promise<Settings>
   saveSettings(s: Partial<Settings>, secrets: SecretUpdate): Promise<Settings>

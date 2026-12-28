@@ -1,9 +1,9 @@
 import { aiName } from '@shared/aiServices'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import type { DeeplUsage, GlossaryHit, MtEngine, PoDocument, PoEntry, QaIssue, ResourceStatus, ServerState, Settings, TranslateItem, TranslateUsage } from '@shared/types'
+import type { DeeplUsage, GlossaryHit, MergeStats, MtEngine, PoDocument, PoEntry, QaIssue, ResourceStatus, ServerState, Settings, TranslateItem, TranslateUsage } from '@shared/types'
 import { estimateClaudeCost } from '@shared/pricing'
 import { guessDomain } from '@shared/locales'
-import { checkEntry } from '@shared/qa'
+import { checkEntry, isCzech } from '@shared/qa'
 import { MOD, api, applyLanguage, errMsg, modKey, num, ollamaOff, pluralLabels, sourceText, statusOf, strings } from './util'
 import { EntryList } from './components/EntryList'
 import { EditorPanel } from './components/EditorPanel'
@@ -13,6 +13,7 @@ import { describeUpdate, installNow, useUpdateState } from './components/Updates
 import { SidePanel, type Suggestion, toSuggestions } from './components/SidePanel'
 import { NewTranslationDialog } from './components/NewTranslation'
 import { BatchDialog, type BatchOptions, ExportDialog, ResourcesPage, SettingsDialog } from './components/Dialogs'
+import { type Change, MergeDialog, ReplaceDialog, TypographyDialog } from './components/Tools'
 import { Home } from './components/Home'
 import { Icon } from './icons'
 import { forgetRecent, loadRecent, rememberRecent, type RecentFile } from './recent'
@@ -49,7 +50,8 @@ export default function App() {
   const [settings, setSettings] = useState<Settings | null>(null)
   const [res, setRes] = useState<ResourceStatus | null>(null)
   const upd = useUpdateState()
-  const [dialog, setDialog] = useState<'settings' | 'batch' | 'new' | 'export' | 'wporg-open' | 'wporg-submit' | null>(null)
+  const [dialog, setDialog] = useState<'settings' | 'batch' | 'new' | 'export' | 'wporg-open' | 'wporg-submit' | 'replace' | 'typography' | null>(null)
+  const [merge, setMerge] = useState<{ name: string; doc: PoDocument; stats: MergeStats; from: PoDocument } | null>(null)
   const [view, setView] = useState<View>('home')
   const [recent, setRecent] = useState<RecentFile[]>(loadRecent)
   const [monthUsd, setMonthUsd] = useState(loadMonthUsd)
@@ -150,6 +152,7 @@ export default function App() {
     // A .pot template → offer to create a translation for the selected language.
     if (d.isTemplate) setDialog('new')
     else {
+      setMerge(null)
       setDialog((x) => (x === 'settings' ? x : null)) // other dialogs belong to the previous file
       setView('editor')
     }
@@ -186,7 +189,7 @@ export default function App() {
       const r = await api().saveFile(doc, saveAs)
       if (!r || file !== opened.current) return
       const fileName = r.path.split(/[\\/]/).pop()!
-      const saved = { path: r.path, fileName, isTemplate: false }
+      const saved = { path: r.path, fileName, isTemplate: false, merged: undefined }
       // What the user typed while saving stays and still counts as unsaved.
       setDoc((d) => (d ? { ...d, ...saved } : d))
       hist.current.saved = doc.entries
@@ -218,13 +221,14 @@ export default function App() {
   }, [fileRev, res, project])
 
   // Unchanged strings are not checked again while typing.
-  const labels = useMemo(() => (doc ? pluralLabels(doc.headers['Language'] || settings?.locale || 'cs', doc.nplurals) : []), [doc?.headers, doc?.nplurals, settings?.locale, settings?.uiLang])
-  const checked = useMemo(() => new WeakMap<PoEntry, QaIssue[]>(), [terms, labels])
+  const target = doc?.headers['Language'] || settings?.locale || 'cs'
+  const labels = useMemo(() => (doc ? pluralLabels(target, doc.nplurals) : []), [target, doc?.nplurals, settings?.uiLang])
+  const checked = useMemo(() => new WeakMap<PoEntry, QaIssue[]>(), [terms, labels, target])
   const issuesById = useMemo(() => {
     const m = new Map<number, QaIssue[]>()
     doc?.entries.forEach((e) => {
       let i = checked.get(e)
-      if (!i) checked.set(e, (i = checkEntry(e, terms.get(e.id), labels)))
+      if (!i) checked.set(e, (i = checkEntry(e, terms.get(e.id), labels, target)))
       if (i.length) m.set(e.id, i)
     })
     return m
@@ -277,7 +281,7 @@ export default function App() {
   }, [current?.id, current?.msgid, res, project])
 
   const suggestions = useMemo(() => [...(current ? mtSugg[current.id] ?? [] : []), ...tmSugg], [current?.id, mtSugg, tmSugg])
-  const currentIssues = useMemo(() => (current ? checkEntry(current, glossary, labels) : []), [current, glossary, labels])
+  const currentIssues = useMemo(() => (current ? checkEntry(current, glossary, labels, target) : []), [current, glossary, labels, target])
 
   // ---------- Editing ----------
 
@@ -314,6 +318,66 @@ export default function App() {
     setDoc((d) => (d ? { ...d, entries: d.entries.map((x) => (x.id === e.id ? e : x)) } : d))
     setDirty(true)
   }, [])
+
+  const applyMany = (updates: Map<number, { forms: string[]; fuzzy?: boolean }>) => {
+    setDoc((d) =>
+      d
+        ? {
+            ...d,
+            entries: d.entries.map((x) => {
+              const u = updates.get(x.id)
+              return u ? { ...x, msgstr: u.forms, fuzzy: u.fuzzy ?? x.fuzzy } : x
+            })
+          }
+        : d
+    )
+    setDirty(true)
+  }
+
+  /** Changes picked in a tool: one undo step. */
+  const applyChanges = (rows: Change[]) => {
+    record()
+    applyMany(new Map(rows.map((r) => [r.id, { forms: r.after }])))
+    setDialog(null)
+    notify(__('Changed: %s', strings(rows.length)))
+  }
+
+  const same = useMemo(
+    () => (doc && current ? doc.entries.filter((e) => e.id !== current.id && e.msgid === current.msgid && e.msgid_plural === current.msgid_plural && statusOf(e) === 'untranslated') : []),
+    [doc, current]
+  )
+  const fillSame = () => {
+    if (!current) return
+    record()
+    // Another context may need another translation, so a translator has to look at the copies.
+    applyMany(new Map(same.map((e) => [e.id, { forms: current.msgstr, fuzzy: true }])))
+    notify(__('Filled in and marked for review: %s', strings(same.length)))
+  }
+
+  const pickTemplate = async () => {
+    const from = docRef.current
+    if (!from) return
+    try {
+      const r = await api().mergeTemplate(from)
+      if (r && docRef.current === from) setMerge({ ...r, from })
+    } catch (e) {
+      notify(errMsg(e), true)
+    }
+  }
+  const applyMerge = () => {
+    if (!merge) return
+    opened.current++ // a translation on its way belongs to the old string numbers
+    hist.current = { past: [], future: [], saved: null, lastAt: 0 }
+    setDoc(merge.doc)
+    setFileRev((n) => n + 1)
+    setDirty(true)
+    setMtSugg({})
+    setFilter('all')
+    setSearch('')
+    setSelectedId(merge.doc.entries.find((e) => statusOf(e) !== 'translated')?.id ?? merge.doc.entries[0]?.id ?? null)
+    setMerge(null)
+    notify(__('Updated from the template %s.', merge.name))
+  }
 
   const applyForms = (forms: string[]) => {
     if (!current || !doc) return
@@ -386,21 +450,6 @@ export default function App() {
     const prog = { done: 0, total: targets.length, tm: 0, usd: 0 }
     record() // the whole batch is one undo step
     setBatch({ ...prog })
-    const apply = (updates: Map<number, { forms: string[]; fuzzy: boolean }>) => {
-      setDoc((d) =>
-        d
-          ? {
-              ...d,
-              entries: d.entries.map((x) => {
-                const u = updates.get(x.id)
-                return u ? { ...x, msgstr: u.forms, fuzzy: u.fuzzy } : x
-              })
-            }
-          : d
-      )
-      setDirty(true)
-    }
-
     let remaining = targets
     if (o.tmThreshold > 0) {
       // Saving mode: what is found in the translation memory is not paid for.
@@ -418,7 +467,7 @@ export default function App() {
         } else remaining.push(e)
       }
       if (file !== opened.current) return
-      apply(updates)
+      applyMany(updates)
       api().logMemory(updates.size, doc.fileName)
       setBatch({ ...prog })
     }
@@ -432,7 +481,7 @@ export default function App() {
         addUsage(resp.usage)
         if (file !== opened.current) return
         prog.usd += resp.usage.costUsd ?? 0
-        apply(new Map(resp.results.map((r) => [r.id, { forms: r.forms, fuzzy: o.markFuzzy }])))
+        applyMany(new Map(resp.results.map((r) => [r.id, { forms: r.forms, fuzzy: o.markFuzzy }])))
         prog.done += chunk.length
         setBatch({ ...prog })
       } catch (e) {
@@ -462,7 +511,7 @@ export default function App() {
 
   useEffect(() => {
     const h = (e: KeyboardEvent) => {
-      if (!modKey(e) || dialog) return
+      if (!modKey(e) || dialog || merge) return
       const k = e.key.toLowerCase()
       // The search field keeps the ordinary Undo; elsewhere (also in the translation field) file changes are undone.
       if ((k === 'z' || k === 'y') && doc && e.target !== searchRef.current) {
@@ -479,6 +528,10 @@ export default function App() {
         e.preventDefault()
         setView('editor')
         setTimeout(() => searchRef.current?.focus())
+      } else if (k === 'h' && doc) {
+        e.preventDefault()
+        setView('editor')
+        setDialog('replace')
       } else if (k === 'e' && doc) {
         e.preventDefault()
         setDialog('export')
@@ -683,9 +736,6 @@ export default function App() {
                 <button className="btn" onClick={() => setDialog('batch')} disabled={!counts.untranslated && !counts.fuzzy}>
                   <Icon name="bolt" size={16} />{' '}{__('Translate remaining')}
                 </button>
-                <button className="btn" onClick={() => setDialog('export')} title={`${MOD}+E`}>
-                  {__('Export')}
-                </button>
                 {doc.headers['X-Glosa-Wporg'] && (
                   <button
                     className="btn icon"
@@ -696,6 +746,25 @@ export default function App() {
                     <Icon name="upload" size={17} />
                   </button>
                 )}
+                <button className="btn icon tools-btn" popoverTarget="tools" aria-label={__('Tools')} title={__('Tools')}>
+                  <Icon name="more" size={17} />
+                </button>
+                <div id="tools" popover="auto" className="menu">
+                  <button popoverTarget="tools" onClick={() => setDialog('export')}>
+                    {__('Export…')} <kbd>{MOD}+E</kbd>
+                  </button>
+                  <button popoverTarget="tools" onClick={pickTemplate} disabled={doc.isTemplate}>
+                    {__('Update from a template…')}
+                  </button>
+                  <button popoverTarget="tools" onClick={() => setDialog('replace')}>
+                    {__('Find and replace…')} <kbd>{MOD}+H</kbd>
+                  </button>
+                  {isCzech(target) && (
+                    <button popoverTarget="tools" onClick={() => setDialog('typography')}>
+                      {__('Czech typography…')}
+                    </button>
+                  )}
+                </div>
                 <button className="btn" onClick={() => save(true)} title={__('Save as (%s+Shift+S)', MOD)}>
                   {__('Save as…')}
                 </button>
@@ -714,6 +783,8 @@ export default function App() {
                   onChange={updateEntry}
                   onMt={mtOne}
                   onNext={acceptAndNext}
+                  same={same.length}
+                  onFillSame={fillSame}
                   registerInsert={(fn) => (insertFn.current = fn)}
                 />
               ) : (
@@ -809,6 +880,9 @@ export default function App() {
           }}
         />
       )}
+      {dialog === 'replace' && doc && <ReplaceDialog entries={doc.entries} onApply={applyChanges} onClose={() => setDialog(null)} />}
+      {dialog === 'typography' && doc && <TypographyDialog entries={doc.entries} onApply={applyChanges} onClose={() => setDialog(null)} />}
+      {merge && doc && <MergeDialog name={merge.name} stats={merge.stats} doc={merge.from} onApply={applyMerge} onClose={() => setMerge(null)} />}
       {dialog === 'wporg-open' && (
         <WporgOpenDialog
           onClose={() => setDialog(null)}

@@ -154,7 +154,7 @@ export function status(): ResourceStatus {
 }
 
 /** Similarity of two strings 0–1 (Levenshtein, limited to a reasonable length). */
-function similarity(a: string, b: string): number {
+export function similarity(a: string, b: string): number {
   if (a === b) return 1
   if (Math.abs(a.length - b.length) / Math.max(a.length, b.length) > 0.5) return 0
   const la = a.length

@@ -220,6 +220,10 @@ msgstr "Klíč končící na „:fx“ se automaticky použije s bezplatným API
 msgid "A service with an OpenAI-like interface, such as LM Studio. If it does not need a key, enter anything."
 msgstr "Služba s rozhraním jako OpenAI, třeba LM Studio. Nechce-li klíč, napište do něj cokoli."
 
+#: src/shared/typography.ts
+msgid "A space is missing before %."
+msgstr "Před znakem % chybí mezera."
+
 #: src/renderer/src/components/SidePanel.tsx
 msgid "AI"
 msgstr "AI"
@@ -287,6 +291,10 @@ msgstr "Adresa v domácí síti (volitelné)"
 #: src/renderer/src/components/Dialogs.tsx
 msgid "After saving, the app downloads the glossary and memory from the server, and translator settings will be saved there."
 msgstr "Po uložení si aplikace stáhne glosář a paměť ze serveru a nastavení překladačů se bude ukládat tam."
+
+#: src/renderer/src/components/Tools.tsx
+msgid "After the update the file will have %s. Translations of removed strings stay at the end of the file as obsolete. The file on the disk changes only after you save it; the update cannot be undone with Ctrl+Z."
+msgstr "Po aktualizaci bude mít soubor %s. Překlady odebraných řetězců zůstanou na konci souboru jako zastaralé. Soubor na disku se změní až po uložení; aktualizaci nejde vrátit přes Ctrl+Z."
 
 #: src/renderer/src/App.tsx
 msgid "All"
@@ -396,14 +404,27 @@ msgstr "Tabulka CSV"
 #: src/renderer/src/components/Dialogs.tsx
 #: src/renderer/src/components/NewTranslation.tsx
 #: src/renderer/src/components/SidePanel.tsx
+#: src/renderer/src/components/Tools.tsx
 #: src/renderer/src/components/WporgDialog.tsx
 msgid "Cancel"
 msgstr "Zrušit"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Change %s string"
+msgid_plural "Change %s strings"
+msgstr[0] "Změnit %s řetězec"
+msgstr[1] "Změnit %s řetězce"
+msgstr[2] "Změnit %s řetězců"
 
 #: src/renderer/src/components/Dialogs.tsx
 msgid "Change folder…"
 msgstr "Změnit složku…"
 
+#: src/renderer/src/components/Tools.tsx
+msgid "Changed plural (needs review)"
+msgstr "Změněné množné číslo (ke kontrole)"
+
+#: src/renderer/src/App.tsx
 #: src/renderer/src/components/ServerTab.tsx
 msgid "Changed: %s"
 msgstr "Změněno: %s"
@@ -591,6 +612,10 @@ msgstr "Zkopírovat originál (%s+B)"
 msgid "Core"
 msgstr "Jádro"
 
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Correct the typography"
+msgstr "Opravit typografii"
+
 #: src/core/resources.ts
 msgid "Could not download the WordPress core translations."
 msgstr "Překlady jádra WordPressu se nepodařilo stáhnout."
@@ -643,6 +668,18 @@ msgstr "Vlastní: %s"
 #: src/main/index.ts
 msgid "Cut"
 msgstr "Vyjmout"
+
+#: src/shared/typography.ts
+msgid "Czech quotation marks are „ and “."
+msgstr "České uvozovky jsou „ a “."
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Czech typography"
+msgstr "Česká typografie"
+
+#: src/renderer/src/App.tsx
+msgid "Czech typography…"
+msgstr "Česká typografie…"
 
 #: src/renderer/src/components/Dialogs.tsx
 msgid "Dark"
@@ -896,6 +933,10 @@ msgstr "Odhad útraty za placenou AI v tomto spuštění aplikace"
 msgid "Event"
 msgstr "Událost"
 
+#: src/renderer/src/components/Tools.tsx
+msgid "Everything is fine, there is nothing to correct."
+msgstr "Vše je v pořádku, není co opravovat."
+
 #: src/renderer/src/components/NewTranslation.tsx
 msgid "Everything is translated. Just review it and save."
 msgstr "Všechno je přeloženo. Stačí zkontrolovat a uložit."
@@ -916,7 +957,6 @@ msgstr "Příklady"
 msgid "Excel, proofreading, handover to a translator"
 msgstr "Excel, korektura, předání překladateli"
 
-#: src/renderer/src/App.tsx
 #: src/renderer/src/components/ServerTab.tsx
 msgid "Export"
 msgstr "Export"
@@ -949,6 +989,10 @@ msgstr "Exportováno %1$s do %2$s"
 msgid "Exporting…"
 msgstr "Exportuji…"
 
+#: src/renderer/src/App.tsx
+msgid "Export…"
+msgstr "Export…"
+
 #: src/renderer/src/components/Dialogs.tsx
 msgid "Fastest loading in recent WordPress, next to .mo"
 msgstr "Nejrychlejší načítání v novém WordPressu, vedle .mo"
@@ -971,8 +1015,24 @@ msgid "Fill in with AI"
 msgstr "Doplnit AI"
 
 #: src/renderer/src/App.tsx
+msgid "Filled in and marked for review: %s"
+msgstr "Vyplněno a označeno ke kontrole: %s"
+
+#: src/renderer/src/App.tsx
 msgid "Filter"
 msgstr "Filtr"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Find"
+msgstr "Najít"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Find and replace"
+msgstr "Najít a nahradit"
+
+#: src/renderer/src/App.tsx
+msgid "Find and replace…"
+msgstr "Najít a nahradit…"
 
 #: src/renderer/src/components/WporgDialog.tsx
 msgid "Finished strings: <1>%s</1>"
@@ -1378,6 +1438,10 @@ msgstr "Spravovat zdroje a AI →"
 msgid "Mark machine translations for review"
 msgstr "Označit strojové překlady ke kontrole"
 
+#: src/renderer/src/components/Tools.tsx
+msgid "Match case"
+msgstr "Rozlišovat velikost písmen"
+
 #: src/renderer/src/components/Dialogs.tsx
 msgid "Matches below 100% will be marked for review."
 msgstr "Shody pod 100 % se označí ke kontrole."
@@ -1418,6 +1482,10 @@ msgstr "Nejvíc zbývá"
 msgid "Most popular"
 msgstr "Nejpoužívanější"
 
+#: src/renderer/src/components/Tools.tsx
+msgid "Most strings of the template are not in this file. Is it a template of the same project?"
+msgstr "Většina řetězců šablony v tomto souboru není. Je to šablona stejného projektu?"
+
 #: src/renderer/src/components/WporgPage.tsx
 msgid "Most untranslated"
 msgstr "Nejvýš nepřeložených"
@@ -1440,6 +1508,10 @@ msgstr "Ke kontrole"
 #: src/renderer/src/components/Dialogs.tsx
 msgid "Needs up to %1$s characters, only %2$s left"
 msgstr "Potřeba až %1$s znaků, zbývá jen %2$s"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "New strings"
+msgstr "Nové řetězce"
 
 #: src/renderer/src/components/NewTranslation.tsx
 msgid "New translation"
@@ -1550,6 +1622,10 @@ msgstr "Poznámka"
 #: src/renderer/src/components/WporgPage.tsx
 msgid "Nothing found."
 msgstr "Nic jsem nenašel."
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Nothing to replace."
+msgstr "Není co nahradit."
 
 #: src/renderer/src/components/ServerTab.tsx
 msgid "Nothing was translated this month."
@@ -1739,6 +1815,10 @@ msgstr "Typ projektů"
 msgid "Quit Glosa"
 msgstr "Ukončit Glosu"
 
+#: src/renderer/src/components/Tools.tsx
+msgid "Quotation marks „ “, the character … and non-breaking spaces before % and after one-letter words. Placeholders, tags, shortcodes and addresses stay as they are."
+msgstr "Uvozovky „ “, znak … a nezalomitelné mezery před % a za jednopísmennými slovy. Zástupné symboly, značky, zkrácené zápisy a adresy zůstanou beze změny."
+
 #: src/renderer/src/components/Dialogs.tsx
 msgid "Rather formal"
 msgstr "Spíše formální (vykání)"
@@ -1787,6 +1867,14 @@ msgstr "Odebrat"
 #: src/renderer/src/components/Home.tsx
 msgid "Remove from the list"
 msgstr "Odebrat ze seznamu"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Removed strings"
+msgstr "Odebrané řetězce"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Replace with"
+msgstr "Nahradit za"
 
 #: src/renderer/src/components/ServerTab.tsx
 msgid "Requests"
@@ -1955,6 +2043,10 @@ msgstr "Hledat v originálu i překladu…"
 msgid "Search in the history"
 msgstr "Hledat v historii"
 
+#: src/renderer/src/components/Tools.tsx
+msgid "Searches the translations of the whole file, never the source texts."
+msgstr "Prohledává překlady v celém souboru, originály nikdy."
+
 #: src/renderer/src/components/WporgPage.tsx
 msgid "Searching on WordPress.org…"
 msgstr "Hledám na WordPress.org…"
@@ -1967,9 +2059,17 @@ msgstr "Vybrat vše"
 msgid "Select a string on the left."
 msgstr "Vyberte řetězec vlevo."
 
+#: src/renderer/src/components/Tools.tsx
+msgid "Select all"
+msgstr "Vybrat vše"
+
 #: src/renderer/src/components/Dialogs.tsx
 msgid "Select at least one format."
 msgstr "Vyberte aspoň jeden formát."
+
+#: src/main/index.ts
+msgid "Select the new template"
+msgstr "Vyberte novou šablonu"
 
 #: src/renderer/src/components/Dialogs.tsx
 msgid "Server"
@@ -2189,6 +2289,10 @@ msgstr "Šablona"
 msgid "Template and language"
 msgstr "Šablona a jazyk"
 
+#: src/main/index.ts
+msgid "Templates (POT, PO)"
+msgstr "Šablony (POT, PO)"
+
 #: src/renderer/src/components/SidePanel.tsx
 msgid "Term translation"
 msgstr "Překlad termínu"
@@ -2262,6 +2366,10 @@ msgstr "Předplatné claude.ai API nepokrývá – potřebujete klíč z platfor
 msgid "The connection to the server was lost during the translation."
 msgstr "Spojení se serverem se během překladu přerušilo."
 
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "The copies will be marked for review, the context may differ."
+msgstr "Kopie se označí ke kontrole, kontext se může lišit."
+
 #: src/core/paths.ts
 msgid "The data folder is not set."
 msgstr "Složka s daty není nastavena."
@@ -2297,6 +2405,10 @@ msgstr "Soubor není záloha Glosy."
 #: src/shared/qa.ts
 msgid "The final punctuation differs%s."
 msgstr "Interpunkce na konci se liší%s."
+
+#: src/renderer/src/components/Tools.tsx
+msgid "The first %1$s of %2$s are shown. Change them and run the tool again for the others."
+msgstr "Zobrazeno prvních %1$s z %2$s. Změňte je a pro další nástroj spusťte znovu."
 
 #: src/renderer/src/components/Dialogs.tsx
 msgid "The glossary and similar translations are sent with every batch."
@@ -2377,6 +2489,13 @@ msgstr "Projekt \"%s\" nebyl na translate.wordpress.org nalezen."
 #: src/main/wporg.ts
 msgid "The response is not a .po file (the project may have no strings)."
 msgstr "Odpověď není soubor .po (projekt možná nemá žádné řetězce)."
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "The same text is untranslated in %s more place."
+msgid_plural "The same text is untranslated in %s more places."
+msgstr[0] "Stejný text není přeložený ještě na %s dalším místě."
+msgstr[1] "Stejný text není přeložený ještě na %s dalších místech."
+msgstr[2] "Stejný text není přeložený ještě na %s dalších místech."
 
 #: src/main/remote.ts
 msgid "The server address is not set (Settings → Connection)."
@@ -2549,6 +2668,10 @@ msgstr "Pro glosář v DeepL nejdřív nastavte klíč DeepL."
 msgid "Toggle “needs review” (%s+U)"
 msgstr "Přepnout „ke kontrole“ (%s+U)"
 
+#: src/renderer/src/App.tsx
+msgid "Tools"
+msgstr "Nástroje"
+
 #: src/renderer/src/components/ServerTab.tsx
 msgid "Total"
 msgstr "Celkem"
@@ -2654,6 +2777,10 @@ msgstr "Vypnuto v Nastavení → DeepL."
 msgid "Type"
 msgstr "Typ"
 
+#: src/renderer/src/components/Tools.tsx
+msgid "Unchanged strings"
+msgstr "Beze změny"
+
 #: src/main/index.ts
 msgid "Undo"
 msgstr "Zpět"
@@ -2684,8 +2811,21 @@ msgid "Up to %s"
 msgstr "Do %s"
 
 #: src/renderer/src/components/Glossaries.tsx
+#: src/renderer/src/components/Tools.tsx
 msgid "Update"
 msgstr "Aktualizovat"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Update from a template"
+msgstr "Aktualizovat ze šablony"
+
+#: src/renderer/src/App.tsx
+msgid "Update from a template…"
+msgstr "Aktualizovat ze šablony…"
+
+#: src/renderer/src/App.tsx
+msgid "Updated from the template %s."
+msgstr "Aktualizováno ze šablony %s."
 
 #: src/renderer/src/App.tsx
 #: src/renderer/src/components/Updates.tsx
@@ -2716,9 +2856,17 @@ msgstr "Nahráno"
 msgid "Uploading…"
 msgstr "Nahrávám…"
 
+#: src/shared/typography.ts
+msgid "Use one character … instead of three dots."
+msgstr "Místo tří teček použijte jeden znak …"
+
 #: src/renderer/src/components/Dialogs.tsx
 msgid "Use the custom glossary and built-in terminology in DeepL (they are uploaded to your DeepL account)"
 msgstr "Používat vlastní glosář a vestavěnou terminologii v DeepL (nahrají se do vašeho účtu DeepL)"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Use there too"
+msgstr "Použít i tam"
 
 #: src/renderer/src/App.tsx
 msgid "Used %1$s of %2$s characters this month"
@@ -2803,6 +2951,10 @@ msgstr "Kde běží překladače"
 #: src/renderer/src/components/Dialogs.tsx
 msgid "Where to save"
 msgstr "Kam uložit"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Whole words only"
+msgstr "Jen celá slova"
 
 #: src/renderer/src/components/Dialogs.tsx
 msgid "Will be created"
@@ -3080,6 +3232,10 @@ msgstr "nenastaveno"
 #: src/renderer/src/components/ServerTab.tsx
 msgid "nothing"
 msgstr "nic"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "of them with a similar older translation (needs review)"
+msgstr "z toho s podobným starším překladem (ke kontrole)"
 
 #: src/renderer/src/components/Dialogs.tsx
 msgid "optional – requires a powerful computer with a graphics card"
