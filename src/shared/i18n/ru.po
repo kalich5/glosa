@@ -1900,6 +1900,7 @@ msgid "Proofread %s"
 msgstr "Вычитать: %s"
 
 #: src/renderer/src/components/Proofread.tsx
+#: src/server/app.ts
 msgid "Proofread with AI"
 msgstr "Вычитка с помощью ИИ"
 

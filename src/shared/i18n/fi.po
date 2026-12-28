@@ -1894,6 +1894,7 @@ msgid "Proofread %s"
 msgstr "Oikolue %s"
 
 #: src/renderer/src/components/Proofread.tsx
+#: src/server/app.ts
 msgid "Proofread with AI"
 msgstr "Oikolue tekoälyllä"
 

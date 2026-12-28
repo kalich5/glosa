@@ -1894,6 +1894,7 @@ msgid "Proofread %s"
 msgstr "Lektorálás: %s"
 
 #: src/renderer/src/components/Proofread.tsx
+#: src/server/app.ts
 msgid "Proofread with AI"
 msgstr "Lektorálás MI-vel"
 

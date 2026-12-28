@@ -1906,6 +1906,7 @@ msgid "Proofread %s"
 msgstr "Lektoriraj: %s"
 
 #: src/renderer/src/components/Proofread.tsx
+#: src/server/app.ts
 msgid "Proofread with AI"
 msgstr "Lektoriranje z UI"
 
