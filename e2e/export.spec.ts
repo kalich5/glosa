@@ -10,8 +10,12 @@ test('export do všech formátů', async () => {
   const { app, page } = await launch({ file })
   await expect(page.getByRole('listbox', { name: 'Řetězce' })).toBeVisible()
 
-  await page.keyboard.press('ControlOrMeta+e')
   const dlg = page.getByRole('dialog', { name: 'Export překladu' })
+  // Hned po vykreslení seznamu ještě nemusí být zkratky napojené: stisk se zopakuje.
+  await expect(async () => {
+    await page.keyboard.press('ControlOrMeta+e')
+    await expect(dlg).toBeVisible({ timeout: 1000 })
+  }).toPass({ timeout: 10_000 })
   // Výchozí jsou .po, .mo a .l10n.php; přidáme JSON a CSV.
   for (const name of ['JSON (Jed)', 'Tabulka CSV']) await dlg.getByRole('button', { name: new RegExp(name.replace(/[()]/g, '\\$&')) }).click()
   await dlg.getByRole('button', { name: 'Exportovat 5 souborů' }).click()
