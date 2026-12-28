@@ -29,6 +29,14 @@ export interface PoDocument {
   merged?: { obsolete: string }
 }
 
+/** Unsaved work from a run that did not end properly. */
+export interface Recovery {
+  at: number
+  doc: PoDocument
+  /** The file on the disk was changed later than this work. */
+  changed: boolean
+}
+
 /** Result of an update from a template (numbers of strings). */
 export interface MergeStats {
   total: number
@@ -388,4 +396,7 @@ export interface GlosaApi {
   onUpdateState(cb: (s: UpdateState) => void): () => void
   getPathForFile(file: File): string
   setDirty(dirty: boolean): void
+  recoverySave(doc: PoDocument): Promise<void>
+  recoveryLoad(): Promise<Recovery | null>
+  recoveryClear(): Promise<void>
 }

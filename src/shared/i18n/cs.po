@@ -60,6 +60,10 @@ msgstr "%1$s · %2$s znaků · strojové překlady se označí ke kontrole"
 msgid "%1$s · effort %2$s"
 msgstr "%1$s · úsilí %2$s"
 
+#: src/renderer/src/components/Tools.tsx
+msgid "%1$s · last change %2$s"
+msgstr "%1$s · poslední změna %2$s"
+
 #: src/renderer/src/components/Home.tsx
 msgid "%1$s · this month $%2$s"
 msgstr "%1$s · tento měsíc $%2$s"
@@ -754,6 +758,10 @@ msgstr "Klíč zařízení"
 msgid "Devices"
 msgstr "Zařízení"
 
+#: src/renderer/src/components/Tools.tsx
+msgid "Discard it"
+msgstr "Zahodit"
+
 #: src/renderer/src/components/Glossaries.tsx
 msgid "Discard unsaved changes?"
 msgstr "Zahodit neuložené změny?"
@@ -1358,6 +1366,10 @@ msgstr "Naposledy"
 msgid "Last synchronization"
 msgstr "Poslední synchronizace"
 
+#: src/renderer/src/components/Tools.tsx
+msgid "Last time Glosa did not close properly and the translation was not saved."
+msgstr "Glosa se minule neukončila správně a překlad nebyl uložený."
+
 #: src/shared/qa.ts
 msgid "Leading or trailing spaces differ%s."
 msgstr "Mezery na začátku/konci se liší%s."
@@ -1889,6 +1901,10 @@ msgstr "Zdroje a AI"
 msgid "Restart and install"
 msgstr "Restartovat a nainstalovat"
 
+#: src/renderer/src/components/Tools.tsx
+msgid "Restore"
+msgstr "Obnovit"
+
 #: src/renderer/src/components/ServerTab.tsx
 msgid "Restore from backup…"
 msgstr "Obnovit ze zálohy…"
@@ -1900,6 +1916,10 @@ msgstr "Obnovit server ze zálohy"
 #: src/renderer/src/components/ServerTab.tsx
 msgid "Restore the server from a backup? The current glossaries, translation memory and settings on the server will be replaced by the backup. Devices and the log will stay."
 msgstr "Obnovit server ze zálohy? Současné glosáře, paměť překladů a nastavení na serveru se nahradí obsahem zálohy. Zařízení a log zůstanou."
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Restore unsaved work?"
+msgstr "Obnovit neuloženou práci?"
 
 #: src/server/app.ts
 msgid "Restored from a backup: %1$s glossaries, %2$s memory sources"
@@ -2401,6 +2421,10 @@ msgstr "Soubor není záloha Glosy (nejde přečíst jako JSON)."
 #: src/server/app.ts
 msgid "The file is not a Glosa backup."
 msgstr "Soubor není záloha Glosy."
+
+#: src/renderer/src/components/Tools.tsx
+msgid "The file on the disk was changed later. If you restore the work and save it, that change will be overwritten."
+msgstr "Soubor na disku se od té doby změnil. Když práci obnovíte a uložíte, ta změna se přepíše."
 
 #: src/shared/qa.ts
 msgid "The final punctuation differs%s."

@@ -1,6 +1,6 @@
 import { aiName } from '@shared/aiServices'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import type { DeeplUsage, GlossaryHit, MergeStats, MtEngine, PoDocument, PoEntry, QaIssue, ResourceStatus, ServerState, Settings, TranslateItem, TranslateUsage } from '@shared/types'
+import type { DeeplUsage, GlossaryHit, MergeStats, MtEngine, PoDocument, PoEntry, QaIssue, Recovery, ResourceStatus, ServerState, Settings, TranslateItem, TranslateUsage } from '@shared/types'
 import { estimateClaudeCost } from '@shared/pricing'
 import { guessDomain } from '@shared/locales'
 import { checkEntry, isCzech } from '@shared/qa'
@@ -13,7 +13,7 @@ import { describeUpdate, installNow, useUpdateState } from './components/Updates
 import { SidePanel, type Suggestion, toSuggestions } from './components/SidePanel'
 import { NewTranslationDialog } from './components/NewTranslation'
 import { BatchDialog, type BatchOptions, ExportDialog, ResourcesPage, SettingsDialog } from './components/Dialogs'
-import { type Change, MergeDialog, ReplaceDialog, TypographyDialog } from './components/Tools'
+import { type Change, MergeDialog, RecoveryDialog, ReplaceDialog, TypographyDialog } from './components/Tools'
 import { Home } from './components/Home'
 import { Icon } from './icons'
 import { forgetRecent, loadRecent, rememberRecent, type RecentFile } from './recent'
@@ -127,6 +127,25 @@ export default function App() {
     document.title = doc ? `${dirty ? '● ' : ''}${doc.fileName} – Glosa` : 'Glosa'
   }, [dirty, doc?.fileName])
 
+  // Unsaved work is kept aside every few seconds for the case of a crash.
+  const [recovery, setRecovery] = useState<Recovery | null>(null)
+  useEffect(() => {
+    api().recoveryLoad().then(setRecovery)
+  }, [])
+  const dirtyRef = useRef(dirty)
+  dirtyRef.current = dirty
+  const keepTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
+  const wasDirty = useRef(false)
+  useEffect(() => {
+    if (dirty && doc)
+      keepTimer.current ??= setTimeout(() => {
+        keepTimer.current = undefined
+        if (dirtyRef.current && docRef.current) api().recoverySave(docRef.current).catch(() => undefined)
+      }, 3000)
+    else if (wasDirty.current) api().recoveryClear()
+    wasDirty.current = dirty
+  }, [doc, dirty])
+
   const notify = useCallback((text: string, error = false) => {
     setToast({ text, error })
     setTimeout(() => setToast((t) => (t?.text === text ? null : t)), error ? 8000 : 3000)
@@ -136,21 +155,21 @@ export default function App() {
 
   const confirmDiscard = () => !dirty || window.confirm(__('You have unsaved changes. Continue without saving?'))
 
-  const loaded = (d: PoDocument) => {
+  const loaded = (d: PoDocument, restored = false) => {
     opened.current++
     setFileRev((n) => n + 1)
     setBatch(null)
     setBatchError('')
-    hist.current = { past: [], future: [], saved: d.entries, lastAt: 0 }
+    hist.current = { past: [], future: [], saved: restored ? null : d.entries, lastAt: 0 }
     setDoc(d)
-    setDirty(false)
+    setDirty(restored)
     setMtSugg({})
     setFilter('all')
     setSearch('')
     setSelectedId(d.entries.find((e) => statusOf(e) !== 'translated')?.id ?? d.entries[0]?.id ?? null)
     setRecent(rememberRecent(d))
     // A .pot template → offer to create a translation for the selected language.
-    if (d.isTemplate) setDialog('new')
+    if (d.isTemplate && !restored) setDialog('new')
     else {
       setMerge(null)
       setDialog((x) => (x === 'settings' ? x : null)) // other dialogs belong to the previous file
@@ -511,7 +530,7 @@ export default function App() {
 
   useEffect(() => {
     const h = (e: KeyboardEvent) => {
-      if (!modKey(e) || dialog || merge) return
+      if (!modKey(e) || dialog || merge || recovery) return
       const k = e.key.toLowerCase()
       // The search field keeps the ordinary Undo; elsewhere (also in the translation field) file changes are undone.
       if ((k === 'z' || k === 'y') && doc && e.target !== searchRef.current) {
@@ -882,6 +901,19 @@ export default function App() {
       )}
       {dialog === 'replace' && doc && <ReplaceDialog entries={doc.entries} onApply={applyChanges} onClose={() => setDialog(null)} />}
       {dialog === 'typography' && doc && <TypographyDialog entries={doc.entries} onApply={applyChanges} onClose={() => setDialog(null)} />}
+      {recovery && (
+        <RecoveryDialog
+          found={recovery}
+          onRestore={() => {
+            loaded(recovery.doc, true)
+            setRecovery(null)
+          }}
+          onDiscard={() => {
+            api().recoveryClear()
+            setRecovery(null)
+          }}
+        />
+      )}
       {merge && doc && <MergeDialog name={merge.name} stats={merge.stats} doc={merge.from} onApply={applyMerge} onClose={() => setMerge(null)} />}
       {dialog === 'wporg-open' && (
         <WporgOpenDialog

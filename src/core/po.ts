@@ -107,8 +107,11 @@ export function poText(doc: PoDocument, headers: Record<string, string>): string
     // A .pot template has "#, fuzzy" in the header – it is removed from a finished translation.
     headerFlags: (orig?.headerFlags ?? []).filter((f) => !(doc.isTemplate && f === 'fuzzy')),
     headers: Object.entries(headers),
-    // After an update from a template the entries do not match the file on the disk any more.
-    entries: doc.entries.map((e) => toRaw(e, doc.merged ? undefined : orig?.entries[e.id])),
+    entries: doc.entries.map((e) => {
+      // After an update from a template (or a change on the disk) the entries do not match the file any more.
+      const o = doc.merged ? undefined : orig?.entries[e.id]
+      return toRaw(e, o?.msgid === e.msgid && o.msgctxt === e.msgctxt ? o : undefined)
+    }),
     obsolete: [orig?.obsolete, doc.merged?.obsolete].filter(Boolean).join('\n\n')
   }
   return serializePoFile(file)

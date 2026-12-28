@@ -79,6 +79,9 @@ const api: GlosaApi = {
     return () => ipcRenderer.removeListener('update-state', h)
   },
   getPathForFile: (f) => webUtils.getPathForFile(f),
+  recoverySave: (doc) => ipcRenderer.invoke('recovery-save', doc),
+  recoveryLoad: () => ipcRenderer.invoke('recovery-load'),
+  recoveryClear: () => ipcRenderer.invoke('recovery-clear'),
   setDirty: (d) => ipcRenderer.send('set-dirty', d)
 }
 

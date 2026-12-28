@@ -17,6 +17,7 @@ import { deeplGlossaryInfo, translate as coreTranslate, type EngineConfig } from
 import { deeplUsage } from '../core/mt/deepl'
 import { ollamaModels } from '../core/mt/ollama'
 import * as remote from './remote'
+import { clearRecovery, loadRecovery, saveRecovery } from './recovery'
 import * as wporg from './wporg'
 import { checkUpdates, initUpdater, installUpdate, setAutoCheck, updateState } from './updater'
 import { __, _x, setLanguage } from '@shared/i18n'
@@ -102,7 +103,8 @@ function createWindow(): void {
       title: __('Unsaved changes'),
       message: __('The translation has unsaved changes. Do you really want to close?')
     })
-    if (choice !== 0) e.preventDefault()
+    if (choice === 0) clearRecovery()
+    else e.preventDefault()
   })
   win.webContents.setWindowOpenHandler(({ url }) => {
     if (/^https?:/.test(url)) shell.openExternal(url)
@@ -189,6 +191,9 @@ function registerIpc(): void {
   ipcMain.on('set-dirty', (_e, d: boolean) => {
     dirty = d
   })
+  ipcMain.handle('recovery-save', wrap((doc: PoDocument) => saveRecovery(doc)))
+  ipcMain.handle('recovery-load', wrap(() => loadRecovery()))
+  ipcMain.handle('recovery-clear', wrap(() => clearRecovery()))
   ipcMain.handle(
     'open-file',
     wrap(async () => {
@@ -379,6 +384,7 @@ function registerIpc(): void {
     wrap(() => {
       // The renderer has already asked about unsaved changes.
       dirty = false
+      clearRecovery()
       return installUpdate()
     })
   )

@@ -1,10 +1,10 @@
 // Tools for the whole file: update from a template, find and replace, typography.
 import { useEffect, useMemo, useState } from 'react'
-import type { MergeStats, PoDocument, PoEntry } from '@shared/types'
+import type { MergeStats, PoDocument, PoEntry, Recovery } from '@shared/types'
 import { replacer } from '@shared/replace'
 import { fixTypography } from '@shared/typography'
 import { __, _n } from '@shared/i18n'
-import { num, strings } from '../util'
+import { dateTime, num, strings } from '../util'
 import { Modal } from './Dialogs'
 
 export interface Change {
@@ -196,6 +196,31 @@ export function MergeDialog({ name, stats, doc, onApply, onClose }: { name: stri
       <div className="muted">
         {__('After the update the file will have %s. Translations of removed strings stay at the end of the file as obsolete. The file on the disk changes only after you save it; the update cannot be undone with Ctrl+Z.', strings(stats.total))}
       </div>
+    </Modal>
+  )
+}
+
+export function RecoveryDialog({ found, onRestore, onDiscard }: { found: Recovery; onRestore: () => void; onDiscard: () => void }) {
+  return (
+    <Modal
+      title={__('Restore unsaved work?')}
+      sub={__('%1$s · last change %2$s', found.doc.fileName, dateTime(found.at))}
+      onClose={onDiscard}
+      closeDisabled
+      footer={
+        <>
+          <span className="spacer" />
+          <button className="btn" onClick={onDiscard}>
+            {__('Discard it')}
+          </button>
+          <button className="btn primary" onClick={onRestore}>
+            {__('Restore')}
+          </button>
+        </>
+      }
+    >
+      <div>{__('Last time Glosa did not close properly and the translation was not saved.')}</div>
+      {found.changed && <div className="issue warning">{__('The file on the disk was changed later. If you restore the work and save it, that change will be overwritten.')}</div>}
     </Modal>
   )
 }
