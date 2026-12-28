@@ -4,6 +4,8 @@
 
 Chytrý editor překladů `.po` / `.pot` pro Windows, macOS a Linux. Jde o něco jako Poedit, ale napojený na glosáře a schválené překlady z translate.wordpress.org a se strojovým překladem přes DeepL, Claude nebo OpenAI.
 
+Rozhraní je anglicky, česky a v dalších 17 evropských jazycích (chorvatština, dánština, finština, francouzština, italština, maďarština, němčina, nizozemština, polština, portugalština, rumunština, ruština, slovenština, slovinština, španělština, švédština, ukrajinština). Řídí se systémem nebo volbou **Nastavení → Vzhled → Jazyk rozhraní**. Kromě angličtiny a češtiny jde o překlady od AI, které zatím nekontroloval rodilý mluvčí; opravy jsou vítané, viz [Překlady rozhraní](#překlady-rozhraní). Soubory jde překládat do 22 jazyků.
+
 Úplné zadání projektu (cíle, požadavky se stavem, architektura, API, testování a plán dalšího vývoje) je v [docs/ZADANI.md](docs/ZADANI.md).
 
 ## Co umí
@@ -23,6 +25,13 @@ Chytrý editor překladů `.po` / `.pot` pro Windows, macOS a Linux. Jde o něco
 - **Editor .po/.pot**: seznam řetězců, filtry (nepřeložené, nejasné, s upozorněním), hledání, množná čísla (pro češtinu 3 tvary), kontext, poznámky vývojářů, vlastní poznámky.
   - Uložení zachová pořadí řetězců, komentáře i zastaralé položky, takže v gitu vzniknou jen skutečné změny.
   - Volitelně se zároveň vytvoří `.mo` soubor.
+- **Nástroje** (menu se třemi tečkami v editoru):
+  - **Aktualizovat ze šablony**: sloučí nový `.pot` jako `msgmerge`. U změněných textů zůstane starý překlad označený ke kontrole, zrušené zůstanou v souboru jako zastaralé.
+  - **Najít a nahradit** s náhledem: zaškrtnete, co se opravdu změní; zástupné znaky a značky zůstanou.
+  - **Česká typografie** (jen u českých souborů): uvozovky, výpustka, pevné mezery, mezera před %.
+  - **Korektura s AI**: Claude, OpenAI nebo jiná AI projde hotové překlady a navrhne opravy s důvodem. Sama nikdy nic nezmění.
+- **Stejný text jednou**: když se text v souboru opakuje, Glosa nabídne doplnit překlad i na ostatní místa.
+- **Obnova po pádu**: neuložená práce se průběžně drží ve vašem počítači a při dalším spuštění se nabídne.
 - **Glosáře**: termíny se v originálu zvýrazní, v pravém panelu je u každého vidět, z jakého glosáře je, a kliknutím se vloží do překladu.
   - **WordPress.org**: oficiální glosář vašeho jazyka.
   - **Glosář pluginu**: některé pluginy (např. WooCommerce) mají na translate.wordpress.org vlastní glosář. Stáhnete ho ve **Zdroje a AI** podle slugu. Platí jen pro soubory toho pluginu (pozná se z textové domény v hlavičce nebo z názvu souboru) a má přednost před glosářem WordPress.org.
@@ -30,7 +39,7 @@ Chytrý editor překladů `.po` / `.pot` pro Windows, macOS a Linux. Jde o něco
   - **Vlastní glosář**: závazné termíny, které mají přednost před ostatními. Upravuje se v **Zdroje a AI → Vlastní glosář**, nebo rychle z editoru tlačítkem **+ Termín**. Jde exportovat do CSV.
   - **Glosář v DeepL**: vlastní glosář se nahraje do vašeho účtu DeepL jako glosář (i ve verzi Free) a DeepL ho dodrží při každém překladu. Při změně se nahraje znovu sám. Volitelně i s termíny WordPress.org (**Nastavení → DeepL**).
 - **WordPress.org přímo**: **Domů → Z WordPress.org…** stáhne aktuální překlad pluginu nebo motivu (slug nebo odkaz z translate.wordpress.org), nebo celého jádra WordPressu. Hotové řetězce se pak tlačítkem se šipkou nahoru v horní liště editoru odešlou zpět jako návrhy ke schválení. Editor překladu projektu (PTE/GTE) může zaškrtnout **Uložit rovnou jako schválené**; ostatním se tato volba neukáže.
-- **Přehled WordPress.org** (ikona zeměkoule): pluginy a motivy s návrhy ke schválení, nedokončené a nejpoužívanější. Každou část jde otevřít v editoru nebo projít její čekající návrhy: Glosa zkontroluje zástupné znaky, značky a glosář a editor překladu je po jednom schválí nebo odmítne. Nejpoužívanější projekty jde vyfiltrovat podle toho, kolik zbývá, a tlačítkem **Přeložit s AI** přejít rovnou k dávkovému překladu. **Konzistence** ukáže, jak se stejný originál překládá na celém WordPress.org a co k němu říká glosář. **Historie** si pamatuje, co se z tohoto počítače odeslalo, schválilo nebo odmítlo a jak se to uložilo.
+- **Přehled WordPress.org** (ikona zeměkoule): pluginy a motivy s návrhy ke schválení, nedokončené a nejpoužívanější. Každou část jde otevřít v editoru nebo projít její čekající návrhy: Glosa zkontroluje zástupné znaky, značky a glosář a editor překladu je po jednom schválí nebo odmítne. Nejpoužívanější projekty jde vyfiltrovat podle toho, kolik zbývá, a tlačítkem **Přeložit s AI** přejít rovnou k dávkovému překladu. **Konzistence** ukáže, jak se stejný originál překládá na celém WordPress.org a co k němu říká glosář. **Zkontrolovat schválené** projde stejnou kontrolou kvality to, co už na webu platí (jen čte). K odmítnutí jde připojit důvod a komentář pro autora. **Historie** si pamatuje, co se z tohoto počítače odeslalo, schválilo nebo odmítlo a jak se to uložilo.
   - Přihlásíte se v okně přímo na stránce WordPress.org. Glosa heslo nevidí, drží jen přihlašovací cookie.
   - Jádro WordPressu má čtyři podprojekty (web, administrace, síť webů, kontinenty a města). Glosa je otevře jako jeden soubor a při odeslání pošle každému podprojektu jen jeho řetězce.
   - Odesílají se jen hotové řetězce (ne ty ke kontrole). Projekt a jazyk si Glosa pamatuje v hlavičce souboru, takže jde soubor uložit a odeslat později.
@@ -47,8 +56,7 @@ Chytrý editor překladů `.po` / `.pot` pro Windows, macOS a Linux. Jde o něco
 - **Přehled útraty**: zbývající znaky DeepL, odhad ceny Claude před spuštěním dávky a útrata za AI ve stavovém řádku.
 - **AI překlad s kontextem**: AI dostane k řetězci i termíny z glosáře, podobné schválené překlady, kontext, poznámky vývojáře a vaše stylová pravidla.
 - **Kontrola pravopisu**: chyby v překladu se podtrhnou, pravým tlačítkem myši jsou návrhy oprav a „Přidat do slovníku“. Jazyk kontroly se řídí jazykem v Nastavení. Ve Windows se používá kontrola pravopisu systému. Pokud chyby nepodtrhává, přidejte jazyk ve Windows (**Nastavení → Čas a jazyk → Jazyk a oblast**). Na Linuxu se slovník pro váš jazyk stáhne při prvním použití. macOS používá vlastní kontrolu a jazyk pozná sám.
-- **Kontrola kvality**: chybějící nebo přebývající `%s`/`%1$s`/`{var}`, HTML značky, mezery na krajích, koncová interpunkce a nedodržení glosáře.
-
+- **Kontrola kvality**: chybějící nebo přebývající `%s`/`%1$s`/`{var}`, HTML značky, mezery na krajích, koncová interpunkce, nedodržení glosáře (v celém souboru) a u češtiny typografie.
 - **Můj server** (volitelné): překladače (Claude přes Claude Code s předplatným, DeepL), glosář, paměť překladů a log běží na vašem serveru v Dockeru, za Cloudflare tunelem. Aplikace na každém počítači drží místní kopii dat a funguje i offline. Návod je v [deploy/README.md](deploy/README.md).
 - **Automatické aktualizace**: instalační verze si novou verzi z GitHub Releases stáhne na pozadí a nabídne **Restartovat a nainstalovat** (jinak se nainstaluje při zavření). Na Linuxu to platí pro AppImage. Přenosná verze, balíček `.deb` a verze pro macOS jen upozorní a nabídnou odkaz ke stažení. Stav je v **Nastavení → Aktualizace**, kde jde automatickou kontrolu vypnout.
 - **Vlastní paměť**: při uložení se hotové překlady souboru přidají do zdroje „Vlastní: projekt“ (v režimu serveru se dostanou i na ostatní počítače).
@@ -89,7 +97,7 @@ Na Macu používejte Cmd místo Ctrl.
 | Ctrl+B | Zkopírovat originál do překladu |
 | Ctrl+U | Přepnout „ke kontrole“ (fuzzy) |
 | Ctrl+Z / Ctrl+Y (nebo Ctrl+Shift+Z) | Zpět / znovu přes celý soubor: skočí na změněný řetězec, celý dávkový překlad je jeden krok |
-| Ctrl+F | Hledat |
+| Ctrl+F / Ctrl+H | Hledat / Najít a nahradit |
 | Ctrl+E | Export |
 | Tab (v množném čísle) | Další tvar |
 
@@ -149,6 +157,17 @@ Pokud `npm run dist` běží na Windows, nic dalšího není potřeba. Na Linuxu
 - `src/renderer/`: uživatelské rozhraní v Reactu
 - `src/shared/`: sdílené typy a kontrola kvality
 
+### Překlady rozhraní
+
+Zdrojovým jazykem je angličtina: texty jsou v kódu jako `__('…')`, `_n('…', '…', n)` nebo `_x('…', 'kontext')`. Překlady jsou běžné soubory `src/shared/i18n/<jazyk>.po`, takže je jde upravovat přímo v Glose.
+
+```bash
+npm run i18n             # sebere texty z kódu do .po a přeloží je do .json
+npm run i18n -- --check  # běží při kontrole typů: nic nechybí, není zastaralé ani nemá rozbité zástupné znaky
+```
+
+Nový jazyk: založte prázdný `src/shared/i18n/<jazyk>.po`, spusťte `npm run i18n`, soubor přeložte, spusťte příkaz znovu a přidejte jazyk do `UI_LANGUAGES` v `src/shared/i18n/index.ts`.
+
 ### Testy
 
 E2E testy jsou ve složce `e2e/` (Playwright, Electron). Spouští sestavenou aplikaci s vlastní dočasnou datovou složkou a externí služby nahrazují napodobeninami na `127.0.0.1`, takže nic nejde na internet:
@@ -158,7 +177,14 @@ E2E testy jsou ve složce `e2e/` (Playwright, Electron). Spouští sestavenou ap
 - `plugin-glossary.spec.ts`: glosář pluginu platí jen pro soubory toho pluginu (místně i přes server).
 - `core.spec.ts`: otevření jádra WordPressu jako jednoho souboru a odeslání návrhů do správných podprojektů (napodobenina GlotPressu).
 - `approval.spec.ts`: odeslání na WordPress.org rovnou jako schválené jen pro editora překladu, ostatní posílají návrhy.
-- `suggestions.spec.ts`: přehled WordPress.org a schválení nebo odmítnutí čekajících návrhů.
+- `suggestions.spec.ts`: přehled WordPress.org a schválení nebo odmítnutí čekajících návrhů (i s důvodem), kontrola schválených překladů.
+- `file-glossary.spec.ts`: kontrola glosáře v celém souboru.
+- `tools.spec.ts`: aktualizace ze šablony, najít a nahradit, česká typografie, stejný text jednou.
+- `proofread.spec.ts`: korektura s AI jen navrhuje (místně i přes server).
+- `recovery.spec.ts`: obnova neuložené práce po pádu.
+- `unsaved.spec.ts`: dotaz na neuložené změny.
+- `percent.spec.ts`: procenta v běžném textu nejsou zástupný znak.
+- `language.spec.ts`: jazyk rozhraní, přepnutí bez ztráty práce, odpovědi serveru podle jazyka zařízení.
 - `overview.spec.ts`: filtry přehledu WordPress.org, přechod k překladu s AI, konzistence a historie odeslání.
 - `terminology.spec.ts`: vestavěná terminologie a pravidla pro AI, jiná služba AI a její klíč (místně i přes server).
 - `keys.spec.ts`: klíče se ukládají jen šifrovaně, bez systémové klíčenky vůbec; nečitelný klíč nezabrání spuštění.

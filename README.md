@@ -4,7 +4,7 @@
 
 A smart `.po` / `.pot` translation editor for Windows, macOS and Linux. Think Poedit, but connected to the glossaries and approved translations on translate.wordpress.org, with machine translation through DeepL, Claude or OpenAI.
 
-The user interface is currently in Czech; translations can target any language supported by WordPress. The full project specification (goals, requirements with status, architecture, API, testing and roadmap) is in [docs/ZADANI.md](docs/ZADANI.md) (Czech).
+The user interface is in English and 18 other languages (Czech, Croatian, Danish, Dutch, Finnish, French, German, Hungarian, Italian, Polish, Portuguese, Romanian, Russian, Slovak, Slovenian, Spanish, Swedish and Ukrainian); it follows the system or **Settings → Appearance → Interface language**. Apart from English and Czech the interface translations were made by AI and have not been reviewed by native speakers yet: corrections are welcome, see [Interface translations](#interface-translations). Files can be translated into 22 languages. The full project specification (goals, requirements with status, architecture, API, testing and roadmap) is in [docs/ZADANI.md](docs/ZADANI.md) (Czech).
 
 **Download:** [latest release](https://github.com/kalich5/glosa/releases/latest): 64-bit only.
 
@@ -29,6 +29,13 @@ The user interface is currently in Czech; translations can target any language s
 - **.po/.pot editor**: string list, filters (untranslated, fuzzy, with warnings), search, plural forms (3 for Czech), context, developer comments, your own notes.
   - Saving keeps string order, comments and obsolete entries, so git shows only real changes.
   - Optionally writes a `.mo` file at the same time.
+- **Tools** (the menu with three dots in the editor):
+  - **Update from a template**: merges a new `.pot` like `msgmerge`. Changed texts keep the old translation marked for review; removed ones stay in the file as obsolete.
+  - **Find and replace** with a preview: you tick what really changes, placeholders and tags are left alone.
+  - **Czech typography** (Czech files only): quotation marks, ellipsis, non-breaking spaces, a space before %.
+  - **Proofread with AI**: Claude, OpenAI or another AI goes through finished translations and proposes corrections with a reason. It never changes anything by itself.
+- **Same text once**: when a text repeats in the file, Glosa offers to fill in the other places too.
+- **Recovery after a crash**: unsaved work is kept on your computer and offered at the next start.
 - **Glossaries**: terms are highlighted in the source text, the side panel shows which glossary each one comes from, and a click inserts it into the translation.
   - **WordPress.org**: the official glossary for your language.
   - **Plugin glossary**: some plugins (e.g. WooCommerce) have their own glossary on translate.wordpress.org. Download it by slug in **Resources & AI**. It applies only to that plugin's files (recognised by the text domain in the header or by the file name) and takes priority over the WordPress.org glossary.
@@ -36,7 +43,7 @@ The user interface is currently in Czech; translations can target any language s
   - **Own glossary**: binding terms that take priority over everything else. Edit it in **Resources & AI → Own glossary**, or quickly from the editor with **+ Term**. Exportable to CSV.
   - **DeepL glossary**: your own glossary is uploaded to your DeepL account (Free included) and DeepL follows it on every translation. It re-uploads itself after changes. Optionally includes WordPress.org terms (**Settings → DeepL**).
 - **WordPress.org directly**: **Home → From WordPress.org…** downloads the current translation of a plugin or theme (slug or translate.wordpress.org link), or of WordPress core. Finished strings are sent back as suggestions for approval with the up-arrow button in the editor toolbar. Translation editors (PTE/GTE) of the project can tick **Save as approved** to skip the review; others never see that option.
-- **WordPress.org overview** (globe icon): plugins and themes with suggestions waiting for approval, unfinished ones and the most popular ones. Open any part in the editor, or go through the waiting suggestions: Glosa checks placeholders, tags and glossary terms, and translation editors approve or reject them one by one. Filter the most popular projects by how much is left and go straight to **Translate with AI** (`Přeložit s AI`). **Consistency** shows how the same source text is translated across WordPress.org next to the glossary terms, and **History** keeps what was submitted, approved or rejected from this computer and how it was saved.
+- **WordPress.org overview** (globe icon): plugins and themes with suggestions waiting for approval, unfinished ones and the most popular ones. Open any part in the editor, or go through the waiting suggestions: Glosa checks placeholders, tags and glossary terms, and translation editors approve or reject them one by one. Filter the most popular projects by how much is left and go straight to **Translate with AI**. **Consistency** shows how the same source text is translated across WordPress.org next to the glossary terms, **Check approved** runs the same quality check over what is already live (read-only), a rejection can carry a reason and a comment for the author, and **History** keeps what was submitted, approved or rejected from this computer and how it was saved.
   - You sign in inside the window on the WordPress.org page itself. Glosa never sees your password; it only keeps the login cookie.
   - WordPress core has four subprojects (front end, admin, network admin, continents & cities). Glosa opens them as one file and, when submitting, sends each subproject only its own strings.
   - Only finished strings are sent (not fuzzy ones). Glosa remembers the project and language in the file header, so you can save the file and submit later.
@@ -88,7 +95,7 @@ On a Mac use Cmd instead of Ctrl.
 | Ctrl+B | Copy source into translation |
 | Ctrl+U | Toggle fuzzy |
 | Ctrl+Z / Ctrl+Y (or Ctrl+Shift+Z) | Undo / redo across the whole file: jumps to the changed string; a whole batch translation is one step |
-| Ctrl+F | Search |
+| Ctrl+F / Ctrl+H | Search / Find and replace |
 | Ctrl+E | Export |
 | Tab (in plurals) | Next form |
 
@@ -147,6 +154,17 @@ npm run dist       # build the installer dist/Glosa-Setup-<version>.exe
 - `src/preload/`: narrow, safe `window.glosa` API for the window
 - `src/renderer/`: React user interface
 - `src/shared/`: shared types and quality checks
+
+### Interface translations
+
+English is the source language: texts are written in the code as `__('…')`, `_n('…', '…', n)` or `_x('…', 'context')`. The translations are ordinary files `src/shared/i18n/<language>.po`, so you can edit them in Glosa itself.
+
+```bash
+npm run i18n             # collect texts from the code into the .po files and compile them to .json
+npm run i18n -- --check  # what the type check runs: nothing missing, out of date or with broken placeholders
+```
+
+New language: create an empty `src/shared/i18n/<language>.po`, run `npm run i18n`, translate the file, run it again and add the language to `UI_LANGUAGES` in `src/shared/i18n/index.ts`.
 
 ### Tests
 

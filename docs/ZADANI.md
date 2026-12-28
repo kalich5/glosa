@@ -2,7 +2,7 @@
 
 > Živý dokument. Popisuje, co má Glosa umět, jak je postavená a jak poznáme, že je funkce hotová.
 > Při každé větší změně ho aktualizujte. Stav jednotlivých bodů je v posledním sloupci tabulek:
-> ✅ hotovo (verze 0.3), 🔶 částečně, ⬜ zatím ne.
+> ✅ hotovo, 🔶 částečně, ⬜ zatím ne.
 
 ## 1. Cíl
 
@@ -52,6 +52,8 @@ Společná logika (PO, glosáře, paměť, překladače) je v `src/core` a použ
 | F4 | Export: PO, MO, JSON (Jed pro `wp_set_script_translations`), `.l10n.php` (WordPress 6.5+), CSV | ✅ |
 | F5 | Průvodce **nový překlad ze šablony `.pot`**: výběr jazyka (výchozí čeština), hlavičky, Plural-Forms, převzetí hotových překladů z paměti, nabídka doplnit zbytek přes AI | ✅ |
 | F6 | Upozornění na neuložené změny při zavření a otevření jiného souboru, i dvojklikem v Průzkumníku | ✅ |
+| F8 | **Aktualizace ze šablony** (`msgmerge`): nové texty přibudou, u změněných zůstane starý překlad ke kontrole s předchozím zněním, zrušené se uloží jako zastaralé; jeden krok Zpět | ✅ |
+| F9 | **Obnova po pádu**: neuložená práce se průběžně ukládá do `recovery.json` v datové složce a při dalším spuštění se nabídne | ✅ |
 | F7 | Název souboru pro WordPress (`{textdomain}-{locale}.po`) se odhadne z hlaviček | ✅ |
 
 ### 3.2 Editor
@@ -68,6 +70,9 @@ Společná logika (PO, glosáře, paměť, překladače) je v `src/core` a použ
 | E8 | Dávkový překlad „Přeložit zbývající“ s odhadem ceny a volbou překladače | ✅ |
 | E9 | Kontrola pravopisu v jazyce z nastavení (ve Windows systémová, na macOS systémová s vlastním rozpoznáním jazyka, na Linuxu Hunspell se staženým slovníkem): podtržení v poli překladu, pravým tlačítkem návrhy oprav a „Přidat do slovníku“, k tomu Vyjmout/Kopírovat/Vložit | ✅ |
 | E10 | Zpět/znovu přes celý soubor (Ctrl+Z, Ctrl+Y / Ctrl+Shift+Z): skočí na změněný řetězec, psaní v jednom řetězci je jeden krok, dávkový překlad je jeden krok, návrat do uloženého stavu zruší značku neuložených změn | ✅ |
+
+| E11 | **Nástroje** (menu v editoru): Export, Aktualizovat ze šablony, Najít a nahradit s náhledem a výběrem (Ctrl+H), Česká typografie, Korektura s AI | ✅ |
+| E12 | Stejný text v souboru jednou: po překladu se nabídne doplnit ostatní místa | ✅ |
 
 ### 3.3 Paměť překladů (TM)
 
@@ -105,6 +110,7 @@ Společná logika (PO, glosáře, paměť, překladače) je v `src/core` a použ
 | M6 | Přehled útraty a spotřeby (DeepL znaky, tokeny, cena u placených API) | ✅ |
 | M7 | Statistika za měsíc (režim Můj server): kolik řetězců přišlo z paměti překladů (zdarma), z DeepL a z Claude | ✅ |
 | M8 | **Další AI** s rozhraním jako OpenAI: Gemini, Mistral, OpenRouter, Groq, DeepSeek, xAI nebo vlastní adresa (LM Studio); klíč platí jen pro zvolenou službu a při její změně se smaže; na serveru `OPENAI_BASE_URL` | ✅ |
+| M9 | **Korektura s AI**: projde hotové překlady a navrhne opravy s důvodem; nic nemění sama, návrh s poškozenými zástupnými znaky se zahodí. DeepL ji neumí; na serveru musí být verze, která ji zná (starší server aplikace pozná a řekne to) | ✅ |
 
 ### 3.6 Kontrola kvality
 
@@ -112,8 +118,9 @@ Společná logika (PO, glosáře, paměť, překladače) je v `src/core` a použ
 |---|---|---|
 | Q1 | Chybějící nebo přebývající zástupné symboly a HTML značky; procenta v běžném textu („50% off“) se za symbol nepovažují | ✅ |
 | Q2 | Mezery na krajích, koncová interpunkce, prázdný tvar množného čísla | ✅ |
-| Q3 | Nedodržení glosáře | ✅ |
+| Q3 | Nedodržení glosáře, v celém souboru, ne jen u otevřeného řetězce | ✅ |
 | Q4 | Filtr „s upozorněním“ a počet chyb ve stavovém řádku | ✅ |
+| Q5 | Česká typografie: uvozovky, výpustka, mezera před %; hromadná oprava s náhledem doplní i pevné mezery (jejich chybění se nehlásí) | ✅ |
 
 ### 3.7 WordPress.org
 
@@ -130,6 +137,9 @@ Společná logika (PO, glosáře, paměť, překladače) je v `src/core` a použ
 | W9 | Historie: každé odeslání, schválení a odmítnutí z Glosy s projektem, časem, účtem, texty a výsledkem (schváleno, čeká, odmítnuto); hledání v projektech i textech; u projektu datum poslední práce. Soubor `wporg-historie.jsonl` v datové složce, jen v daném počítači | ✅ |
 | W10 | Konzistence: jak se stejný originál překládá na WordPress.org (varianty, výskyty, jádro) a co k němu říká glosář; i přímo u čekajícího návrhu | ✅ |
 
+| W11 | **Kontrola schválených překladů** části projektu: stejná kontrola jako v editoru, filtr podle druhu, odkaz na řetězec na webu; jen čte | ✅ |
+| W12 | **Důvod odmítnutí**: důvody, které nabízí WordPress.org, a komentář pro autora (veřejné pod jménem editora). Odesílá se až po odmítnutí; když selže, odmítnutí zůstane a chyba se ukáže | ✅ |
+
 ### 3.8 Můj server
 
 | # | Požadavek | Stav |
@@ -140,7 +150,7 @@ Společná logika (PO, glosáře, paměť, překladače) je v `src/core` a použ
 | S4 | Domácí síť má přednost (rychlý test dostupnosti), jinak Cloudflare | ✅ |
 | S5 | Záložka Server: stav, synchronizace, log, útrata, zařízení (odebrání) | ✅ |
 | S6 | Záloha a obnovení dat serveru z aplikace: jeden soubor `.json` s nastavením, glosáři a pamětí překladů. Bez klíčů zařízení a logu. Obnovení nahradí současná data | ✅ |
-| S6 | Synchronizace po startu a každých 10 minut; překlad streamuje NDJSON s keep-alive | ✅ |
+| S7 | Synchronizace po startu a každých 10 minut; překlad streamuje NDJSON s keep-alive | ✅ |
 
 ### 3.9 Aktualizace
 
@@ -159,9 +169,9 @@ Společná logika (PO, glosáře, paměť, překladače) je v `src/core` a použ
 - V užším okně se menu zúží na ikony.
 - Levé menu s popisky: Domů, Editor, Zdroje a AI, Přehled WordPress.org, Můj server (jen v režimu serveru, s barevným stavem), aktualizace (jen když je co nabídnout), Nastavení.
 - **Domů**: nedávné soubory s průběhem, „Nový překlad ze šablony“, „Otevřít“, „Z WordPress.org…“, stav glosáře, paměti a překladačů.
-- **Editor**: viz 3.2; horní lišta Přeložit zbývající, Export, Odeslat na WordPress.org (jen u souborů z WordPress.org), Uložit jako, Uložit.
+- **Editor**: viz 3.2; horní lišta Přeložit zbývající, Nástroje, Odeslat na WordPress.org (jen u souborů z WordPress.org), Uložit jako, Uložit.
 - **Zdroje a AI**: záložky Glosář a paměť, Překladače, Server.
-- Texty jsou česky, s českými tvary čísel („1 termín, 3 termíny, 5 termínů“).
+- ✅ Zdrojové texty jsou anglicky, překlady v `src/shared/i18n/<jazyk>.po` (čeština a 17 evropských jazyků; kromě češtiny od AI, bez kontroly rodilým mluvčím). Jazyk podle systému nebo podle volby v Nastavení → Vzhled, čísla ve správných tvarech („1 termín, 3 termíny, 5 termínů“). Server odpovídá v jazyce zařízení.
 - Chyby se ukazují srozumitelně a bez technických prefixů. U chyb připojení se uvádí, co s tím dělat.
 
 ## 5. Nefunkční požadavky
@@ -200,12 +210,15 @@ src/
   main/        hlavní proces Electronu (soubory, síť, klíče)
     settings.ts           nastavení a šifrované klíče
     remote.ts             spojení se serverem, synchronizace, offline fronta
+    recovery.ts           záchranná kopie neuložené práce
     wporg.ts, wporgForm.ts  translate.wordpress.org
     updater.ts            automatické aktualizace
   preload/     bezpečné API window.glosa
   renderer/    React UI
   server/      Glosa server (Hono, SQLite)
-  shared/      typy, jazyky, kontrola kvality, ceník
+  shared/      typy, jazyky, kontrola kvality, typografie, ceník
+    i18n/                 překlady rozhraní (.po a z nich .json)
+scripts/i18n.mjs          sběr textů z kódu a kontrola překladů (npm run i18n)
 deploy/        Dockerfile, docker-compose (glosa + cloudflared), .env.example, návod
 .github/workflows/build.yml   sestavení a vydání pro Windows, macOS a Linux
 ```
@@ -239,14 +252,14 @@ Všechny cesty vyžadují ověření (kromě `/api/health`).
 
 ## 7. Testování a kritéria přijetí
 
-E2E testy jsou v `e2e/` a spouští se `npm run test:e2e` (sestaví aplikaci i server). Pomocné funkce v `e2e/helpers.ts` spustí aplikaci s dočasnou datovou složkou (`GLOSA_USER_DATA`), napodobeniny DeepL a translate.wordpress.org (`GLOSA_DEEPL_URL`, `GLOSA_WPORG_URL`) a skutečný Glosa server s klíčem zařízení. Pokrývají F1, F2, F4–F7, E8, E9, E10, G1, G8, M1, M7, Q1, S3, S6, U1–U3, U5, W1 a W3–W10 (překladače, glosáře a offline fronta v obou režimech). Nové funkce test mít musí.
+E2E testy jsou v `e2e/` a spouští se `npm run test:e2e` (sestaví aplikaci i server). Pomocné funkce v `e2e/helpers.ts` spustí aplikaci s dočasnou datovou složkou (`GLOSA_USER_DATA`), napodobeniny DeepL a translate.wordpress.org (`GLOSA_DEEPL_URL`, `GLOSA_WPORG_URL`) a skutečný Glosa server s klíčem zařízení. Pokrývají F1, F2, F4–F9, E8–E12, G1, G8, G9, M1, M7–M9, Q1, Q3, Q5, S3, S6, U1–U3, U5, W1, W3–W12 a jazyk rozhraní (překladače, glosáře a offline fronta v obou režimech). Nové funkce test mít musí.
 
 Každá funkce je hotová, když:
 
 1. Projde `npm run typecheck`.
 2. Je ověřená end-to-end testem v Playwright (Electron), u externích služeb proti napodobenině (DeepL, GlotPress, server vydání, Anthropic API).
 3. Funguje v místním režimu i v režimu „Můj server“, včetně offline fronty, pokud se jí týká.
-4. Texty v UI jsou česky a se správnými tvary čísel.
+4. Texty v UI jsou v kódu anglicky přes `__()`/`_n()` a mají překlad ve všech jazycích (`npm run i18n` hlásí 0 problémů).
 5. Je popsaná v `README.md` (anglicky) i `README.cs.md` (česky), případně v `deploy/README.md`, a v této tabulce má stav ✅.
 
 Ruční test na Windows před vydáním:
@@ -278,10 +291,12 @@ Body, které čekají na majitele projektu (účty, přihlášky), mají v pozn�
 | Střední | Vyzkoušet Glosu na skutečném Linuxu: vzhled, dvojklik na `.po`, uložení klíče, aktualizace AppImage | Potřebuje počítač s Linuxem |
 | Střední | Vyzkoušet Glosu na skutečném Macu: první spuštění, zkratky s Cmd, otevření `.po` z Finderu, uložení klíče | Potřebuje Mac |
 | Odloženo | Podepsání instalátoru (U4) | Má smysl, až Glosu budou používat i další lidé. Postup v [PODPIS.md](PODPIS.md) |
+| Střední | Kontrola překladů rozhraní rodilými mluvčími | Kromě češtiny jsou od AI; soubory `.po` jde otevřít v Glose |
+| Střední | Vyzkoušet důvod odmítnutí na WordPress.org se skutečným účtem | Formát ověřen podle veřejné stránky, odeslání jen proti napodobenině |
 
 ## 10. Pravidla pro vývoj
 
-- Jazyk UI, zadání a commitů: čeština. `README.md` a `PRIVACY.md` anglicky (repozitář je veřejný), česká verze README v `README.cs.md`.
+- Kód, komentáře, testy, zdrojové texty UI a zadání pro AI: angličtina. Tento dokument a commity: čeština. `README.md` a `PRIVACY.md` anglicky (repozitář je veřejný), česká verze README v `README.cs.md`.
 - Žádné tajné údaje v repozitáři ani v logu. Klíče se do aplikace nikdy neposílají ze serveru.
 - Před commitem `npm run typecheck`; nové funkce s E2E testem.
 - Velké změny nejdřív popsat v issue nebo v tomto dokumentu.
