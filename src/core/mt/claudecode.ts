@@ -1,7 +1,7 @@
 // Claude through Claude Code in non-interactive mode (claude -p) – paid from the Claude subscription (Pro/Max).
 import { spawn } from 'node:child_process'
 import type { TranslateResult } from '@shared/types'
-import { type EnrichedItem, type LlmContext, OUTPUT_SCHEMA, parseOutput, systemPrompt, userPayload } from './prompt'
+import { type EnrichedItem, type LlmContext, outputSchema, parseOutput, systemPrompt, userPayload } from './prompt'
 import { __ } from '@shared/i18n'
 
 export interface ClaudeCodeOpts {
@@ -24,13 +24,13 @@ interface CliResult {
 }
 
 /** Runs Claude Code without tools and without saving the session and returns its result as JSON. */
-function runCli(prompt: string, system: string, opts: ClaudeCodeOpts): Promise<CliResult> {
+function runCli(prompt: string, system: string, schema: object, opts: ClaudeCodeOpts): Promise<CliResult> {
   const args = [
     '-p',
     '--output-format',
     'json',
     '--json-schema',
-    JSON.stringify(OUTPUT_SCHEMA),
+    JSON.stringify(schema),
     '--model',
     opts.model,
     '--effort',
@@ -79,7 +79,7 @@ export async function claudeCodeTranslate(
   ctx: LlmContext,
   opts: ClaudeCodeOpts
 ): Promise<{ results: TranslateResult[]; inputTokens: number; outputTokens: number }> {
-  const r = await runCli(userPayload(items), systemPrompt(ctx), opts)
+  const r = await runCli(userPayload(items, ctx), systemPrompt(ctx), outputSchema(ctx), opts)
   if (r.is_error || r.subtype !== 'success') {
     const msg = String(r.result ?? '').slice(0, 300)
     if (r.api_error_status === 401 || /invalid.*(token|api key)|authenticat|log ?in/i.test(msg))

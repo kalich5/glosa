@@ -74,6 +74,8 @@ export async function translate(
 ): Promise<TranslateResponse> {
   // The translation language is taken from the file header, otherwise from the settings.
   const loc = findLocale(lang) ?? findLocale(c.locale)
+  const review = items.some((i) => i.current)
+  if (review && engine === 'deepl') throw new Error(__('DeepL cannot proofread, choose an AI.'))
   let raw: TranslateResult[]
   let usage: TranslateResponse['usage'] = { engine }
   if (engine === 'deepl') {
@@ -108,7 +110,8 @@ export async function translate(
       locale: loc?.wp ?? c.locale,
       stylePrompt: c.stylePrompt,
       pluralForms: pluralForms || 'nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;',
-      nplurals
+      nplurals,
+      review
     }
     let r: { results: TranslateResult[]; inputTokens: number; outputTokens: number }
     if (engine === 'claude' && c.claudeCodeToken) {
@@ -128,6 +131,15 @@ export async function translate(
     }
     raw = r.results
     usage = { ...usage, inputTokens: r.inputTokens, outputTokens: r.outputTokens }
+  }
+  if (review) {
+    // A proposal with a wrong number of forms or without a change is of no use.
+    const current = new Map(items.map((i) => [i.id, i.current ?? []]))
+    const results = raw.filter((r) => {
+      const old = current.get(r.id)
+      return old && r.forms?.length === old.length && r.forms.every(Boolean) && r.forms.some((f, i) => f !== old[i])
+    })
+    return { results, usage, review }
   }
   // Safeguard: pad/trim the forms to the right number and drop unknown ids.
   const byId = new Map(items.map((i) => [i.id, i]))

@@ -14,6 +14,7 @@ import { SidePanel, type Suggestion, toSuggestions } from './components/SidePane
 import { NewTranslationDialog } from './components/NewTranslation'
 import { BatchDialog, type BatchOptions, ExportDialog, ResourcesPage, SettingsDialog } from './components/Dialogs'
 import { type Change, MergeDialog, RecoveryDialog, ReplaceDialog, TypographyDialog } from './components/Tools'
+import { ProofreadDialog } from './components/Proofread'
 import { Home } from './components/Home'
 import { Icon } from './icons'
 import { forgetRecent, loadRecent, rememberRecent, type RecentFile } from './recent'
@@ -33,6 +34,8 @@ const toItem = (e: PoEntry): TranslateItem => ({
   comment: e.extractedComment
 })
 
+const finished = (e: PoEntry) => !e.fuzzy && e.msgstr.every((s) => s)
+
 type Snap = { entries: PoEntry[]; sel: number | null }
 
 export default function App() {
@@ -50,7 +53,7 @@ export default function App() {
   const [settings, setSettings] = useState<Settings | null>(null)
   const [res, setRes] = useState<ResourceStatus | null>(null)
   const upd = useUpdateState()
-  const [dialog, setDialog] = useState<'settings' | 'batch' | 'new' | 'export' | 'wporg-open' | 'wporg-submit' | 'replace' | 'typography' | null>(null)
+  const [dialog, setDialog] = useState<'settings' | 'batch' | 'new' | 'export' | 'wporg-open' | 'wporg-submit' | 'replace' | 'typography' | 'proofread' | null>(null)
   const [merge, setMerge] = useState<{ name: string; doc: PoDocument; stats: MergeStats; from: PoDocument } | null>(null)
   const [view, setView] = useState<View>('home')
   const [recent, setRecent] = useState<RecentFile[]>(loadRecent)
@@ -783,6 +786,9 @@ export default function App() {
                       {__('Czech typography…')}
                     </button>
                   )}
+                  <button popoverTarget="tools" onClick={() => setDialog('proofread')} disabled={!counts.translated}>
+                    {__('Proofread with AI…')}
+                  </button>
                 </div>
                 <button className="btn" onClick={() => save(true)} title={__('Save as (%s+Shift+S)', MOD)}>
                   {__('Save as…')}
@@ -901,6 +907,28 @@ export default function App() {
       )}
       {dialog === 'replace' && doc && <ReplaceDialog entries={doc.entries} onApply={applyChanges} onClose={() => setDialog(null)} />}
       {dialog === 'typography' && doc && <TypographyDialog entries={doc.entries} onApply={applyChanges} onClose={() => setDialog(null)} />}
+      {dialog === 'proofread' && doc && settings && (
+        <ProofreadDialog
+          all={doc.entries.filter(finished)}
+          filtered={visible.filter(finished)}
+          engines={engines.filter((e) => e.enabled && e.id !== 'deepl')}
+          price={(engine, list) => {
+            if (engine !== 'claude' || settings.claudeSubscription) return undefined
+            // The existing translation is sent too, so the text is about twice as long.
+            const chars = 2 * list.reduce((a, e) => a + sourceText(e).length, 0)
+            return estimateClaudeCost(settings.claudeModel, chars, Math.max(1, Math.ceil(list.length / settings.batchSize)))
+          }}
+          batchSize={(engine) => (engine === 'ollama' ? settings.ollamaBatchSize : settings.batchSize)}
+          send={async (engine, items) => {
+            const r = await api().translate(engine, items, doc.nplurals, pluralForms, doc.headers['Language'], doc.fileName, project)
+            addUsage(r.usage)
+            return r
+          }}
+          onApply={applyChanges}
+          onOpenSettings={() => setDialog('settings')}
+          onClose={() => setDialog(null)}
+        />
+      )}
       {recovery && (
         <RecoveryDialog
           found={recovery}

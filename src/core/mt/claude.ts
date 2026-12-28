@@ -1,6 +1,6 @@
 import Anthropic from '@anthropic-ai/sdk'
 import type { TranslateResult } from '@shared/types'
-import { type EnrichedItem, type LlmContext, OUTPUT_SCHEMA, parseOutput, systemPrompt, userPayload } from './prompt'
+import { type EnrichedItem, type LlmContext, outputSchema, parseOutput, systemPrompt, userPayload } from './prompt'
 import { __ } from '@shared/i18n'
 
 export async function claudeTranslate(
@@ -17,9 +17,9 @@ export async function claudeTranslate(
       // When a request is refused, the API automatically tries a fallback model.
       betas: ['server-side-fallback-2026-07-01'],
       fallbacks: 'default',
-      output_config: { effort: opts.effort, format: { type: 'json_schema', schema: OUTPUT_SCHEMA } },
+      output_config: { effort: opts.effort, format: { type: 'json_schema', schema: outputSchema(ctx) } },
       system: systemPrompt(ctx),
-      messages: [{ role: 'user', content: userPayload(items) }]
+      messages: [{ role: 'user', content: userPayload(items, ctx) }]
     })
     const msg = await stream.finalMessage()
     if (msg.stop_reason === 'refusal') throw new Error(__('Claude refused to translate this request.'))

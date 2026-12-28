@@ -232,6 +232,14 @@ msgstr "Před znakem % chybí mezera."
 msgid "AI"
 msgstr "AI"
 
+#: src/renderer/src/components/Proofread.tsx
+msgid "AI found nothing to correct."
+msgstr "AI nenašla nic k opravě."
+
+#: src/renderer/src/components/Proofread.tsx
+msgid "AI looks for mistakes in finished translations. It changes nothing by itself, you pick the corrections."
+msgstr "AI hledá chyby v hotových překladech. Sama nic nezmění, opravy vyberete vy."
+
 #: src/renderer/src/components/Dialogs.tsx
 msgid "AI service model"
 msgstr "Model služby AI"
@@ -416,6 +424,7 @@ msgstr "Tabulka CSV"
 #: src/main/index.ts
 #: src/renderer/src/components/Dialogs.tsx
 #: src/renderer/src/components/NewTranslation.tsx
+#: src/renderer/src/components/Proofread.tsx
 #: src/renderer/src/components/SidePanel.tsx
 #: src/renderer/src/components/Tools.tsx
 #: src/renderer/src/components/WporgDialog.tsx
@@ -423,6 +432,7 @@ msgstr "Tabulka CSV"
 msgid "Cancel"
 msgstr "Zrušit"
 
+#: src/renderer/src/components/Proofread.tsx
 #: src/renderer/src/components/Tools.tsx
 msgid "Change %s string"
 msgid_plural "Change %s strings"
@@ -561,6 +571,7 @@ msgstr "Klikněte na „Načíst modely“ a vyberte stažený model."
 
 #: src/main/index.ts
 #: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/Proofread.tsx
 #: src/renderer/src/components/WporgDialog.tsx
 msgid "Close"
 msgstr "Zavřít"
@@ -722,6 +733,10 @@ msgstr "Tmavý"
 #: src/renderer/src/components/Dialogs.tsx
 msgid "DeepL API key"
 msgstr "API klíč DeepL"
+
+#: src/core/translate.ts
+msgid "DeepL cannot proofread, choose an AI."
+msgstr "DeepL korekturu neumí, vyberte AI."
 
 #: src/core/mt/deeplGlossary.ts
 msgid "DeepL did not accept the glossary: %s"
@@ -966,6 +981,10 @@ msgstr "Chyby"
 #: src/renderer/src/components/Dialogs.tsx
 msgid "Estimate"
 msgstr "Odhad"
+
+#: src/renderer/src/components/Proofread.tsx
+msgid "Estimated price: at most about %s"
+msgstr "Odhad ceny: nejvýš asi %s"
 
 #: src/renderer/src/App.tsx
 msgid "Estimated spending on paid AI since the app was started"
@@ -1576,6 +1595,10 @@ msgstr "Nový překlad ze šablony"
 msgid "Next to the source file"
 msgstr "Vedle zdrojového souboru"
 
+#: src/renderer/src/components/Proofread.tsx
+msgid "No AI is set up. DeepL cannot proofread."
+msgstr "Není nastavená žádná AI. DeepL korekturu neumí."
+
 #: src/main/wporg.ts
 msgid "No finished string belongs to a project on WordPress.org."
 msgstr "Žádný hotový řetězec nepatří do projektů na WordPress.org."
@@ -1746,6 +1769,10 @@ msgstr "Odesílají se jen hotové řetězce; na WordPress.org se uloží rovnou
 msgid "Only finished strings are submitted; on WordPress.org they appear as suggestions waiting for approval."
 msgstr "Odesílají se jen hotové řetězce; na WordPress.org se objeví jako návrhy ke schválení."
 
+#: src/renderer/src/components/Proofread.tsx
+msgid "Only strings in the current filter and search (%s)"
+msgstr "Jen řetězce v aktuálním filtru a hledání (%s)"
+
 #: src/renderer/src/components/WporgDialog.tsx
 msgid "Open"
 msgstr "Otevřít"
@@ -1755,6 +1782,7 @@ msgid "Open .po / .mo"
 msgstr "Otevřít .po / .mo"
 
 #: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/Proofread.tsx
 msgid "Open Settings"
 msgstr "Otevřít Nastavení"
 
@@ -1865,6 +1893,22 @@ msgstr "Projekt na WordPress.org"
 #: src/renderer/src/components/WporgPage.tsx
 msgid "Project type"
 msgstr "Typ projektů"
+
+#: src/renderer/src/components/Proofread.tsx
+msgid "Proofread %1$s of %2$s, proposals: %3$s"
+msgstr "Projito %1$s z %2$s, návrhů: %3$s"
+
+#: src/renderer/src/components/Proofread.tsx
+msgid "Proofread %s"
+msgstr "Projít %s"
+
+#: src/renderer/src/components/Proofread.tsx
+msgid "Proofread with AI"
+msgstr "Korektura s AI"
+
+#: src/renderer/src/App.tsx
+msgid "Proofread with AI…"
+msgstr "Korektura s AI…"
 
 #: src/renderer/src/components/WporgPage.tsx
 msgid "Punctuation"
@@ -2272,12 +2316,17 @@ msgid "Start translation"
 msgstr "Spustit překlad"
 
 #: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/Proofread.tsx
 msgid "Stop"
 msgstr "Zastavit"
 
 #: src/renderer/src/App.tsx
 msgid "Stopped by the user."
 msgstr "Zastaveno uživatelem."
+
+#: src/renderer/src/components/Proofread.tsx
+msgid "Stopping…"
+msgstr "Zastavuji…"
 
 #: src/renderer/src/components/Dialogs.tsx
 msgid "Stored on the server"
@@ -2616,6 +2665,10 @@ msgstr "Server není dostupný (%s)."
 msgid "The server is not responding in the home network and no public address is set."
 msgstr "Server v domácí síti neodpovídá a veřejná adresa není nastavena."
 
+#: src/renderer/src/components/Proofread.tsx
+msgid "The server is older and cannot proofread yet. Update it first."
+msgstr "Server je starší a korekturu ještě neumí. Nejdřív ho aktualizujte."
+
 #: src/main/remote.ts
 msgid "The server is unavailable (the tunnel is running, but the Glosa app is not responding)."
 msgstr "Server je nedostupný (tunel běží, ale aplikace Glosa neodpovídá)."
@@ -2847,6 +2900,7 @@ msgid "Translations on WordPress.org"
 msgstr "Překlady na WordPress.org"
 
 #: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/Proofread.tsx
 #: src/renderer/src/components/ServerTab.tsx
 msgid "Translator"
 msgstr "Překladač"

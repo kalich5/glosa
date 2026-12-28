@@ -1,4 +1,4 @@
-import type { GlossaryHit, TmMatch, TranslateItem } from '@shared/types'
+import type { GlossaryHit, TmMatch, TranslateItem, TranslateResult } from '@shared/types'
 
 export interface LlmContext {
   languageName: string
@@ -6,6 +6,8 @@ export interface LlmContext {
   stylePrompt: string
   pluralForms: string
   nplurals: number
+  /** Proofreading of existing translations. */
+  review?: boolean
 }
 
 export interface EnrichedItem extends TranslateItem {
@@ -28,6 +30,10 @@ const CS_RULES = `Rules for Czech (they take precedence over the glossary):
 - Avoid forms that depend on the gender of the user, and the „(a)“ notation. Put a status without a subject in the neuter (Cancelled → Zrušeno).
 - Use Czech quotation marks „…“, a decimal comma, a space before % (20 %) and the currency after the number (19 $). Do not convert amounts or currency.`
 
+const REVIEW = `Your task is proofreading, not translating again. "translation" is an existing translation made by a person. Look for real mistakes: a wrong meaning, typos, grammar, a violated glossary or rule, a damaged placeholder. Do not change a correct translation just because it could be worded differently.
+
+`
+
 export function systemPrompt(ctx: LlmContext): string {
   return `You are a professional software translator. Target language: ${ctx.languageName} (locale "${ctx.locale}").
 
@@ -35,29 +41,34 @@ ${ctx.locale.startsWith('cs') ? CS_RULES + '\n\n' : ''}${ctx.stylePrompt}
 
 Plurals: the target language has ${ctx.nplurals} forms according to the rule "${ctx.pluralForms}". For items with "source_plural", return exactly ${ctx.nplurals} forms in the "forms" field, in the correct index order. For other items, return exactly one element in "forms".
 
-Each item may contain:
+${ctx.review ? REVIEW : ''}Each item may contain:
 - "context": the context (msgctxt) – helps to tell the meaning,
 - "note": a note from the developer to translators,
 - "glossary": binding terms (English → translation); inflect them as needed, but use them,
 - "similar": similar strings already translated, from the translation memory, to keep the style consistent.
 
-Return the translation of every item with its "id". Do not leave anything out and do not add explanations.`
+${
+    ctx.review
+      ? 'Return only the items that need a correction, with their "id", all corrected "forms" and a "note" with a short reason. Leave out the items that are fine; if all are fine, return an empty list.'
+      : 'Return the translation of every item with its "id". Do not leave anything out and do not add explanations.'
+  }`
 }
 
-export function userPayload(items: EnrichedItem[]): string {
+export function userPayload(items: EnrichedItem[], ctx: LlmContext): string {
   const payload = items.map((it) => {
     const o: Record<string, unknown> = { id: it.id, source: it.msgid }
     if (it.msgid_plural) o.source_plural = it.msgid_plural
+    if (ctx.review) o.translation = it.current
     if (it.msgctxt) o.context = it.msgctxt
     if (it.comment) o.note = it.comment
     if (it.glossary.length) o.glossary = it.glossary.slice(0, 12).map((g) => `${g.source} → ${g.target}${g.pos ? ` (${g.pos})` : ''}`)
     if (it.tm.length) o.similar = it.tm.slice(0, 2).map((m) => ({ source: m.source, translation: m.target[0] }))
     return o
   })
-  return `Translate these strings:\n\n${JSON.stringify(payload, null, 1)}`
+  return `${ctx.review ? 'Proofread these translations' : 'Translate these strings'}:\n\n${JSON.stringify(payload, null, 1)}`
 }
 
-export const OUTPUT_SCHEMA = {
+export const outputSchema = ({ review }: LlmContext) => ({
   type: 'object',
   properties: {
     translations: {
@@ -66,18 +77,19 @@ export const OUTPUT_SCHEMA = {
         type: 'object',
         properties: {
           id: { type: 'integer' },
-          forms: { type: 'array', items: { type: 'string' } }
+          forms: { type: 'array', items: { type: 'string' } },
+          ...(review ? { note: { type: 'string' } } : {})
         },
-        required: ['id', 'forms'],
+        required: ['id', 'forms', ...(review ? ['note'] : [])],
         additionalProperties: false
       }
     }
   },
   required: ['translations'],
   additionalProperties: false
-} as const
+})
 
-export function parseOutput(text: string): { id: number; forms: string[] }[] {
-  const data = JSON.parse(text) as { translations: { id: number; forms: string[] }[] }
+export function parseOutput(text: string): TranslateResult[] {
+  const data = JSON.parse(text) as { translations: TranslateResult[] }
   return data.translations
 }

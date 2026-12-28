@@ -183,11 +183,15 @@ export interface TranslateItem {
   msgid: string
   msgid_plural?: string
   comment?: string
+  /** Existing translation: the AI proofreads it instead of translating. */
+  current?: string[]
 }
 
 export interface TranslateResult {
   id: number
   forms: string[]
+  /** Why the proofreader proposes the change. */
+  note?: string
 }
 
 export interface TranslateUsage {
@@ -200,6 +204,8 @@ export interface TranslateUsage {
 }
 
 export interface TranslateResponse {
+  /** Proofreading: only strings with a proposed change. Missing on a server that cannot proofread yet. */
+  review?: true
   results: TranslateResult[]
   usage: TranslateUsage
 }

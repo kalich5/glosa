@@ -1,5 +1,5 @@
 import type { TranslateResult } from '@shared/types'
-import { type EnrichedItem, type LlmContext, OUTPUT_SCHEMA, parseOutput, systemPrompt, userPayload } from './prompt'
+import { type EnrichedItem, type LlmContext, outputSchema, parseOutput, systemPrompt, userPayload } from './prompt'
 import { __ } from '@shared/i18n'
 
 const base = (url: string) => url.trim().replace(/\/+$/, '') || 'http://localhost:11434'
@@ -37,12 +37,12 @@ export async function ollamaTranslate(
         model: opts.model,
         stream: true,
         // Structured output: the model has to return JSON that follows the schema.
-        format: OUTPUT_SCHEMA,
+        format: outputSchema(ctx),
         options: { temperature: 0.2, num_ctx: 16384 },
         keep_alive: '30m',
         messages: [
           { role: 'system', content: systemPrompt(ctx) },
-          { role: 'user', content: userPayload(items) }
+          { role: 'user', content: userPayload(items, ctx) }
         ]
       })
     })

@@ -340,7 +340,7 @@ export function createApp() {
     if (b.engine === 'ollama' && !config.ollamaUrl) throw new BadRequest(__('The local AI is not enabled on the server.'))
     if (!Array.isArray(b.items) || !b.items.length || b.items.length > 200) throw new BadRequest(__('Invalid items to translate.'))
     const items = b.items.map((it) => {
-      if (typeof it?.msgid !== 'string' || typeof it.id !== 'number') throw new BadRequest(__('Invalid item to translate.'))
+      if (typeof it?.msgid !== 'string' || typeof it.id !== 'number' || (it.current !== undefined && !(Array.isArray(it.current) && it.current.every((s) => typeof s === 'string')))) throw new BadRequest(__('Invalid item to translate.'))
       return it
     })
     const nplurals = Math.max(1, Math.min(6, Number(b.nplurals) || 1))

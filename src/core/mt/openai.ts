@@ -1,7 +1,7 @@
 // OpenAI and services with the same interface (Gemini, Mistral, OpenRouter, LM Studio…).
 import { aiName, aiUrlOk } from '@shared/aiServices'
 import type { TranslateResult } from '@shared/types'
-import { type EnrichedItem, type LlmContext, OUTPUT_SCHEMA, parseOutput, systemPrompt, userPayload } from './prompt'
+import { type EnrichedItem, type LlmContext, outputSchema, parseOutput, systemPrompt, userPayload } from './prompt'
 import { __ } from '@shared/i18n'
 
 export async function openaiTranslate(
@@ -19,10 +19,10 @@ export async function openaiTranslate(
       body: JSON.stringify({
         model: opts.model,
         messages: [
-          { role: 'system', content: systemPrompt(ctx) + (schema ? '' : `\n\nReply only with valid JSON that follows this schema:\n${JSON.stringify(OUTPUT_SCHEMA)}`) },
-          { role: 'user', content: userPayload(items) }
+          { role: 'system', content: systemPrompt(ctx) + (schema ? '' : `\n\nReply only with valid JSON that follows this schema:\n${JSON.stringify(outputSchema(ctx))}`) },
+          { role: 'user', content: userPayload(items, ctx) }
         ],
-        ...(schema ? { response_format: { type: 'json_schema', json_schema: { name: 'translations', strict: true, schema: OUTPUT_SCHEMA } } } : {})
+        ...(schema ? { response_format: { type: 'json_schema', json_schema: { name: 'translations', strict: true, schema: outputSchema(ctx) } } } : {})
       })
     }).catch((e) => {
       throw new Error(__('%1$s: the service is not responding (%2$s).', name, e instanceof Error ? e.message : e))
