@@ -18,6 +18,7 @@ import { ollamaModels } from '../core/mt/ollama'
 import * as remote from './remote'
 import * as wporg from './wporg'
 import { checkUpdates, initUpdater, installUpdate, setAutoCheck, updateState } from './updater'
+import { __, _x, setLanguage } from '@shared/i18n'
 
 let win: BrowserWindow | null = null
 let dirty = false
@@ -35,38 +36,40 @@ function openFile(f: string): void {
   else pendingOpen.push(f)
 }
 
+const setMenu = () => Menu.setApplicationMenu(process.platform === 'darwin' ? macMenu() : null)
+
 /** Na Macu bez nabídky nefunguje ani Cmd+C, Cmd+V a Cmd+Q. */
 function macMenu(): Menu {
   return Menu.buildFromTemplate([
     {
       label: 'Glosa',
       submenu: [
-        { label: 'O aplikaci Glosa', role: 'about' },
+        { label: __('About Glosa'), role: 'about' },
         { type: 'separator' },
-        { label: 'Skrýt Glosu', role: 'hide' },
-        { label: 'Skrýt ostatní', role: 'hideOthers' },
+        { label: __('Hide Glosa'), role: 'hide' },
+        { label: __('Hide Others'), role: 'hideOthers' },
         { type: 'separator' },
-        { label: 'Ukončit Glosu', role: 'quit' }
+        { label: __('Quit Glosa'), role: 'quit' }
       ]
     },
     {
-      label: 'Úpravy',
+      label: _x('Edit', 'menu'),
       submenu: [
-        { label: 'Zpět', role: 'undo' },
-        { label: 'Znovu', role: 'redo' },
+        { label: __('Undo'), role: 'undo' },
+        { label: __('Redo'), role: 'redo' },
         { type: 'separator' },
-        { label: 'Vyjmout', role: 'cut' },
-        { label: 'Kopírovat', role: 'copy' },
-        { label: 'Vložit', role: 'paste' },
-        { label: 'Vybrat vše', role: 'selectAll' }
+        { label: __('Cut'), role: 'cut' },
+        { label: __('Copy'), role: 'copy' },
+        { label: __('Paste'), role: 'paste' },
+        { label: __('Select All'), role: 'selectAll' }
       ]
     },
     {
-      label: 'Okno',
+      label: __('Window'),
       submenu: [
-        { label: 'Minimalizovat', role: 'minimize' },
-        { label: 'Na celou obrazovku', role: 'togglefullscreen' },
-        { label: 'Zavřít', role: 'close' }
+        { label: __('Minimize'), role: 'minimize' },
+        { label: __('Full Screen'), role: 'togglefullscreen' },
+        { label: __('Close'), role: 'close' }
       ]
     }
   ])
@@ -87,16 +90,16 @@ function createWindow(): void {
       sandbox: true
     }
   })
-  Menu.setApplicationMenu(process.platform === 'darwin' ? macMenu() : null)
+  setMenu()
   win.on('close', (e) => {
     if (!dirty) return
     const choice = dialog.showMessageBoxSync(win!, {
       type: 'question',
-      buttons: ['Zavřít bez uložení', 'Zrušit'],
+      buttons: [__('Close without saving'), __('Cancel')],
       defaultId: 1,
       cancelId: 1,
-      title: 'Neuložené změny',
-      message: 'Překlad obsahuje neuložené změny. Opravdu zavřít?'
+      title: __('Unsaved changes'),
+      message: __('The translation has unsaved changes. Do you really want to close?')
     })
     if (choice !== 0) e.preventDefault()
   })
@@ -109,17 +112,17 @@ function createWindow(): void {
     const wc = win!.webContents
     const items: Electron.MenuItemConstructorOptions[] = p.dictionarySuggestions.map((s) => ({ label: s, click: () => wc.replaceMisspelling(s) }))
     if (p.misspelledWord) {
-      if (!items.length) items.push({ label: 'Žádné návrhy', enabled: false })
-      items.push({ label: `Přidat „${p.misspelledWord}“ do slovníku`, click: () => wc.session.addWordToSpellCheckerDictionary(p.misspelledWord) }, { type: 'separator' })
+      if (!items.length) items.push({ label: __('No suggestions'), enabled: false })
+      items.push({ label: __('Add “%s” to the dictionary', p.misspelledWord), click: () => wc.session.addWordToSpellCheckerDictionary(p.misspelledWord) }, { type: 'separator' })
     }
     if (p.isEditable)
       items.push(
-        { label: 'Vyjmout', role: 'cut', enabled: p.editFlags.canCut },
-        { label: 'Kopírovat', role: 'copy', enabled: p.editFlags.canCopy },
-        { label: 'Vložit', role: 'paste', enabled: p.editFlags.canPaste },
-        { label: 'Vybrat vše', role: 'selectAll' }
+        { label: __('Cut'), role: 'cut', enabled: p.editFlags.canCut },
+        { label: __('Copy'), role: 'copy', enabled: p.editFlags.canCopy },
+        { label: __('Paste'), role: 'paste', enabled: p.editFlags.canPaste },
+        { label: __('Select All'), role: 'selectAll' }
       )
-    else if (p.selectionText) items.push({ label: 'Kopírovat', role: 'copy' })
+    else if (p.selectionText) items.push({ label: __('Copy'), role: 'copy' })
     if (items.length) Menu.buildFromTemplate(items).popup({ window: win! })
   })
   win.webContents.on('did-finish-load', () => {
@@ -189,10 +192,10 @@ function registerIpc(): void {
     'open-file',
     wrap(async () => {
       const r = await dialog.showOpenDialog(win!, {
-        title: 'Otevřít překlad',
+        title: __('Open translation'),
         filters: [
-          { name: 'Překlady (PO, POT, MO)', extensions: ['po', 'pot', 'mo'] },
-          { name: 'Všechny soubory', extensions: ['*'] }
+          { name: __('Translations (PO, POT, MO)'), extensions: ['po', 'pot', 'mo'] },
+          { name: __('All files'), extensions: ['*'] }
         ],
         properties: ['openFile']
       })
@@ -213,7 +216,7 @@ function registerIpc(): void {
   ipcMain.handle(
     'pick-folder',
     wrap(async (defaultPath?: string) => {
-      const r = await dialog.showOpenDialog(win!, { title: 'Složka pro export', defaultPath, properties: ['openDirectory', 'createDirectory'] })
+      const r = await dialog.showOpenDialog(win!, { title: __('Export folder'), defaultPath, properties: ['openDirectory', 'createDirectory'] })
       return r.canceled || !r.filePaths[0] ? null : r.filePaths[0]
     })
   )
@@ -248,7 +251,7 @@ function registerIpc(): void {
         const dir = doc.path ? join(doc.path, '..') : app.getPath('documents')
         const suggested = doc.isTemplate || isMo || !doc.path ? join(dir, `${guessDomain(doc)}-${lang}.po`) : doc.path
         const r = await dialog.showSaveDialog(win!, {
-          title: 'Uložit překlad',
+          title: __('Save translation'),
           defaultPath: suggested,
           filters: [{ name: 'Gettext PO', extensions: ['po'] }]
         })
@@ -267,7 +270,7 @@ function registerIpc(): void {
           remote.logEvent({ type: 'save', file: basename(target!), items: units.length })
         } else if (units.length) res.contribute(domain, locale, units)
       } catch (e) {
-        console.error('Uložení do paměti překladů selhalo', e)
+        console.error(__('Saving to the translation memory failed'), e)
       }
       return { path: target! }
     })
@@ -296,6 +299,8 @@ function registerIpc(): void {
         sec.cfAccessClientSecret !== undefined
       if (before.autoUpdate !== after.autoUpdate) setAutoCheck(after.autoUpdate)
       nativeTheme.themeSource = after.theme
+      setLanguage(after.uiLang)
+      setMenu()
       if (reconnect) activateMode()
       else if (after.mode === 'server') await remote.saveServerSettings(patch)
       applySpellLang()
@@ -325,10 +330,10 @@ function registerIpc(): void {
     'import-glossary-file',
     wrap(async () => {
       const r = await dialog.showOpenDialog(win!, {
-        title: 'Importovat glosář',
+        title: __('Import glossary'),
         filters: [
-          { name: 'Glosáře (TBX, CSV)', extensions: ['tbx', 'xml', 'csv', 'tsv', 'txt'] },
-          { name: 'Všechny soubory', extensions: ['*'] }
+          { name: __('Glossaries (TBX, CSV)'), extensions: ['tbx', 'xml', 'csv', 'tsv', 'txt'] },
+          { name: __('All files'), extensions: ['*'] }
         ],
         properties: ['openFile', 'multiSelections']
       })
@@ -402,7 +407,7 @@ function registerIpc(): void {
     wrap(async () => {
       const locale = getSettings().locale
       const r = await dialog.showSaveDialog(win!, {
-        title: 'Exportovat vlastní glosář',
+        title: __('Export custom glossary'),
         defaultPath: join(app.getPath('documents'), `glosar-${locale}.csv`),
         filters: [{ name: 'CSV', extensions: ['csv'] }]
       })
@@ -423,7 +428,7 @@ function registerIpc(): void {
     'import-tm-file',
     wrap(async () => {
       const r = await dialog.showOpenDialog(win!, {
-        title: 'Importovat překlady do paměti',
+        title: __('Import translations into the memory'),
         filters: [{ name: 'Gettext PO', extensions: ['po'] }],
         properties: ['openFile', 'multiSelections']
       })
@@ -454,7 +459,7 @@ function registerIpc(): void {
     wrap(async () => {
       if (serverMode()) return remote.deeplUsage()
       const key = getSecret('deeplKey')
-      if (!key) throw new Error('Chybí API klíč pro DeepL.')
+      if (!key) throw new Error(__('The DeepL API key is missing.'))
       return deeplUsage(key)
     })
   )
@@ -472,7 +477,7 @@ function registerIpc(): void {
 
   // ---------- Můj server ----------
   const needServer = () => {
-    if (!serverMode()) throw new Error('Aplikace není v režimu „Můj server“.')
+    if (!serverMode()) throw new Error(__('The app is not in the “My server” mode.'))
   }
   ipcMain.handle('server-state', wrap(() => remote.currentState()))
   ipcMain.handle('server-status', wrap((fresh?: boolean) => (needServer(), remote.status(fresh))))
@@ -485,9 +490,9 @@ function registerIpc(): void {
       needServer()
       const text = await remote.backup()
       const r = await dialog.showSaveDialog(win!, {
-        title: 'Uložit zálohu serveru',
+        title: __('Save server backup'),
         defaultPath: `glosa-zaloha-${new Date().toISOString().slice(0, 10)}.json`,
-        filters: [{ name: 'Záloha Glosy', extensions: ['json'] }]
+        filters: [{ name: __('Glosa backup'), extensions: ['json'] }]
       })
       if (r.canceled || !r.filePath) return null
       await writeFile(r.filePath, text)
@@ -498,13 +503,13 @@ function registerIpc(): void {
     'server-restore',
     wrap(async () => {
       needServer()
-      const r = await dialog.showOpenDialog(win!, { title: 'Obnovit server ze zálohy', filters: [{ name: 'Záloha Glosy', extensions: ['json'] }], properties: ['openFile'] })
+      const r = await dialog.showOpenDialog(win!, { title: __('Restore the server from a backup'), filters: [{ name: __('Glosa backup'), extensions: ['json'] }], properties: ['openFile'] })
       if (r.canceled || !r.filePaths[0]) return null
       let data: unknown
       try {
         data = JSON.parse(await readFile(r.filePaths[0], 'utf8'))
       } catch {
-        throw new Error('Soubor není záloha Glosy (nejde přečíst jako JSON).')
+        throw new Error(__('The file is not a Glosa backup (it cannot be read as JSON).'))
       }
       return remote.restoreBackup(data)
     })
@@ -535,6 +540,7 @@ else {
     openFile(f)
   })
   app.whenReady().then(() => {
+    setLanguage(getLocalSettings().uiLang)
     nativeTheme.themeSource = getLocalSettings().theme
     registerIpc()
     activateMode()

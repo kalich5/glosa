@@ -1,12 +1,13 @@
 import type { TranslateResult } from '@shared/types'
 import { type EnrichedItem, type LlmContext, OUTPUT_SCHEMA, parseOutput, systemPrompt, userPayload } from './prompt'
+import { __ } from '@shared/i18n'
 
 const base = (url: string) => url.trim().replace(/\/+$/, '') || 'http://localhost:11434'
 
 function connError(url: string, e: unknown): Error {
   // fetch hlásí nedostupný server jako TypeError ("fetch failed").
   if (e instanceof TypeError)
-    return new Error(`Ollama neběží na ${base(url)}. Spusťte aplikaci Ollama (ikona v systémové liště) a zkuste to znovu.`)
+    return new Error(__('Ollama is not running at %s. Start the Ollama app (icon in the system tray) and try again.', base(url)))
   return e instanceof Error ? e : new Error(String(e))
 }
 
@@ -17,7 +18,7 @@ export async function ollamaModels(url: string): Promise<string[]> {
   } catch (e) {
     throw connError(url, e)
   }
-  if (!res.ok) throw new Error(`Ollama: chyba HTTP ${res.status}`)
+  if (!res.ok) throw new Error(__('Ollama: HTTP error %s', res.status))
   const data = (await res.json()) as { models?: { name: string }[] }
   return (data.models ?? []).map((m) => m.name).sort()
 }
@@ -48,8 +49,8 @@ export async function ollamaTranslate(
   } catch (e) {
     throw connError(opts.url, e)
   }
-  if (res.status === 404) throw new Error(`Ollama: model "${opts.model}" není stažený. Spusťte v terminálu: ollama pull ${opts.model}`)
-  if (!res.ok || !res.body) throw new Error(`Ollama: chyba HTTP ${res.status} ${await res.text()}`)
+  if (res.status === 404) throw new Error(__('Ollama: the model “%1$s” is not downloaded. Run in a terminal: ollama pull %2$s', opts.model, opts.model))
+  if (!res.ok || !res.body) throw new Error(__('Ollama: HTTP error %1$s %2$s', res.status, await res.text()))
 
   // Odpověď chodí jako NDJSON (jeden JSON objekt na řádek).
   const decoder = new TextDecoder()
@@ -85,6 +86,6 @@ export async function ollamaTranslate(
   try {
     return { results: parseOutput(content), inputTokens, outputTokens }
   } catch {
-    throw new Error('Ollama: model nevrátil platný JSON. Zkuste menší dávku nebo jiný model.')
+    throw new Error(__('Ollama: the model did not return valid JSON. Try a smaller batch or another model.'))
   }
 }

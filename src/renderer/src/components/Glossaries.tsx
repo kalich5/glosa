@@ -1,14 +1,14 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { DeeplGlossaryInfo, GlossaryTerm, ResourceStatus, Settings } from '@shared/types'
 import { Modal } from './Dialogs'
-import { api, errMsg } from '../util'
+import { api, dateTime, errMsg, num } from '../util'
 import { Icon } from '../icons'
+import { __, _n } from '@shared/i18n'
 
-const cz = (n: number) => n.toLocaleString('cs-CZ')
 /** „1 termín“, „3 termíny“, „5 termínů“. */
-export const terms = (n: number) => `${cz(n)} ${n === 1 ? 'termín' : n >= 2 && n <= 4 ? 'termíny' : 'termínů'}`
+export const terms = (n: number) => _n('%s term', '%s terms', n)
 const fmt = (d: string | null | undefined) =>
-  d ? new Date(d).toLocaleString('cs-CZ', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }) : 'nikdy'
+  d ? dateTime(d) : __('never')
 
 /** Přehled glosářů v sekci Zdroje: WordPress.org, vlastní a importované (TBX/CSV). */
 export function GlossarySection({
@@ -37,7 +37,7 @@ export function GlossarySection({
     run('gimport', async () => {
       setNote('')
       const r = await api().importGlossaryFile()
-      if (r.added) setNote(`Importováno: ${terms(r.added)}.`)
+      if (r.added) setNote(__('Imported: %s.', terms(r.added)))
       return r.status
     })
 
@@ -45,54 +45,54 @@ export function GlossarySection({
     <section className="panel" style={{ gap: 0 }}>
       <div className="row" style={{ marginBottom: 10 }}>
         <h2 style={{ flex: 1 }}>
-          Glosáře · {terms(total)} · {locale}
+          {__('Glossaries · %1$s · %2$s', terms(total), locale)}
         </h2>
         <button className="btn sm" disabled={!!busy} onClick={importFile}>
-          <Icon name="upload" size={15} /> {busy === 'gimport' ? 'Importuji…' : 'Importovat TBX / CSV…'}
+          <Icon name="upload" size={15} /> {busy === 'gimport' ? __('Importing…') : __('Import TBX / CSV…')}
         </button>
         <button className="btn sm" onClick={onEditOwn}>
-          <Icon name="note" size={15} /> Vlastní glosář
+          <Icon name="note" size={15} />{' '}{__('Custom glossary')}
         </button>
       </div>
       {note && <div className="muted" style={{ paddingBottom: 8 }}>{note}</div>}
 
       <div className="tm-row">
         <span className="kind">WP.org</span>
-        <span className="name">Glosář WordPress.org</span>
-        <span className="num">{wporg ? terms(wporg.count) : 'nestaženo'}</span>
+        <span className="name">{__('WordPress.org glossary')}</span>
+        <span className="num">{wporg ? terms(wporg.count) : __('not downloaded')}</span>
         <span className="date">{fmt(wporg?.updatedAt)}</span>
         <button className="btn sm" disabled={!!busy} onClick={() => run('glossary', () => api().downloadGlossary())}>
-          <Icon name="download" size={15} /> {busy === 'glossary' ? 'Stahuji…' : wporg ? 'Aktualizovat' : 'Stáhnout'}
+          <Icon name="download" size={15} /> {busy === 'glossary' ? __('Downloading…') : wporg ? __('Update') : __('Download')}
         </button>
       </div>
       <div className="inline" style={{ padding: '8px 0' }}>
         <input
           className="mono"
-          aria-label="Slug pluginu pro projektový glosář"
-          placeholder="glosář pluginu: slug, např. woocommerce"
+          aria-label={__('Plugin slug for the project glossary')}
+          placeholder={__('plugin glossary: slug, e.g. woocommerce')}
           value={plugin}
           onChange={(e) => setPlugin(e.target.value)}
           onKeyDown={(e) => e.key === 'Enter' && plugin.trim() && run('gplugin', () => api().downloadPluginGlossary(plugin.trim()))}
         />
         <button className="btn sm" disabled={!!busy || !plugin.trim()} onClick={() => run('gplugin', () => api().downloadPluginGlossary(plugin.trim()))}>
-          <Icon name="download" size={15} /> {busy === 'gplugin' ? 'Stahuji…' : 'Stáhnout glosář pluginu'}
+          <Icon name="download" size={15} /> {busy === 'gplugin' ? __('Downloading…') : __('Download plugin glossary')}
         </button>
       </div>
       <div className="tm-row">
-        <span className="kind own">Vlastní</span>
-        <span className="name">Vlastní glosář</span>
+        <span className="kind own">{__('Custom')}</span>
+        <span className="name">{__('Custom glossary')}</span>
         <span className="num">{terms(own?.count ?? 0)}</span>
         <span className="date">{fmt(own?.updatedAt)}</span>
         <button className="btn sm" onClick={onEditOwn}>
-          Upravit
+          {__('Edit')}
         </button>
       </div>
       {builtin && (
         <div className="tm-row">
           <span className="kind">Glosa</span>
-          <span className="name">Vestavěná terminologie editora překladu</span>
+          <span className="name">{__('Built-in terminology of the translation editor')}</span>
           <span className="num">{terms(builtin.count)}</span>
-          <span className="date">součást aplikace</span>
+          <span className="date">{__('part of the app')}</span>
         </div>
       )}
       {others.map((s) => (
@@ -103,20 +103,19 @@ export function GlossarySection({
             {!s.check && (
               <span className="muted" style={{ fontWeight: 400 }}>
                 {' '}
-                · jen nápověda
+                {__('· hint only')}
               </span>
             )}
           </span>
           <span className="num">{terms(s.count)}</span>
           <span className="date">{fmt(s.updatedAt)}</span>
-          <button className="btn icon sm" aria-label="Odebrat" title="Odebrat" disabled={!!busy} onClick={() => run('grm', () => api().removeGlossarySource(s.id))}>
+          <button className="btn icon sm" aria-label={__('Remove')} title={__('Remove')} disabled={!!busy} onClick={() => run('grm', () => api().removeGlossarySource(s.id))}>
             <Icon name="trash" size={15} />
           </button>
         </div>
       ))}
       <div className="muted" style={{ paddingTop: 10 }}>
-        Termíny se zvýrazňují v originálu a ukazují v pravém panelu. Glosář pluginu platí jen pro soubory toho pluginu (podle textové domény). Vestavěná terminologie má přednost před WordPress.org a CSV, ale ustoupí vlastnímu glosáři a glosáři pluginu. Kontrola kvality hlídá všechny kromě TBX; terminologie z TBX (např.
-        Microsoft) slouží jen jako nápověda. TBX z Microsoft Terminology si stáhnete na learn.microsoft.com/globalization/reference/microsoft-terminology.
+        {__('Terms are highlighted in the source and shown in the right panel. A plugin glossary applies only to files of that plugin (by text domain). The built-in terminology takes precedence over WordPress.org and CSV, but gives way to the custom glossary and the plugin glossary. The quality check watches all of them except TBX; terminology from TBX (e.g. Microsoft) serves only as a hint. You can download the TBX from Microsoft Terminology at learn.microsoft.com/globalization/reference/microsoft-terminology.')}
       </div>
     </section>
   )
@@ -167,7 +166,7 @@ export function OwnGlossaryDialog({ settings, onClose, onSaved }: { settings: Se
       setOrig(JSON.stringify(terms))
       setRows(toRows(terms))
       onSaved(st)
-      setMsg(`Uloženo: ${termsLabel(terms.length)}.`)
+      setMsg(__('Saved: %s.', termsLabel(terms.length)))
       api().deeplGlossary().then(setDeepl, () => {})
       return true
     } catch (e) {
@@ -184,7 +183,7 @@ export function OwnGlossaryDialog({ settings, onClose, onSaved }: { settings: Se
     try {
       const d = await api().deeplGlossary(true)
       setDeepl(d)
-      setMsg(d.state?.error ? '' : `Glosář v DeepL obsahuje ${terms(d.state?.count ?? 0)}.`)
+      setMsg(d.state?.error ? '' : __('The glossary in DeepL contains %s.', terms(d.state?.count ?? 0)))
     } catch (e) {
       setErr(errMsg(e))
     } finally {
@@ -194,7 +193,7 @@ export function OwnGlossaryDialog({ settings, onClose, onSaved }: { settings: Se
   const exportCsv = async () => {
     try {
       const p = await api().exportOwnGlossary()
-      if (p) setMsg(`Uloženo do ${p}`)
+      if (p) setMsg(__('Saved to %s', p))
     } catch (e) {
       setErr(errMsg(e))
     }
@@ -204,47 +203,47 @@ export function OwnGlossaryDialog({ settings, onClose, onSaved }: { settings: Se
   return (
     <Modal
       wide
-      eyebrow="Glosář"
-      title={`Vlastní glosář · ${settings?.locale ?? ''}`}
-      sub="Vaše závazné termíny: mají přednost před ostatními glosáři, hlídá je kontrola kvality a posílají se AI i do DeepL."
-      onClose={() => (!dirty || confirm('Zahodit neuložené změny?')) && onClose()}
+      eyebrow={__('Glossary')}
+      title={__('Custom glossary · %s', settings?.locale ?? '')}
+      sub={__('Your binding terms: they take precedence over other glossaries, the quality check watches them, and they are sent to AI and DeepL.')}
+      onClose={() => (!dirty || confirm(__('Discard unsaved changes?'))) && onClose()}
       closeDisabled={!!busy}
       footer={
         <>
           <button className="btn" onClick={exportCsv} disabled={!!busy || !rows?.length}>
-            <Icon name="download" size={16} /> Export CSV
+            <Icon name="download" size={16} />{' '}{__('Export CSV')}
           </button>
           <span style={{ flex: 1 }} />
           <button className="btn primary" onClick={save} disabled={!!busy || !dirty}>
-            {busy === 'save' ? 'Ukládám…' : 'Uložit'}
+            {busy === 'save' ? __('Saving…') : __('Save')}
           </button>
         </>
       }
     >
       {err && <div className="error-box">{err}</div>}
       <div className="row">
-        <input placeholder="Hledat termín…" value={q} onChange={(e) => setQ(e.target.value)} style={{ flex: 1 }} />
+        <input placeholder={__('Search for a term…')} value={q} onChange={(e) => setQ(e.target.value)} style={{ flex: 1 }} />
         <button className="btn" onClick={() => setRows((r) => [{ key: ++seq, source: '', target: '' }, ...(r ?? [])])} disabled={!rows}>
-          <Icon name="plus" size={16} /> Přidat termín
+          <Icon name="plus" size={16} />{' '}{__('Add term')}
         </button>
       </div>
-      <div className="gl-table" role="table" aria-label="Termíny">
+      <div className="gl-table" role="table" aria-label={__('Terms')}>
         <div className="gl-row head" role="row">
-          <span>Originál (en)</span>
-          <span>Překlad</span>
-          <span>Slovní druh</span>
-          <span>Poznámka</span>
+          <span>{__('Source (en)')}</span>
+          <span>{__('Translation')}</span>
+          <span>{__('Part of speech')}</span>
+          <span>{__('Note')}</span>
           <span />
         </div>
-        {rows === null && <div className="muted gl-empty">Načítám…</div>}
-        {rows?.length === 0 && <div className="muted gl-empty">Zatím žádné termíny. Přidejte první, nebo je vkládejte přímo z editoru tlačítkem „+“ u glosáře.</div>}
+        {rows === null && <div className="muted gl-empty">{__('Loading…')}</div>}
+        {rows?.length === 0 && <div className="muted gl-empty">{__('No terms yet. Add the first one, or add them right from the editor with the “+” button next to the glossary.')}</div>}
         {shown.map((r) => (
           <div key={r.key} className="gl-row" role="row">
-            <input aria-label="Originál" value={r.source} onChange={(e) => upd(r.key, { source: e.target.value })} autoFocus={!r.source && !r.target} />
-            <input aria-label="Překlad" value={r.target} onChange={(e) => upd(r.key, { target: e.target.value })} />
-            <input aria-label="Slovní druh" value={r.pos ?? ''} placeholder="noun, verb…" onChange={(e) => upd(r.key, { pos: e.target.value || undefined })} />
-            <input aria-label="Poznámka" value={r.description ?? ''} onChange={(e) => upd(r.key, { description: e.target.value || undefined })} />
-            <button className="btn icon sm" aria-label="Smazat" title="Smazat" onClick={() => setRows((x) => x!.filter((y) => y.key !== r.key))}>
+            <input aria-label={__('Source')} value={r.source} onChange={(e) => upd(r.key, { source: e.target.value })} autoFocus={!r.source && !r.target} />
+            <input aria-label={__('Translation')} value={r.target} onChange={(e) => upd(r.key, { target: e.target.value })} />
+            <input aria-label={__('Part of speech')} value={r.pos ?? ''} placeholder="noun, verb…" onChange={(e) => upd(r.key, { pos: e.target.value || undefined })} />
+            <input aria-label={__('Note')} value={r.description ?? ''} onChange={(e) => upd(r.key, { description: e.target.value || undefined })} />
+            <button className="btn icon sm" aria-label={__('Delete')} title={__('Delete')} onClick={() => setRows((x) => x!.filter((y) => y.key !== r.key))}>
               <Icon name="trash" size={15} />
             </button>
           </div>
@@ -254,31 +253,30 @@ export function OwnGlossaryDialog({ settings, onClose, onSaved }: { settings: Se
 
       <div className="settings-section" style={{ marginTop: 4 }}>
         <h3>
-          Glosář v DeepL{' '}
+          {__('Glossary in DeepL')}{' '}
           {deepl?.state?.error ? (
-            <span className="badge amber">Chyba</span>
+            <span className="badge amber">{__('Error')}</span>
           ) : deepl?.state?.id ? (
-            <span className="badge green">Nahráno</span>
+            <span className="badge green">{__('Uploaded')}</span>
           ) : (
-            <span className="badge gray">Nenahráno</span>
+            <span className="badge gray">{__('Not uploaded')}</span>
           )}
         </h3>
         {!deeplKey ? (
-          <small className="muted">Pro glosář v DeepL nejdřív nastavte klíč DeepL.</small>
+          <small className="muted">{__('To use a glossary in DeepL, set the DeepL key first.')}</small>
         ) : !deepl?.enabled ? (
-          <small className="muted">Vypnuto v Nastavení → DeepL.</small>
+          <small className="muted">{__('Turned off in Settings → DeepL.')}</small>
         ) : (
           <>
             <small className="muted">
-              K nahrání: {terms(deepl.entries)} · v DeepL {cz(deepl.state?.count ?? 0)} · naposledy {fmt(deepl.state?.at)}. Nahrává se samo před
-              překladem, když se glosář změní.
+              {__('To upload: %1$s · in DeepL %2$s · last %3$s. It is uploaded automatically before a translation when the glossary changes.', terms(deepl.entries), num(deepl.state?.count ?? 0), fmt(deepl.state?.at))}
             </small>
             {deepl.state?.error && <div className="error-box">{deepl.state.error}</div>}
           </>
         )}
         <div>
           <button className="btn" disabled={!!busy || !deeplKey || !deepl?.enabled} onClick={upload}>
-            <Icon name="upload" size={16} /> {busy === 'deepl' ? 'Nahrávám…' : 'Nahrát do DeepL teď'}
+            <Icon name="upload" size={16} /> {busy === 'deepl' ? __('Uploading…') : __('Upload to DeepL now')}
           </button>
         </div>
       </div>

@@ -5,9 +5,10 @@ import type { SecretName, SecretUpdate, Settings } from '@shared/types'
 
 import { OPENAI_URL, sameService } from '@shared/aiServices'
 import { DEFAULT_STYLE } from '@shared/defaults'
+import { __, matchLanguage } from '@shared/i18n'
 export { DEFAULT_STYLE }
 
-type Flags = 'deeplKeySet' | 'anthropicKeySet' | 'openaiKeySet' | 'deviceKeySet' | 'cfAccessSet'
+type Flags = 'uiLang' | 'deeplKeySet' | 'anthropicKeySet' | 'openaiKeySet' | 'deviceKeySet' | 'cfAccessSet'
 
 const defaults: Omit<Settings, Flags> = {
   locale: 'cs',
@@ -29,6 +30,7 @@ const defaults: Omit<Settings, Flags> = {
   tmThreshold: 100,
   autoUpdate: true,
   theme: 'system',
+  uiLanguage: 'system',
   mode: 'local',
   serverUrl: '',
   serverLanUrl: ''
@@ -49,7 +51,8 @@ function file(): string {
 function read(): Stored {
   if (!existsSync(file())) return { ...defaults }
   try {
-    return { ...defaults, ...JSON.parse(readFileSync(file(), 'utf8')) }
+    // Installations from before the language choice were Czech only and stay Czech.
+    return { ...defaults, uiLanguage: 'cs', ...JSON.parse(readFileSync(file(), 'utf8')) }
   } catch {
     return { ...defaults }
   }
@@ -62,7 +65,7 @@ function write(s: Stored): void {
 /** Bez systémového šifrování se klíč neuloží. Na Linuxu bez klíčenky šifruje Chromium jen veřejně známým heslem. */
 function encrypt(v: string): string {
   if (!safeStorage.isEncryptionAvailable() || (process.platform === 'linux' && safeStorage.getSelectedStorageBackend() === 'basic_text'))
-    throw new Error('Klíč nejde bezpečně uložit: systém nemá dostupnou klíčenku. Na Linuxu nainstalujte a odemkněte GNOME Keyring nebo KWallet a Glosu spusťte znovu. Nic se neuložilo.')
+    throw new Error(__('The key cannot be stored safely: the system has no available keyring. On Linux, install and unlock GNOME Keyring or KWallet and start Glosa again. Nothing was saved.'))
   return 'enc:' + safeStorage.encryptString(v).toString('base64')
 }
 
@@ -95,6 +98,7 @@ export function getLocalSettings(): Settings {
   const { secrets, ...rest } = s
   return {
     ...rest,
+    uiLang: rest.uiLanguage === 'system' ? matchLanguage(app.getPreferredSystemLanguages()) : rest.uiLanguage,
     deeplKeySet: !!secrets?.deeplKey,
     anthropicKeySet: !!secrets?.anthropicKey,
     openaiKeySet: !!secrets?.openaiKey,
@@ -112,7 +116,7 @@ export function getSettings(): Settings {
 
 export function saveSettings(patch: Partial<Settings>, secrets: SecretUpdate): Settings {
   const s = read()
-  const { deeplKeySet: _a, anthropicKeySet: _b, openaiKeySet: _c, deviceKeySet: _d, cfAccessSet: _e, ...clean } = patch
+  const { uiLang: _u, deeplKeySet: _a, anthropicKeySet: _b, openaiKeySet: _c, deviceKeySet: _d, cfAccessSet: _e, ...clean } = patch
   s.secrets ??= {}
   // Uložený klíč patří původní službě, nové adrese ho nikdy nepošleme.
   if (clean.openaiUrl !== undefined && !sameService(clean.openaiUrl, s.openaiUrl)) delete s.secrets.openaiKey

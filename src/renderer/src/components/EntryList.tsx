@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { PoEntry } from '@shared/types'
-import { statusOf } from '../util'
+import { statusOf, strings } from '../util'
+import { __ } from '@shared/i18n'
 
 const ROW = 60
 
@@ -39,7 +40,7 @@ export function EntryList({ entries, selectedId, errorIds, onSelect }: Props) {
   const end = Math.min(entries.length, Math.ceil((scroll + height) / ROW) + 8)
 
   return (
-    <div className="entry-list" ref={ref} onScroll={(e) => setScroll(e.currentTarget.scrollTop)} role="listbox" aria-label="Řetězce">
+    <div className="entry-list" ref={ref} onScroll={(e) => setScroll(e.currentTarget.scrollTop)} role="listbox" aria-label={__('Strings')}>
       <div style={{ height: entries.length * ROW + 12, position: 'relative' }}>
         {entries.slice(start, end).map((e, i) => {
           const st = statusOf(e)
@@ -58,13 +59,13 @@ export function EntryList({ entries, selectedId, errorIds, onSelect }: Props) {
                   {e.msgctxt && <span className="ctx">{e.msgctxt}</span>}
                   {e.msgid}
                 </span>
-                <span className="tgt">{e.msgstr[0] || 'Nepřeloženo'}</span>
+                <span className="tgt">{e.msgstr[0] || __('Not translated')}</span>
               </span>
             </button>
           )
         })}
       </div>
-      {entries.length === 0 && <div className="empty">Žádné řetězce neodpovídají filtru.</div>}
+      {entries.length === 0 && <div className="empty">{__('No strings match the filter.')}</div>}
     </div>
   )
 }

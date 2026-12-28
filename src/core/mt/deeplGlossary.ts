@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { dataDir } from '../paths'
+import { __ } from '@shared/i18n'
 
 // GLOSA_DEEPL_URL jen pro testy.
 const base = (key: string) => process.env.GLOSA_DEEPL_URL || (key.endsWith(':fx') ? 'https://api-free.deepl.com' : 'https://api.deepl.com')
@@ -72,8 +73,8 @@ export async function ensureDeeplGlossary(key: string, target: string, entries: 
       } catch {
         /* odpověď není JSON */
       }
-      if (res.status === 403) msg = 'neplatný API klíč'
-      next = { ...next, error: `DeepL glosář nepřijal: ${msg}` }
+      if (res.status === 403) msg = __('invalid API key')
+      next = { ...next, error: __('DeepL did not accept the glossary: %s', msg) }
     }
   }
   all[lang] = next

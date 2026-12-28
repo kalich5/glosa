@@ -1,6 +1,7 @@
 import Anthropic from '@anthropic-ai/sdk'
 import type { TranslateResult } from '@shared/types'
 import { type EnrichedItem, type LlmContext, OUTPUT_SCHEMA, parseOutput, systemPrompt, userPayload } from './prompt'
+import { __ } from '@shared/i18n'
 
 export async function claudeTranslate(
   items: EnrichedItem[],
@@ -21,16 +22,16 @@ export async function claudeTranslate(
       messages: [{ role: 'user', content: userPayload(items) }]
     })
     const msg = await stream.finalMessage()
-    if (msg.stop_reason === 'refusal') throw new Error('Claude odmítl tento požadavek přeložit.')
-    if (msg.stop_reason === 'max_tokens') throw new Error('Claude: odpověď byla příliš dlouhá, zmenšete velikost dávky.')
+    if (msg.stop_reason === 'refusal') throw new Error(__('Claude refused to translate this request.'))
+    if (msg.stop_reason === 'max_tokens') throw new Error(__('Claude: the response was too long, use a smaller batch size.'))
     const text = msg.content.flatMap((b) => (b.type === 'text' ? [b.text] : [])).join('')
     return { results: parseOutput(text), inputTokens: msg.usage.input_tokens, outputTokens: msg.usage.output_tokens }
   } catch (error) {
-    if (error instanceof Anthropic.AuthenticationError) throw new Error('Claude: neplatný API klíč.')
-    if (error instanceof Anthropic.RateLimitError) throw new Error('Claude: překročen limit požadavků, zkuste to za chvíli.')
-    if (error instanceof Anthropic.APIError) throw new Error(`Claude: chyba API ${error.status ?? ''} ${error.message}`)
+    if (error instanceof Anthropic.AuthenticationError) throw new Error(__('Claude: invalid API key.'))
+    if (error instanceof Anthropic.RateLimitError) throw new Error(__('Claude: request limit exceeded, try again in a moment.'))
+    if (error instanceof Anthropic.APIError) throw new Error(__('Claude: API error %1$s %2$s', error.status ?? '', error.message))
     if (!opts.key && error instanceof Anthropic.AnthropicError)
-      throw new Error('Claude: chybí API klíč. Zadejte ho v Nastavení, nebo nastavte ANTHROPIC_API_KEY či se přihlaste příkazem "ant auth login".')
+      throw new Error(__('Claude: the API key is missing. Enter it in Settings, or set ANTHROPIC_API_KEY, or sign in with “ant auth login”.'))
     throw error
   }
 }

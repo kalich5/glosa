@@ -4,7 +4,7 @@ import type { DeeplUsage, GlossaryHit, MtEngine, PoDocument, PoEntry, QaIssue, R
 import { estimateClaudeCost } from '@shared/pricing'
 import { guessDomain } from '@shared/locales'
 import { checkEntry } from '@shared/qa'
-import { api, errMsg, MOD, modKey, ollamaOff, pluralLabels, sourceText, statusOf, strings } from './util'
+import { MOD, api, applyLanguage, errMsg, modKey, num, ollamaOff, pluralLabels, sourceText, statusOf, strings } from './util'
 import { EntryList } from './components/EntryList'
 import { EditorPanel } from './components/EditorPanel'
 import { WporgOpenDialog, WporgSubmitDialog } from './components/WporgDialog'
@@ -16,6 +16,7 @@ import { BatchDialog, type BatchOptions, ExportDialog, ResourcesPage, SettingsDi
 import { Home } from './components/Home'
 import { Icon } from './icons'
 import { forgetRecent, loadRecent, rememberRecent, type RecentFile } from './recent'
+import { __ } from '@shared/i18n'
 
 const monthKey = () => 'glosa.spend.' + new Date().toISOString().slice(0, 7)
 const loadMonthUsd = () => Number(localStorage.getItem(monthKey()) ?? 0) || 0
@@ -131,7 +132,7 @@ export default function App() {
 
   // ---------- Soubory ----------
 
-  const confirmDiscard = () => !dirty || window.confirm('Máte neuložené změny. Pokračovat bez uložení?')
+  const confirmDiscard = () => !dirty || window.confirm(__('You have unsaved changes. Continue without saving?'))
 
   const loaded = (d: PoDocument) => {
     opened.current++
@@ -191,7 +192,7 @@ export default function App() {
       hist.current.saved = doc.entries
       setRecent(rememberRecent({ ...doc, ...saved }))
       setDirty(docRef.current?.entries !== doc.entries)
-      notify(`Uloženo: ${fileName}${settings?.compileMoOnSave ? ' (+ .mo)' : ''}`)
+      notify(__('Saved: %1$s%2$s', fileName, settings?.compileMoOnSave ? ' (+ .mo)' : ''))
     } catch (e) {
       notify(errMsg(e), true)
     }
@@ -217,12 +218,13 @@ export default function App() {
   }, [fileRev, res, project])
 
   // Nezměněné řetězce se při psaní nekontrolují znovu.
-  const checked = useMemo(() => new WeakMap<PoEntry, QaIssue[]>(), [terms])
+  const labels = useMemo(() => (doc ? pluralLabels(doc.headers['Language'] || settings?.locale || 'cs', doc.nplurals) : []), [doc?.headers, doc?.nplurals, settings?.locale, settings?.uiLang])
+  const checked = useMemo(() => new WeakMap<PoEntry, QaIssue[]>(), [terms, labels])
   const issuesById = useMemo(() => {
     const m = new Map<number, QaIssue[]>()
     doc?.entries.forEach((e) => {
       let i = checked.get(e)
-      if (!i) checked.set(e, (i = checkEntry(e, terms.get(e.id))))
+      if (!i) checked.set(e, (i = checkEntry(e, terms.get(e.id), labels)))
       if (i.length) m.set(e.id, i)
     })
     return m
@@ -275,7 +277,7 @@ export default function App() {
   }, [current?.id, current?.msgid, res, project])
 
   const suggestions = useMemo(() => [...(current ? mtSugg[current.id] ?? [] : []), ...tmSugg], [current?.id, mtSugg, tmSugg])
-  const currentIssues = useMemo(() => (current ? checkEntry(current, glossary) : []), [current, glossary])
+  const currentIssues = useMemo(() => (current ? checkEntry(current, glossary, labels) : []), [current, glossary, labels])
 
   // ---------- Úpravy ----------
 
@@ -343,7 +345,7 @@ export default function App() {
       { id: 'deepl' as MtEngine, label: 'DeepL', enabled: !!settings?.deeplKeySet },
       { id: 'claude' as MtEngine, label: 'Claude', enabled: !!settings?.anthropicKeySet || !!settings?.claudeUseSystemAuth },
       { id: 'openai' as MtEngine, label: aiName(settings?.openaiUrl), enabled: !!settings?.openaiKeySet },
-      { id: 'ollama' as MtEngine, label: 'Lokální AI', enabled: !!settings?.ollamaModel }
+      { id: 'ollama' as MtEngine, label: __('Local AI'), enabled: !!settings?.ollamaModel }
     ].filter((e) => (e.id === 'ollama' ? !ollamaOff(settings) : e.id === 'openai' ? e.enabled : true)),
     [settings]
   )
@@ -359,7 +361,7 @@ export default function App() {
       addUsage(resp.usage)
       if (file !== opened.current) return
       const [r] = resp.results
-      if (!r) throw new Error('Překladač nevrátil žádný výsledek.')
+      if (!r) throw new Error(__('The translator returned no result.'))
       const label = engines.find((e) => e.id === engine)!.label
       setMtSugg((m) => ({ ...m, [entry.id]: [{ label, forms: r.forms, kind: 'mt' }, ...(m[entry.id] ?? []).filter((s) => s.label !== label)] }))
       // Aktuální stav, ne ten před odesláním: co uživatel mezitím napsal, se nepřepíše.
@@ -439,7 +441,7 @@ export default function App() {
       }
     }
     if (o.engine === 'deepl') refreshDeepl()
-    if (cancelBatch.current) setBatchError('Zastaveno uživatelem.')
+    if (cancelBatch.current) setBatchError(__('Stopped by the user.'))
     setBatch({ ...prog, done: cancelBatch.current ? prog.done : prog.total })
   }
 
@@ -507,10 +509,10 @@ export default function App() {
   const tmTotal = res?.tmSources.reduce((a, s) => a + s.count, 0) ?? 0
   const lang = doc?.headers['Language'] ?? ''
   const filters: [Filter, string, number][] = [
-    ['all', 'Vše', counts.total],
-    ['untranslated', 'Nepřeložené', counts.untranslated],
-    ['fuzzy', 'Ke kontrole', counts.fuzzy],
-    ['issues', 'Upozornění', issuesById.size]
+    ['all', __('All'), counts.total],
+    ['untranslated', __('Untranslated'), counts.untranslated],
+    ['fuzzy', __('Needs review'), counts.fuzzy],
+    ['issues', __('Warnings'), issuesById.size]
   ]
   const pos = current ? visible.findIndex((e) => e.id === current.id) : -1
 
@@ -524,23 +526,23 @@ export default function App() {
         if (f && /\.(pot?|mo)$/i.test(f.name) && confirmDiscard()) openPath(api().getPathForFile(f))
       }}
     >
-      <nav className="rail" aria-label="Hlavní navigace">
+      <nav className="rail" aria-label={__('Main navigation')}>
         <div className="logo">
           G<span>losa</span>
         </div>
-        <button className={view === 'home' ? 'on' : ''} onClick={() => setView('home')} aria-label="Domů" title="Domů">
+        <button className={view === 'home' ? 'on' : ''} onClick={() => setView('home')} aria-label={__('Home')} title={__('Home')}>
           <Icon name="home" size={18} />
-          <span className="label">Domů</span>
+          <span className="label">{__('Home')}</span>
         </button>
         <button
           className={view === 'editor' ? 'on' : ''}
           onClick={() => setView('editor')}
           disabled={!doc}
-          aria-label="Editor"
-          title={doc ? `Editor – ${doc.fileName}` : 'Editor (nejdřív otevřete soubor)'}
+          aria-label={__('Editor')}
+          title={doc ? __('Editor – %s', doc.fileName) : __('Editor (open a file first)')}
         >
           <Icon name="editor" size={18} />
-          <span className="label">Editor</span>
+          <span className="label">{__('Editor')}</span>
         </button>
         <button
           className={view === 'resources' ? 'on' : ''}
@@ -548,15 +550,15 @@ export default function App() {
             setResTab(undefined)
             setView('resources')
           }}
-          aria-label="Zdroje a AI"
-          title="Zdroje a AI"
+          aria-label={__('Resources and AI')}
+          title={__('Resources and AI')}
         >
           <Icon name="resources" size={18} />
-          <span className="label">Zdroje a AI</span>
+          <span className="label">{__('Resources and AI')}</span>
         </button>
-        <button className={view === 'wporg' ? 'on' : ''} onClick={() => setView('wporg')} aria-label="Přehled WordPress.org" title="Přehled WordPress.org">
+        <button className={view === 'wporg' ? 'on' : ''} onClick={() => setView('wporg')} aria-label={__('WordPress.org overview')} title={__('WordPress.org overview')}>
           <Icon name="globe" size={18} />
-          <span className="label">Přehled WordPress.org</span>
+          <span className="label">{__('WordPress.org overview')}</span>
         </button>
         <span className="spacer" />
         {srv?.mode === 'server' && (
@@ -566,15 +568,15 @@ export default function App() {
               setResTab({ tab: 'server' })
               setView('resources')
             }}
-            aria-label="Můj server"
+            aria-label={__('My server')}
             title={
               srv.online
-                ? `Server je dostupný (${srv.via === 'lan' ? 'domácí síť' : 'Cloudflare'})`
-                : `Server je nedostupný – pracujete s místní kopií${srv.error ? ` (${srv.error})` : ''}`
+                ? __('The server is available (%s)', srv.via === 'lan' ? 'domácí síť' : 'Cloudflare')
+                : __('The server is unavailable – you are working with the local copy%s', srv.error ? ` (${srv.error})` : '')
             }
           >
             <Icon name="server" size={18} />
-            <span className="label">Můj server</span>
+            <span className="label">{__('My server')}</span>
             <span className={`dot ${srv.online ? (srv.pending ? 'wait' : 'on') : 'off'}`} />
           </button>
         )}
@@ -586,13 +588,13 @@ export default function App() {
             aria-label={describeUpdate(upd)}
           >
             <Icon name="download" size={18} />
-            <span className="label">Aktualizace</span>
+            <span className="label">{__('Updates')}</span>
             <span className={`dot ${upd.status === 'ready' ? 'on' : 'wait'}`} />
           </button>
         )}
-        <button onClick={() => setDialog('settings')} aria-label="Nastavení" title="Nastavení">
+        <button onClick={() => setDialog('settings')} aria-label={__('Settings')} title={__('Settings')}>
           <Icon name="settings" size={18} />
-          <span className="label">Nastavení</span>
+          <span className="label">{__('Settings')}</span>
         </button>
       </nav>
 
@@ -639,7 +641,7 @@ export default function App() {
 
         {view === 'editor' && doc && (
           <>
-            <section className="list-col" aria-label="Seznam řetězců">
+            <section className="list-col" aria-label={__('List of strings')}>
               <div className="list-head">
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                   <div style={{ flex: 1, minWidth: 0 }}>
@@ -648,7 +650,7 @@ export default function App() {
                       {doc.fileName}
                     </div>
                     <div className="file-sub">
-                      {doc.isTemplate ? 'Šablona' : 'Překlad'} · {strings(counts.total)} · {pct} %
+                      {doc.isTemplate ? __('Template') : __('Translation')} · {strings(counts.total)} · {pct} %
                     </div>
                   </div>
                   {lang && <span className="lang-chip">{lang}</span>}
@@ -657,17 +659,17 @@ export default function App() {
                   <div className="g" style={{ width: `${pct}%` }} />
                   <div className="a" style={{ width: `${counts.total ? (counts.fuzzy / counts.total) * 100 : 0}%` }} />
                 </div>
-                <div className="filters" role="tablist" aria-label="Filtr">
+                <div className="filters" role="tablist" aria-label={__('Filter')}>
                   {filters.map(([k, l, n]) => (
                     <button key={k} role="tab" aria-selected={filter === k} className={`chip ${filter === k ? 'on' : ''}`} onClick={() => setFilter(k)}>
                       {l}
-                      <span className="n">{n.toLocaleString('cs-CZ')}</span>
+                      <span className="n">{num(n)}</span>
                     </button>
                   ))}
                 </div>
                 <label className="search-box">
                   <Icon name="search" size={16} />
-                  <input ref={searchRef} aria-label="Hledat" placeholder="Hledat v originálu i překladu…" value={search} onChange={(e) => setSearch(e.target.value)} />
+                  <input ref={searchRef} aria-label={__('Search')} placeholder={__('Search in source and translation…')} value={search} onChange={(e) => setSearch(e.target.value)} />
                   <kbd>{MOD} F</kbd>
                 </label>
               </div>
@@ -676,35 +678,35 @@ export default function App() {
 
             <main className="center-col">
               <header className="topbar">
-                <span className="muted">{pos >= 0 ? `Řetězec ${pos + 1} z ${visible.length}` : `${visible.length} řetězců`}</span>
+                <span className="muted">{pos >= 0 ? __('String %1$s of %2$s', pos + 1, visible.length) : strings(visible.length)}</span>
                 <span className="spacer" />
                 <button className="btn" onClick={() => setDialog('batch')} disabled={!counts.untranslated && !counts.fuzzy}>
-                  <Icon name="bolt" size={16} /> Přeložit zbývající
+                  <Icon name="bolt" size={16} />{' '}{__('Translate remaining')}
                 </button>
                 <button className="btn" onClick={() => setDialog('export')} title={`${MOD}+E`}>
-                  Export
+                  {__('Export')}
                 </button>
                 {doc.headers['X-Glosa-Wporg'] && (
                   <button
                     className="btn icon"
                     onClick={() => setDialog('wporg-submit')}
-                    aria-label="Odeslat na WordPress.org"
-                    title="Odeslat hotové řetězce jako návrhy na translate.wordpress.org"
+                    aria-label={__('Submit to WordPress.org')}
+                    title={__('Submit finished strings as suggestions to translate.wordpress.org')}
                   >
                     <Icon name="upload" size={17} />
                   </button>
                 )}
-                <button className="btn" onClick={() => save(true)} title={`Uložit jako (${MOD}+Shift+S)`}>
-                  Uložit jako…
+                <button className="btn" onClick={() => save(true)} title={__('Save as (%s+Shift+S)', MOD)}>
+                  {__('Save as…')}
                 </button>
                 <button className="btn primary" onClick={() => save(false)} title={`${MOD}+S`}>
-                  Uložit
+                  {__('Save')}
                 </button>
               </header>
               {current ? (
                 <EditorPanel
                   entry={current}
-                  labels={pluralLabels(lang || settings?.locale || 'cs', doc.nplurals)}
+                  labels={labels}
                   glossary={glossary}
                   issues={currentIssues}
                   engines={engines}
@@ -715,15 +717,15 @@ export default function App() {
                   registerInsert={(fn) => (insertFn.current = fn)}
                 />
               ) : (
-                <div className="editor muted">Vyberte řetězec vlevo.</div>
+                <div className="editor muted">{__('Select a string on the left.')}</div>
               )}
               <footer className="statusbar">
                 <span>
-                  Přeloženo {counts.translated.toLocaleString('cs-CZ')} / {counts.total.toLocaleString('cs-CZ')} · {pct} %
+                  {__('Translated %1$s / %2$s · %3$s %', num(counts.translated), num(counts.total), pct)}
                 </span>
                 <SpendInfo spend={spend} deepl={deepl} />
                 <span className="spacer" />
-                <span className="keys">{`${MOD}+Enter potvrdit · ${MOD}+1–4 návrh · ${MOD}+↑↓ pohyb`}</span>
+                <span className="keys">{__('%1$s+Enter confirm · %2$s+1–4 suggestion · %3$s+↑↓ move', MOD, MOD, MOD)}</span>
               </footer>
             </main>
 
@@ -736,7 +738,7 @@ export default function App() {
               draft={current ? { source: current.msgid, target: current.msgstr[0] ?? '' } : undefined}
               onTermAdded={(r) => {
                 setRes(r)
-                setToast({ text: 'Termín přidán do vlastního glosáře.' })
+                setToast({ text: __('The term was added to the custom glossary.') })
               }}
             />
           </>
@@ -755,10 +757,11 @@ export default function App() {
           dirty={dirty}
           onClose={() => setDialog(null)}
           onSaved={(s) => {
+            applyLanguage(s.uiLang)
             setSettings(s)
             api().serverState().then(setSrv)
             api().resourceStatus().then(setRes)
-            notify('Nastavení uloženo.')
+            notify(__('Settings saved.'))
           }}
         />
       )}
@@ -779,7 +782,7 @@ export default function App() {
             setSelectedId(d.entries.find((e) => statusOf(e) !== 'translated')?.id ?? d.entries[0]?.id ?? null)
             api().resourceStatus().then(setRes)
             setView('editor')
-            notify(`Převzato ${sum.filled} z ${sum.total} řetězců.`)
+            notify(__('Reused %1$s of %2$s strings.', sum.filled, sum.total))
             setDialog(next === 'batch' ? 'batch' : null)
           }}
         />
@@ -827,12 +830,12 @@ function SpendInfo({ spend, deepl }: { spend: { usd: number; deeplChars: number;
     const left = deepl.limit - deepl.count
     const pct = deepl.limit ? deepl.count / deepl.limit : 0
     parts.push(
-      <span key="d" className={pct > 0.9 ? 'warn' : ''} title={`Využito ${deepl.count.toLocaleString('cs-CZ')} z ${deepl.limit.toLocaleString('cs-CZ')} znaků tento měsíc`}>
-        DeepL: zbývá {left.toLocaleString('cs-CZ')} znaků
+      <span key="d" className={pct > 0.9 ? 'warn' : ''} title={__('Used %1$s of %2$s characters this month', num(deepl.count), num(deepl.limit))}>
+        {__('DeepL: %s characters left', num(left))}
       </span>
     )
   }
-  if (spend.usd > 0) parts.push(<span key="u" title="Odhad útraty za placenou AI v tomto spuštění aplikace">AI útrata: ${spend.usd.toFixed(spend.usd < 1 ? 3 : 2)}</span>)
-  if (spend.localTokens > 0) parts.push(<span key="l">Lokální AI: {spend.localTokens.toLocaleString('cs-CZ')} tokenů zdarma</span>)
+  if (spend.usd > 0) parts.push(<span key="u" title={__('Estimated spending on paid AI since the app was started')}>{__('AI spending: $%s', spend.usd.toFixed(spend.usd < 1 ? 3 : 2))}</span>)
+  if (spend.localTokens > 0) parts.push(<span key="l">{__('Local AI: %s tokens free', num(spend.localTokens))}</span>)
   return <>{parts}</>
 }

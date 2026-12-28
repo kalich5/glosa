@@ -1,5 +1,6 @@
 import type { TranslateItem, TranslateResult } from '@shared/types'
 import { protect, restore } from './placeholders'
+import { __ } from '@shared/i18n'
 
 export class DeeplError extends Error {
   constructor(
@@ -15,8 +16,8 @@ const endpointBase = (key: string) => process.env.GLOSA_DEEPL_URL || (key.endsWi
 
 export async function deeplUsage(key: string): Promise<{ count: number; limit: number }> {
   const res = await fetch(`${endpointBase(key)}/v2/usage`, { headers: { Authorization: `DeepL-Auth-Key ${key}` } })
-  if (res.status === 403) throw new Error('DeepL: neplatný API klíč.')
-  if (!res.ok) throw new Error(`DeepL: chyba HTTP ${res.status}`)
+  if (res.status === 403) throw new Error(__('DeepL: invalid API key.'))
+  if (!res.ok) throw new Error(__('DeepL: HTTP error %s', res.status))
   const d = (await res.json()) as { character_count: number; character_limit: number }
   return { count: d.character_count, limit: d.character_limit }
 }
@@ -50,9 +51,9 @@ export async function deeplTranslate(
     headers: { Authorization: `DeepL-Auth-Key ${opts.key}`, 'Content-Type': 'application/json' },
     body: JSON.stringify(body)
   })
-  if (res.status === 403) throw new Error('DeepL: neplatný API klíč.')
-  if (res.status === 456) throw new Error('DeepL: vyčerpán měsíční limit znaků.')
-  if (!res.ok) throw new DeeplError(`DeepL: chyba HTTP ${res.status} ${await res.text()}`, res.status)
+  if (res.status === 403) throw new Error(__('DeepL: invalid API key.'))
+  if (res.status === 456) throw new Error(__('DeepL: the monthly character limit is used up.'))
+  if (!res.ok) throw new DeeplError(__('DeepL: HTTP error %1$s %2$s', res.status, await res.text()), res.status)
   const data = (await res.json()) as { translations: { text: string }[] }
   const out: TranslateResult[] = []
   let k = 0

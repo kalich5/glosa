@@ -1,19 +1,18 @@
 import { useEffect, useRef, useState } from 'react'
 import type { GlossaryHit, PoDocument, WporgHistoryEntry, WporgHistoryItem, WporgList, WporgPart, WporgProjectRow, WporgStatus, WporgSuggestion, WporgVariant } from '@shared/types'
 import { checkEntry } from '@shared/qa'
-import { api, errMsg, strings } from '../util'
+import { api, day, errMsg, num, strings } from '../util'
 import { Highlight } from './Highlight'
 import { Login } from './WporgDialog'
+import { __, N_, uiLocale } from '@shared/i18n'
 
 const SITE = 'https://translate.wordpress.org'
-const cz = (n: number) => n.toLocaleString('cs-CZ')
-const day = (iso: string) => new Date(iso).toLocaleDateString('cs-CZ')
 const TABS = [
-  ['waiting', 'Ke schválení'],
-  ['remaining', 'Nedokončené'],
-  ['top', 'Nejpoužívanější'],
-  ['consistency', 'Konzistence'],
-  ['history', 'Historie']
+  ['waiting', N_('To approve')],
+  ['remaining', N_('Unfinished')],
+  ['top', N_('Most popular')],
+  ['consistency', N_('Consistency')],
+  ['history', N_('History')]
 ] as const
 type Tab = (typeof TABS)[number][0]
 type Opened = (d: PoDocument, ai: boolean) => void
@@ -93,13 +92,13 @@ export function WporgPage({ locale, confirmDiscard, onOpened }: { locale: string
     <div className="page">
       <div className="page-head">
         <div style={{ flex: 1 }}>
-          <h1>Přehled WordPress.org</h1>
-          <div className="sub">Stav překladů na translate.wordpress.org. Kliknutím na projekt otevřete jeho části a čekající návrhy.</div>
+          <h1>{__('WordPress.org overview')}</h1>
+          <div className="sub">{__('The state of translations on translate.wordpress.org. Click a project to open its parts and waiting suggestions.')}</div>
         </div>
         <div className="tabs" role="tablist">
           {TABS.map(([id, label]) => (
             <button key={id} role="tab" aria-selected={tab === id} className={tab === id ? 'on' : ''} onClick={() => setTab(id)}>
-              {label}
+              {__(label)}
             </button>
           ))}
         </div>
@@ -115,36 +114,36 @@ export function WporgPage({ locale, confirmDiscard, onOpened }: { locale: string
               setSearch(input.trim())
             }}
           >
-            <select aria-label="Typ projektů" value={kind} onChange={(e) => setKind(e.target.value as 'plugins' | 'themes')}>
-              <option value="plugins">Pluginy</option>
-              <option value="themes">Šablony</option>
+            <select aria-label={__('Project type')} value={kind} onChange={(e) => setKind(e.target.value as 'plugins' | 'themes')}>
+              <option value="plugins">{__('Plugins')}</option>
+              <option value="themes">{__('Themes')}</option>
             </select>
-            <input style={{ flex: 1, minWidth: 200 }} aria-label="Hledat projekt" placeholder="Hledat projekt a potvrdit klávesou Enter" value={input} onChange={(e) => setInput(e.target.value)} />
+            <input style={{ flex: 1, minWidth: 200 }} aria-label={__('Search for a project')} placeholder={__('Search for a project and confirm with Enter')} value={input} onChange={(e) => setInput(e.target.value)} />
             {tab === 'remaining' && (
-              <select aria-label="Řazení" value={sort} onChange={(e) => setSort(e.target.value as typeof sort)}>
-                <option value="remaining">Nejméně zbývá</option>
-                <option value="percent">Nejvíc hotové</option>
-                <option value="most">Nejvíc zbývá</option>
+              <select aria-label={__('Sorting')} value={sort} onChange={(e) => setSort(e.target.value as typeof sort)}>
+                <option value="remaining">{__('Least left')}</option>
+                <option value="percent">{__('Most complete')}</option>
+                <option value="most">{__('Most left')}</option>
               </select>
             )}
             {tab === 'top' && (
               <>
                 <label className="field check">
                   <input type="checkbox" checked={unfinished} onChange={(e) => setUnfinished(e.target.checked)} />
-                  <span>Jen nedokončené</span>
+                  <span>{__('Unfinished only')}</span>
                 </label>
-                <select aria-label="Nejvýš nepřeložených" value={max} onChange={(e) => setMax(Number(e.target.value))}>
-                  <option value={0}>Jakkoli velké</option>
+                <select aria-label={__('Most untranslated')} value={max} onChange={(e) => setMax(Number(e.target.value))}>
+                  <option value={0}>{__('Any size')}</option>
                   {[50, 200, 1000].map((n) => (
                     <option key={n} value={n}>
-                      Do {strings(n)}
+                      {__('Up to %s', strings(n))}
                     </option>
                   ))}
                 </select>
               </>
             )}
             <button className="btn" type="button" onClick={() => load(1)} disabled={busy}>
-              Načíst znovu
+              {__('Load again')}
             </button>
           </form>
           {err && <div className="error-box">{err}</div>}
@@ -152,10 +151,10 @@ export function WporgPage({ locale, confirmDiscard, onOpened }: { locale: string
             <table className="data">
               <thead>
                 <tr>
-                  <th>Projekt</th>
-                  <th className="num">Přeloženo</th>
-                  <th className="num">Nepřeložené</th>
-                  <th className="num">{list === 'top' ? 'Čekající' : 'Čekající a ke kontrole'}</th>
+                  <th>{__('Project')}</th>
+                  <th className="num">{__('Translated')}</th>
+                  <th className="num">{__('Untranslated')}</th>
+                  <th className="num">{list === 'top' ? __('Waiting') : __('Waiting and needing review')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -165,21 +164,21 @@ export function WporgPage({ locale, confirmDiscard, onOpened }: { locale: string
                       <button className="btn name" onClick={() => setProject(r)} title={r.path}>
                         {r.name}
                       </button>
-                      {last[r.path] && <small className="muted"> naposledy {day(last[r.path])}</small>}
+                      {last[r.path] && <small className="muted">{' '}{__('last time %s', day(last[r.path]))}</small>}
                     </td>
                     <td className="num">{r.percent} %</td>
-                    <td className="num">{cz(r.untranslated)}</td>
-                    <td className="num">{cz(r.waiting)}</td>
+                    <td className="num">{num(r.untranslated)}</td>
+                    <td className="num">{num(r.waiting)}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           )}
-          {busy && <div className="muted">Načítám…</div>}
-          {!busy && !err && !shown.length && <div className="muted">{list === 'waiting' && !search ? 'Žádný projekt nemá čekající návrhy.' : 'Nic jsem nenašel.'}</div>}
+          {busy && <div className="muted">{__('Loading…')}</div>}
+          {!busy && !err && !shown.length && <div className="muted">{list === 'waiting' && !search ? __('No project has waiting suggestions.') : __('Nothing found.')}</div>}
           {more && !busy && (
             <button className="btn" onClick={() => load(page + 1)}>
-              Načíst další
+              {__('Load more')}
             </button>
           )}
         </>
@@ -240,19 +239,19 @@ function ProjectView({
           <div className="sub">{project.path}</div>
         </div>
         <button className="btn" onClick={onBack}>
-          Zpět na přehled
+          {__('Back to the overview')}
         </button>
       </div>
       {err && <div className="error-box">{err}</div>}
-      {!parts && !err && <div className="muted">Načítám…</div>}
+      {!parts && !err && <div className="muted">{__('Loading…')}</div>}
       {parts && (
         <table className="data">
           <thead>
             <tr>
-              <th>Část</th>
-              <th className="num">Nepřeložené</th>
-              <th className="num">Ke kontrole</th>
-              <th className="num">Čekající</th>
+              <th>{__('Part')}</th>
+              <th className="num">{__('Untranslated')}</th>
+              <th className="num">{__('Needs review')}</th>
+              <th className="num">{__('Waiting')}</th>
               <th />
             </tr>
           </thead>
@@ -260,22 +259,22 @@ function ProjectView({
             {parts.map((p) => (
               <tr key={p.path}>
                 <td>{p.name}</td>
-                <td className="num">{cz(p.untranslated)}</td>
-                <td className="num">{cz(p.fuzzy)}</td>
-                <td className="num">{cz(p.waiting)}</td>
+                <td className="num">{num(p.untranslated)}</td>
+                <td className="num">{num(p.fuzzy)}</td>
+                <td className="num">{num(p.waiting)}</td>
                 <td className="num">
                   {p.waiting > 0 && (
                     <button className="btn sm primary" onClick={() => setPart(p)}>
-                      Projít návrhy
+                      {__('Go through suggestions')}
                     </button>
                   )}{' '}
                   {p.untranslated > 0 && (
                     <button className="btn sm" onClick={() => open(p, true)} disabled={!!busy}>
-                      Přeložit s AI
+                      {__('Translate with AI')}
                     </button>
                   )}{' '}
                   <button className="btn sm" onClick={() => open(p, false)} disabled={!!busy}>
-                    {busy === p.path ? 'Stahuji…' : 'Otevřít v editoru'}
+                    {busy === p.path ? __('Downloading…') : __('Open in the editor')}
                   </button>
                 </td>
               </tr>
@@ -283,7 +282,7 @@ function ProjectView({
           </tbody>
         </table>
       )}
-      <h2 className="section-label">Co se tu dělalo</h2>
+      <h2 className="section-label">{__('What was done here')}</h2>
       <History locale={locale} project={project.path} />
     </div>
   )
@@ -308,24 +307,24 @@ function Variants({ text }: { text: string }) {
     }
   }, [text])
   if (err) return <div className="error-box">{err}</div>
-  if (!v) return <div className="muted">Hledám na WordPress.org…</div>
-  if (!v.length) return <div className="muted">Přesně tento originál na WordPress.org zatím přeložený není.</div>
+  if (!v) return <div className="muted">{__('Searching on WordPress.org…')}</div>
+  if (!v.length) return <div className="muted">{__('Exactly this source is not translated on WordPress.org yet.')}</div>
   return (
-    <table className="data" aria-label={`Varianty překladu: ${text}`}>
+    <table className="data" aria-label={__('Translation variants: %s', text)}>
       <thead>
         <tr>
-          <th>Překlad</th>
-          <th className="num">Výskyty</th>
-          <th>Příklady</th>
+          <th>{__('Translation')}</th>
+          <th className="num">{__('Occurrences')}</th>
+          <th>{__('Examples')}</th>
         </tr>
       </thead>
       <tbody>
         {v.map((x) => (
           <tr key={x.text}>
             <td>
-              {x.text} {x.core && <span className="badge green">Jádro</span>}
+              {x.text} {x.core && <span className="badge green">{__('Core')}</span>}
             </td>
-            <td className="num">{cz(x.count)}</td>
+            <td className="num">{num(x.count)}</td>
             <td>
               {x.examples.map((e) => (
                 <div key={e.url}>
@@ -364,18 +363,18 @@ function Consistency() {
           setText(input.trim())
         }}
       >
-        <input style={{ flex: 1 }} aria-label="Anglický originál" placeholder="Přesný anglický originál, např. Upgrade to Pro" value={input} onChange={(e) => setInput(e.target.value)} />
+        <input style={{ flex: 1 }} aria-label={__('English source')} placeholder={__('Exact English source, e.g. Upgrade to Pro')} value={input} onChange={(e) => setInput(e.target.value)} />
         <button className="btn primary" disabled={!input.trim()}>
-          Hledat
+          {__('Search')}
         </button>
       </form>
-      {!text && <div className="muted">Ukáže, jak se stejný text překládá v jádru, pluginech a šablonách, a co k němu říká glosář.</div>}
+      {!text && <div className="muted">{__('Shows how the same text is translated in the core, plugins and themes, and what the glossary says about it.')}</div>}
       {text && (
         <>
-          <h2 className="section-label">Glosář</h2>
-          {terms && !terms.length && <div className="muted">V glosáři nic není. Glosář WordPress.org se stahuje v části Zdroje a AI.</div>}
+          <h2 className="section-label">{__('Glossary')}</h2>
+          {terms && !terms.length && <div className="muted">{__('There is nothing in the glossary. You can download the WordPress.org glossary in the Resources and AI section.')}</div>}
           {!!terms?.length && (
-            <table className="data" aria-label="Termíny z glosáře">
+            <table className="data" aria-label={__('Glossary terms')}>
               <tbody>
                 {terms.map((g, n) => (
                   <tr key={n}>
@@ -389,7 +388,7 @@ function Consistency() {
               </tbody>
             </table>
           )}
-          <h2 className="section-label">Překlady na WordPress.org</h2>
+          <h2 className="section-label">{__('Translations on WordPress.org')}</h2>
           <Variants text={text} />
         </>
       )}
@@ -397,12 +396,12 @@ function Consistency() {
   )
 }
 
-const STATUS = { current: ['Schváleno', 'green'], waiting: ['Čeká na schválení', 'amber'], rejected: ['Odmítnuto', 'gray'] } as const
+const STATUS = { current: [N_('Approved'), 'green'], waiting: [N_('Waiting for approval'), 'amber'], rejected: [N_('Rejected'), 'gray'] } as const
 
 function result(e: WporgHistoryEntry): string {
-  if (!e.known) return `odesláno ${strings(e.total)}`
-  const parts = [e.current && `schváleno ${cz(e.current)}`, e.waiting && `čeká na schválení ${cz(e.waiting)}`, e.rejected && `odmítnuto ${cz(e.rejected)}`].filter(Boolean)
-  return parts.join(', ') || 'beze změny'
+  if (!e.known) return __('submitted %s', strings(e.total))
+  const parts = [e.current && __('approved %s', num(e.current)), e.waiting && __('waiting for approval %s', num(e.waiting)), e.rejected && __('rejected %s', num(e.rejected))].filter(Boolean)
+  return parts.join(', ') || __('no change')
 }
 
 /** Co se na WordPress.org z této Glosy odeslalo, schválilo a odmítlo a jak se to uložilo. */
@@ -437,24 +436,24 @@ function History({ locale, project }: { locale: string; project?: string }) {
   const shown = rows?.filter((r) => r.locale === locale && (!project || r.path === project || r.path.startsWith(project + '/')))
   return (
     <>
-      {!project && <input aria-label="Hledat v historii" placeholder="Hledat projekt, originál nebo překlad" value={input} onChange={(e) => setInput(e.target.value)} />}
+      {!project && <input aria-label={__('Search in the history')} placeholder={__('Search for a project, source or translation')} value={input} onChange={(e) => setInput(e.target.value)} />}
       {err && <div className="error-box">{err}</div>}
-      {shown && !shown.length && <div className="muted">{input ? 'Nic jsem nenašel.' : 'Zatím nic. Zapisuje se sem každé odeslání, schválení a odmítnutí z této Glosy.'}</div>}
+      {shown && !shown.length && <div className="muted">{input ? __('Nothing found.') : __('Nothing yet. Every submission, approval and rejection from this Glosa is recorded here.')}</div>}
       {shown?.map((e) => (
         <article key={e.id} className="proposal" aria-label={`${e.path} ${day(e.at)}`}>
           <div className="acts">
             <span style={{ flex: 1 }}>
-              <b>{e.path}</b> · {e.action === 'submit' ? 'Odeslání' : 'Kontrola návrhů'}: {result(e)}
+              <b>{e.path}</b> · {e.action === 'submit' ? __('Submission') : __('Review of suggestions')}: {result(e)}
               <br />
               <small className="muted">
-                {new Date(e.at).toLocaleString('cs-CZ')}
+                {new Date(e.at).toLocaleString(uiLocale())}
                 {e.user && ` · ${e.user}`}
                 {e.message && ` · ${e.message}`}
               </small>
             </span>
             {e.known && e.total > 0 && (
               <button className="btn sm" aria-expanded={open === e.id} onClick={() => toggle(e.id)}>
-                {open === e.id ? 'Skrýt' : 'Zobrazit řetězce'}
+                {open === e.id ? __('Hide') : __('Show strings')}
               </button>
             )}
           </div>
@@ -466,14 +465,14 @@ function History({ locale, project }: { locale: string; project?: string }) {
                     <td className="txt">{i.msgid}</td>
                     <td className="txt">{i.msgstr.join('\n')}</td>
                     <td>
-                      <span className={`badge ${STATUS[i.status][1]}`}>{STATUS[i.status][0]}</span>
+                      <span className={`badge ${STATUS[i.status][1]}`}>{__(STATUS[i.status][0])}</span>
                     </td>
                   </tr>
                 ))}
               </tbody>
             </table>
           )}
-          {open === e.id && items && items.length > 500 && <small className="muted">Zobrazeno prvních 500 z {strings(items.length)}.</small>}
+          {open === e.id && items && items.length > 500 && <small className="muted">{__('Showing the first 500 of %s.', strings(items.length))}</small>}
         </article>
       ))}
     </>
@@ -548,21 +547,21 @@ function Review({ part, name, locale, onBack }: { part: WporgPart; name: string;
     <div className="page">
       <div className="page-head">
         <div style={{ flex: 1 }}>
-          <h1>Čekající návrhy</h1>
+          <h1>{__('Waiting suggestions')}</h1>
           <div className="sub">
             {name} · {part.name}
           </div>
         </div>
         <button className="btn" onClick={() => load(true)} disabled={!!busy || deciding}>
-          Načíst znovu
+          {__('Load again')}
         </button>
         <button className="btn" onClick={onBack} disabled={deciding}>
-          Zpět na projekt
+          {__('Back to the project')}
         </button>
       </div>
       <Login st={st} setSt={setSt} busy={busy} setBusy={setBusy} setErr={setErr} />
       {err && <div className="error-box">{err}</div>}
-      {noRight && <div className="muted">Návrhy tohoto projektu nemáte právo schvalovat, můžete si je jen prohlédnout.</div>}
+      {noRight && <div className="muted">{__('You do not have permission to approve suggestions of this project, you can only view them.')}</div>}
       {items?.map((i) => {
         const h = hits[i.id] ?? []
         const issues = checkEntry({ id: 0, msgctxt: i.msgctxt, msgid: i.msgid, msgid_plural: i.msgid_plural, msgstr: i.msgstr, fuzzy: false, flags: [] }, h)
@@ -583,8 +582,8 @@ function Review({ part, name, locale, onBack }: { part: WporgPart; name: string;
                 <b>{t}</b>
               </div>
             ))}
-            {(i.msgctxt || i.comment) && <small className="muted">{[i.msgctxt && `Kontext: ${i.msgctxt}`, i.comment].filter(Boolean).join(' · ')}</small>}
-            {i.warning && <div className="issue warning">WordPress.org u návrhu hlásí varování.</div>}
+            {(i.msgctxt || i.comment) && <small className="muted">{[i.msgctxt && __('Context: %s', i.msgctxt), i.comment].filter(Boolean).join(' · ')}</small>}
+            {i.warning && <div className="issue warning">{__('WordPress.org reports a warning for this suggestion.')}</div>}
             {issues.map((x, n) => (
               <div key={n} className={`issue ${x.level}`}>
                 {x.message}
@@ -593,28 +592,28 @@ function Review({ part, name, locale, onBack }: { part: WporgPart; name: string;
             {errs[i.id] && <div className="error-box">{errs[i.id]}</div>}
             <div className="acts">
               <small className="muted" style={{ flex: 1 }}>
-                {i.author && `Autor: ${i.author} · `}
+                {i.author && __('Author: %s · ', i.author)}
                 <a
                   href={`${SITE}/projects/${part.path}/${locale}/default/?filters%5Bstatus%5D=either&filters%5Boriginal_id%5D=${i.originalId}&filters%5Btranslation_id%5D=${i.id}`}
                   target="_blank"
                   rel="noreferrer"
                 >
-                  Upravit na webu
+                  {__('Edit on the web')}
                 </a>
               </small>
               <button className="btn sm" aria-expanded={compare === i.id} onClick={() => setCompare(compare === i.id ? null : i.id)}>
-                Konzistence
+                {__('Consistency')}
               </button>
-              {d === 'current' && <span className="badge green">Schváleno</span>}
-              {d === 'rejected' && <span className="badge gray">Odmítnuto</span>}
+              {d === 'current' && <span className="badge green">{__('Approved')}</span>}
+              {d === 'rejected' && <span className="badge gray">{__('Rejected')}</span>}
               {open && i.reject && (
                 <button className="btn sm" disabled={!!d || !!busy} onClick={() => decide(i, 'rejected')}>
-                  Odmítnout
+                  {__('Reject')}
                 </button>
               )}
               {open && i.approve && (
                 <button className="btn sm primary" disabled={!!d || !!busy} onClick={() => decide(i, 'current')}>
-                  Schválit
+                  {__('Approve')}
                 </button>
               )}
             </div>
@@ -622,14 +621,14 @@ function Review({ part, name, locale, onBack }: { part: WporgPart; name: string;
           </article>
         )
       })}
-      {busy === 'load' && <div className="muted">Načítám…</div>}
-      {items && !items.length && !busy && <div className="muted">Žádné čekající návrhy.</div>}
+      {busy === 'load' && <div className="muted">{__('Loading…')}</div>}
+      {items && !items.length && !busy && <div className="muted">{__('No waiting suggestions.')}</div>}
       {more && !busy && (
         <button className="btn" onClick={() => load(false)} disabled={deciding}>
-          Načíst další
+          {__('Load more')}
         </button>
       )}
-      {items && items.length > 0 && !more && !busy && <small className="muted">To je vše: {strings(items.length)}.</small>}
+      {items && items.length > 0 && !more && !busy && <small className="muted">{__('That is all: %s.', strings(items.length))}</small>}
     </div>
   )
 }

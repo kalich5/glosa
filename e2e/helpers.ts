@@ -1,7 +1,7 @@
 // Spuštění Glosy, serveru a napodobenin externích služeb (DeepL, translate.wordpress.org) pro E2E testy.
 import { _electron, expect, type ElectronApplication, type Page } from '@playwright/test'
 import { execFileSync, spawn, type ChildProcess } from 'node:child_process'
-import { copyFileSync, mkdtempSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdtempSync, writeFileSync } from 'node:fs'
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { tmpdir } from 'node:os'
@@ -76,8 +76,11 @@ export interface App {
 }
 
 /** Spustí sestavenou aplikaci (out/) s vlastní datovou složkou; volitelně rovnou otevře soubor. */
-export async function launch(opts: { file?: string; env?: Record<string, string>; userData?: string } = {}): Promise<App> {
+export async function launch(opts: { file?: string; env?: Record<string, string>; userData?: string; language?: string } = {}): Promise<App> {
   const userData = opts.userData ?? tmp()
+  // The tests read Czech texts; the language of the computer must not matter.
+  const settings = join(userData, 'settings.json')
+  if (!existsSync(settings)) writeFileSync(settings, JSON.stringify({ uiLanguage: opts.language ?? 'cs' }))
   const app = await _electron.launch({
     // Bez vlastní cesty přidá Playwright na Linuxu --password-store=basic a klíče by nešlo uložit.
     ...(process.platform === 'linux' ? { executablePath: require('electron') as string } : {}),

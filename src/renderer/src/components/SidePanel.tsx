@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { GlossaryHit, ResourceStatus, TmMatch } from '@shared/types'
-import { api, errMsg, MOD } from '../util'
+import { MOD, api, errMsg } from '../util'
+import { __ } from '@shared/i18n'
 
 export interface Suggestion {
   label: string
@@ -54,15 +55,15 @@ function AddTerm({ draft, onDone }: { draft?: { source: string; target: string }
       }}
       onKeyDown={(e) => e.key === 'Escape' && (e.stopPropagation(), onDone())}
     >
-      <input aria-label="Originál termínu" placeholder="Originál (en)" value={src} onChange={(e) => setSrc(e.target.value)} autoFocus />
-      <input aria-label="Překlad termínu" placeholder="Překlad" value={tgt} onChange={(e) => setTgt(e.target.value)} />
+      <input aria-label={__('Source term')} placeholder={__('Source (en)')} value={src} onChange={(e) => setSrc(e.target.value)} autoFocus />
+      <input aria-label={__('Term translation')} placeholder={__('Translation')} value={tgt} onChange={(e) => setTgt(e.target.value)} />
       {err && <div className="error-box">{err}</div>}
       <div className="row">
         <button type="submit" className="btn sm primary" disabled={busy || !src.trim() || !tgt.trim()}>
-          Přidat do vlastního glosáře
+          {__('Add to the custom glossary')}
         </button>
         <button type="button" className="btn sm" onClick={() => onDone()}>
-          Zrušit
+          {__('Cancel')}
         </button>
       </div>
     </form>
@@ -73,16 +74,16 @@ export function SidePanel({ glossary, suggestions, tmLoaded, onApply, onInsert, 
   const [adding, setAdding] = useState(false)
   useEffect(() => setAdding(false), [draft?.source])
   return (
-    <aside className="side" aria-label="Pomocník">
+    <aside className="side" aria-label={__('Assistant')}>
       <section>
-        <h2 className="section-label">Návrhy</h2>
+        <h2 className="section-label">{__('Suggestions')}</h2>
         {suggestions.length === 0 && (
-          <div className="muted">{tmLoaded ? 'V paměti není podobný překlad. Zkuste AI.' : 'Paměť překladů je prázdná – stáhněte ji v sekci Zdroje a AI.'}</div>
+          <div className="muted">{tmLoaded ? __('There is no similar translation in the memory. Try AI.') : __('The translation memory is empty – download it in the Resources and AI section.')}</div>
         )}
         {suggestions.map((s, i) => (
-          <button key={i} className="sugg" onClick={() => onApply(s)} title="Kliknutím použít">
+          <button key={i} className="sugg" onClick={() => onApply(s)} title={__('Click to use')}>
             <span className="sugg-head">
-              {s.kind === 'mt' ? <span className="score mt">AI</span> : <span className={`score ${scoreClass(s.score ?? 0)}`}>{s.score} %</span>}
+              {s.kind === 'mt' ? <span className="score mt">{__('AI')}</span> : <span className={`score ${scoreClass(s.score ?? 0)}`}>{s.score} %</span>}
               <span className="origin">{s.label}</span>
               {i < 4 && <span>{MOD}+{i + 1}</span>}
             </span>
@@ -94,11 +95,11 @@ export function SidePanel({ glossary, suggestions, tmLoaded, onApply, onInsert, 
       <section>
         <div className="row">
           <h2 className="section-label" style={{ flex: 1 }}>
-            Glosář
+            {__('Glossary')}
           </h2>
           {!adding && (
-            <button className="btn sm" title="Přidat termín do vlastního glosáře" onClick={() => setAdding(true)}>
-              + Termín
+            <button className="btn sm" title={__('Add a term to the custom glossary')} onClick={() => setAdding(true)}>
+              {__('+ Term')}
             </button>
           )}
         </div>
@@ -112,15 +113,15 @@ export function SidePanel({ glossary, suggestions, tmLoaded, onApply, onInsert, 
             }}
           />
         )}
-        {glossary.length === 0 && !adding && <div className="muted">Žádné termíny z glosáře.</div>}
+        {glossary.length === 0 && !adding && <div className="muted">{__('No glossary terms.')}</div>}
         {glossary.map((g, i) => (
-          <button key={i} className="term" onClick={() => onInsert(g.target)} title="Kliknutím vložit do překladu">
+          <button key={i} className="term" onClick={() => onInsert(g.target)} title={__('Click to insert into the translation')}>
             <div>
               <b>{g.source}</b> <span className="muted">→</span> <span className="target">{g.target}</span>
               {g.pos && <span className="pos">{g.pos}</span>}
             </div>
             {g.description && <div className="desc">{g.description}</div>}
-            {g.origin && <div className="origin">{g.origin}{g.check === false ? ' · nápověda' : ''}</div>}
+            {g.origin && <div className="origin">{g.origin}{g.check === false ? __(' · hint') : ''}</div>}
           </button>
         ))}
       </section>

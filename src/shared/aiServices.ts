@@ -1,3 +1,4 @@
+import { __ } from '@shared/i18n'
 /** Služby AI se stejným rozhraním jako OpenAI (chat/completions). Vlastní adresa jde zadat ručně. */
 export const OPENAI_URL = 'https://api.openai.com/v1'
 
@@ -25,7 +26,7 @@ export const sameService = (a: string, b: string) => origin(a) !== '' && origin(
 /** Název služby pro uživatele. */
 export function aiName(url: string | undefined): string {
   if (!url) return 'OpenAI'
-  return AI_SERVICES.find((s) => sameService(s.url, url))?.name ?? (origin(url).replace(/^https?:\/\//, '') || 'Vlastní AI')
+  return AI_SERVICES.find((s) => sameService(s.url, url))?.name ?? (origin(url).replace(/^https?:\/\//, '') || __('Custom AI'))
 }
 
 /** Nešifrované http jen v tomto počítači nebo domácí síti (LM Studio apod.), jinak by klíč šel čitelně. */

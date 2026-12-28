@@ -6,6 +6,7 @@ import { app, BrowserWindow, net } from 'electron'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import type { UpdateState } from '../shared/types'
+import { __ } from '@shared/i18n'
 
 const manual =
   !!process.env.PORTABLE_EXECUTABLE_DIR || process.platform === 'darwin' || (process.platform === 'linux' && app.isPackaged && !process.env.APPIMAGE)
@@ -50,8 +51,8 @@ export function initUpdater(w: BrowserWindow, auto: boolean): void {
     repo = null
   }
   feed = process.env.GLOSA_UPDATE_URL || (repo ? `https://github.com/${repo}/releases/latest/download` : '')
-  if (!feed) return set({ status: 'disabled', message: 'Aktualizace nejsou nastavené: aplikace nebyla sestavena z repozitáře na GitHubu.' })
-  if (!app.isPackaged && !process.env.GLOSA_UPDATE_URL) return set({ status: 'disabled', message: 'Aktualizace fungují jen v sestavené aplikaci.' })
+  if (!feed) return set({ status: 'disabled', message: __('Updates are not set up: the app was not built from a GitHub repository.') })
+  if (!app.isPackaged && !process.env.GLOSA_UPDATE_URL) return set({ status: 'disabled', message: __('Updates work only in the built app.') })
   set({ status: 'idle', message: undefined, url: repo ? `https://github.com/${repo}/releases/latest` : feed })
   setAutoCheck(auto)
 }
@@ -68,10 +69,10 @@ export function setAutoCheck(on: boolean): void {
 /** Ruční aktualizace: jen přečte verzi z latest.yml (vydání je pro všechny systémy společné) a porovná ji. */
 async function checkPortable(): Promise<void> {
   const r = await net.fetch(`${feed}/latest.yml`, { cache: 'no-store' })
-  if (r.status === 404) return set({ status: 'none', message: 'Na GitHubu zatím není žádné vydání.' })
-  if (!r.ok) throw new Error(`GitHub vrátil chybu ${r.status}.`)
+  if (r.status === 404) return set({ status: 'none', message: __('There is no release on GitHub yet.') })
+  if (!r.ok) throw new Error(__('GitHub returned error %s.', r.status))
   const v = (await r.text()).match(/^version:\s*['"]?([^'"\s]+)/m)?.[1]
-  if (!v) throw new Error('Soubor latest.yml neobsahuje verzi.')
+  if (!v) throw new Error(__('The latest.yml file contains no version.'))
   set(cmpVersion(v, state.current) > 0 ? { status: 'available', version: v } : { status: 'none', version: v })
 }
 
@@ -96,8 +97,8 @@ async function getUpdater() {
 
 function friendly(e: unknown): string {
   const m = e instanceof Error ? e.message : String(e)
-  if (/404/.test(m)) return 'Na GitHubu zatím není žádné vydání (nebo je repozitář soukromý).'
-  if (/ENOTFOUND|ECONNREFUSED|ERR_INTERNET_DISCONNECTED|ERR_NAME_NOT_RESOLVED/.test(m)) return 'Nejste připojeni k internetu.'
+  if (/404/.test(m)) return __('There is no release on GitHub yet (or the repository is private).')
+  if (/ENOTFOUND|ECONNREFUSED|ERR_INTERNET_DISCONNECTED|ERR_NAME_NOT_RESOLVED/.test(m)) return __('You are not connected to the internet.')
   return m.split('\n')[0].slice(0, 300)
 }
 

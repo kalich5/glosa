@@ -1,4 +1,5 @@
 import type { GlossaryHit, PoEntry, QaIssue } from './types'
+import { __ } from '@shared/i18n'
 
 // Mezera za % se nebere jako příznak: „50% off“ není zástupný symbol.
 export const TOKEN_RE =
@@ -26,14 +27,14 @@ function stem(w: string): string {
 /** Glosář WordPress.org tak označuje slova, která se v češtině vynechávají (please, sorry, your). */
 export const NOT_TRANSLATED = /^nepřekládáme/i
 
-export function checkEntry(e: PoEntry, glossary: GlossaryHit[] = []): QaIssue[] {
+export function checkEntry(e: PoEntry, glossary: GlossaryHit[] = [], forms: string[] = []): QaIssue[] {
   const issues: QaIssue[] = []
   if (!e.msgstr.some((s) => s)) return issues
   const sources = e.msgid_plural ? [e.msgid, e.msgid_plural] : [e.msgid]
   e.msgstr.forEach((t, i) => {
-    const label = e.msgstr.length > 1 ? ` (tvar ${i + 1})` : ''
+    const label = e.msgstr.length > 1 ? __(' (form %s)', forms[i] ?? i + 1) : ''
     if (!t) {
-      issues.push({ level: 'warning', message: `Chybí překlad${label}.` })
+      issues.push({ level: 'warning', message: __('The translation is missing%s.', label) })
       return
     }
     const src = sources[Math.min(i, sources.length - 1)]
@@ -41,19 +42,19 @@ export function checkEntry(e: PoEntry, glossary: GlossaryHit[] = []): QaIssue[] 
     const pf = printfSig(t)
     if (pf !== printfSig(src) && !(e.msgid_plural && sources.some((s) => printfSig(s) === pf))) {
       if (!(e.msgid_plural && i === 0 && pf === ''))
-        issues.push({ level: 'error', message: `Zástupné symboly (%s, %d…) neodpovídají originálu${label}.` })
+        issues.push({ level: 'error', message: __('Placeholders (%%s, %%d…) do not match the source%s.', label) })
     }
-    if (tagSig(t) !== tagSig(src)) issues.push({ level: 'warning', message: `HTML značky neodpovídají originálu${label}.` })
+    if (tagSig(t) !== tagSig(src)) issues.push({ level: 'warning', message: __('HTML tags do not match the source%s.', label) })
     if (sorted(t.match(BRACE_RE) ?? []) !== sorted(src.match(BRACE_RE) ?? []))
-      issues.push({ level: 'error', message: `Proměnné {…} neodpovídají originálu${label}.` })
+      issues.push({ level: 'error', message: __('Variables {…} do not match the source%s.', label) })
     if (/^\s/.test(src) !== /^\s/.test(t) || /\s$/.test(src) !== /\s$/.test(t))
-      issues.push({ level: 'warning', message: `Mezery na začátku/konci se liší${label}.` })
+      issues.push({ level: 'warning', message: __('Leading or trailing spaces differ%s.', label) })
     const endS = src.trim().slice(-1)
     const endT = t.trim().slice(-1)
     if (/[.:!?…]/.test(endS) !== /[.:!?…]/.test(endT))
-      issues.push({ level: 'warning', message: `Interpunkce na konci se liší${label}.` })
+      issues.push({ level: 'warning', message: __('The final punctuation differs%s.', label) })
     if (i === 0 && t === src && src.includes(' ') && /[a-z]{4,}/i.test(src))
-      issues.push({ level: 'warning', message: 'Překlad je shodný s originálem.' })
+      issues.push({ level: 'warning', message: __('The translation is the same as the source.') })
   })
   const all = e.msgstr.join(' ').toLowerCase()
   // Stejný termín může být v glosáři víckrát (podstatné jméno, sloveso…) – stačí shoda s jednou variantou.
@@ -67,7 +68,7 @@ export function checkEntry(e: PoEntry, glossary: GlossaryHit[] = []): QaIssue[] 
     const variants = group.flatMap((g) => g.target.split(/[,;/]/)).map((v) => v.trim()).filter(Boolean)
     if (variants.some((v) => v.toLowerCase() === src)) continue
     const ok = variants.some((v) => v.split(/\s+/).every((w) => all.includes(stem(w))))
-    if (!ok) issues.push({ level: 'warning', message: `Glosář: „${group[0].source}“ → ${[...new Set(variants)].map((v) => `„${v}“`).join(' / ')}` })
+    if (!ok) issues.push({ level: 'warning', message: __('Glossary: “%1$s” → %2$s', group[0].source, [...new Set(variants)].map((v) => `„${v}“`).join(' / ')) })
   }
   return issues
 }

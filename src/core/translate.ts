@@ -11,6 +11,7 @@ import { claudeTranslate } from './mt/claude'
 import { claudeCodeTranslate } from './mt/claudecode'
 import { openaiTranslate } from './mt/openai'
 import type { EnrichedItem, LlmContext } from './mt/prompt'
+import { __ } from '@shared/i18n'
 
 /** Vše, co překlad potřebuje: nastavení a klíče. Desktop je bere ze svého nastavení, server z .env a databáze. */
 export type EngineConfig = Pick<
@@ -39,7 +40,7 @@ export type EngineConfig = Pick<
 
 /** Nahraje vlastní glosář (a volitelně WordPress.org) do DeepL, pokud se od minula změnil. */
 export function syncDeeplGlossary(c: EngineConfig, gpLocale: string, deeplTarget: string, force = false) {
-  if (!c.deeplKey) throw new Error('Chybí API klíč pro DeepL.')
+  if (!c.deeplKey) throw new Error(__('The DeepL API key is missing.'))
   return ensureDeeplGlossary(c.deeplKey, deeplTarget, deeplEntries(gpLocale, c.deeplGlossaryWporg), force)
 }
 
@@ -50,7 +51,7 @@ export async function deeplGlossaryInfo(c: EngineConfig, upload: boolean): Promi
   const gp = loc?.gp ?? c.locale
   const entries = deeplEntries(gp, c.deeplGlossaryWporg).length
   if (upload) {
-    if (!c.deeplKey) throw new Error('Chybí API klíč pro DeepL.')
+    if (!c.deeplKey) throw new Error(__('The DeepL API key is missing.'))
     await syncDeeplGlossary(c, gp, target, true)
   }
   return { enabled: c.deeplGlossary, entries, state: deeplGlossaryState(target) }
@@ -76,7 +77,7 @@ export async function translate(
   let raw: TranslateResult[]
   let usage: TranslateResponse['usage'] = { engine }
   if (engine === 'deepl') {
-    if (!c.deeplKey) throw new Error('Chybí API klíč pro DeepL.')
+    if (!c.deeplKey) throw new Error(__('The DeepL API key is missing.'))
     const target = loc?.deepl ?? c.locale.toUpperCase()
     const opts = { key: c.deeplKey, target, formality: c.deeplFormality }
     let glossaryId: string | undefined
@@ -114,14 +115,14 @@ export async function translate(
       r = await claudeCodeTranslate(enriched, ctx, { token: c.claudeCodeToken, model: c.claudeModel, effort: c.claudeEffort, bin: c.claudeBin })
       usage.costUsd = 0 // v rámci předplatného
     } else if (engine === 'claude') {
-      if (!c.anthropicKey && !c.claudeUseSystemAuth) throw new Error('Chybí API klíč pro Claude.')
+      if (!c.anthropicKey && !c.claudeUseSystemAuth) throw new Error(__('The Claude API key is missing.'))
       r = await claudeTranslate(enriched, ctx, { key: c.anthropicKey, model: c.claudeModel, effort: c.claudeEffort })
       usage.costUsd = claudeCost(c.claudeModel, r.inputTokens, r.outputTokens)
     } else if (engine === 'openai') {
-      if (!c.openaiKey) throw new Error(`Chybí API klíč pro ${aiName(c.openaiUrl)}.`)
+      if (!c.openaiKey) throw new Error(__('The API key for %s is missing.', aiName(c.openaiUrl)))
       r = await openaiTranslate(enriched, ctx, { key: c.openaiKey, model: c.openaiModel, url: c.openaiUrl })
     } else {
-      if (!c.ollamaModel) throw new Error('Není vybrán model pro lokální AI (Ollama).')
+      if (!c.ollamaModel) throw new Error(__('No model is selected for the local AI (Ollama).'))
       r = await ollamaTranslate(enriched, ctx, { url: c.ollamaUrl, model: c.ollamaModel })
       usage.costUsd = 0
     }

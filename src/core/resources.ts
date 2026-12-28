@@ -4,6 +4,7 @@ import type { ResourceStatus, TmMatch, TmSource } from '@shared/types'
 import { glossaryManifest, glossarySources, glossaryTotals } from './glossary'
 import { dataDir } from './paths'
 import { poToPairs } from './po'
+import { __ } from '@shared/i18n'
 
 // GLOSA_WPORG_URL jen pro testy.
 const WPORG = process.env.GLOSA_WPORG_URL || 'https://translate.wordpress.org'
@@ -94,7 +95,7 @@ function storeSource(id: string, label: string, units: TmUnit[], locale: string)
 async function fetchPo(path: string): Promise<string | null> {
   const res = await fetch(`${WPORG}/projects/${path}/export-translations/?format=po`)
   if (res.status === 404) return null
-  if (!res.ok) throw new Error(`Stažení ${path} selhalo (HTTP ${res.status}).`)
+  if (!res.ok) throw new Error(__('Downloading %1$s failed (HTTP %2$s).', path, res.status))
   return res.text()
 }
 
@@ -109,21 +110,21 @@ export async function downloadTm(kind: 'core' | 'plugin' | 'theme', locale: stri
       const text = await fetchPo(`${sub}/${loc}/default`)
       if (text) units.push(...toUnits(text))
     }
-    if (!units.length) throw new Error('Překlady jádra WordPressu se nepodařilo stáhnout.')
-    storeSource('wp-core', 'WordPress (jádro)', units, locale)
+    if (!units.length) throw new Error(__('Could not download the WordPress core translations.'))
+    storeSource('wp-core', __('WordPress (core)'), units, locale)
     return
   }
   const s = (slug ?? '').trim().toLowerCase()
-  if (!/^[a-z0-9-]+$/.test(s)) throw new Error('Zadejte platný slug (např. woocommerce).')
+  if (!/^[a-z0-9-]+$/.test(s)) throw new Error(__('Enter a valid slug (e.g. woocommerce).'))
   let text: string | null = null
   if (kind === 'plugin') {
     text = (await fetchPo(`wp-plugins/${s}/stable/${loc}/default`)) ?? (await fetchPo(`wp-plugins/${s}/dev/${loc}/default`))
   } else {
     text = await fetchPo(`wp-themes/${s}/${loc}/default`)
   }
-  if (!text) throw new Error(`Projekt "${s}" nebyl na translate.wordpress.org nalezen.`)
+  if (!text) throw new Error(__('The project “%s” was not found on translate.wordpress.org.', s))
   const units = toUnits(text)
-  storeSource(`${kind}-${s}`, `${kind === 'plugin' ? 'Plugin' : 'Šablona'}: ${s}`, units, locale)
+  storeSource(`${kind}-${s}`, `${kind === 'plugin' ? __('Plugin') : __('Theme')}: ${s}`, units, locale)
 }
 
 export function toUnits(text: string | Buffer): TmUnit[] {
@@ -132,7 +133,7 @@ export function toUnits(text: string | Buffer): TmUnit[] {
 
 export function importTmFile(path: string, label: string, locale: string): void {
   const units = toUnits(readFileSync(path))
-  storeSource(`file-${label}`, `Soubor: ${label}`, units, locale)
+  storeSource(`file-${label}`, __('File: %s', label), units, locale)
 }
 
 export function removeTmSource(id: string): void {
@@ -222,7 +223,7 @@ export function contribute(domain: string, locale: string, units: TmUnit[]): num
   const prev = sources.get(id)
   const merged = new Map((prev?.units ?? []).map((u) => [unitKey(u), u]))
   for (const u of units) if (u.s && u.t.every((t) => t)) merged.set(unitKey(u), u)
-  storeSource(`own-${safe}`, `Vlastní: ${domain}`, [...merged.values()], locale)
+  storeSource(`own-${safe}`, __('Custom: %s', domain), [...merged.values()], locale)
   return merged.size
 }
 

@@ -94,6 +94,10 @@ export interface Settings {
   autoUpdate: boolean
   /** Vzhled aplikace; platí jen na tomto počítači. */
   theme: 'system' | 'light' | 'dark'
+  /** Language of the app itself: 'system' or a code from UI_LANGUAGES; applies only to this computer. */
+  uiLanguage: string
+  /** The language actually used (computed from uiLanguage). */
+  uiLang: string
   /** local = vše na tomto počítači; server = překladače, glosář a logy na vlastním serveru. */
   mode: 'local' | 'server'
   /** Veřejná adresa serveru za Cloudflare tunelem, např. https://glosa.example.cz */

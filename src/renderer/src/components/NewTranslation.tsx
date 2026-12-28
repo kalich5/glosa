@@ -1,9 +1,11 @@
 import { useMemo, useState } from 'react'
 import type { PoDocument } from '@shared/types'
 import { LOCALES, findLocale, npluralsOf } from '@shared/locales'
-import { api, errMsg, strings } from '../util'
+import { api, errMsg, num, strings } from '../util'
 import { Modal } from './Dialogs'
+import { terms } from './Glossaries'
 import { Icon } from '../icons'
+import { __, _n, N_ } from '@shared/i18n'
 
 export function guessProject(doc: PoDocument): { kind: 'plugin' | 'theme'; slug: string } {
   const bugs = doc.headers['Report-Msgid-Bugs-To'] ?? ''
@@ -37,7 +39,7 @@ interface Task {
   state: TaskState
 }
 
-const STEPS = ['Šablona a jazyk', 'Převzít z WordPress.org', 'Výsledek', 'Doplnit AI']
+const STEPS = [N_('Template and language'), N_('Reuse from WordPress.org'), N_('Result'), N_('Fill in with AI')]
 
 export function NewTranslationDialog({
   doc,
@@ -71,9 +73,9 @@ export function NewTranslationDialog({
     const list: Task[] = []
     const withProject = kind !== 'none' && !!slug.trim()
     const needGlossary = !glossaryCount && loc.gp === findLocale(defaultLocale)?.gp
-    if (needGlossary) list.push({ text: `Stáhnout glosář (${loc.name})`, meta: '', state: 'wait' })
-    if (withProject) list.push({ text: `Stáhnout překlady ${kind === 'theme' ? 'motivu' : 'pluginu'} „${slug.trim()}“`, meta: '', state: 'wait' })
-    list.push({ text: useCore ? 'Porovnat s pamětí překladů (projekt, jádro a další)' : 'Porovnat s překlady projektu', meta: '', state: 'wait' })
+    if (needGlossary) list.push({ text: __('Download glossary (%s)', loc.name), meta: '', state: 'wait' })
+    if (withProject) list.push({ text: kind === 'theme' ? __('Download translations of the theme “%s”', slug.trim()) : __('Download translations of the plugin “%s”', slug.trim()), meta: '', state: 'wait' })
+    list.push({ text: useCore ? __('Compare with the translation memory (project, core and others)') : __('Compare with the project translations'), meta: '', state: 'wait' })
     setTasks(list)
     let i = 0
     try {
@@ -81,9 +83,9 @@ export function NewTranslationDialog({
         setTask(i, { state: 'run' })
         try {
           const r = await api().downloadGlossary()
-          setTask(i, { state: 'done', meta: `${r.glossaryCount.toLocaleString('cs-CZ')} termínů` })
+          setTask(i, { state: 'done', meta: terms(r.glossaryCount) })
         } catch (e) {
-          setTask(i, { state: 'fail', meta: 'nepodařilo se' })
+          setTask(i, { state: 'fail', meta: __('failed') })
         }
         i++
       }
@@ -92,11 +94,11 @@ export function NewTranslationDialog({
         try {
           const r = await api().downloadTm(kind as 'plugin' | 'theme', slug.trim(), wp)
           const src = r.tmSources.find((s) => s.id.startsWith(`${kind}-${slug.trim().toLowerCase()}`))
-          setTask(i, { state: 'done', meta: src ? strings(src.count) : 'staženo' })
+          setTask(i, { state: 'done', meta: src ? strings(src.count) : __('downloaded') })
         } catch (e) {
           // Projekt nemusí mít překlad do tohoto jazyka – pokračujeme s ostatními zdroji.
-          setTask(i, { state: 'fail', meta: 'nenalezeno' })
-          setErr(errMsg(e) + ' Pokračuji bez nich.')
+          setTask(i, { state: 'fail', meta: __('not found') })
+          setErr(errMsg(e) + ' ' + __('Continuing without them.'))
         }
         i++
       }
@@ -114,7 +116,7 @@ export function NewTranslationDialog({
         }
         if (k % 100 === 0) setTask(i, { meta: `${k} / ${entries.length}` })
       }
-      setTask(i, { state: 'done', meta: `${filled.toLocaleString('cs-CZ')} shod na 100 %` })
+      setTask(i, { state: 'done', meta: __('%s matches at 100%', num(filled)) })
       api().logMemory(filled, doc.fileName)
       setResult({ doc: { ...d, entries }, filled, total: entries.length })
       setTimeout(() => setStep(3), 500)
@@ -129,9 +131,9 @@ export function NewTranslationDialog({
 
   return (
     <Modal
-      eyebrow="Nový překlad"
+      eyebrow={__('New translation')}
       title={doc.fileName}
-      sub={`${strings(doc.entries.length)} · ${guess.kind === 'theme' ? 'šablona motivu' : 'šablona pluginu'}`}
+      sub={`${strings(doc.entries.length)} · ${guess.kind === 'theme' ? __('theme template') : __('plugin template')}`}
       onClose={onClose}
       closeDisabled={step === 2 && !err}
       footer={
@@ -140,28 +142,28 @@ export function NewTranslationDialog({
             <>
               <span className="spacer" />
               <button className="btn" onClick={onClose}>
-                Zrušit
+                {__('Cancel')}
               </button>
               <button className="btn primary lg" onClick={create}>
-                Vytvořit a převzít překlady
+                {__('Create and reuse translations')}
               </button>
             </>
           )}
           {step === 2 && (
             <>
               <span className="spacer" />
-              <span className="muted">Chvíli to potrvá…</span>
+              <span className="muted">{__('This will take a while…')}</span>
             </>
           )}
           {step === 3 && result && (
             <>
               <span className="spacer" />
               <button className="btn lg" onClick={() => onDone(result.doc, result, 'review')}>
-                Projít ručně
+                {__('Go through by hand')}
               </button>
               {result.filled < result.total && (
                 <button className="btn primary lg" onClick={() => onDone(result.doc, result, 'batch')}>
-                  Doplnit zbytek přes AI
+                  {__('Fill in the rest with AI')}
                 </button>
               )}
             </>
@@ -169,11 +171,11 @@ export function NewTranslationDialog({
         </>
       }
     >
-      <ol className="steps" aria-label="Postup">
+      <ol className="steps" aria-label={__('Progress')}>
         {STEPS.map((t, i) => (
           <li key={t} className={i + 1 < step ? 'done' : i + 1 === step ? 'on' : ''}>
             <span className="ln" />
-            {i + 1}. {t}
+            {i + 1}. {__(t)}
           </li>
         ))}
       </ol>
@@ -182,37 +184,36 @@ export function NewTranslationDialog({
         <>
           <div className="grid2">
             <label className="field">
-              <span>Cílový jazyk</span>
+              <span>{__('Target language')}</span>
               <select value={wp} onChange={(e) => setWp(e.target.value)}>
                 {LOCALES.map((l) => (
                   <option key={l.wp} value={l.wp}>
-                    {l.name} ({l.wp}) · {npluralsOf(l.plural)} {npluralsOf(l.plural) === 1 ? 'tvar' : 'tvary'}
+                    {l.name} ({l.wp}) · {_n('%s form', '%s forms', npluralsOf(l.plural))}
                   </option>
                 ))}
               </select>
             </label>
             <div className="field">
-              <span>Projekt na WordPress.org</span>
+              <span>{__('Project on WordPress.org')}</span>
               <div className="key-row">
                 <select value={kind} onChange={(e) => setKind(e.target.value as 'plugin' | 'theme' | 'none')} style={{ flex: '0 0 120px' }}>
-                  <option value="plugin">Plugin</option>
-                  <option value="theme">Motiv</option>
-                  <option value="none">Nepřebírat</option>
+                  <option value="plugin">{__('Plugin')}</option>
+                  <option value="theme">{__('Theme')}</option>
+                  <option value="none">{__('Do not reuse')}</option>
                 </select>
                 <input className="mono" value={slug} disabled={kind === 'none'} onChange={(e) => setSlug(e.target.value)} placeholder="slug" />
               </div>
-              <small>Odhadnuto z hlavičky šablony – zkontrolujte.</small>
+              <small>{__('Guessed from the template header – please check.')}</small>
             </div>
           </div>
           <div className="box">
-            <span className="h">Co se stane</span>
+            <span className="h">{__('What will happen')}</span>
             <span style={{ color: 'var(--soft)', lineHeight: 1.6 }}>
-              Glosa stáhne komunitní překlady projektu z translate.wordpress.org a převezme všechny řetězce, které se shodují na 100 %. Zbytek můžete
-              hned poslat do strojového překladu (DeepL, Claude).
+              {__('Glosa downloads the community translations of the project from translate.wordpress.org and reuses all strings that match 100%. You can send the rest straight to machine translation (DeepL, Claude).')}
             </span>
             <label className="field check">
               <input type="checkbox" checked={useCore} onChange={(e) => setUseCore(e.target.checked)} />
-              <span>Použít i překlady jádra WordPressu a dalších projektů v paměti</span>
+              <span>{__('Also use translations of the WordPress core and other projects in the memory')}</span>
             </label>
           </div>
         </>
@@ -235,21 +236,21 @@ export function NewTranslationDialog({
           <div className="donut" style={{ background: `conic-gradient(var(--green) 0 ${pct}%, var(--border) ${pct}% 100%)` }}>
             <div>
               <b>{pct} %</b>
-              <span>hotovo</span>
+              <span>{__('done')}</span>
             </div>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10, flex: 1 }}>
             <div style={{ fontSize: 20, fontWeight: 600 }}>
-              Převzato {result.filled.toLocaleString('cs-CZ')} z {result.total.toLocaleString('cs-CZ')} řetězců
+              {__('Reused %1$s of %2$s strings', num(result.filled), num(result.total))}
             </div>
             <div style={{ color: 'var(--soft)', lineHeight: 1.6 }}>
               {result.filled < result.total
-                ? `Zbývá přeložit: ${strings(result.total - result.filled)}. Můžete je doplnit strojovým překladem, nebo projít ručně.`
-                : 'Všechno je přeloženo. Stačí zkontrolovat a uložit.'}
+                ? __('Left to translate: %s. You can fill them in with machine translation, or go through them by hand.', strings(result.total - result.filled))
+                : __('Everything is translated. Just review it and save.')}
             </div>
             <div className="pills">
-              {result.filled > 0 && <span className="pill green">{result.filled} z paměti překladů</span>}
-              {result.filled < result.total && <span className="pill">{result.total - result.filled} nepřeložených</span>}
+              {result.filled > 0 && <span className="pill green">{__('%s from the translation memory', result.filled)}</span>}
+              {result.filled < result.total && <span className="pill">{__('%s untranslated', result.total - result.filled)}</span>}
               <span className="pill">Plural-Forms: {loc?.name}</span>
             </div>
           </div>

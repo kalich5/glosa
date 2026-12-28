@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
 import type { PoDocument, WporgResult, WporgStatus } from '@shared/types'
 import { Modal } from './Dialogs'
-import { api, errMsg, statusOf, strings } from '../util'
+import { api, errMsg, num, statusOf, strings } from '../util'
+import { rich } from '../rich'
 import { Icon } from '../icons'
+import { __ } from '@shared/i18n'
 
 const projectOf = (doc: PoDocument | null) => {
   const v = doc?.headers['X-Glosa-Wporg']
@@ -26,23 +28,23 @@ export function Login({ st, setSt, busy, setBusy, setErr }: { st: WporgStatus | 
   return (
     <div className="wp-login">
       {st === null ? (
-        <span className="muted">Zjišťuji přihlášení…</span>
+        <span className="muted">{__('Checking sign-in…')}</span>
       ) : st.loggedIn ? (
         <>
-          <span className="badge green">Přihlášeno</span>
+          <span className="badge green">{__('Signed in')}</span>
           <span style={{ flex: 1 }}>{st.user ?? 'WordPress.org'}</span>
           <button className="btn sm" disabled={!!busy} onClick={() => act('logout', () => api().wporgLogout())}>
-            Odhlásit
+            {__('Sign out')}
           </button>
         </>
       ) : (
         <>
-          <span className="badge gray">Nepřihlášeno</span>
+          <span className="badge gray">{__('Not signed in')}</span>
           <span style={{ flex: 1 }} className="muted">
-            Heslo zadáte přímo na stránce WordPress.org, Glosa ho nevidí.
+            {__('You enter the password directly on the WordPress.org page, Glosa does not see it.')}
           </span>
           <button className="btn sm primary" disabled={!!busy} onClick={() => act('login', () => api().wporgLogin())}>
-            {busy === 'login' ? 'Čekám na přihlášení…' : 'Přihlásit se'}
+            {busy === 'login' ? __('Waiting for sign-in…') : __('Sign in')}
           </button>
         </>
       )}
@@ -73,18 +75,18 @@ export function WporgOpenDialog({ onClose, onOpened }: { onClose: () => void; on
   return (
     <Modal
       eyebrow="WordPress.org"
-      title="Otevřít překlad z WordPress.org"
-      sub="Stáhne aktuální překlad pluginu, motivu nebo jádra WordPressu včetně nepřeložených řetězců. Po dokončení ho můžete odeslat zpět jako návrhy."
+      title={__('Open a translation from WordPress.org')}
+      sub={__('Downloads the current translation of a plugin, a theme or the WordPress core including untranslated strings. When finished, you can submit it back as suggestions.')}
       onClose={onClose}
       closeDisabled={!!busy}
       footer={
         <>
           <span style={{ flex: 1 }} />
           <button className="btn" onClick={onClose} disabled={!!busy}>
-            Zrušit
+            {__('Cancel')}
           </button>
           <button className="btn primary" onClick={go} disabled={!!busy || (!input.trim() && !core)}>
-            <Icon name="download" size={16} /> {busy ? 'Stahuji…' : 'Otevřít'}
+            <Icon name="download" size={16} /> {busy ? __('Downloading…') : __('Open')}
           </button>
         </>
       }
@@ -92,11 +94,11 @@ export function WporgOpenDialog({ onClose, onOpened }: { onClose: () => void; on
       {err && <div className="error-box">{err}</div>}
       {!core && (
       <label className="field">
-        <span>Slug nebo odkaz z translate.wordpress.org</span>
+        <span>{__('Slug or a link from translate.wordpress.org')}</span>
         <input
           className="mono"
           autoFocus
-          placeholder="např. contact-form-7"
+          placeholder={__('e.g. contact-form-7')}
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={(e) => e.key === 'Enter' && go()}
@@ -106,26 +108,26 @@ export function WporgOpenDialog({ onClose, onOpened }: { onClose: () => void; on
       {!url && (
         <div className="row">
           <label className="field" style={{ flex: 1 }}>
-            <span>Typ</span>
+            <span>{__('Type')}</span>
             <select value={kind} onChange={(e) => setKind(e.target.value as 'plugin' | 'theme' | 'core')}>
-              <option value="plugin">Plugin</option>
-              <option value="theme">Motiv</option>
-              <option value="core">Jádro WordPressu</option>
+              <option value="plugin">{__('Plugin')}</option>
+              <option value="theme">{__('Theme')}</option>
+              <option value="core">{__('WordPress core')}</option>
             </select>
           </label>
           {kind === 'plugin' && (
             <label className="field" style={{ flex: 1 }}>
-              <span>Verze</span>
+              <span>{__('Version')}</span>
               <select value={track} onChange={(e) => setTrack(e.target.value as 'stable' | 'dev')}>
-                <option value="stable">Stabilní (stable)</option>
-                <option value="dev">Vývojová (dev)</option>
+                <option value="stable">{__('Stable (stable)')}</option>
+                <option value="dev">{__('Development (dev)')}</option>
               </select>
             </label>
           )}
         </div>
       )}
-      {core && <small className="muted">Stáhne vývojovou verzi jádra: web, administraci, síť webů a kontinenty a města ({'wp/dev'}, …) jako jeden soubor. Při odeslání dostane každý podprojekt jen své řetězce.</small>}
-      <small className="muted">Ke stažení není potřeba přihlášení.</small>
+      {core && <small className="muted">{__('Downloads the development version of the core: front end, administration, network administration, and continents and cities (wp/dev, …) as one file. When submitting, each subproject gets only its own strings.')}</small>}
+      <small className="muted">{__('No sign-in is needed to download.')}</small>
     </Modal>
   )
 }
@@ -167,7 +169,7 @@ export function WporgSubmitDialog({ doc, onClose, onDone }: { doc: PoDocument; o
     try {
       const r = await api().wporgSubmit(doc, { path: path.trim().replace(/^\/|\/$/g, ''), locale: locale.trim() }, approved)
       setRes(r)
-      onDone(`Odesláno: ${strings(r.sent)} na WordPress.org${approved ? ' (schválené)' : ''}.`)
+      onDone(__('Submitted: %1$s to WordPress.org%2$s.', strings(r.sent), approved ? __(' (approved)') : ''))
     } catch (e) {
       setErr(errMsg(e))
     } finally {
@@ -177,19 +179,19 @@ export function WporgSubmitDialog({ doc, onClose, onDone }: { doc: PoDocument; o
   return (
     <Modal
       eyebrow="WordPress.org"
-      title="Odeslat překlad na WordPress.org"
-      sub={approved ? 'Odesílají se jen hotové řetězce; na WordPress.org se uloží rovnou jako schválené.' : 'Odesílají se jen hotové řetězce; na WordPress.org se objeví jako návrhy ke schválení.'}
+      title={__('Submit the translation to WordPress.org')}
+      sub={approved ? __('Only finished strings are submitted; WordPress.org saves them directly as approved.') : __('Only finished strings are submitted; on WordPress.org they appear as suggestions waiting for approval.')}
       onClose={onClose}
       closeDisabled={!!busy}
       footer={
         <>
           <span style={{ flex: 1 }} />
           <button className="btn" onClick={onClose} disabled={!!busy}>
-            {res ? 'Zavřít' : 'Zrušit'}
+            {res ? __('Close') : __('Cancel')}
           </button>
           {!res && (
             <button className="btn primary" onClick={send} disabled={!!busy || !st?.loggedIn || !path.trim() || !locale.trim() || !done}>
-              <Icon name="upload" size={16} /> {busy ? 'Odesílám…' : `Odeslat ${strings(done)}`}
+              <Icon name="upload" size={16} /> {busy ? __('Submitting…') : __('Submit %s', strings(done))}
             </button>
           )}
         </>
@@ -199,25 +201,25 @@ export function WporgSubmitDialog({ doc, onClose, onDone }: { doc: PoDocument; o
       <Login st={st} setSt={setSt} busy={busy} setBusy={setBusy} setErr={setErr} />
       <div className="row">
         <label className="field" style={{ flex: 3 }}>
-          <span>Projekt</span>
-          <input className="mono" placeholder="wp-plugins/contact-form-7/stable (víc projektů oddělte čárkou)" value={path} onChange={(e) => setPath(e.target.value)} disabled={!!res} />
+          <span>{__('Project')}</span>
+          <input className="mono" placeholder={__('wp-plugins/contact-form-7/stable (separate multiple projects with a comma)')} value={path} onChange={(e) => setPath(e.target.value)} disabled={!!res} />
         </label>
         <label className="field" style={{ flex: 1 }}>
-          <span>Jazyk</span>
+          <span>{__('Language')}</span>
           <input className="mono" value={locale} onChange={(e) => setLocale(e.target.value)} disabled={!!res} />
         </label>
       </div>
       <small className="muted">
-        Hotových řetězců: <b>{done.toLocaleString('cs-CZ')}</b>
-        {fuzzy > 0 && <> · {fuzzy.toLocaleString('cs-CZ')} ke kontrole se neodešle</>}. Překlady, které už na WordPress.org stejně jsou, GlotPress přeskočí.
+        {rich('Finished strings: <1>%s</1>', [(c) => <b>{c}</b>], num(done))}
+        {fuzzy > 0 && ' ' + __('· %s marked for review will not be submitted', num(fuzzy))}. {__('GlotPress skips translations that are already the same on WordPress.org.')}
       </small>
       {canApprove && (
         <>
           <label className="field check">
             <input type="checkbox" checked={approve} onChange={(e) => setApprove(e.target.checked)} disabled={!!busy || !!res} />
-            <span>Uložit rovnou jako schválené</span>
+            <span>{__('Save directly as approved')}</span>
           </label>
-          <small className="muted">Jste editor překladu tohoto projektu. Bez zaškrtnutí půjdou překlady jako návrhy ke schválení.</small>
+          <small className="muted">{__('You are a translation editor of this project. If unchecked, the translations will be submitted as suggestions waiting for approval.')}</small>
         </>
       )}
       {res && (
@@ -225,7 +227,7 @@ export function WporgSubmitDialog({ doc, onClose, onDone }: { doc: PoDocument; o
           <b>{res.message}</b>
           <div>
             <a href={res.url} target="_blank" rel="noreferrer">
-              {approved ? 'Zobrazit překlad na translate.wordpress.org' : 'Zobrazit čekající návrhy na translate.wordpress.org'}
+              {approved ? __('Show the translation on translate.wordpress.org') : __('Show the waiting suggestions on translate.wordpress.org')}
             </a>
           </div>
         </div>

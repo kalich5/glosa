@@ -2,37 +2,37 @@ import { aiName } from '@shared/aiServices'
 import { useCallback, useEffect, useState } from 'react'
 import type { DeviceInfo, LogEntry, ServerStatus, UsageSummary } from '@shared/api'
 import type { ResourceStatus, ServerState } from '@shared/types'
-import { api, errMsg, strings } from '../util'
+import { api, dateTime, errMsg, num, strings, usd } from '../util'
 import { Icon } from '../icons'
+import { __, _n, N_ } from '@shared/i18n'
+import { rich } from '../rich'
 
-const cz = (n: number) => n.toLocaleString('cs-CZ')
 const SETTING: Record<string, string> = {
-  locale: 'jazyk',
-  targetLanguageName: 'název jazyka',
-  stylePrompt: 'styl překladu',
-  deeplFormality: 'formálnost DeepL',
-  claudeModel: 'model Claude',
-  claudeEffort: 'úsilí Claude',
-  openaiModel: 'model OpenAI nebo jiné služby',
-  ollamaModel: 'model lokální AI',
-  tmThreshold: 'úsporný režim'
+  locale: N_('language'),
+  targetLanguageName: N_('language name'),
+  stylePrompt: N_('translation style'),
+  deeplFormality: N_('DeepL formality'),
+  claudeModel: N_('Claude model'),
+  claudeEffort: N_('Claude effort'),
+  openaiModel: N_('model of OpenAI or another service'),
+  ollamaModel: N_('local AI model'),
+  tmThreshold: N_('saving mode')
 }
-const usd = (n: number) => '$' + (n > 0 && n < 0.01 ? '0,01' : n.toFixed(2).replace('.', ','))
 const when = (d: string | null | undefined) =>
-  d ? new Date(d).toLocaleString('cs-CZ', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—'
+  d ? dateTime(d) : '—'
 
-const ENGINE: Record<string, string> = { deepl: 'DeepL', claude: 'Claude', openai: 'OpenAI a další', ollama: 'Lokální AI' }
+const ENGINE: Record<string, string> = { deepl: 'DeepL', claude: 'Claude', openai: N_('OpenAI and others'), ollama: N_('Local AI') }
 const TYPE: Record<string, string> = {
-  translate: 'Překlad',
-  save: 'Uložení',
-  export: 'Export',
+  translate: N_('Translation'),
+  save: N_('Saving'),
+  export: N_('Export'),
   wporg: 'WordPress.org',
-  memory: 'Z paměti',
-  tm: 'Paměť',
-  glossary: 'Glosář',
-  settings: 'Nastavení',
-  auth: 'Přihlášení',
-  error: 'Chyba'
+  memory: N_('From memory'),
+  tm: N_('Memory'),
+  glossary: N_('Glossary'),
+  settings: N_('Settings'),
+  auth: N_('Sign-in'),
+  error: N_('Error')
 }
 
 function thisMonth(): string {
@@ -42,12 +42,12 @@ function thisMonth(): string {
 
 function describe(l: LogEntry): string {
   if (l.type === 'translate') {
-    const parts = [ENGINE[l.engine ?? ''] ?? l.engine, l.model && l.model !== 'deepl' ? l.model : '', l.items ? strings(l.items) : '']
+    const parts = [l.engine && ENGINE[l.engine] ? __(ENGINE[l.engine]) : l.engine, l.model && l.model !== 'deepl' ? l.model : '', l.items ? strings(l.items) : '']
     if (l.costUsd) parts.push(usd(l.costUsd))
-    if (l.ms) parts.push(`${(l.ms / 1000).toFixed(1).replace('.', ',')} s`)
+    if (l.ms) parts.push(`${num(Math.round(l.ms / 100) / 10)} s`)
     return parts.filter(Boolean).join(' · ') + (l.message ? ` – ${l.message}` : '')
   }
-  const msg = l.type === 'settings' && l.message ? 'Změněno: ' + l.message.split(', ').map((k) => SETTING[k] ?? k).join(', ') : l.message
+  const msg = l.type === 'settings' && l.message ? __('Changed: %s', l.message.split(', ').map((k) => (SETTING[k] ? __(SETTING[k]) : k)).join(', ')) : l.message
   return [l.file, l.items ? strings(l.items) : '', msg].filter(Boolean).join(' · ')
 }
 
@@ -85,8 +85,8 @@ export function ServerTab({ state, onSynced }: { state: ServerState | null; onSy
     try {
       const r = await api().serverSync()
       onSynced(r.status)
-      const parts = [r.glossary ? 'glosář' : '', r.tmUpdated ? `${r.tmUpdated}× paměť` : '', r.tmRemoved ? `odebráno ${r.tmRemoved}` : '']
-      setNote(parts.some(Boolean) ? `Staženo: ${parts.filter(Boolean).join(', ')}.` : 'Místní kopie je aktuální.')
+      const parts = [r.glossary ? __('glossary') : '', r.tmUpdated ? __('%s× memory', r.tmUpdated) : '', r.tmRemoved ? __('%s removed', r.tmRemoved) : '']
+      setNote(parts.some(Boolean) ? __('Downloaded: %s.', parts.filter(Boolean).join(', ')) : __('The local copy is up to date.'))
       await load()
     } catch (e) {
       setErr(errMsg(e))
@@ -100,7 +100,7 @@ export function ServerTab({ state, onSynced }: { state: ServerState | null; onSy
     setNote('')
     try {
       const f = await api().serverBackup()
-      if (f) setNote(`Záloha uložena: ${f}`)
+      if (f) setNote(__('Backup saved: %s', f))
     } catch (e) {
       setErr(errMsg(e))
     } finally {
@@ -109,13 +109,13 @@ export function ServerTab({ state, onSynced }: { state: ServerState | null; onSy
   }
 
   const restore = async () => {
-    if (!confirm('Obnovit server ze zálohy? Současné glosáře, paměť překladů a nastavení na serveru se nahradí obsahem zálohy. Zařízení a log zůstanou.')) return
+    if (!confirm(__('Restore the server from a backup? The current glossaries, translation memory and settings on the server will be replaced by the backup. Devices and the log will stay.'))) return
     setBusy('restore')
     setNote('')
     try {
       const r = await api().serverRestore()
       if (r) {
-        setNote(`Obnoveno ze zálohy – glosáře: ${r.glossaries}, zdroje paměti: ${r.tm}.`)
+        setNote(__('Restored from the backup – glossaries: %1$s, memory sources: %2$s.', r.glossaries, r.tm))
         onSynced(await api().resourceStatus())
         await load()
       }
@@ -127,7 +127,7 @@ export function ServerTab({ state, onSynced }: { state: ServerState | null; onSy
   }
 
   const revoke = async (d: DeviceInfo) => {
-    if (!confirm(`Zneplatnit klíč zařízení „${d.name}“? Toto zařízení se k serveru už nepřipojí.`)) return
+    if (!confirm(__('Revoke the device key “%s”? This device will no longer be able to connect to the server.', d.name))) return
     try {
       await api().serverRevoke(d.id)
       setDevices(await api().serverDevices())
@@ -146,50 +146,50 @@ export function ServerTab({ state, onSynced }: { state: ServerState | null; onSy
         <div className="row">
           <h2 style={{ flex: 1 }}>
             <span className={`dot ${online ? 'on' : 'off'}`} style={{ display: 'inline-block', width: 9, height: 9, borderRadius: '50%', marginRight: 8 }} />
-            {online ? 'Server je dostupný' : 'Server je nedostupný – pracujete s místní kopií'}
+            {online ? __('The server is available') : __('The server is unavailable – you are working with the local copy')}
           </h2>
           {note && <span className="ok-text">{note}</span>}
           <button className="btn" onClick={load}>
-            Obnovit
+            {__('Refresh')}
           </button>
           <button className="btn primary" disabled={!!busy} onClick={sync}>
-            <Icon name="download" size={16} /> {busy ? 'Synchronizuji…' : 'Synchronizovat'}
+            <Icon name="download" size={16} /> {busy ? __('Synchronizing…') : __('Synchronize')}
           </button>
         </div>
         <div className="srv-grid">
           <div className="kv">
-            <small>Spojení</small>
-            <b>{st ? (st.via === 'lan' ? 'Domácí síť' : 'Cloudflare tunel') : '—'}</b>
+            <small>{__('Connected via')}</small>
+            <b>{st ? (st.via === 'lan' ? __('Home network') : __('Cloudflare tunnel')) : '—'}</b>
           </div>
           <div className="kv">
-            <small>Toto zařízení</small>
+            <small>{__('This device')}</small>
             <b>{st?.device.name ?? '—'}</b>
           </div>
           <div className="kv">
-            <small>Poslední synchronizace</small>
+            <small>{__('Last synchronization')}</small>
             <b>{when(state?.lastSync)}</b>
           </div>
           <div className="kv">
-            <small>Čeká na odeslání</small>
-            <b>{state?.pending ? `${state.pending} ${state.pending === 1 ? 'položka' : state.pending < 5 ? 'položky' : 'položek'}` : 'nic'}</b>
+            <small>{__('Waiting to be sent')}</small>
+            <b>{state?.pending ? _n('%s item', '%s items', state.pending) : __('nothing')}</b>
           </div>
         </div>
         {st && (
           <div className="row" style={{ flexWrap: 'wrap', gap: 8 }}>
             {st.engines.ollama.enabled && (
               <span className={`badge ${st.engines.ollama.ok ? 'green' : 'gray'}`}>
-                Lokální AI: {st.engines.ollama.ok ? st.engines.ollama.model : st.engines.ollama.error ? 'neběží' : st.engines.ollama.model ? 'model není stažen' : 'model nevybrán'}
+                {__('Local AI:')}{' '}{st.engines.ollama.ok ? st.engines.ollama.model : st.engines.ollama.error ? __('not running') : st.engines.ollama.model ? __('model is not downloaded') : __('no model selected')}
               </span>
             )}
             <span className={`badge ${st.engines.deepl ? 'green' : 'gray'}`}>
-              DeepL: {st.engines.deepl ? (st.deepl ? `zbývá ${cz(st.deepl.limit - st.deepl.count)} znaků` : 'klíč nastaven') : 'bez klíče'}
+              DeepL: {st.engines.deepl ? (st.deepl ? __('%s characters left', num(st.deepl.limit - st.deepl.count)) : __('key set')) : __('no key')}
             </span>
             <span className={`badge ${st.engines.claudeVia === 'subscription' ? 'green' : st.engines.claude ? 'amber' : 'gray'}`}>
-              Claude: {st.engines.claude ? `${st.settings.claudeModel}${st.engines.claudeVia === 'subscription' ? ' · předplatné' : ' · API'}` : 'nenastaveno'}
+              Claude: {st.engines.claude ? `${st.settings.claudeModel}${st.engines.claudeVia === 'subscription' ? __(' · subscription') : __(' · API')}` : 'nenastaveno'}
             </span>
             {st.engines.openai && <span className="badge amber">{aiName(st.engines.openaiUrl)}: {st.settings.openaiModel}</span>}
             <span className="muted" style={{ marginLeft: 'auto' }}>
-              Glosa server {st.version}
+              {__('Glosa server %s', st.version)}
             </span>
           </div>
         )}
@@ -198,42 +198,42 @@ export function ServerTab({ state, onSynced }: { state: ServerState | null; onSy
       <div className="grid2">
         <section className="panel">
           <div className="row">
-            <h2 style={{ flex: 1 }}>Útrata a využití</h2>
+            <h2 style={{ flex: 1 }}>{__('Spending and usage')}</h2>
             <input type="month" value={month} onChange={(e) => e.target.value && setMonth(e.target.value)} style={{ width: 160 }} />
           </div>
           <table className="data">
             <thead>
               <tr>
-                <th>Překladač</th>
-                <th className="num">Požadavků</th>
-                <th className="num">Řetězců</th>
-                <th className="num">Znaků / tokenů</th>
-                <th className="num">Cena</th>
+                <th>{__('Translator')}</th>
+                <th className="num">{__('Requests')}</th>
+                <th className="num">{__('Strings')}</th>
+                <th className="num">{__('Characters / tokens')}</th>
+                <th className="num">{__('Price')}</th>
               </tr>
             </thead>
             <tbody>
               {!!usage?.memory && (
                 <tr>
-                  <td>Paměť překladů</td>
+                  <td>{__('Translation memory')}</td>
                   <td className="num">—</td>
-                  <td className="num">{cz(usage.memory)}</td>
+                  <td className="num">{num(usage.memory)}</td>
                   <td className="num">—</td>
-                  <td className="num">zdarma</td>
+                  <td className="num">{__('free')}</td>
                 </tr>
               )}
               {usage?.rows.map((r) => (
                 <tr key={r.engine}>
-                  <td>{ENGINE[r.engine] ?? r.engine}</td>
-                  <td className="num">{cz(r.requests)}</td>
-                  <td className="num">{cz(r.items)}</td>
-                  <td className="num">{r.engine === 'deepl' ? `${cz(r.chars)} zn.` : `${cz(r.inTokens + r.outTokens)} tok.`}</td>
-                  <td className="num">{r.engine === 'ollama' ? 'zdarma' : r.engine === 'deepl' ? 'free' : r.engine === 'claude' && st?.engines.claudeVia === 'subscription' && !r.costUsd ? 'předplatné' : usd(r.costUsd)}</td>
+                  <td>{ENGINE[r.engine] ? __(ENGINE[r.engine]) : r.engine}</td>
+                  <td className="num">{num(r.requests)}</td>
+                  <td className="num">{num(r.items)}</td>
+                  <td className="num">{r.engine === 'deepl' ? __('%s chars', num(r.chars)) : __('%s tok.', num(r.inTokens + r.outTokens))}</td>
+                  <td className="num">{r.engine === 'ollama' ? 'zdarma' : r.engine === 'deepl' ? 'free' : r.engine === 'claude' && st?.engines.claudeVia === 'subscription' && !r.costUsd ? __('subscription') : usd(r.costUsd)}</td>
                 </tr>
               ))}
               {usage && usage.rows.length === 0 && !usage.memory && (
                 <tr>
                   <td colSpan={5} className="muted">
-                    V tomto měsíci se nepřekládalo.
+                    {__('Nothing was translated this month.')}
                   </td>
                 </tr>
               )}
@@ -242,7 +242,7 @@ export function ServerTab({ state, onSynced }: { state: ServerState | null; onSy
               <tfoot>
                 <tr>
                   <td colSpan={4}>
-                    <b>Celkem</b>
+                    <b>{__('Total')}</b>
                   </td>
                   <td className="num">
                     <b>{usd(total)}</b>
@@ -253,18 +253,18 @@ export function ServerTab({ state, onSynced }: { state: ServerState | null; onSy
           </table>
           <small className="muted">
             {st?.engines.claudeVia === 'subscription'
-              ? 'Claude jde přes předplatné – tokeny jsou pro přehled, neplatí se zvlášť.'
-              : 'Cena Claude je odhad podle ceníku a spotřebovaných tokenů.'}
+              ? __('Claude runs on the subscription – tokens are for your information, they are not paid separately.')
+              : __('The price of Claude is an estimate based on the price list and used tokens.')}
           </small>
         </section>
 
         <section className="panel">
-          <h2>Zařízení</h2>
+          <h2>{__('Devices')}</h2>
           <table className="data">
             <thead>
               <tr>
-                <th>Název</th>
-                <th>Naposledy</th>
+                <th>{__('Name')}</th>
+                <th>{__('Last seen')}</th>
                 <th />
               </tr>
             </thead>
@@ -272,13 +272,13 @@ export function ServerTab({ state, onSynced }: { state: ServerState | null; onSy
               {devices.map((d) => (
                 <tr key={d.id} className={d.revoked ? 'bad' : ''}>
                   <td>
-                    {d.name} {st?.device.id === d.id && <span className="badge accent">toto</span>}
+                    {d.name} {st?.device.id === d.id && <span className="badge accent">{__('this one')}</span>}
                   </td>
-                  <td>{d.revoked ? 'zneplatněno' : when(d.lastSeen)}</td>
+                  <td>{d.revoked ? __('revoked') : when(d.lastSeen)}</td>
                   <td className="num">
                     {!d.revoked && st?.device.id !== d.id && (
                       <button className="btn sm" onClick={() => revoke(d)}>
-                        Zneplatnit
+                        {__('Revoke')}
                       </button>
                     )}
                   </td>
@@ -287,29 +287,29 @@ export function ServerTab({ state, onSynced }: { state: ServerState | null; onSy
             </tbody>
           </table>
           <small className="muted">
-            Nový počítač přidáte na serveru: <code>docker compose exec glosa node server.js device add "Název"</code>
+            {rich('Add a new computer on the server: <1>docker compose exec glosa node server.js device add "Name"</1>', [(c) => <code>{c}</code>])}
           </small>
-          <h2>Záloha</h2>
+          <h2>{__('Backup')}</h2>
           <div className="row" style={{ gap: 8 }}>
             <button className="btn" disabled={!!busy || !online} onClick={backup}>
-              <Icon name="download" size={16} /> {busy === 'backup' ? 'Stahuji…' : 'Stáhnout zálohu…'}
+              <Icon name="download" size={16} /> {busy === 'backup' ? __('Downloading…') : __('Download backup…')}
             </button>
             <button className="btn" disabled={!!busy || !online} onClick={restore}>
-              <Icon name="upload" size={16} /> {busy === 'restore' ? 'Obnovuji…' : 'Obnovit ze zálohy…'}
+              <Icon name="upload" size={16} /> {busy === 'restore' ? __('Restoring…') : __('Restore from backup…')}
             </button>
           </div>
-          <small className="muted">Záloha obsahuje nastavení, glosáře a paměť překladů. Klíče zařízení a log v ní nejsou.</small>
+          <small className="muted">{__('The backup contains settings, glossaries and the translation memory. It does not include device keys and the log.')}</small>
         </section>
       </div>
 
       <section className="panel">
         <div className="row">
-          <h2 style={{ flex: 1 }}>Log</h2>
+          <h2 style={{ flex: 1 }}>{__('Log')}</h2>
           <select value={type} onChange={(e) => setType(e.target.value)} style={{ width: 180 }}>
-            <option value="">Všechny události</option>
+            <option value="">{__('All events')}</option>
             {Object.entries(TYPE).map(([k, v]) => (
               <option key={k} value={k}>
-                {v}
+                {__(v)}
               </option>
             ))}
           </select>
@@ -317,17 +317,17 @@ export function ServerTab({ state, onSynced }: { state: ServerState | null; onSy
         <table className="data">
           <thead>
             <tr>
-              <th style={{ width: 110 }}>Čas</th>
-              <th style={{ width: 100 }}>Událost</th>
-              <th style={{ width: 140 }}>Zařízení</th>
-              <th>Podrobnosti</th>
+              <th style={{ width: 110 }}>{__('Time')}</th>
+              <th style={{ width: 100 }}>{__('Event')}</th>
+              <th style={{ width: 140 }}>{__('Device')}</th>
+              <th>{__('Details')}</th>
             </tr>
           </thead>
           <tbody>
             {logs.map((l) => (
               <tr key={l.id} className={l.ok ? '' : 'bad'}>
                 <td>{when(l.ts)}</td>
-                <td>{TYPE[l.type] ?? l.type}</td>
+                <td>{TYPE[l.type] ? __(TYPE[l.type]) : l.type}</td>
                 <td>{l.device ?? '—'}</td>
                 <td className="msg" title={describe(l)}>
                   {describe(l)}
@@ -337,7 +337,7 @@ export function ServerTab({ state, onSynced }: { state: ServerState | null; onSy
             {logs.length === 0 && (
               <tr>
                 <td colSpan={4} className="muted">
-                  Zatím žádné záznamy.
+                  {__('No records yet.')}
                 </td>
               </tr>
             )}

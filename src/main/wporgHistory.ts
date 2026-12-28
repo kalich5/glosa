@@ -23,7 +23,7 @@ export function remember(line: Omit<Line, 'at'>): void {
   try {
     appendFileSync(file(), JSON.stringify({ at: new Date().toISOString(), ...line }) + '\n', 'utf8')
   } catch (e) {
-    console.error('Historii WordPress.org se nepodařilo zapsat:', e)
+    console.error('Could not write the WordPress.org history:', e)
   }
 }
 

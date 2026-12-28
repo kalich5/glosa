@@ -1,5 +1,6 @@
 // Pomocné funkce pro translate.wordpress.org bez závislosti na Electronu (kvůli testům).
 import type { PoDocument, WporgPart, WporgProjectRow, WporgSuggestion, WporgVariant } from '../shared/types'
+import { __ } from '@shared/i18n'
 
 export interface WporgProject {
   /** Cesta projektu v GlotPressu, např. wp-plugins/akismet/stable */
@@ -26,7 +27,7 @@ export function parseProject(input: string, kind: 'plugin' | 'theme', track: 'st
     .toLowerCase()
     .replace(/^https?:\/\/wordpress\.org\/(plugins|themes)\//, '')
     .replace(/\/.*$/, '')
-  if (!/^[a-z0-9][a-z0-9-]*$/.test(slug)) throw new Error('Zadejte slug (např. contact-form-7) nebo odkaz z translate.wordpress.org.')
+  if (!/^[a-z0-9][a-z0-9-]*$/.test(slug)) throw new Error(__('Enter a slug (e.g. contact-form-7) or a link from translate.wordpress.org.'))
   return { path: kind === 'theme' ? `wp-themes/${slug}` : `wp-plugins/${slug}/${track}`, locale }
 }
 
@@ -199,7 +200,7 @@ export function parseSuggestions(html: string): WporgSuggestion[] | null {
     if (!id) continue
     const src = [...row.matchAll(/<span\b[^>]*class="original-raw"[^>]*>([\s\S]*?)<\/span>/g)].map((m) => decode(m[1]))
     const msgstr = [...row.matchAll(/<textarea\b([^>]*)>([\s\S]*?)<\/textarea>/g)].filter((m) => m[1].includes(`name="translation[${id[1]}][]"`)).map((m) => decode(m[2]))
-    if (!src.length || !msgstr.length) throw new Error('Stránka s návrhy na WordPress.org má jinou podobu, než Glosa zná.')
+    if (!src.length || !msgstr.length) throw new Error(__('The WordPress.org suggestions page looks different from what Glosa knows.'))
     const buttons = row.match(/<button\b[^>]*>/g) ?? []
     const nonce = (c: string) => ATTR(buttons.find((b) => hasClass(b, c)) ?? '', 'data-nonce')
     const context = row.match(/<span class="context[^"]*"[^>]*>([\s\S]*?)<\/span>/)?.[1]

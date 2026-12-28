@@ -1,4 +1,5 @@
 import { mkdirSync } from 'node:fs'
+import { __ } from '@shared/i18n'
 
 let dir = ''
 
@@ -9,6 +10,6 @@ export function setDataDir(d: string): void {
 }
 
 export function dataDir(): string {
-  if (!dir) throw new Error('Složka s daty není nastavena.')
+  if (!dir) throw new Error(__('The data folder is not set.'))
   return dir
 }

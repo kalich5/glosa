@@ -1,3 +1,4 @@
+import { AsyncLocalStorage } from 'node:async_hooks'
 import { Hono } from 'hono'
 import type { ClientEvent, ServerSettings, ServerStatus } from '@shared/api'
 import { SERVER_SETTING_KEYS } from '@shared/api'
@@ -11,6 +12,7 @@ import { ollamaModels } from '../core/mt/ollama'
 import { auth, type AppEnv } from './auth'
 import { config } from './config'
 import * as db from './db'
+import { __, matchLanguage, setLanguageSource } from '@shared/i18n'
 
 export const VERSION = '0.4.1'
 
@@ -56,13 +58,13 @@ const SLUG_RE = /^[a-z0-9-]{1,100}$/
 const ENGINES: MtEngine[] = ['deepl', 'claude', 'openai', 'ollama']
 
 function checkTerms(u: unknown): GlossaryTerm[] {
-  if (!Array.isArray(u) || u.length > 300000) throw new BadRequest('Neplatná data glosáře.')
+  if (!Array.isArray(u) || u.length > 300000) throw new BadRequest(__('Invalid glossary data.'))
   const str = (v: unknown) => (typeof v === 'string' && v.trim() ? v.slice(0, 2000) : undefined)
   return u.map((x) => {
     const o = x as Record<string, unknown>
     const source = str(o?.source)
     const target = str(o?.target)
-    if (!source || !target) throw new BadRequest('Neplatný termín glosáře.')
+    if (!source || !target) throw new BadRequest(__('Invalid glossary term.'))
     const pos = str(o.pos)
     const description = str(o.description)
     return { source, target, ...(pos ? { pos } : {}), ...(description ? { description } : {}) }
@@ -70,10 +72,10 @@ function checkTerms(u: unknown): GlossaryTerm[] {
 }
 
 function checkUnits(u: unknown): res.TmUnit[] {
-  if (!Array.isArray(u) || u.length > 200000) throw new BadRequest('Neplatná data paměti překladů.')
+  if (!Array.isArray(u) || u.length > 200000) throw new BadRequest(__('Invalid translation memory data.'))
   return u.map((x) => {
     const o = x as Record<string, unknown>
-    if (typeof o?.s !== 'string' || !Array.isArray(o.t) || !o.t.every((t) => typeof t === 'string')) throw new BadRequest('Neplatná položka paměti překladů.')
+    if (typeof o?.s !== 'string' || !Array.isArray(o.t) || !o.t.every((t) => typeof t === 'string')) throw new BadRequest(__('Invalid translation memory item.'))
     return {
       s: o.s,
       t: o.t as string[],
@@ -102,7 +104,7 @@ async function ollamaState(): Promise<ServerStatus['engines']['ollama']> {
   try {
     const models = await Promise.race([
       ollamaModels(config.ollamaUrl),
-      new Promise<never>((_, rej) => setTimeout(() => rej(new Error('Ollama neodpovídá.')), 2500))
+      new Promise<never>((_, rej) => setTimeout(() => rej(new Error(__('Ollama is not responding.'))), 2500))
     ])
     return { enabled: true, ok: !!model && models.includes(model), model, models }
   } catch (e) {
@@ -110,15 +112,21 @@ async function ollamaState(): Promise<ServerStatus['engines']['ollama']> {
   }
 }
 
+/** Several devices use the server at once, so the language belongs to the request, not to the process. */
+const requestLanguage = new AsyncLocalStorage<string>()
+setLanguageSource(() => requestLanguage.getStore() ?? 'en')
+
 export function createApp() {
   const app = new Hono<AppEnv>()
 
+  app.use('*', (c, next) => requestLanguage.run(matchLanguage((c.req.header('accept-language') ?? '').split(',')), next))
+
   app.onError((err, c) => {
     if (err instanceof BadRequest) return c.json({ error: err.message }, 400)
-    if (err instanceof SyntaxError) return c.json({ error: 'Neplatný JSON.' }, 400)
+    if (err instanceof SyntaxError) return c.json({ error: __('Invalid JSON.') }, 400)
     console.error(err)
     db.logEvent({ type: 'error', deviceId: c.get('device')?.id, ok: false, message: err.message })
-    return c.json({ error: err.message || 'Chyba serveru.' }, 500)
+    return c.json({ error: err.message || __('Server error.') }, 500)
   })
 
   app.get('/api/health', (c) => c.json({ ok: true, version: VERSION }))
@@ -153,11 +161,11 @@ export function createApp() {
     for (const k of SERVER_SETTING_KEYS) {
       if (!(k in body)) continue
       const v = body[k]
-      if (typeof v !== typeof DEFAULTS[k]) throw new BadRequest(`Neplatná hodnota ${k}.`)
-      if (typeof v === 'string' && v.length > 20000) throw new BadRequest(`Hodnota ${k} je příliš dlouhá.`)
+      if (typeof v !== typeof DEFAULTS[k]) throw new BadRequest(__('Invalid value of %s.', k))
+      if (typeof v === 'string' && v.length > 20000) throw new BadRequest(__('The value of %s is too long.', k))
       patch[k] = v
     }
-    if (patch.locale && !LOCALE_RE.test(String(patch.locale))) throw new BadRequest('Neplatný kód jazyka.')
+    if (patch.locale && !LOCALE_RE.test(String(patch.locale))) throw new BadRequest(__('Invalid language code.'))
     return patch
   }
   app.put('/api/settings', async (c) => {
@@ -176,7 +184,7 @@ export function createApp() {
     const g = m.glossaries.map((x) => gl.rawGlossarySource(x.id)).filter((t): t is string => !!t)
     const t = m.tm.map((x) => res.rawSource(x.id)).filter((t): t is string => !!t)
     const head = JSON.stringify({ glosa: 'backup', version: 1, server: VERSION, createdAt: new Date().toISOString(), settings: db.getSettingValues() })
-    db.logEvent({ type: 'settings', deviceId: c.get('device').id, message: `Stažena záloha: ${g.length} glosářů, ${t.length} zdrojů paměti` })
+    db.logEvent({ type: 'settings', deviceId: c.get('device').id, message: __('Backup downloaded: %1$s glossaries, %2$s memory sources', g.length, t.length) })
     return c.body(`${head.slice(0, -1)},"glossaries":[${g.join(',')}],"tm":[${t.join(',')}]}`, 200, { 'content-type': 'application/json' })
   })
 
@@ -184,10 +192,10 @@ export function createApp() {
     const b = (await c.req.json()) as { glosa?: unknown; settings?: unknown; glossaries?: unknown; tm?: unknown }
     const isObj = (x: unknown): x is Record<string, unknown> => !!x && typeof x === 'object' && !Array.isArray(x)
     if (!isObj(b) || b.glosa !== 'backup' || !isObj(b.settings) || !Array.isArray(b.glossaries) || !Array.isArray(b.tm))
-      throw new BadRequest('Soubor není záloha Glosy.')
+      throw new BadRequest(__('The file is not a Glosa backup.'))
     const valid = (list: unknown[], key: 'terms' | 'units') =>
       list.every((x) => isObj(x) && typeof x.id === 'string' && /^[a-z0-9_.-]{1,200}$/i.test(x.id) && Array.isArray(x[key]))
-    if (!valid(b.glossaries, 'terms') || !valid(b.tm, 'units')) throw new BadRequest('Záloha je poškozená (glosář nebo paměť nemá správný tvar).')
+    if (!valid(b.glossaries, 'terms') || !valid(b.tm, 'units')) throw new BadRequest(__('The backup is damaged (the glossary or memory has an invalid form).'))
     const settings = checkSettings(b.settings)
     // Obnovení nahradí současná data: co v záloze není, zmizí.
     const m = res.manifest()
@@ -198,7 +206,7 @@ export function createApp() {
     db.setSettingValues(settings)
     res.loadGlossary()
     res.loadTm()
-    db.logEvent({ type: 'settings', deviceId: c.get('device').id, message: `Obnoveno ze zálohy: ${b.glossaries.length} glosářů, ${b.tm.length} zdrojů paměti` })
+    db.logEvent({ type: 'settings', deviceId: c.get('device').id, message: __('Restored from a backup: %1$s glossaries, %2$s memory sources', b.glossaries.length, b.tm.length) })
     return c.json({ glossaries: b.glossaries.length, tm: b.tm.length })
   })
 
@@ -207,11 +215,11 @@ export function createApp() {
   app.get('/api/sync/manifest', (c) => c.json(res.manifest()))
   app.get('/api/sync/glossary/:id', (c) => {
     const t = gl.rawGlossarySource(c.req.param('id'))
-    return t ? c.body(t, 200, { 'content-type': 'application/json' }) : c.json({ error: 'Glosář nenalezen.' }, 404)
+    return t ? c.body(t, 200, { 'content-type': 'application/json' }) : c.json({ error: __('The glossary was not found.') }, 404)
   })
   app.get('/api/sync/tm/:id', (c) => {
     const t = res.rawSource(c.req.param('id'))
-    return t ? c.body(t, 200, { 'content-type': 'application/json' }) : c.json({ error: 'Zdroj nenalezen.' }, 404)
+    return t ? c.body(t, 200, { 'content-type': 'application/json' }) : c.json({ error: __('The source was not found.') }, 404)
   })
 
   // ---------- Správa glosáře a paměti ----------
@@ -219,9 +227,9 @@ export function createApp() {
   app.post('/api/glossary/refresh', async (c) => {
     const b = (await c.req.json().catch(() => ({}))) as { locale?: string }
     const locale = b.locale ?? serverSettings().locale
-    if (!LOCALE_RE.test(locale)) throw new BadRequest('Neplatný kód jazyka.')
+    if (!LOCALE_RE.test(locale)) throw new BadRequest(__('Invalid language code.'))
     await res.downloadGlossary(locale)
-    db.logEvent({ type: 'glossary', deviceId: c.get('device').id, message: `Glosář WordPress.org ${locale}: ${gl.glossaryTotals(locale).count} termínů` })
+    db.logEvent({ type: 'glossary', deviceId: c.get('device').id, message: __('WordPress.org glossary %1$s: %2$s terms', locale, gl.glossaryTotals(locale).count) })
     return c.json(res.manifest())
   })
 
@@ -229,9 +237,9 @@ export function createApp() {
     const b = (await c.req.json().catch(() => ({}))) as { slug?: unknown; locale?: unknown }
     const slug = String(b.slug ?? '')
     const locale = String(b.locale ?? serverSettings().locale)
-    if (!gl.SLUG_RE.test(slug) || !LOCALE_RE.test(locale)) throw new BadRequest('Neplatný slug pluginu nebo kód jazyka.')
+    if (!gl.SLUG_RE.test(slug) || !LOCALE_RE.test(locale)) throw new BadRequest(__('Invalid plugin slug or language code.'))
     const g = await gl.downloadPluginGlossary(slug, locale)
-    db.logEvent({ type: 'glossary', deviceId: c.get('device').id, items: g.terms.length, message: `Stažen glosář ${g.label}` })
+    db.logEvent({ type: 'glossary', deviceId: c.get('device').id, items: g.terms.length, message: __('Glossary downloaded: %s', g.label) })
     return c.json(res.manifest())
   })
 
@@ -239,38 +247,38 @@ export function createApp() {
     const b = (await c.req.json()) as { name?: unknown; kind?: unknown; locale?: unknown; terms?: unknown }
     const name = String(b.name ?? '').slice(0, 120).trim()
     const locale = String(b.locale ?? '')
-    if (!name || !LOCALE_RE.test(locale) || (b.kind !== 'tbx' && b.kind !== 'csv')) throw new BadRequest('Chybí název, druh nebo jazyk glosáře.')
+    if (!name || !LOCALE_RE.test(locale) || (b.kind !== 'tbx' && b.kind !== 'csv')) throw new BadRequest(__('The name, kind or language of the glossary is missing.'))
     const terms = checkTerms(b.terms)
     const g = gl.importGlossary(name, b.kind, locale, terms)
-    db.logEvent({ type: 'glossary', deviceId: c.get('device').id, items: terms.length, message: `Importován glosář ${g.label}` })
+    db.logEvent({ type: 'glossary', deviceId: c.get('device').id, items: terms.length, message: __('Glossary imported: %s', g.label) })
     return c.json(res.manifest())
   })
 
   app.put('/api/glossary/own', async (c) => {
     const b = (await c.req.json()) as { locale?: unknown; terms?: unknown }
     const locale = String(b.locale ?? '')
-    if (!LOCALE_RE.test(locale)) throw new BadRequest('Neplatný kód jazyka.')
+    if (!LOCALE_RE.test(locale)) throw new BadRequest(__('Invalid language code.'))
     const g = gl.setOwnTerms(locale, checkTerms(b.terms))
-    db.logEvent({ type: 'glossary', deviceId: c.get('device').id, items: g.terms.length, message: `Upraven ${g.label}` })
+    db.logEvent({ type: 'glossary', deviceId: c.get('device').id, items: g.terms.length, message: __('Glossary edited: %s', g.label) })
     return c.json(res.manifest())
   })
 
   app.delete('/api/glossary/sources/:id', (c) => {
     const id = c.req.param('id')
     gl.removeGlossarySource(id)
-    db.logEvent({ type: 'glossary', deviceId: c.get('device').id, message: `Odebrán glosář ${id}` })
+    db.logEvent({ type: 'glossary', deviceId: c.get('device').id, message: __('Glossary removed: %s', id) })
     return c.json(res.manifest())
   })
 
   app.post('/api/tm/download', async (c) => {
     const b = (await c.req.json()) as { kind?: string; slug?: string; locale?: string }
     const kind = b.kind
-    if (kind !== 'core' && kind !== 'plugin' && kind !== 'theme') throw new BadRequest('Neplatný druh projektu.')
+    if (kind !== 'core' && kind !== 'plugin' && kind !== 'theme') throw new BadRequest(__('Invalid project kind.'))
     const locale = b.locale ?? serverSettings().locale
-    if (!LOCALE_RE.test(locale)) throw new BadRequest('Neplatný kód jazyka.')
-    if (kind !== 'core' && !SLUG_RE.test(String(b.slug ?? '').toLowerCase())) throw new BadRequest('Neplatný slug.')
+    if (!LOCALE_RE.test(locale)) throw new BadRequest(__('Invalid language code.'))
+    if (kind !== 'core' && !SLUG_RE.test(String(b.slug ?? '').toLowerCase())) throw new BadRequest(__('Invalid slug.'))
     await res.downloadTm(kind, locale, b.slug)
-    db.logEvent({ type: 'tm', deviceId: c.get('device').id, message: `Staženo z WordPress.org: ${kind}${b.slug ? ' ' + b.slug : ''} (${locale})` })
+    db.logEvent({ type: 'tm', deviceId: c.get('device').id, message: __('Downloaded from WordPress.org: %1$s (%2$s)', `${kind}${b.slug ? ' ' + b.slug : ''}`, locale) })
     return c.json(res.manifest())
   })
 
@@ -278,10 +286,10 @@ export function createApp() {
     const b = (await c.req.json()) as { label?: unknown; locale?: unknown; units?: unknown }
     const label = String(b.label ?? '').slice(0, 120).trim()
     const locale = String(b.locale ?? 'cs')
-    if (!label || !LOCALE_RE.test(locale)) throw new BadRequest('Chybí název nebo jazyk.')
+    if (!label || !LOCALE_RE.test(locale)) throw new BadRequest(__('The name or language is missing.'))
     const units = checkUnits(b.units)
-    res.storeUnits(`file-${label}`, `Soubor: ${label}`, locale, units)
-    db.logEvent({ type: 'tm', deviceId: c.get('device').id, items: units.length, message: `Nahrán soubor ${label}` })
+    res.storeUnits(`file-${label}`, __('File: %s', label), locale, units)
+    db.logEvent({ type: 'tm', deviceId: c.get('device').id, items: units.length, message: __('File uploaded: %s', label) })
     return c.json(res.manifest())
   })
 
@@ -289,7 +297,7 @@ export function createApp() {
     const b = (await c.req.json()) as { domain?: unknown; locale?: unknown; units?: unknown }
     const domain = String(b.domain ?? '').slice(0, 80).trim()
     const locale = String(b.locale ?? 'cs')
-    if (!domain || !LOCALE_RE.test(locale)) throw new BadRequest('Chybí projekt nebo jazyk.')
+    if (!domain || !LOCALE_RE.test(locale)) throw new BadRequest(__('The project or language is missing.'))
     const count = res.contribute(domain, locale, checkUnits(b.units))
     return c.json({ count })
   })
@@ -297,14 +305,14 @@ export function createApp() {
   app.delete('/api/tm/sources/:id', (c) => {
     const id = c.req.param('id')
     res.removeTmSource(id)
-    db.logEvent({ type: 'tm', deviceId: c.get('device').id, message: `Odebrán zdroj ${id}` })
+    db.logEvent({ type: 'tm', deviceId: c.get('device').id, message: __('Source removed: %s', id) })
     return c.json(res.manifest())
   })
 
   // ---------- Překlad ----------
 
   app.get('/api/ollama/models', async (c) => {
-    if (!config.ollamaUrl) throw new BadRequest('Lokální AI na serveru není zapnutá (OLLAMA_URL).')
+    if (!config.ollamaUrl) throw new BadRequest(__('The local AI is not enabled on the server (OLLAMA_URL).'))
     return c.json(await ollamaModels(config.ollamaUrl))
   })
   app.get('/api/deepl/usage', async (c) => c.json(await cachedDeepl(true)))
@@ -316,7 +324,7 @@ export function createApp() {
       deviceId: c.get('device').id,
       ok: !info.state?.error,
       items: info.state?.count,
-      message: info.state?.error ?? 'Glosář nahrán do DeepL'
+      message: info.state?.error ?? __('Glossary uploaded to DeepL')
     })
     return c.json(info)
   })
@@ -327,11 +335,11 @@ export function createApp() {
    */
   app.post('/api/translate', async (c) => {
     const b = (await c.req.json()) as { engine?: MtEngine; items?: TranslateItem[]; nplurals?: number; pluralForms?: string; lang?: string; file?: string; project?: string }
-    if (!b.engine || !ENGINES.includes(b.engine)) throw new BadRequest('Neplatný překladač.')
-    if (b.engine === 'ollama' && !config.ollamaUrl) throw new BadRequest('Lokální AI na serveru není zapnutá.')
-    if (!Array.isArray(b.items) || !b.items.length || b.items.length > 200) throw new BadRequest('Neplatné položky k překladu.')
+    if (!b.engine || !ENGINES.includes(b.engine)) throw new BadRequest(__('Invalid translator.'))
+    if (b.engine === 'ollama' && !config.ollamaUrl) throw new BadRequest(__('The local AI is not enabled on the server.'))
+    if (!Array.isArray(b.items) || !b.items.length || b.items.length > 200) throw new BadRequest(__('Invalid items to translate.'))
     const items = b.items.map((it) => {
-      if (typeof it?.msgid !== 'string' || typeof it.id !== 'number') throw new BadRequest('Neplatná položka k překladu.')
+      if (typeof it?.msgid !== 'string' || typeof it.id !== 'number') throw new BadRequest(__('Invalid item to translate.'))
       return it
     })
     const nplurals = Math.max(1, Math.min(6, Number(b.nplurals) || 1))
@@ -380,12 +388,12 @@ export function createApp() {
   app.get('/api/logs', (c) => c.json(db.listEvents(Number(c.req.query('limit') ?? 100), c.req.query('type') || undefined)))
   app.get('/api/usage', (c) => {
     const m = c.req.query('month')
-    if (m && !/^\d{4}-\d{2}$/.test(m)) throw new BadRequest('Neplatný měsíc.')
+    if (m && !/^\d{4}-\d{2}$/.test(m)) throw new BadRequest(__('Invalid month.'))
     return c.json(db.usage(m || undefined))
   })
   app.post('/api/events', async (c) => {
     const list = (await c.req.json()) as ClientEvent[]
-    if (!Array.isArray(list) || list.length > 1000) throw new BadRequest('Neplatné události.')
+    if (!Array.isArray(list) || list.length > 1000) throw new BadRequest(__('Invalid events.'))
     for (const e of list) db.logClientEvent(c.get('device').id, e)
     return c.json({ ok: true })
   })
@@ -393,10 +401,10 @@ export function createApp() {
   app.get('/api/devices', (c) => c.json(db.listDevices()))
   app.delete('/api/devices/:id', (c) => {
     const id = Number(c.req.param('id'))
-    if (id === c.get('device').id) throw new BadRequest('Toto zařízení nemůžete zneplatnit samo sebou. Použijte jiné zařízení nebo příkazový řádek serveru.')
+    if (id === c.get('device').id) throw new BadRequest(__('You cannot revoke this device from itself. Use another device or the server command line.'))
     return c.json({ ok: db.revokeDevice(id) })
   })
 
-  app.notFound((c) => c.json({ error: 'Nenalezeno.' }, 404))
+  app.notFound((c) => c.json({ error: __('Not found.') }, 404))
   return app
 }

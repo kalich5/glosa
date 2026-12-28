@@ -2,6 +2,7 @@
 import { spawn } from 'node:child_process'
 import type { TranslateResult } from '@shared/types'
 import { type EnrichedItem, type LlmContext, OUTPUT_SCHEMA, parseOutput, systemPrompt, userPayload } from './prompt'
+import { __ } from '@shared/i18n'
 
 export interface ClaudeCodeOpts {
   /** Dlouhodobý token z příkazu `claude setup-token`. */
@@ -52,13 +53,13 @@ function runCli(prompt: string, system: string, opts: ClaudeCodeOpts): Promise<C
     let err = ''
     const timer = setTimeout(() => {
       child.kill('SIGKILL')
-      reject(new Error('Claude Code: překlad trval příliš dlouho, zmenšete velikost dávky.'))
+      reject(new Error(__('Claude Code: the translation took too long, use a smaller batch size.')))
     }, opts.timeoutMs ?? 10 * 60000)
     child.stdout.on('data', (d) => (out += d))
     child.stderr.on('data', (d) => (err += d))
     child.on('error', (e: NodeJS.ErrnoException) => {
       clearTimeout(timer)
-      reject(new Error(e.code === 'ENOENT' ? 'Claude Code není na serveru nainstalován (program „claude“ nenalezen).' : `Claude Code: ${e.message}`))
+      reject(new Error(e.code === 'ENOENT' ? __('Claude Code is not installed on the server (the “claude” program was not found).') : `Claude Code: ${e.message}`))
     })
     child.on('close', (code) => {
       clearTimeout(timer)
@@ -66,7 +67,7 @@ function runCli(prompt: string, system: string, opts: ClaudeCodeOpts): Promise<C
         resolve(JSON.parse(out.trim().split('\n').pop() || '') as CliResult)
       } catch {
         const why = (err || out).trim().split('\n').slice(-3).join(' ').slice(0, 400)
-        reject(new Error(`Claude Code skončil chybou (kód ${code})${why ? ': ' + why : '.'}`))
+        reject(new Error(__('Claude Code failed (code %1$s)%2$s', code ?? undefined, why ? ': ' + why : '.')))
       }
     })
     child.stdin.end(prompt)
@@ -82,9 +83,9 @@ export async function claudeCodeTranslate(
   if (r.is_error || r.subtype !== 'success') {
     const msg = String(r.result ?? '').slice(0, 300)
     if (r.api_error_status === 401 || /invalid.*(token|api key)|authenticat|log ?in/i.test(msg))
-      throw new Error('Claude Code: přihlášení selhalo – token z „claude setup-token“ je neplatný nebo vypršel.')
-    if (r.api_error_status === 429 || /limit/i.test(msg)) throw new Error('Claude Code: vyčerpán limit předplatného, zkuste to později. ' + msg)
-    throw new Error(`Claude Code: ${msg || 'překlad se nepodařil'}`)
+      throw new Error(__('Claude Code: sign-in failed – the token from “claude setup-token” is invalid or has expired.'))
+    if (r.api_error_status === 429 || /limit/i.test(msg)) throw new Error(__('Claude Code: the subscription limit is used up, try again later.') + ' ' + msg)
+    throw new Error(`Claude Code: ${msg || __('translation failed')}`)
   }
   const data = r.structured_output ?? r.result ?? ''
   const u = r.usage ?? {}

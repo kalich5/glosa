@@ -5,6 +5,7 @@ import { NOT_TRANSLATED } from '@shared/qa'
 import type { GlossaryHit, GlossarySourceInfo, GlossaryTerm } from '@shared/types'
 import { BUILTIN_TERMS } from './builtinTerms'
 import { dataDir } from './paths'
+import { __ } from '@shared/i18n'
 
 // GLOSA_WPORG_URL jen pro testy.
 const WPORG = process.env.GLOSA_WPORG_URL || 'https://translate.wordpress.org'
@@ -67,7 +68,10 @@ function variants(w: string): string[] {
 /** Vestavěné termíny jsou součástí aplikace i serveru, proto se neukládají, nesynchronizují ani nezálohují. */
 const BUILTIN: GlossaryFile[] = Object.entries(BUILTIN_TERMS).map(([locale, terms]) => ({
   id: `builtin-${locale}`,
-  label: `Terminologie Glosy (${locale})`,
+  // Evaluated when read, so it follows the current UI language.
+  get label() {
+    return __('Glosa terminology (%s)', locale)
+  },
   locale,
   updatedAt: '',
   check: true,
@@ -238,9 +242,9 @@ export function parseCsv(text: string, sep = ','): string[][] {
 
 export async function downloadGlossary(locale: string): Promise<void> {
   const res = await fetch(`${WPORG}/locale/${encodeURIComponent(locale)}/default/glossary/-export/`)
-  if (!res.ok) throw new Error(`Glosář pro "${locale}" se nepodařilo stáhnout (HTTP ${res.status}).`)
+  if (!res.ok) throw new Error(__('Could not download the glossary for “%1$s” (HTTP %2$s).', locale, res.status))
   const terms = csvTerms(await res.text())
-  if (!terms.length) throw new Error(`Glosář pro "${locale}" je prázdný.`)
+  if (!terms.length) throw new Error(__('The glossary for “%s” is empty.', locale))
   storeGlossary({ id: wporgId(locale), label: `WordPress.org (${locale})`, locale, check: true, editable: false, terms })
 }
 
@@ -248,16 +252,16 @@ export const SLUG_RE = /^[a-z0-9][a-z0-9-]{0,99}$/
 
 /** Projektový glosář pluginu z translate.wordpress.org (ne každý plugin ho v každém jazyce má). */
 export async function downloadPluginGlossary(slug: string, locale: string): Promise<GlossaryFile> {
-  if (!SLUG_RE.test(slug)) throw new Error('Zadejte slug pluginu, např. woocommerce.')
+  if (!SLUG_RE.test(slug)) throw new Error(__('Enter a plugin slug, e.g. woocommerce.'))
   for (const track of ['stable', 'dev']) {
     const res = await fetch(`${WPORG}/projects/wp-plugins/${slug}/${track}/${encodeURIComponent(locale)}/default/glossary/-export/`)
     if (res.status === 404) continue
-    if (!res.ok) throw new Error(`Glosář pluginu „${slug}“ se nepodařilo stáhnout (HTTP ${res.status}).`)
+    if (!res.ok) throw new Error(__('Could not download the glossary of the plugin “%1$s” (HTTP %2$s).', slug, res.status))
     const terms = csvTerms(await res.text())
     if (!terms.length) break
-    return storeGlossary({ id: pluginId(slug, locale), label: `Plugin ${slug} (${locale})`, locale, project: slug, check: true, editable: false, terms })
+    return storeGlossary({ id: pluginId(slug, locale), label: __('Plugin %1$s (%2$s)', slug, locale), locale, project: slug, check: true, editable: false, terms })
   }
-  throw new Error(`Plugin „${slug}“ nemá na translate.wordpress.org glosář pro jazyk ${locale}.`)
+  throw new Error(__('The plugin “%1$s” has no glossary for the language %2$s on translate.wordpress.org.', slug, locale))
 }
 
 // ---------- Import TBX a CSV ----------
@@ -339,12 +343,12 @@ export function parseGlossaryFile(name: string, data: string, locale: string): {
     const { terms, langs } = tbxTerms(data, locale)
     if (!terms.length) {
       const list = langs.filter((l) => !l.startsWith('en')).slice(0, 8)
-      throw new Error(`V souboru nejsou termíny pro jazyk „${locale}“${list.length ? ` (obsahuje: ${list.join(', ')})` : ''}.`)
+      throw new Error(__('The file has no terms for the language “%1$s”%2$s.', locale, list.length ? __(' (it contains: %s)', list.join(', ')) : ''))
     }
     return { kind: 'tbx', terms }
   }
   const terms = csvTerms(data)
-  if (!terms.length) throw new Error('V souboru nejsou žádné termíny (očekávám sloupce: originál, překlad, slovní druh, popis).')
+  if (!terms.length) throw new Error(__('The file has no terms (expected columns: source, translation, part of speech, description).'))
   return { kind: 'csv', terms }
 }
 
@@ -380,12 +384,12 @@ export function setOwnTerms(locale: string, terms: GlossaryTerm[]): GlossaryFile
       ...(t.description?.trim() ? { description: t.description.trim() } : {})
     })
   }
-  return storeGlossary({ id: ownId(locale), label: `Vlastní glosář (${locale})`, locale, check: true, editable: true, terms: [...clean.values()] })
+  return storeGlossary({ id: ownId(locale), label: __('Custom glossary (%s)', locale), locale, check: true, editable: true, terms: [...clean.values()] })
 }
 
 export function termsToCsv(terms: GlossaryTerm[]): string {
   const q = (s = '') => (/[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s)
-  return ['en,překlad,slovní druh,popis', ...terms.map((t) => [t.source, t.target, t.pos, t.description].map(q).join(','))].join('\r\n') + '\r\n'
+  return ['en,translation,pos,description', ...terms.map((t) => [t.source, t.target, t.pos, t.description].map(q).join(','))].join('\r\n') + '\r\n'
 }
 
 /**

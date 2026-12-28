@@ -7,6 +7,7 @@ import { parsePoFile, serializePoFile } from '../core/pofile'
 import { CORE_PARTS } from '../core/resources'
 import { remember } from './wporgHistory'
 import { finishedOnly, multipart, parseConsistency, parseImportForm, parseListing, parseNotice, parseParts, parseProject, parseStats, parseSuggestions, userFromCookie } from './wporgForm'
+import { __ } from '@shared/i18n'
 
 // GLOSA_WPORG_URL jen pro testy.
 const BASE = () => process.env.GLOSA_WPORG_URL || 'https://translate.wordpress.org'
@@ -28,7 +29,7 @@ export function wporgLogin(parent: BrowserWindow | null): Promise<WporgStatus> {
       modal: !!parent,
       width: 520,
       height: 720,
-      title: 'Přihlášení k WordPress.org',
+      title: __('Sign in to WordPress.org'),
       autoHideMenuBar: true,
       webPreferences: { partition: 'persist:wporg', contextIsolation: true, sandbox: true }
     })
@@ -53,10 +54,10 @@ const get = (url: string) => ses().fetch(url, { credentials: 'include', redirect
 /** Aktuální překlad projektu jako text .po (i s nepřeloženými řetězci). */
 async function exportPo(path: string, locale: string): Promise<string> {
   const r = await get(`${BASE()}/projects/${path}/${locale}/default/export-translations/?format=po`)
-  if (r.status === 404) throw new Error(`Projekt „${path}“ v jazyce „${locale}“ na translate.wordpress.org není.`)
-  if (!r.ok) throw new Error(`translate.wordpress.org vrátil chybu ${r.status}.`)
+  if (r.status === 404) throw new Error(__('The project “%1$s” in the language “%2$s” is not on translate.wordpress.org.', path, locale))
+  if (!r.ok) throw new Error(__('translate.wordpress.org returned error %s.', r.status))
   const text = await r.text()
-  if (!/msgid\s+"/.test(text)) throw new Error('Odpověď není soubor .po (projekt možná nemá žádné řetězce).')
+  if (!/msgid\s+"/.test(text)) throw new Error(__('The response is not a .po file (the project may have no strings).'))
   return text
 }
 
@@ -96,11 +97,11 @@ export function projectOf(doc: PoDocument): { path: string; locale: string } | n
 async function importForm(path: string, locale: string) {
   const pageUrl = `${BASE()}/projects/${path}/${locale}/default/import-translations/`
   const page = await get(pageUrl)
-  if (page.status === 404) throw new Error(`Projekt „${path}“ v jazyce „${locale}“ na translate.wordpress.org není.`)
+  if (page.status === 404) throw new Error(__('The project “%1$s” in the language “%2$s” is not on translate.wordpress.org.', path, locale))
   const html = await page.text()
-  if (page.url && !page.url.includes('/import-translations')) throw new Error('WordPress.org import nepovolil – přihlášení nejspíš vypršelo. Přihlaste se znovu.')
+  if (page.url && !page.url.includes('/import-translations')) throw new Error(__('WordPress.org did not allow the import – your sign-in has probably expired. Sign in again.'))
   const form = parseImportForm(html, page.url || pageUrl)
-  if (!form) throw new Error('Na stránce pro import jsem nenašel formulář. Možná nemáte k projektu přístup, nebo se změnila stránka WordPress.org.')
+  if (!form) throw new Error(__('There is no form on the import page. You may not have access to the project, or the WordPress.org page has changed.'))
   return { form, pageUrl }
 }
 
@@ -123,11 +124,11 @@ export async function wporgCanApprove(project: { path: string; locale: string })
  */
 export async function wporgSubmit(doc: PoDocument, project?: { path: string; locale: string }, approve = false): Promise<WporgResult> {
   const p = project ?? projectOf(doc)
-  if (!p) throw new Error('Nevím, ke kterému projektu na WordPress.org soubor patří.')
+  if (!p) throw new Error(__('Glosa does not know which WordPress.org project the file belongs to.'))
   const st = await wporgStatus()
-  if (!st.loggedIn) throw new Error('Nejste přihlášeni k WordPress.org.')
+  if (!st.loggedIn) throw new Error(__('You are not signed in to WordPress.org.'))
   const done = finishedOnly(doc)
-  if (!done.entries.length) throw new Error('Soubor nemá žádné hotové řetězce k odeslání.')
+  if (!done.entries.length) throw new Error(__('The file has no finished strings to submit.'))
   const parts = p.path.split(',').map((s) => s.trim()).filter(Boolean)
   const url = `${BASE()}/projects/${parts[0]}/${p.locale}/default/${approve ? '' : '?filters[status]=waiting'}`
   const log = (message: string, items: WporgHistoryItem[], sent?: number) => remember({ action: 'submit', path: p.path, locale: p.locale, user: st.user, message, items, sent })
@@ -156,10 +157,10 @@ export async function wporgSubmit(doc: PoDocument, project?: { path: string; loc
     } catch (e) {
       // Část už mohla odejít: chybu ukážeme i s tím, co prošlo.
       if (!sent.size) throw e
-      msgs.push(`${part}: CHYBA – ${(e as Error).message}`)
+      msgs.push(__('%1$s: ERROR – %2$s', part, (e as Error).message))
     }
   }
-  if (!msgs.length) throw new Error('Žádný hotový řetězec nepatří do projektů na WordPress.org.')
+  if (!msgs.length) throw new Error(__('No finished string belongs to a project on WordPress.org.'))
   log(msgs.join(' · '), items)
   return { sent: sent.size, message: msgs.join(' · '), url }
 }
@@ -191,19 +192,19 @@ async function importPart(path: string, locale: string, done: PoDocument, approv
   })
   const out = await r.text()
   const n = parseNotice(out)
-  if (!r.ok && !n) throw new Error(`translate.wordpress.org vrátil chybu ${r.status}.`)
+  if (!r.ok && !n) throw new Error(__('translate.wordpress.org returned error %s.', r.status))
   if (n && !n.ok) throw new Error(n.text)
-  return { message: n?.text ?? 'Odesláno.', status: want }
+  return { message: n?.text ?? __('Submitted.'), status: want }
 }
 
 async function page(path: string): Promise<string> {
   const r = await get(BASE() + path)
-  if (!r.ok) throw new Error(`translate.wordpress.org vrátil chybu ${r.status}.`)
+  if (!r.ok) throw new Error(__('translate.wordpress.org returned error %s.', r.status))
   return r.text()
 }
 
 function known<T>(v: T | null): T {
-  if (v === null) throw new Error('Stránka translate.wordpress.org má jinou podobu, než Glosa zná.')
+  if (v === null) throw new Error(__('The translate.wordpress.org page looks different from what Glosa knows.'))
   return v
 }
 
@@ -220,7 +221,7 @@ export async function wporgProjects(list: WporgList, kind: 'plugins' | 'themes',
 
 const PATH = /^[a-z0-9._-]+(\/[a-z0-9._-]+)*$/i
 const safe = (path: string) => {
-  if (!PATH.test(path)) throw new Error(`Neplatná cesta projektu „${path}“.`)
+  if (!PATH.test(path)) throw new Error(__('Invalid project path “%s”.', path))
   return path
 }
 
@@ -234,10 +235,10 @@ export async function wporgSuggestions(path: string, locale: string, n: number):
 
 /** Schválí nebo odmítne jeden návrh, stejně jako tlačítka na webu (autor návrhu zůstane zachovaný). */
 export async function wporgReview(path: string, locale: string, item: WporgSuggestion, status: 'current' | 'rejected'): Promise<void> {
-  if (status !== 'current' && status !== 'rejected') throw new Error('Neznámý stav návrhu.')
+  if (status !== 'current' && status !== 'rejected') throw new Error(__('Unknown suggestion status.'))
   const id = item.id
   const nonce = status === 'current' ? item.approve : item.reject
-  if (!nonce) throw new Error('K této změně nemáte na WordPress.org právo.')
+  if (!nonce) throw new Error(__('You do not have permission for this change on WordPress.org.'))
   const base = `${BASE()}/projects/${safe(path)}/${locale}/default/`
   const r = await ses().fetch(base + '-set-status/', {
     method: 'POST',
@@ -253,7 +254,7 @@ export async function wporgReview(path: string, locale: string, item: WporgSugge
     return
   }
   const msg = out.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 200)
-  throw new Error(r.ok ? 'WordPress.org změnu nepotvrdil. Načtěte návrhy znovu a zkontrolujte přihlášení.' : `WordPress.org změnu odmítl (${r.status})${msg ? `: ${msg}` : ''}. Zkuste načíst návrhy znovu.`)
+  throw new Error(r.ok ? __('WordPress.org did not confirm the change. Load the suggestions again and check your sign-in.') : __('WordPress.org rejected the change (%1$s)%2$s. Try loading the suggestions again.', r.status, msg ? `: ${msg}` : ''))
 }
 
 /** Jak se přesně tento originál překládá napříč projekty WordPress.org (web vrací nejvýš asi 500 výskytů). */

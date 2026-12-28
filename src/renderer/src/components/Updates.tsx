@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { UpdateState } from '@shared/types'
 import { api } from '../util'
+import { __ } from '@shared/i18n'
 
 export function useUpdateState(): UpdateState | null {
   const [u, setU] = useState<UpdateState | null>(null)
@@ -14,28 +15,28 @@ export function useUpdateState(): UpdateState | null {
 export function describeUpdate(u: UpdateState): string {
   switch (u.status) {
     case 'disabled':
-      return u.message ?? 'Aktualizace jsou vypnuté.'
+      return u.message ?? __('Updates are turned off.')
     case 'idle':
-      return 'Zatím nezkontrolováno.'
+      return __('Not checked yet.')
     case 'checking':
-      return 'Hledám novou verzi…'
+      return __('Looking for a new version…')
     case 'none':
       // Hláška nese důvod, např. že na GitHubu zatím žádné vydání není.
-      return u.message ?? 'Máte nejnovější verzi.'
+      return u.message ?? __('You have the latest version.')
     case 'available':
-      return `Je k dispozici verze ${u.version}.${u.portable ? ' Tahle instalace se neaktualizuje sama – stáhněte si novou verzi z GitHubu.' : ''}`
+      return __('Version %1$s is available.%2$s', u.version, u.portable ? __(' This installation does not update itself – download the new version from GitHub.') : '')
     case 'downloading':
-      return `Stahuji verzi ${u.version}… ${u.percent ?? 0} %`
+      return __('Downloading version %1$s… %2$s %', u.version, u.percent ?? 0)
     case 'ready':
-      return `Verze ${u.version} je stažená. Nainstaluje se po restartu (nebo při příštím zavření aplikace).`
+      return __('Version %s is downloaded. It will be installed after a restart (or the next time the app is closed).', u.version)
     case 'error':
-      return `Kontrola selhala: ${u.message ?? 'neznámá chyba'}`
+      return __('The check failed: %s', u.message ?? __('unknown error'))
   }
 }
 
 /** Restart a instalace – s dotazem, pokud jsou neuložené změny. */
 export function installNow(dirty: boolean): void {
-  if (dirty && !window.confirm('Máte neuložené změny. Restartovat bez uložení?')) return
+  if (dirty && !window.confirm(__('You have unsaved changes. Restart without saving?'))) return
   api().installUpdate()
 }
 
@@ -45,8 +46,8 @@ export function UpdateSection({ dirty, auto, onAuto }: { dirty: boolean; auto: b
   return (
     <div className="settings-section">
       <h3>
-        Aktualizace <span className="badge gray">Glosa {u.current}</span>
-        {u.portable && <span className="badge gray">aktualizuje se ručně</span>}
+        {__('Updates')}{' '}<span className="badge gray">Glosa {u.current}</span>
+        {u.portable && <span className="badge gray">{__('updated by hand')}</span>}
       </h3>
       <div className="field">
         <small>{describeUpdate(u)}</small>
@@ -60,23 +61,23 @@ export function UpdateSection({ dirty, auto, onAuto }: { dirty: boolean; auto: b
         <>
           <label className="field check">
             <input type="checkbox" checked={auto} onChange={(e) => onAuto(e.target.checked)} />
-            <span>Kontrolovat aktualizace automaticky</span>
+            <span>{__('Check for updates automatically')}</span>
           </label>
-          <small className="muted">Glosa se po spuštění a pak každých 6 hodin zeptá GitHubu na novou verzi. Nic dalšího se neposílá. Vypnuté = jen po kliknutí na tlačítko.</small>
+          <small className="muted">{__('Glosa asks GitHub for a new version after start and then every 6 hours. Nothing else is sent. When turned off, it asks only when you click the button.')}</small>
         </>
       )}
       <div className="row">
         {u.status === 'ready' ? (
           <button className="btn primary" onClick={() => installNow(dirty)}>
-            Restartovat a nainstalovat
+            {__('Restart and install')}
           </button>
         ) : u.status === 'available' && u.portable ? (
           <a className="btn primary" href={u.url} target="_blank" rel="noreferrer">
-            Stáhnout z GitHubu
+            {__('Download from GitHub')}
           </a>
         ) : (
           <button className="btn" disabled={u.status === 'disabled' || u.status === 'checking' || u.status === 'downloading'} onClick={() => api().checkUpdates()}>
-            Zkontrolovat aktualizace
+            {__('Check for updates')}
           </button>
         )}
       </div>

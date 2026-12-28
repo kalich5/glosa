@@ -57,7 +57,7 @@ test('přehled WordPress.org: filtry, překlad s AI, konzistence, historie odesl
     await page.getByRole('tab', { name: 'Nejpoužívanější' }).click()
     await page.getByRole('button', { name: 'Malý' }).click()
     await page.getByRole('button', { name: 'Přeložit s AI' }).click()
-    const batch = page.getByRole('dialog', { name: /Přeložit 1 řetězců/ })
+    const batch = page.getByRole('dialog', { name: /Přeložit 1 řetězec/ })
     await expect(batch).toBeVisible()
     // Okno začne klávesy poslouchat až chvilku po vykreslení.
     const escape = (dlg: Locator) =>

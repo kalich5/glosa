@@ -10,6 +10,7 @@ import * as res from '../core/resources'
 import * as gl from '../core/glossary'
 import { dataDir } from '../core/paths'
 import { getLocalSettings, getSecret, setServerOverlay } from './settings'
+import { __, uiLocale } from '@shared/i18n'
 
 export interface Conn {
   serverUrl: string
@@ -135,13 +136,13 @@ async function pickBase(c: Conn): Promise<Base> {
       /* domácí síť není dostupná */
     }
   }
-  if (!c.serverUrl) throw new ServerError(c.serverLanUrl ? 'Server v domácí síti neodpovídá a veřejná adresa není nastavena.' : 'Adresa serveru není nastavena (Nastavení → Připojení).', 0, true)
+  if (!c.serverUrl) throw new ServerError(c.serverLanUrl ? __('The server is not responding in the home network and no public address is set.') : __('The server address is not set (Settings → Connection).'), 0, true)
   return { url: c.serverUrl, lan: false }
 }
 
 function headersFor(c: Conn, b: Base): Record<string, string> {
-  if (!c.deviceKey) throw new ServerError('Chybí klíč zařízení (Nastavení → Připojení).')
-  const h: Record<string, string> = { Authorization: `Bearer ${c.deviceKey}` }
+  if (!c.deviceKey) throw new ServerError(__('The device key is missing (Settings → Connection).'))
+  const h: Record<string, string> = { Authorization: `Bearer ${c.deviceKey}`, 'Accept-Language': uiLocale() }
   if (!b.lan && c.cfId && c.cfSecret) {
     h['CF-Access-Client-Id'] = c.cfId
     h['CF-Access-Client-Secret'] = c.cfSecret
@@ -150,20 +151,20 @@ function headersFor(c: Conn, b: Base): Record<string, string> {
 }
 
 async function errorOf(r: Response, b: Base): Promise<ServerError> {
-  if (r.status === 401) return new ServerError('Server odmítl klíč zařízení – je neplatný nebo zneplatněný.', 401)
+  if (r.status === 401) return new ServerError(__('The server rejected the device key – it is invalid or revoked.'), 401)
   if (r.status === 403 || (r.status >= 300 && r.status < 400) || r.type === 'opaqueredirect')
     return new ServerError(
-      b.lan ? 'Server odmítl přístup (403).' : 'Cloudflare Access odmítl přístup – zkontrolujte Client ID a Client Secret servisního tokenu.',
+      b.lan ? __('The server denied access (403).') : __('Cloudflare Access denied access – check the Client ID and Client Secret of the service token.'),
       403
     )
-  let msg = `Server vrátil chybu HTTP ${r.status}.`
+  let msg = __('The server returned HTTP error %s.', r.status)
   try {
     const j = (await r.json()) as { error?: string }
     if (j.error) msg = j.error
   } catch {
     /* odpověď není JSON (např. stránka Cloudflare) */
   }
-  if (r.status === 502 || r.status === 503 || r.status === 530) return new ServerError('Server je nedostupný (tunel běží, ale aplikace Glosa neodpovídá).', r.status, true)
+  if (r.status === 502 || r.status === 503 || r.status === 530) return new ServerError(__('The server is unavailable (the tunnel is running, but the Glosa app is not responding).'), r.status, true)
   return new ServerError(msg, r.status)
 }
 
@@ -182,8 +183,8 @@ async function raw(c: Conn, path: string, init: { method?: string; body?: unknow
     })
   } catch (e) {
     if (b.lan) lanOkUntil = 0
-    const why = e instanceof Error && e.name === 'TimeoutError' ? 'neodpověděl včas' : 'není dostupný'
-    throw new ServerError(`Server ${why} (${b.lan ? 'domácí síť' : 'Cloudflare'}).`, 0, true)
+    const via = b.lan ? __('home network') : 'Cloudflare'
+    throw new ServerError(e instanceof Error && e.name === 'TimeoutError' ? __('The server did not respond in time (%s).', via) : __('The server is not available (%s).', via), 0, true)
   }
   if (!r.ok) throw await errorOf(r, b)
   return { r, b }
@@ -256,7 +257,7 @@ export const revoke = async (id: number) => void (await call(`/api/devices/${id}
 export const ollamaModels = () => call<string[]>('/api/ollama/models')
 export const deeplUsage = async () => {
   const u = await call<{ count: number; limit: number } | null>('/api/deepl/usage')
-  if (!u) throw new Error('Na serveru není nastaven klíč DeepL (DEEPL_API_KEY v .env).')
+  if (!u) throw new Error(__('The DeepL key is not set on the server (DEEPL_API_KEY in .env).'))
   return u
 }
 
@@ -484,11 +485,11 @@ export async function translate(
   } catch (e) {
     if (e instanceof ServerError && e.offline) {
       setState({ online: false, error: e.message })
-      throw new ServerError(`${e.message} Překlad přes AI teď nejde; glosář a paměť fungují z místní kopie.`, 0, true)
+      throw new ServerError(__('%s AI translation is not available now; the glossary and memory work from the local copy.', e.message), 0, true)
     }
     throw e
   }
-  if (!r.body) throw new ServerError('Server neposlal odpověď.')
+  if (!r.body) throw new ServerError(__('The server sent no response.'))
   // Server posílá každých 10 s „ping“; když nepřijde nic 60 s, spojení je mrtvé.
   let idle: NodeJS.Timeout | undefined
   const arm = () => {
@@ -513,14 +514,14 @@ export async function translate(
         if (!line) continue
         const msg = JSON.parse(line) as { t: string; data?: TranslateResponse; message?: string }
         if (msg.t === 'result' && msg.data) return msg.data
-        if (msg.t === 'error') throw new ServerError(msg.message ?? 'Překlad na serveru selhal.')
+        if (msg.t === 'error') throw new ServerError(msg.message ?? __('The translation on the server failed.'))
       }
     }
   } catch (e) {
-    if (ctrl.signal.aborted) throw new ServerError('Spojení se serverem se během překladu přerušilo.', 0, true)
+    if (ctrl.signal.aborted) throw new ServerError(__('The connection to the server was lost during the translation.'), 0, true)
     throw e
   } finally {
     clearTimeout(idle)
   }
-  throw new ServerError('Spojení se serverem se během překladu přerušilo.', 0, true)
+  throw new ServerError(__('The connection to the server was lost during the translation.'), 0, true)
 }
