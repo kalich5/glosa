@@ -264,7 +264,7 @@ export async function downloadPluginGlossary(slug: string, locale: string): Prom
   throw new Error(__('The plugin “%1$s” has no glossary for the language %2$s on translate.wordpress.org.', slug, locale))
 }
 
-// ---------- Import TBX a CSV ----------
+// ---------- TBX and CSV import ----------
 
 const HEADER_RE = /^(en|en[-_]\w+|source|zdroj|term|termín|original|originál|english)$/i
 

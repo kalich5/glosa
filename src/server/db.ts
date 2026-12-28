@@ -86,7 +86,7 @@ export function setSettingValues(v: Record<string, unknown>): void {
   for (const [k, val] of Object.entries(v)) st.run(k, JSON.stringify(val))
 }
 
-// ---------- Logy ----------
+// ---------- Logs ----------
 
 export interface EventInput {
   ts?: string

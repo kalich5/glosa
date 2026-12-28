@@ -397,7 +397,6 @@
  "Most left": "Nejvíc zbývá",
  "Most popular": "Nejpoužívanější",
  "Most strings of the template are not in this file. Is it a template of the same project?": "Většina řetězců šablony v tomto souboru není. Je to šablona stejného projektu?",
- "Most untranslated": "Nejvýš nepřeložených",
  "My server": "Můj server",
  "Name": "Název",
  "Needs review": "Ke kontrole",
@@ -744,6 +743,7 @@
  "Unknown suggestion status.": "Neznámý stav návrhu.",
  "Unsaved changes": "Neuložené změny",
  "Untranslated": "Nepřeložené",
+ "Untranslated, at most": "Nejvýš nepřeložených",
  "Up to %s": "Do %s",
  "Update": "Aktualizovat",
  "Update from a template": "Aktualizovat ze šablony",
@@ -878,5 +878,6 @@
  "· %s marked for review will not be submitted": "· %s ke kontrole se neodešle",
  "· hint only": "· jen nápověda",
  "— select —": "— vyberte —",
+ "“%s”": "„%s“",
  "•••••••• (saved – enter a new one to change it)": "•••••••• (uloženo – pro změnu zadejte nový)"
 }

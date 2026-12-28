@@ -1,0 +1,3519 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Glosa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hu_HU\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Domain: glosa\n"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid " (approved)"
+msgstr " (jóváhagyva)"
+
+#: src/shared/qa.ts
+msgid " (form %s)"
+msgstr " (alak: %s)"
+
+#: src/core/glossary.ts
+msgid " (it contains: %s)"
+msgstr " (tartalma: %s)"
+
+#: src/renderer/src/components/Updates.tsx
+msgid " This installation does not update itself – download the new version from GitHub."
+msgstr " Ez a telepítés nem frissíti magát – töltse le az új verziót a GitHubról."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid " · %s free from memory"
+msgstr " · %s ingyen a memóriából"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid " · %s marked for review will not be written to MO, PHP and JSON"
+msgstr " · %s ellenőrizendő nem kerül be az MO-, PHP- és JSON-fájlokba"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid " · API"
+msgstr " · API"
+
+#: src/renderer/src/components/SidePanel.tsx
+msgid " · hint"
+msgstr " · tájékoztató"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid " · home network does not work: %s"
+msgstr " · az otthoni hálózat nem működik: %s"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid " · subscription"
+msgstr " · előfizetés"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "%1$s via %2$s"
+msgstr "%1$s, motor: %2$s"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "%1$s · %2$s characters · machine translations will be marked for review"
+msgstr "%1$s · %2$s karakter · a gépi fordítások ellenőrzésre lesznek megjelölve"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "%1$s · effort %2$s"
+msgstr "%1$s · ráfordítás: %2$s"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "%1$s · last change %2$s"
+msgstr "%1$s · utolsó módosítás: %2$s"
+
+#: src/renderer/src/components/Home.tsx
+msgid "%1$s · this month $%2$s"
+msgstr "%1$s · ebben a hónapban $%2$s"
+
+#: src/renderer/src/App.tsx
+msgid "%1$s+Enter confirm · %2$s+1–4 suggestion · %3$s+↑↓ move"
+msgstr "%1$s+Enter jóváhagyás · %2$s+1–4 javaslat · %3$s+↑↓ mozgás"
+
+#: src/main/wporg.ts
+msgid "%1$s: ERROR – %2$s"
+msgstr "%1$s: HIBA – %2$s"
+
+#: src/core/mt/openai.ts
+msgid "%1$s: HTTP error %2$s %3$s"
+msgstr "%1$s: HTTP-hiba %2$s %3$s"
+
+#: src/core/mt/openai.ts
+msgid "%1$s: empty response %2$s"
+msgstr "%1$s: üres válasz %2$s"
+
+#: src/core/mt/openai.ts
+msgid "%1$s: the service is not responding (%2$s)."
+msgstr "%1$s: a szolgáltatás nem válaszol (%2$s)."
+
+#: src/main/remote.ts
+msgid "%s AI translation is not available now; the glossary and memory work from the local copy."
+msgstr "%s Az MI-fordítás most nem érhető el; a szójegyzék és a memória a helyi másolatból működik."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "%s API key"
+msgstr "%s API-kulcs"
+
+#: src/renderer/src/components/Home.tsx
+#: src/renderer/src/components/ServerTab.tsx
+msgid "%s characters left"
+msgstr "még %s karakter"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "%s characters remaining"
+msgstr "Még %s karakter"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "%s chars"
+msgstr "%s kar."
+
+#: src/renderer/src/util.ts
+msgid "%s file"
+msgid_plural "%s files"
+msgstr[0] "%s fájl"
+msgstr[1] "%s fájl"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "%s form"
+msgid_plural "%s forms"
+msgstr[0] "%s alak"
+msgstr[1] "%s alak"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "%s from the translation memory"
+msgstr "%s a fordítási memóriából"
+
+#: src/renderer/src/components/Home.tsx
+msgid "%s h ago"
+msgstr "%s órája"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "%s is not set up – see Settings"
+msgstr "%s nincs beállítva – lásd: Beállítások"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "%s item"
+msgid_plural "%s items"
+msgstr[0] "%s elem"
+msgstr[1] "%s elem"
+
+#: src/renderer/src/components/Home.tsx
+msgid "%s left"
+msgstr "még %s"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "%s matches at 100%"
+msgstr "%s egyezés 100%-kal"
+
+#: src/renderer/src/components/Home.tsx
+msgid "%s min ago"
+msgstr "%s perce"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "%s removed"
+msgstr "%s eltávolítva"
+
+#: src/renderer/src/util.ts
+msgid "%s string"
+msgid_plural "%s strings"
+msgstr[0] "%s karakterlánc"
+msgstr[1] "%s karakterlánc"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "%s term"
+msgid_plural "%s terms"
+msgstr[0] "%s kifejezés"
+msgstr[1] "%s kifejezés"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "%s tok."
+msgstr "%s tok."
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "%s untranslated"
+msgstr "%s lefordítatlan"
+
+#: src/renderer/src/components/Home.tsx
+msgid "%s · free"
+msgstr "%s · ingyenes"
+
+#: src/renderer/src/components/Home.tsx
+msgid "%s · subscription (Claude Code)"
+msgstr "%s · előfizetés (Claude Code)"
+
+#: src/core/mt/openai.ts
+msgid "%s: invalid API key."
+msgstr "%s: érvénytelen API-kulcs."
+
+#: src/core/mt/openai.ts
+msgid "%s: the model did not return valid JSON. Try a smaller batch or another model."
+msgstr "%s: a modell nem adott vissza érvényes JSON-t. Próbálkozzon kisebb köteggel vagy másik modellel."
+
+#: src/core/mt/openai.ts
+msgid "%s: the model name is missing in Settings."
+msgstr "%s: hiányzik a modell neve a Beállításokban."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "%s× memory"
+msgstr "%s× memória"
+
+#: src/renderer/src/components/SidePanel.tsx
+msgid "+ Term"
+msgstr "+ Kifejezés"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid ", minus the matches from memory"
+msgstr ", levonva a memóriából vett egyezéseket"
+
+#: src/renderer/src/util.ts
+msgid "5 or more"
+msgstr "5 vagy több"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "A key ending with “:fx” is automatically used with the free API (500,000 characters per month)."
+msgstr "A „:fx” végű kulcs automatikusan az ingyenes API-val működik (havi 500 000 karakter)."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "A service with an OpenAI-like interface, such as LM Studio. If it does not need a key, enter anything."
+msgstr "OpenAI-szerű felületet nyújtó szolgáltatás, például az LM Studio. Ha nem kér kulcsot, írjon be bármit."
+
+#: src/shared/typography.ts
+msgid "A space is missing before %."
+msgstr "Hiányzik a szóköz a % elől."
+
+#: src/renderer/src/components/SidePanel.tsx
+msgid "AI"
+msgstr "MI"
+
+#: src/renderer/src/components/Proofread.tsx
+msgid "AI found nothing to correct."
+msgstr "Az MI nem talált javítanivalót."
+
+#: src/renderer/src/components/Proofread.tsx
+msgid "AI looks for mistakes in finished translations. It changes nothing by itself, you pick the corrections."
+msgstr "Az MI hibákat keres a kész fordításokban. Magától semmit sem módosít, a javításokat Ön választja ki."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "AI service model"
+msgstr "Az MI-szolgáltatás modellje"
+
+#: src/renderer/src/App.tsx
+msgid "AI spending: $%s"
+msgstr "MI-költség: $%s"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "API key"
+msgstr "API-kulcs"
+
+#: src/main/index.ts
+msgid "About Glosa"
+msgstr "A Glosa névjegye"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "According to %s pricing"
+msgstr "Árlista szerint: %s"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "According to Anthropic pricing"
+msgstr "Az Anthropic árlistája szerint"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Add %s to the .env file on the server and restart the container."
+msgstr "Adja hozzá a kiszolgálón a .env fájlhoz: %s, majd indítsa újra a konténert."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Add CLAUDE_CODE_OAUTH_TOKEN (subscription) or ANTHROPIC_API_KEY (paid API) on the server."
+msgstr "Adja meg a kiszolgálón a CLAUDE_CODE_OAUTH_TOKEN (előfizetés) vagy az ANTHROPIC_API_KEY (fizetős API) értékét."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Add a new computer on the server: <1>docker compose exec glosa node server.js device add \"Name\"</1>"
+msgstr "Új számítógép hozzáadása a kiszolgálón: <1>docker compose exec glosa node server.js device add \"Név\"</1>"
+
+#: src/renderer/src/components/SidePanel.tsx
+msgid "Add a term to the custom glossary"
+msgstr "Kifejezés hozzáadása a saját szójegyzékhez"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Add term"
+msgstr "Kifejezés hozzáadása"
+
+#: src/renderer/src/components/SidePanel.tsx
+msgid "Add to the custom glossary"
+msgstr "Hozzáadás a saját szójegyzékhez"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Add translations to the memory"
+msgstr "Fordítások hozzáadása a memóriához"
+
+#: src/main/index.ts
+msgid "Add “%s” to the dictionary"
+msgstr "„%s” hozzáadása a szótárhoz"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Address in the home network (optional)"
+msgstr "Cím az otthoni hálózaton (nem kötelező)"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "After saving, the app downloads the glossary and memory from the server, and translator settings will be saved there."
+msgstr "Mentés után az alkalmazás letölti a szójegyzéket és a memóriát a kiszolgálóról, és a fordítómotorok beállításai is ott tárolódnak majd."
+
+#: src/renderer/src/components/Tools.tsx
+msgid "After the update the file will have %s. Translations of removed strings stay at the end of the file as obsolete. The file on the disk changes only after you save it; the update cannot be undone with Ctrl+Z."
+msgstr "A fájl tartalma a frissítés után: %s. Az eltávolított karakterláncok fordításai elavultként a fájl végén maradnak. A lemezen lévő fájl csak mentés után változik meg; a frissítés nem vonható vissza a Ctrl+Z billentyűkkel."
+
+#: src/renderer/src/App.tsx
+#: src/renderer/src/components/WporgPage.tsx
+msgid "All"
+msgstr "Összes"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "All events"
+msgstr "Minden esemény"
+
+#: src/main/index.ts
+msgid "All files"
+msgstr "Minden fájl"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Also add terms from the WordPress.org glossary (DeepL then always takes the first translation variant)"
+msgstr "A WordPress.org-szójegyzék kifejezéseinek hozzáadása is (a DeepL ekkor mindig az első fordítási változatot használja)"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Also create a .mo file when saving"
+msgstr "Mentéskor .mo fájl létrehozása is"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Also translate strings that need review again (%s)"
+msgstr "Az ellenőrizendő karakterláncok újrafordítása is (%s)"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Also use translations of the WordPress core and other projects in the memory"
+msgstr "A memóriában lévő WordPress-alaprendszer és más projektek fordításainak használata is"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Anthropic API key"
+msgstr "Anthropic API-kulcs"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Any size"
+msgstr "Bármilyen méret"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Appearance"
+msgstr "Megjelenés"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Approve"
+msgstr "Jóváhagyás"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Approved"
+msgstr "Jóváhagyva"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Approved translations from translate.wordpress.org – they are offered as matches and serve as a style example for AI."
+msgstr "Jóváhagyott fordítások a translate.wordpress.org oldalról – egyezésként jelennek meg, és stílusmintául szolgálnak az MI-nek."
+
+#: src/renderer/src/components/SidePanel.tsx
+msgid "Assistant"
+msgstr "Segéd"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "At most about %s"
+msgstr "Legfeljebb kb. %s"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Author: %s · "
+msgstr "Szerző: %s · "
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Back to the overview"
+msgstr "Vissza az áttekintéshez"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Back to the project"
+msgstr "Vissza a projekthez"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Backup"
+msgstr "Biztonsági mentés"
+
+#: src/server/app.ts
+msgid "Backup downloaded: %1$s glossaries, %2$s memory sources"
+msgstr "Biztonsági mentés letöltve: %1$s szójegyzék, %2$s memóriaforrás"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Backup saved: %s"
+msgstr "A biztonsági mentés elkészült: %s"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Bad quality (AI?)"
+msgstr "Rossz minőség (MI?)"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Batch size for DeepL, Claude and other AI"
+msgstr "Kötegméret a DeepL, a Claude és más MI számára"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Batch size for the local AI (strings per request)"
+msgstr "Kötegméret a helyi MI számára (karakterlánc kérésenként)"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Branding"
+msgstr "Márkanév"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Built-in terminology of the translation editor"
+msgstr "A fordításszerkesztő beépített terminológiája"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "CLAUDE_CODE_OAUTH_TOKEN (subscription) or ANTHROPIC_API_KEY"
+msgstr "CLAUDE_CODE_OAUTH_TOKEN (előfizetés) vagy ANTHROPIC_API_KEY"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "CSV table"
+msgstr "CSV-táblázat"
+
+#: src/main/index.ts
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/NewTranslation.tsx
+#: src/renderer/src/components/Proofread.tsx
+#: src/renderer/src/components/SidePanel.tsx
+#: src/renderer/src/components/Tools.tsx
+#: src/renderer/src/components/WporgDialog.tsx
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Cancel"
+msgstr "Mégse"
+
+#: src/renderer/src/components/Proofread.tsx
+#: src/renderer/src/components/Tools.tsx
+msgid "Change %s string"
+msgid_plural "Change %s strings"
+msgstr[0] "%s karakterlánc módosítása"
+msgstr[1] "%s karakterlánc módosítása"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Change folder…"
+msgstr "Mappa módosítása…"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Changed plural (needs review)"
+msgstr "Megváltozott többes szám (ellenőrizendő)"
+
+#: src/renderer/src/App.tsx
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Changed: %s"
+msgstr "Módosítva: %s"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Characters / tokens"
+msgstr "Karakter / token"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Check approved"
+msgstr "Jóváhagyottak ellenőrzése"
+
+#: src/renderer/src/components/Updates.tsx
+msgid "Check for updates"
+msgstr "Frissítések keresése"
+
+#: src/renderer/src/components/Updates.tsx
+msgid "Check for updates automatically"
+msgstr "Frissítések automatikus keresése"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Check of approved translations"
+msgstr "Jóváhagyott fordítások ellenőrzése"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Checked: %1$s, something to look at: %2$s. Nothing changes on WordPress.org."
+msgstr "Ellenőrizve: %1$s, megnézendő: %2$s. A WordPress.org oldalon semmi sem változik."
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Checking sign-in…"
+msgstr "Bejelentkezés ellenőrzése…"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Checking…"
+msgstr "Ellenőrzés…"
+
+#: src/renderer/src/components/Home.tsx
+msgid "Choose a .pot template – Glosa creates the translation and reuses finished translations"
+msgstr "Válasszon egy .pot fájlt – a Glosa létrehozza a fordítást, és átveszi a kész fordításokat"
+
+#: src/core/mt/claudecode.ts
+msgid "Claude Code failed (code %1$s)%2$s"
+msgstr "A Claude Code hibával leállt (kód: %1$s)%2$s"
+
+#: src/core/mt/claudecode.ts
+msgid "Claude Code is not installed on the server (the “claude” program was not found)."
+msgstr "A Claude Code nincs telepítve a kiszolgálón (a „claude” program nem található)."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Claude Code on the server translates with your Claude subscription. You pay only for the subscription; batches count towards its limits."
+msgstr "A kiszolgálón futó Claude Code az Ön Claude-előfizetésével fordít. Csak az előfizetésért kell fizetni; a kötegek beleszámítanak annak kereteibe."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Claude Code with a subscription"
+msgstr "Claude Code előfizetéssel"
+
+#: src/core/mt/claudecode.ts
+msgid "Claude Code: sign-in failed – the token from “claude setup-token” is invalid or has expired."
+msgstr "Claude Code: a bejelentkezés sikertelen – a „claude setup-token” parancs tokenje érvénytelen vagy lejárt."
+
+#: src/core/mt/claudecode.ts
+msgid "Claude Code: the subscription limit is used up, try again later."
+msgstr "Claude Code: az előfizetés kerete elfogyott, próbálja újra később."
+
+#: src/core/mt/claudecode.ts
+msgid "Claude Code: the translation took too long, use a smaller batch size."
+msgstr "Claude Code: a fordítás túl sokáig tartott, használjon kisebb kötegméretet."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Claude effort"
+msgstr "Claude ráfordítása"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Claude model"
+msgstr "Claude-modell"
+
+#: src/core/mt/claude.ts
+msgid "Claude refused to translate this request."
+msgstr "A Claude nem volt hajlandó lefordítani ezt a kérést."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Claude runs on the subscription – tokens are for your information, they are not paid separately."
+msgstr "A Claude az előfizetéssel működik – a tokenek csak tájékoztató jellegűek, nem kell értük külön fizetni."
+
+#: src/core/mt/claude.ts
+msgid "Claude: API error %1$s %2$s"
+msgstr "Claude: API-hiba %1$s %2$s"
+
+#: src/core/mt/claude.ts
+msgid "Claude: invalid API key."
+msgstr "Claude: érvénytelen API-kulcs."
+
+#: src/core/mt/claude.ts
+msgid "Claude: request limit exceeded, try again in a moment."
+msgstr "Claude: túllépte a kérések korlátját, próbálja újra kis idő múlva."
+
+#: src/core/mt/claude.ts
+msgid "Claude: the API key is missing. Enter it in Settings, or set ANTHROPIC_API_KEY, or sign in with “ant auth login”."
+msgstr "Claude: hiányzik az API-kulcs. Adja meg a Beállításokban, állítsa be az ANTHROPIC_API_KEY változót, vagy jelentkezzen be az „ant auth login” paranccsal."
+
+#: src/core/mt/claude.ts
+msgid "Claude: the response was too long, use a smaller batch size."
+msgstr "Claude: a válasz túl hosszú volt, használjon kisebb kötegméretet."
+
+#: src/renderer/src/components/SidePanel.tsx
+msgid "Click to insert into the translation"
+msgstr "Kattintson a fordításba való beszúráshoz"
+
+#: src/renderer/src/components/SidePanel.tsx
+msgid "Click to use"
+msgstr "Kattintson a használathoz"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Click “Load models” and select the downloaded model – the choice is saved on the server and applies to all your computers."
+msgstr "Kattintson a „Modellek betöltése” gombra, és válassza ki a letöltött modellt – a választás a kiszolgálóra mentődik, és minden számítógépére érvényes."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Click “Load models” and select the downloaded model."
+msgstr "Kattintson a „Modellek betöltése” gombra, és válassza ki a letöltött modellt."
+
+#: src/main/index.ts
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/Proofread.tsx
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Close"
+msgstr "Bezárás"
+
+#: src/main/index.ts
+msgid "Close without saving"
+msgstr "Bezárás mentés nélkül"
+
+#: src/main/remote.ts
+msgid "Cloudflare Access denied access – check the Client ID and Client Secret of the service token."
+msgstr "A Cloudflare Access megtagadta a hozzáférést – ellenőrizze a szolgáltatástoken Client ID és Client Secret értékét."
+
+#: src/server/auth.ts
+msgid "Cloudflare Access verification is missing or invalid."
+msgstr "A Cloudflare Access-ellenőrzés hiányzik vagy érvénytelen."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Cloudflare tunnel"
+msgstr "Cloudflare-alagút"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Comment for the author"
+msgstr "Megjegyzés a szerzőnek"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Comment for the author (optional)"
+msgstr "Megjegyzés a szerzőnek (nem kötelező)"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Compare with the project translations"
+msgstr "Összevetés a projekt fordításaival"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Compare with the translation memory (project, core and others)"
+msgstr "Összevetés a fordítási memóriával (projekt, alaprendszer és egyebek)"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Compiled file read by WordPress and other PHP apps"
+msgstr "Lefordított bináris fájl, amelyet a WordPress és más PHP-alkalmazások olvasnak"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Confirm and next"
+msgstr "Jóváhagyás és tovább"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Connected %1$s · device “%2$s” · server %3$s"
+msgstr "Kapcsolódva %1$s · eszköz: „%2$s” · kiszolgáló: %3$s"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Connected via"
+msgstr "Kapcsolódás módja"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Connection"
+msgstr "Kapcsolat"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Consistency"
+msgstr "Következetesség"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Context: %s"
+msgstr "Környezet: %s"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Context: <1>%s</1>"
+msgstr "Környezet: <1>%s</1>"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Continuing without them."
+msgstr "Folytatás ezek nélkül."
+
+#: src/main/index.ts
+msgid "Copy"
+msgstr "Másolás"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Copy the source (%s+B)"
+msgstr "Az eredeti másolása (%s+B)"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Core"
+msgstr "Alaprendszer"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Correct the typography"
+msgstr "Tipográfia javítása"
+
+#: src/core/resources.ts
+msgid "Could not download the WordPress core translations."
+msgstr "Nem sikerült letölteni a WordPress alaprendszerének fordításait."
+
+#: src/core/glossary.ts
+msgid "Could not download the glossary for “%1$s” (HTTP %2$s)."
+msgstr "Nem sikerült letölteni a szójegyzéket ehhez: „%1$s” (HTTP %2$s)."
+
+#: src/core/glossary.ts
+msgid "Could not download the glossary of the plugin “%1$s” (HTTP %2$s)."
+msgstr "Nem sikerült letölteni a(z) „%1$s” bővítmény szójegyzékét (HTTP %2$s)."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Could not load the limit status."
+msgstr "Nem sikerült betölteni a keret állapotát."
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Create and reuse translations"
+msgstr "Létrehozás és fordítások átvétele"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Create it on the server: docker compose exec glosa node server.js device add \"Computer name\""
+msgstr "Létrehozás a kiszolgálón: docker compose exec glosa node server.js device add \"Számítógép neve\""
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Custom"
+msgstr "Saját"
+
+#: src/shared/aiServices.ts
+msgid "Custom AI"
+msgstr "Egyéni MI"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Custom glossary"
+msgstr "Saját szójegyzék"
+
+#: src/core/glossary.ts
+msgid "Custom glossary (%s)"
+msgstr "Saját szójegyzék (%s)"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Custom glossary · %s"
+msgstr "Saját szójegyzék · %s"
+
+#: src/core/resources.ts
+msgid "Custom: %s"
+msgstr "Saját: %s"
+
+#: src/main/index.ts
+msgid "Cut"
+msgstr "Kivágás"
+
+#: src/shared/typography.ts
+msgid "Czech quotation marks are „ and “."
+msgstr "A cseh idézőjelek: „ és “."
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Czech typography"
+msgstr "Cseh tipográfia"
+
+#: src/renderer/src/App.tsx
+msgid "Czech typography…"
+msgstr "Cseh tipográfia…"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Dark"
+msgstr "Sötét"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "DeepL API key"
+msgstr "DeepL API-kulcs"
+
+#: src/core/translate.ts
+msgid "DeepL cannot proofread, choose an AI."
+msgstr "A DeepL nem tud lektorálni, válasszon MI-t."
+
+#: src/core/mt/deeplGlossary.ts
+msgid "DeepL did not accept the glossary: %s"
+msgstr "A DeepL nem fogadta el a szójegyzéket: %s"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "DeepL formality"
+msgstr "DeepL formalitása"
+
+#: src/renderer/src/App.tsx
+msgid "DeepL: %s characters left"
+msgstr "DeepL: még %s karakter"
+
+#: src/core/mt/deepl.ts
+msgid "DeepL: HTTP error %1$s %2$s"
+msgstr "DeepL: HTTP-hiba %1$s %2$s"
+
+#: src/core/mt/deepl.ts
+msgid "DeepL: HTTP error %s"
+msgstr "DeepL: HTTP-hiba %s"
+
+#: src/core/mt/deepl.ts
+msgid "DeepL: invalid API key."
+msgstr "DeepL: érvénytelen API-kulcs."
+
+#: src/core/mt/deepl.ts
+msgid "DeepL: the monthly character limit is used up."
+msgstr "DeepL: a havi karakterkeret elfogyott."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Default"
+msgstr "Alapértelmezett"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Delete"
+msgstr "Törlés"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Delete the saved key"
+msgstr "A mentett kulcs törlése"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Details"
+msgstr "Részletek"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Developer note: %s"
+msgstr "Fejlesztői megjegyzés: %s"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Development (dev)"
+msgstr "Fejlesztői (dev)"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Device"
+msgstr "Eszköz"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Device key"
+msgstr "Eszközkulcs"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Devices"
+msgstr "Eszközök"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Discard it"
+msgstr "Elvetés"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Discard unsaved changes?"
+msgstr "Elveti a nem mentett módosításokat?"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Do not reuse"
+msgstr "Nincs átvétel"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Done"
+msgstr "Kész"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Download"
+msgstr "Letöltés"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Download a model on the command line, e.g. <1>ollama pull gemma3:27b</1>. With 128 GB of RAM you can run larger models too (e.g. <2>llama3.3:70b</2>); a larger model = better translations, but slower."
+msgstr "Töltsön le egy modellt a parancssorban, pl. <1>ollama pull gemma3:27b</1>. 128 GB RAM-mal nagyobb modellek is futtathatók (pl. <2>llama3.3:70b</2>); a nagyobb modell = jobb fordítás, de lassabb."
+
+#: src/renderer/src/components/Home.tsx
+msgid "Download a plugin or theme translation from translate.wordpress.org"
+msgstr "Bővítmény vagy sablon fordításának letöltése a translate.wordpress.org oldalról"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Download and install Ollama from ollama.com."
+msgstr "Töltse le és telepítse az Ollamát az ollama.com oldalról."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Download backup…"
+msgstr "Biztonsági mentés letöltése…"
+
+#: src/renderer/src/components/Updates.tsx
+msgid "Download from GitHub"
+msgstr "Letöltés a GitHubról"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Download glossary (%s)"
+msgstr "Szójegyzék letöltése (%s)"
+
+#: src/renderer/src/components/Home.tsx
+msgid "Download it in the Resources and AI section."
+msgstr "Töltse le a Források és MI részben."
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Download plugin glossary"
+msgstr "Bővítmény szójegyzékének letöltése"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Download translations of the plugin “%s”"
+msgstr "A(z) „%s” bővítmény fordításainak letöltése"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Download translations of the theme “%s”"
+msgstr "A(z) „%s” sablon fordításainak letöltése"
+
+#: src/renderer/src/components/Home.tsx
+msgid "Downloaded"
+msgstr "Letöltve"
+
+#: src/server/app.ts
+msgid "Downloaded from WordPress.org: %1$s (%2$s)"
+msgstr "Letöltve a WordPress.org oldalról: %1$s (%2$s)"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Downloaded: %s."
+msgstr "Letöltve: %s."
+
+#: src/core/resources.ts
+msgid "Downloading %1$s failed (HTTP %2$s)."
+msgstr "A letöltés nem sikerült: %1$s (HTTP %2$s)."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Downloading core…"
+msgstr "Az alaprendszer letöltése…"
+
+#: src/renderer/src/components/Updates.tsx
+msgid "Downloading version %1$s… %2$s %"
+msgstr "A(z) %1$s verzió letöltése… %2$s %"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/Glossaries.tsx
+#: src/renderer/src/components/ServerTab.tsx
+#: src/renderer/src/components/WporgDialog.tsx
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Downloading…"
+msgstr "Letöltés folyamatban…"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Downloads the current translation of a plugin, a theme or the WordPress core including untranslated strings. When finished, you can submit it back as suggestions."
+msgstr "Letölti egy bővítmény, egy sablon vagy a WordPress alaprendszerének aktuális fordítását a lefordítatlan karakterláncokkal együtt. Ha elkészült, javaslatként visszaküldheti."
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Downloads the development version of the core: front end, administration, network administration, and continents and cities (wp/dev, …) as one file. When submitting, each subproject gets only its own strings."
+msgstr "Egyetlen fájlként tölti le az alaprendszer fejlesztői verzióját: nyilvános felület, adminisztráció, hálózati adminisztráció, valamint kontinensek és városok (wp/dev, …). Beküldéskor minden alprojekt csak a saját karakterláncait kapja meg."
+
+#: src/renderer/src/components/Home.tsx
+msgid "Drop a <1>.po</1>, <2>.pot</2> or <3>.mo</3> file here"
+msgstr "Húzzon ide egy <1>.po</1>, <2>.pot</2> vagy <3>.mo</3> fájlt"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "E.g. cs, sk, de, pt-br. Applies to the glossary and new translations."
+msgstr "Pl. cs, sk, de, pt-br. A szójegyzékre és az új fordításokra vonatkozik."
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Edit"
+msgstr "Szerkesztés"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Edit in Settings"
+msgstr "Szerkesztés a Beállításokban"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Edit on the web"
+msgstr "Szerkesztés a weben"
+
+#: src/renderer/src/App.tsx
+msgid "Editor"
+msgstr "Szerkesztő"
+
+#: src/renderer/src/App.tsx
+msgid "Editor (open a file first)"
+msgstr "Szerkesztő (előbb nyisson meg egy fájlt)"
+
+#: src/renderer/src/App.tsx
+msgid "Editor – %s"
+msgstr "Szerkesztő – %s"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Effort"
+msgstr "Ráfordítás"
+
+#: src/renderer/src/components/Home.tsx
+msgid "Empty – start with the WordPress core."
+msgstr "Üres – kezdje a WordPress alaprendszerével."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "English source"
+msgstr "Angol eredeti"
+
+#: src/core/glossary.ts
+msgid "Enter a plugin slug, e.g. woocommerce."
+msgstr "Adja meg egy bővítmény slugját, pl. woocommerce."
+
+#: src/main/wporgForm.ts
+msgid "Enter a slug (e.g. contact-form-7) or a link from translate.wordpress.org."
+msgstr "Adjon meg egy slugot (pl. contact-form-7) vagy egy hivatkozást a translate.wordpress.org oldalról."
+
+#: src/core/resources.ts
+msgid "Enter a valid slug (e.g. woocommerce)."
+msgstr "Adjon meg érvényes slugot (pl. woocommerce)."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Enter the key from your DeepL API Free account in Settings."
+msgstr "Adja meg a Beállításokban a DeepL API Free-fiókja kulcsát."
+
+#: src/renderer/src/components/Glossaries.tsx
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Error"
+msgstr "Hiba"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Error: "
+msgstr "Hiba: "
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Errors"
+msgstr "Hibák"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Estimate"
+msgstr "Becslés"
+
+#: src/renderer/src/components/Proofread.tsx
+msgid "Estimated price: at most about %s"
+msgstr "Becsült ár: legfeljebb kb. %s"
+
+#: src/renderer/src/App.tsx
+msgid "Estimated spending on paid AI since the app was started"
+msgstr "A fizetős MI becsült költsége az alkalmazás indítása óta"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Event"
+msgstr "Esemény"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Everything is fine, there is nothing to correct."
+msgstr "Minden rendben, nincs mit javítani."
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Everything is translated. Just review it and save."
+msgstr "Minden le van fordítva. Már csak ellenőrizni és menteni kell."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Exact English source, e.g. Upgrade to Pro"
+msgstr "Pontos angol eredeti, pl. Upgrade to Pro"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Exactly this source is not translated on WordPress.org yet."
+msgstr "Pontosan ez az eredeti még nincs lefordítva a WordPress.org oldalon."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Examples"
+msgstr "Példák"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Excel, proofreading, handover to a translator"
+msgstr "Excel, lektorálás, átadás fordítónak"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Export"
+msgstr "Exportálás"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Export %s"
+msgstr "Exportálás: %s"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Export CSV"
+msgstr "CSV exportálása"
+
+#: src/main/index.ts
+msgid "Export custom glossary"
+msgstr "Saját szójegyzék exportálása"
+
+#: src/main/index.ts
+msgid "Export folder"
+msgstr "Exportálási mappa"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Export translation"
+msgstr "Fordítás exportálása"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Exported %1$s to %2$s"
+msgstr "Exportálva: %1$s ide: %2$s"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Exporting…"
+msgstr "Exportálás folyamatban…"
+
+#: src/renderer/src/App.tsx
+msgid "Export…"
+msgstr "Exportálás…"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Fastest loading in recent WordPress, next to .mo"
+msgstr "A leggyorsabb betöltés az újabb WordPress-verziókban, a .mo mellett"
+
+#: src/server/app.ts
+msgid "File uploaded: %s"
+msgstr "Fájl feltöltve: %s"
+
+#: src/core/resources.ts
+#: src/server/app.ts
+msgid "File: %s"
+msgstr "Fájl: %s"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Fill in the rest with AI"
+msgstr "A többi kitöltése MI-vel"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Fill in with AI"
+msgstr "Kitöltés MI-vel"
+
+#: src/renderer/src/App.tsx
+msgid "Filled in and marked for review: %s"
+msgstr "Kitöltve és ellenőrzésre megjelölve: %s"
+
+#: src/renderer/src/App.tsx
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Filter"
+msgstr "Szűrő"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Find"
+msgstr "Keresés"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Find and replace"
+msgstr "Keresés és csere"
+
+#: src/renderer/src/App.tsx
+msgid "Find and replace…"
+msgstr "Keresés és csere…"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Finished strings: <1>%s</1>"
+msgstr "Kész karakterláncok: <1>%s</1>"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "First use the free translation memory from a match of"
+msgstr "Először az ingyenes fordítási memória használata legalább ekkora egyezéssel"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Follow the system"
+msgstr "A rendszer szerint"
+
+#: src/renderer/src/components/EditorPanel.tsx
+#: src/renderer/src/util.ts
+msgid "Form %s"
+msgstr "%s. alak"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Formality"
+msgstr "Formalitás"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Formats"
+msgstr "Formátumok"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Free"
+msgstr "Ingyenes"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Free limit of 500,000 characters/month"
+msgstr "Ingyenes keret: 500 000 karakter/hó"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Free, runs on your computer"
+msgstr "Ingyenes, az Ön számítógépén fut"
+
+#: src/renderer/src/components/Home.tsx
+msgid "From WordPress.org…"
+msgstr "A WordPress.org oldalról…"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "From memory"
+msgstr "Memóriából"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "From the service token (Zero Trust → Access → Service Auth)."
+msgstr "A szolgáltatástokenből (Zero Trust → Access → Service Auth)."
+
+#: src/main/index.ts
+msgid "Full Screen"
+msgstr "Teljes képernyő"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Get it at %s. The key is sent only to this service."
+msgstr "Itt szerezhető be: %s. A kulcsot csak ez a szolgáltatás kapja meg."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Get it at platform.claude.com → API Keys. The API is paid separately, the claude.ai subscription (Pro/Max) does not cover it."
+msgstr "Itt szerezhető be: platform.claude.com → API Keys. Az API-ért külön kell fizetni, a claude.ai-előfizetés (Pro/Max) nem tartalmazza."
+
+#: src/main/updater.ts
+msgid "GitHub returned error %s."
+msgstr "A GitHub hibát adott vissza: %s."
+
+#: src/renderer/src/components/Updates.tsx
+msgid "Glosa asks GitHub for a new version after start and then every 6 hours. Nothing else is sent. When turned off, it asks only when you click the button."
+msgstr "A Glosa indításkor, majd 6 óránként lekérdezi a GitHubról, van-e új verzió. Semmi mást nem küld el. Kikapcsolva csak a gombra kattintáskor kérdezi le."
+
+#: src/main/index.ts
+msgid "Glosa backup"
+msgstr "Glosa biztonsági mentés"
+
+#: src/main/wporg.ts
+msgid "Glosa does not know which WordPress.org project the file belongs to."
+msgstr "A Glosa nem tudja, melyik WordPress.org-projekthez tartozik a fájl."
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Glosa downloads the community translations of the project from translate.wordpress.org and reuses all strings that match 100%. You can send the rest straight to machine translation (DeepL, Claude)."
+msgstr "A Glosa letölti a projekt közösségi fordításait a translate.wordpress.org oldalról, és átvesz minden 100%-ban egyező karakterláncot. A többit azonnal gépi fordításra küldheti (DeepL, Claude)."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Glosa remembers the formats and the folder for each project."
+msgstr "A Glosa projektenként megjegyzi a formátumokat és a mappát."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Glosa server %s"
+msgstr "Glosa-kiszolgáló %s"
+
+#: src/core/glossary.ts
+msgid "Glosa terminology (%s)"
+msgstr "Glosa-terminológia (%s)"
+
+#: src/main/index.ts
+msgid "Glossaries (TBX, CSV)"
+msgstr "Szójegyzékek (TBX, CSV)"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Glossaries · %1$s · %2$s"
+msgstr "Szójegyzékek · %1$s · %2$s"
+
+#: src/renderer/src/components/Glossaries.tsx
+#: src/renderer/src/components/ServerTab.tsx
+#: src/renderer/src/components/SidePanel.tsx
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Glossary"
+msgstr "Szójegyzék"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Glossary and memory"
+msgstr "Szójegyzék és memória"
+
+#: src/server/app.ts
+msgid "Glossary downloaded: %s"
+msgstr "Szójegyzék letöltve: %s"
+
+#: src/server/app.ts
+msgid "Glossary edited: %s"
+msgstr "Szójegyzék szerkesztve: %s"
+
+#: src/server/app.ts
+msgid "Glossary imported: %s"
+msgstr "Szójegyzék importálva: %s"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Glossary in DeepL"
+msgstr "Szójegyzék a DeepL-ben"
+
+#: src/server/app.ts
+msgid "Glossary removed: %s"
+msgstr "Szójegyzék eltávolítva: %s"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Glossary terms"
+msgstr "Szójegyzékbeli kifejezések"
+
+#: src/server/app.ts
+msgid "Glossary uploaded to DeepL"
+msgstr "Szójegyzék feltöltve a DeepL-be"
+
+#: src/shared/qa.ts
+msgid "Glossary: “%1$s” → %2$s"
+msgstr "Szójegyzék: „%1$s” → %2$s"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "GlotPress skips translations that are already the same on WordPress.org."
+msgstr "A GlotPress kihagyja azokat a fordításokat, amelyek már ugyanígy szerepelnek a WordPress.org oldalon."
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Go through by hand"
+msgstr "Átnézés kézzel"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Go through suggestions"
+msgstr "Javaslatok átnézése"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Grammar"
+msgstr "Nyelvtan"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Guessed from the template header – please check."
+msgstr "A POT-fájl fejléce alapján becsülve – kérjük, ellenőrizze."
+
+#: src/shared/qa.ts
+msgid "HTML tags do not match the source%s."
+msgstr "A HTML-címkék nem egyeznek az eredetivel%s."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Hide"
+msgstr "Elrejtés"
+
+#: src/main/index.ts
+msgid "Hide Glosa"
+msgstr "A Glosa elrejtése"
+
+#: src/main/index.ts
+msgid "Hide Others"
+msgstr "Többi elrejtése"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "High – most careful"
+msgstr "Magas – a leggondosabb"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "History"
+msgstr "Előzmények"
+
+#: src/renderer/src/App.tsx
+msgid "Home"
+msgstr "Kezdőlap"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Home network"
+msgstr "Otthoni hálózat"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "How to set up the local AI"
+msgstr "A helyi MI beállítása"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Import TBX / CSV…"
+msgstr "TBX / CSV importálása…"
+
+#: src/main/index.ts
+msgid "Import glossary"
+msgstr "Szójegyzék importálása"
+
+#: src/main/index.ts
+msgid "Import translations into the memory"
+msgstr "Fordítások importálása a memóriába"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Imported: %s."
+msgstr "Importálva: %s."
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Importing…"
+msgstr "Importálás folyamatban…"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Included in the subscription"
+msgstr "Az előfizetés része"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Incomplete"
+msgstr "Hiányos"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Interface language"
+msgstr "A felület nyelve"
+
+#: src/server/app.ts
+msgid "Invalid JSON."
+msgstr "Érvénytelen JSON."
+
+#: src/server/app.ts
+msgid "Invalid events."
+msgstr "Érvénytelen események."
+
+#: src/server/app.ts
+msgid "Invalid glossary data."
+msgstr "Érvénytelen szójegyzékadatok."
+
+#: src/server/app.ts
+msgid "Invalid glossary term."
+msgstr "Érvénytelen szójegyzékbeli kifejezés."
+
+#: src/server/app.ts
+msgid "Invalid item to translate."
+msgstr "Érvénytelen fordítandó elem."
+
+#: src/server/app.ts
+msgid "Invalid items to translate."
+msgstr "Érvénytelen fordítandó elemek."
+
+#: src/server/app.ts
+msgid "Invalid language code."
+msgstr "Érvénytelen nyelvkód."
+
+#: src/server/app.ts
+msgid "Invalid month."
+msgstr "Érvénytelen hónap."
+
+#: src/server/auth.ts
+msgid "Invalid or revoked device key."
+msgstr "Érvénytelen vagy visszavont eszközkulcs."
+
+#: src/server/app.ts
+msgid "Invalid plugin slug or language code."
+msgstr "Érvénytelen bővítményslug vagy nyelvkód."
+
+#: src/server/app.ts
+msgid "Invalid project kind."
+msgstr "Érvénytelen projekttípus."
+
+#: src/main/wporg.ts
+msgid "Invalid project path “%s”."
+msgstr "Érvénytelen projektútvonal: „%s”."
+
+#: src/server/app.ts
+msgid "Invalid slug."
+msgstr "Érvénytelen slug."
+
+#: src/server/app.ts
+msgid "Invalid translation memory data."
+msgstr "A fordítási memória adatai érvénytelenek."
+
+#: src/server/app.ts
+msgid "Invalid translation memory item."
+msgstr "A fordítási memória eleme érvénytelen."
+
+#: src/server/app.ts
+msgid "Invalid translator."
+msgstr "Érvénytelen fordítómotor."
+
+#: src/server/app.ts
+msgid "Invalid value of %s."
+msgstr "A(z) %s értéke érvénytelen."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "It runs on a computer with a graphics card; the server connects to it using the address <1>OLLAMA_URL</1> in the file <2>deploy/.env</2>."
+msgstr "Grafikus kártyával rendelkező számítógépen fut; a kiszolgáló a <2>deploy/.env</2> fájlban megadott <1>OLLAMA_URL</1> címen kapcsolódik hozzá."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Keys and data are here"
+msgstr "A kulcsok és az adatok itt vannak"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Language"
+msgstr "Nyelv"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Language (code on translate.wordpress.org)"
+msgstr "Nyelv (a translate.wordpress.org kódja)"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Language name for AI"
+msgstr "A nyelv neve az MI számára"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Last seen"
+msgstr "Utoljára aktív"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Last synchronization"
+msgstr "Utolsó szinkronizálás"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Last time Glosa did not close properly and the translation was not saved."
+msgstr "A Glosa legutóbb nem megfelelően állt le, és a fordítás nem lett mentve."
+
+#: src/shared/qa.ts
+msgid "Leading or trailing spaces differ%s."
+msgstr "A kezdő vagy záró szóközök eltérnek%s."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Least left"
+msgstr "Legkevesebb hátralévő"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Left to translate: %s. You can fill them in with machine translation, or go through them by hand."
+msgstr "Még lefordítandó: %s. Kitöltheti gépi fordítással, vagy átnézheti kézzel."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Light"
+msgstr "Világos"
+
+#: src/renderer/src/App.tsx
+msgid "List of strings"
+msgstr "Karakterláncok listája"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Load again"
+msgstr "Újratöltés"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Load models"
+msgstr "Modellek betöltése"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Load more"
+msgstr "Továbbiak betöltése"
+
+#: src/renderer/src/components/Glossaries.tsx
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Loading…"
+msgstr "Betöltés…"
+
+#: src/renderer/src/App.tsx
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/Home.tsx
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Local AI"
+msgstr "Helyi MI"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Local AI (Ollama)"
+msgstr "Helyi MI (Ollama)"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Local AI:"
+msgstr "Helyi MI:"
+
+#: src/renderer/src/App.tsx
+msgid "Local AI: %s tokens free"
+msgstr "Helyi MI: %s token ingyen"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Log"
+msgstr "Napló"
+
+#: src/renderer/src/components/Updates.tsx
+msgid "Looking for a new version…"
+msgstr "Új verzió keresése…"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Low – fast and cheap"
+msgstr "Alacsony – gyors és olcsó"
+
+#: src/renderer/src/App.tsx
+msgid "Main navigation"
+msgstr "Fő navigáció"
+
+#: src/renderer/src/components/Home.tsx
+msgid "Manage resources and AI →"
+msgstr "Források és MI kezelése →"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Mark machine translations for review"
+msgstr "Gépi fordítások megjelölése ellenőrzésre"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Match case"
+msgstr "Kis- és nagybetűk megkülönböztetése"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Matches below 100% will be marked for review."
+msgstr "A 100% alatti egyezések ellenőrzésre lesznek megjelölve."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Medium"
+msgstr "Közepes"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Memory"
+msgstr "Memória"
+
+#: src/main/index.ts
+msgid "Minimize"
+msgstr "Kis méret"
+
+#: src/renderer/src/components/Home.tsx
+msgid "Missing"
+msgstr "Hiányzik"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Missing on the server"
+msgstr "Hiányzik a kiszolgálón"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Model"
+msgstr "Modell"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Most complete"
+msgstr "Legkészebb"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Most left"
+msgstr "Legtöbb hátralévő"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Most popular"
+msgstr "Legnépszerűbb"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Most strings of the template are not in this file. Is it a template of the same project?"
+msgstr "A POT-fájl legtöbb karakterlánca nincs meg ebben a fájlban. Biztosan ugyanannak a projektnek a POT-fájlja?"
+
+#: src/renderer/src/App.tsx
+#: src/renderer/src/components/Dialogs.tsx
+msgid "My server"
+msgstr "Saját kiszolgáló"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Name"
+msgstr "Név"
+
+#: src/renderer/src/App.tsx
+#: src/renderer/src/components/EditorPanel.tsx
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Needs review"
+msgstr "Ellenőrizendő"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Needs up to %1$s characters, only %2$s left"
+msgstr "Akár %1$s karakter kell, de már csak %2$s maradt"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "New strings"
+msgstr "Új karakterláncok"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "New translation"
+msgstr "Új fordítás"
+
+#: src/renderer/src/components/Home.tsx
+msgid "New translation from a template"
+msgstr "Új fordítás POT-fájlból"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Next to the source file"
+msgstr "A forrásfájl mellé"
+
+#: src/renderer/src/components/Proofread.tsx
+msgid "No AI is set up. DeepL cannot proofread."
+msgstr "Nincs beállítva MI. A DeepL nem tud lektorálni."
+
+#: src/main/wporg.ts
+msgid "No finished string belongs to a project on WordPress.org."
+msgstr "Egyetlen kész karakterlánc sem tartozik WordPress.org-projekthez."
+
+#: src/renderer/src/components/SidePanel.tsx
+msgid "No glossary terms."
+msgstr "Nincsenek szójegyzékbeli kifejezések."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "No key"
+msgstr "Nincs kulcs"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "No model"
+msgstr "Nincs modell"
+
+#: src/core/translate.ts
+msgid "No model is selected for the local AI (Ollama)."
+msgstr "Nincs kiválasztva modell a helyi MI-hez (Ollama)."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "No project has waiting suggestions."
+msgstr "Egyik projektnek sincs várakozó javaslata."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "No records yet."
+msgstr "Még nincsenek bejegyzések."
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "No sign-in is needed to download."
+msgstr "A letöltéshez nem kell bejelentkezni."
+
+#: src/renderer/src/components/EntryList.tsx
+msgid "No strings match the filter."
+msgstr "Egyetlen karakterlánc sem felel meg a szűrőnek."
+
+#: src/main/index.ts
+msgid "No suggestions"
+msgstr "Nincs javaslat"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "No terms yet. Add the first one, or add them right from the editor with the “+” button next to the glossary."
+msgstr "Még nincsenek kifejezések. Adja hozzá az elsőt, vagy vegye fel őket közvetlenül a szerkesztőből a szójegyzék melletti „+” gombbal."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "No translator is set up."
+msgstr "Nincs beállítva fordítómotor."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "No waiting suggestions."
+msgstr "Nincsenek várakozó javaslatok."
+
+#: src/renderer/src/components/Updates.tsx
+msgid "Not checked yet."
+msgstr "Még nem történt ellenőrzés."
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Not filled in"
+msgstr "Nincs kitöltve"
+
+#: src/server/app.ts
+msgid "Not found."
+msgstr "Nem található."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Not running"
+msgstr "Nem fut"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Not set up"
+msgstr "Nincs beállítva"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Not set up – see Settings"
+msgstr "Nincs beállítva – lásd: Beállítások"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Not signed in"
+msgstr "Nincs bejelentkezve"
+
+#: src/renderer/src/components/EditorPanel.tsx
+#: src/renderer/src/components/EntryList.tsx
+msgid "Not translated"
+msgstr "Nincs lefordítva"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Not uploaded"
+msgstr "Nincs feltöltve"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Note"
+msgstr "Megjegyzés"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Nothing found."
+msgstr "Nincs találat."
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Nothing to replace."
+msgstr "Nincs mit cserélni."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Nothing was translated this month."
+msgstr "Ebben a hónapban nem készült fordítás."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Nothing yet. Every submission, approval and rejection from this Glosa is recorded here."
+msgstr "Még nincs semmi. Ide kerül az ebből a Glosából végzett minden beküldés, jóváhagyás és elutasítás."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Nothing yet. Start by downloading the WordPress core."
+msgstr "Még nincs semmi. Kezdje a WordPress alaprendszerének letöltésével."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Occurrences"
+msgstr "Előfordulások"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Off"
+msgstr "Kikapcsolva"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Ollama address"
+msgstr "Az Ollama címe"
+
+#: src/server/app.ts
+msgid "Ollama is not responding."
+msgstr "Az Ollama nem válaszol."
+
+#: src/core/mt/ollama.ts
+msgid "Ollama is not running at %s. Start the Ollama app (icon in the system tray) and try again."
+msgstr "Az Ollama nem fut ezen a címen: %s. Indítsa el az Ollama alkalmazást (ikon a tálca értesítési területén), és próbálja újra."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Ollama is running, but no model is downloaded. See the instructions below."
+msgstr "Az Ollama fut, de nincs letöltött modell. Lásd az alábbi útmutatót."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Ollama · %s · free, data does not leave the computer"
+msgstr "Ollama · %s · ingyenes, az adatok nem hagyják el a számítógépet"
+
+#: src/core/mt/ollama.ts
+msgid "Ollama: HTTP error %1$s %2$s"
+msgstr "Ollama: HTTP-hiba %1$s %2$s"
+
+#: src/core/mt/ollama.ts
+msgid "Ollama: HTTP error %s"
+msgstr "Ollama: HTTP-hiba %s"
+
+#: src/core/mt/ollama.ts
+msgid "Ollama: the model did not return valid JSON. Try a smaller batch or another model."
+msgstr "Ollama: a modell nem adott vissza érvényes JSON-t. Próbálkozzon kisebb köteggel vagy másik modellel."
+
+#: src/core/mt/ollama.ts
+msgid "Ollama: the model “%1$s” is not downloaded. Run in a terminal: ollama pull %2$s"
+msgstr "Ollama: a(z) „%1$s” modell nincs letöltve. Futtassa a terminálban: ollama pull %2$s"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "On the computer with Ollama, download a model, e.g. <1>ollama pull gemma3:27b</1>. The server has the address of that computer in <2>OLLAMA_URL</2> (see deploy/README.md)."
+msgstr "Az Ollamát futtató számítógépen töltsön le egy modellt, pl. <1>ollama pull gemma3:27b</1>. A kiszolgálón ennek a számítógépnek a címe az <2>OLLAMA_URL</2> változóban van (lásd: deploy/README.md)."
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Only finished strings are submitted; WordPress.org saves them directly as approved."
+msgstr "Csak a kész karakterláncok lesznek beküldve; a WordPress.org közvetlenül jóváhagyottként menti őket."
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Only finished strings are submitted; on WordPress.org they appear as suggestions waiting for approval."
+msgstr "Csak a kész karakterláncok lesznek beküldve; a WordPress.org oldalon jóváhagyásra váró javaslatként jelennek meg."
+
+#: src/renderer/src/components/Proofread.tsx
+msgid "Only strings in the current filter and search (%s)"
+msgstr "Csak az aktuális szűrőnek és keresésnek megfelelő karakterláncok (%s)"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Open"
+msgstr "Megnyitás"
+
+#: src/renderer/src/components/Home.tsx
+msgid "Open .po / .mo"
+msgstr ".po / .mo megnyitása"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/Proofread.tsx
+msgid "Open Settings"
+msgstr "Beállítások megnyitása"
+
+#: src/renderer/src/components/Home.tsx
+msgid "Open a file you are working on, or start a new translation from a .pot template."
+msgstr "Nyisson meg egy fájlt, amelyen dolgozik, vagy kezdjen új fordítást egy .pot fájlból."
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Open a translation from WordPress.org"
+msgstr "Fordítás megnyitása a WordPress.org oldalról"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Open in the editor"
+msgstr "Megnyitás a szerkesztőben"
+
+#: src/main/index.ts
+msgid "Open translation"
+msgstr "Fordítás megnyitása"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "OpenAI and others"
+msgstr "OpenAI és mások"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "OpenAI, Gemini and other AI"
+msgstr "OpenAI, Gemini és más MI"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Other"
+msgstr "Egyéb"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Other (custom address)"
+msgstr "Egyéb (egyéni cím)"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Paid"
+msgstr "Fizetős"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Paid API"
+msgstr "Fizetős API"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Part"
+msgstr "Rész"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Part of speech"
+msgstr "Szófaj"
+
+#: src/main/index.ts
+msgid "Paste"
+msgstr "Beillesztés"
+
+#: src/shared/qa.ts
+msgid "Placeholders (%%s, %%d…) do not match the source%s."
+msgstr "A helyőrzők (%%s, %%d…) nem egyeznek az eredetivel%s."
+
+#: src/core/resources.ts
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/NewTranslation.tsx
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Plugin"
+msgstr "Bővítmény"
+
+#: src/core/glossary.ts
+msgid "Plugin %1$s (%2$s)"
+msgstr "Bővítmény: %1$s (%2$s)"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Plugin slug for the project glossary"
+msgstr "A bővítmény slugja a projekt szójegyzékéhez"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Plugins"
+msgstr "Bővítmények"
+
+#: src/renderer/src/util.ts
+msgid "Plural"
+msgstr "Többes szám"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Plural:"
+msgstr "Többes szám:"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Previous source text: %s"
+msgstr "Korábbi eredeti szöveg: %s"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Price"
+msgstr "Ár"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Progress"
+msgstr "Folyamat"
+
+#: src/renderer/src/components/WporgDialog.tsx
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Project"
+msgstr "Projekt"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Project on WordPress.org"
+msgstr "Projekt a WordPress.org oldalon"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Project type"
+msgstr "Projekttípus"
+
+#: src/renderer/src/components/Proofread.tsx
+msgid "Proofread %1$s of %2$s, proposals: %3$s"
+msgstr "Átnézve: %1$s / %2$s, javaslatok: %3$s"
+
+#: src/renderer/src/components/Proofread.tsx
+msgid "Proofread %s"
+msgstr "Lektorálás: %s"
+
+#: src/renderer/src/components/Proofread.tsx
+msgid "Proofread with AI"
+msgstr "Lektorálás MI-vel"
+
+#: src/renderer/src/App.tsx
+msgid "Proofread with AI…"
+msgstr "Lektorálás MI-vel…"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Punctuation"
+msgstr "Írásjelek"
+
+#: src/main/index.ts
+msgid "Quit Glosa"
+msgstr "Kilépés a Glosából"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Quotation marks „ “, the character … and non-breaking spaces before % and after one-letter words. Placeholders, tags, shortcodes and addresses stay as they are."
+msgstr "A „ “ idézőjelek, a … karakter, valamint nem törhető szóközök a % előtt és az egybetűs szavak után. A helyőrzők, a címkék, a shortcode-ok és a címek változatlanok maradnak."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Rather formal"
+msgstr "Inkább formális"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Rather informal"
+msgstr "Inkább közvetlen"
+
+#: src/renderer/src/components/Home.tsx
+msgid "Ready to work"
+msgstr "Munkára kész"
+
+#: src/renderer/src/components/Home.tsx
+msgid "Recent"
+msgstr "Legutóbbiak"
+
+#: src/main/index.ts
+msgid "Redo"
+msgstr "Mégis"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Refresh"
+msgstr "Frissítés"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Reject"
+msgstr "Elutasítás"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Reject and send"
+msgstr "Elutasítás és küldés"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Reject with a reason…"
+msgstr "Elutasítás indoklással…"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Rejected"
+msgstr "Elutasítva"
+
+#: src/server/auth.ts
+msgid "Rejected: Cloudflare Access verification is missing or invalid %s"
+msgstr "Elutasítva: a Cloudflare Access-ellenőrzés hiányzik vagy érvénytelen %s"
+
+#: src/server/auth.ts
+msgid "Rejected: invalid device key %s"
+msgstr "Elutasítva: érvénytelen eszközkulcs %s"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Remove"
+msgstr "Eltávolítás"
+
+#: src/renderer/src/components/Home.tsx
+msgid "Remove from the list"
+msgstr "Eltávolítás a listáról"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Removed strings"
+msgstr "Eltávolított karakterláncok"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Replace with"
+msgstr "Csere erre"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Requests"
+msgstr "Kérések"
+
+#: src/renderer/src/App.tsx
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Resources and AI"
+msgstr "Források és MI"
+
+#: src/renderer/src/components/Updates.tsx
+msgid "Restart and install"
+msgstr "Újraindítás és telepítés"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Restore"
+msgstr "Visszaállítás"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Restore from backup…"
+msgstr "Visszaállítás biztonsági mentésből…"
+
+#: src/main/index.ts
+msgid "Restore the server from a backup"
+msgstr "A kiszolgáló visszaállítása biztonsági mentésből"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Restore the server from a backup? The current glossaries, translation memory and settings on the server will be replaced by the backup. Devices and the log will stay."
+msgstr "Visszaállítja a kiszolgálót biztonsági mentésből? A kiszolgáló jelenlegi szójegyzékeit, fordítási memóriáját és beállításait a mentés tartalma váltja fel. Az eszközök és a napló megmaradnak."
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Restore unsaved work?"
+msgstr "Visszaállítja a nem mentett munkát?"
+
+#: src/server/app.ts
+msgid "Restored from a backup: %1$s glossaries, %2$s memory sources"
+msgstr "Visszaállítva biztonsági mentésből: %1$s szójegyzék, %2$s memóriaforrás"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Restored from the backup – glossaries: %1$s, memory sources: %2$s."
+msgstr "Visszaállítva a biztonsági mentésből – szójegyzékek: %1$s, memóriaforrások: %2$s."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Restoring…"
+msgstr "Visszaállítás…"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Result"
+msgstr "Eredmény"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Reuse from WordPress.org"
+msgstr "Átvétel a WordPress.org oldalról"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Reused %1$s of %2$s strings"
+msgstr "Átvett karakterláncok: %1$s / %2$s"
+
+#: src/renderer/src/App.tsx
+msgid "Reused %1$s of %2$s strings."
+msgstr "Átvett karakterláncok: %1$s / %2$s."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Review of suggestions"
+msgstr "Javaslatok ellenőrzése"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Review the results"
+msgstr "Az eredmények ellenőrzése"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Revoke"
+msgstr "Visszavonás"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Revoke the device key “%s”? This device will no longer be able to connect to the server."
+msgstr "Visszavonja a(z) „%s” eszköz kulcsát? Ez az eszköz többé nem tud kapcsolódni a kiszolgálóhoz."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Running"
+msgstr "Fut"
+
+#: src/renderer/src/App.tsx
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Save"
+msgstr "Mentés"
+
+#: src/renderer/src/App.tsx
+msgid "Save as (%s+Shift+S)"
+msgstr "Mentés másként (%s+Shift+S)"
+
+#: src/renderer/src/App.tsx
+msgid "Save as…"
+msgstr "Mentés másként…"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Save directly as approved"
+msgstr "Mentés közvetlenül jóváhagyottként"
+
+#: src/main/index.ts
+msgid "Save server backup"
+msgstr "A kiszolgáló biztonsági mentése"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Save settings"
+msgstr "Beállítások mentése"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Save the connection settings first"
+msgstr "Előbb mentse a kapcsolat beállításait"
+
+#: src/main/index.ts
+msgid "Save translation"
+msgstr "Fordítás mentése"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Saved to %s"
+msgstr "Mentve ide: %s"
+
+#: src/renderer/src/App.tsx
+msgid "Saved: %1$s%2$s"
+msgstr "Mentve: %1$s%2$s"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Saved: %s."
+msgstr "Mentve: %s."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Saving"
+msgstr "Mentés"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Saving mode"
+msgstr "Takarékos mód"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Saving mode: use memory matches from"
+msgstr "Takarékos mód: memóriaegyezések használata legalább ekkora egyezéssel"
+
+#: src/main/index.ts
+msgid "Saving to the translation memory failed"
+msgstr "Nem sikerült menteni a fordítási memóriába"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Saving…"
+msgstr "Mentés folyamatban…"
+
+#: src/renderer/src/App.tsx
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Search"
+msgstr "Keresés"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Search for a project"
+msgstr "Projekt keresése"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Search for a project and confirm with Enter"
+msgstr "Keressen projektet, és nyomja meg az Entert"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Search for a project, source or translation"
+msgstr "Projekt, eredeti vagy fordítás keresése"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Search for a term…"
+msgstr "Kifejezés keresése…"
+
+#: src/renderer/src/App.tsx
+msgid "Search in source and translation…"
+msgstr "Keresés az eredetiben és a fordításban…"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Search in the history"
+msgstr "Keresés az előzményekben"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Searches the translations of the whole file, never the source texts."
+msgstr "A teljes fájl fordításaiban keres, az eredeti szövegekben soha."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Searching on WordPress.org…"
+msgstr "Keresés a WordPress.org oldalon…"
+
+#: src/main/index.ts
+msgid "Select All"
+msgstr "Összes kijelölése"
+
+#: src/renderer/src/App.tsx
+msgid "Select a string on the left."
+msgstr "Válasszon ki egy karakterláncot a bal oldalon."
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Select all"
+msgstr "Összes kijelölése"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Select at least one format."
+msgstr "Válasszon ki legalább egy formátumot."
+
+#: src/main/index.ts
+msgid "Select the new template"
+msgstr "Válassza ki az új POT-fájlt"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Server"
+msgstr "Kiszolgáló"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Server address (Cloudflare)"
+msgstr "A kiszolgáló címe (Cloudflare)"
+
+#: src/server/app.ts
+msgid "Server error."
+msgstr "Kiszolgálóhiba."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Service"
+msgstr "Szolgáltatás"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Service address"
+msgstr "A szolgáltatás címe"
+
+#: src/renderer/src/App.tsx
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Settings"
+msgstr "Beállítások"
+
+#: src/renderer/src/App.tsx
+msgid "Settings saved."
+msgstr "A beállítások mentve."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Show strings"
+msgstr "Karakterláncok megjelenítése"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Show the translation on translate.wordpress.org"
+msgstr "A fordítás megjelenítése a translate.wordpress.org oldalon"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Show the waiting suggestions on translate.wordpress.org"
+msgstr "A várakozó javaslatok megjelenítése a translate.wordpress.org oldalon"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Showing the first 500 of %s."
+msgstr "Az első 500 látható, összesen: %s."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Shown only once, when the token is created."
+msgstr "Csak egyszer, a token létrehozásakor jelenik meg."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Shows how the same text is translated in the core, plugins and themes, and what the glossary says about it."
+msgstr "Megmutatja, hogyan fordítják ugyanezt a szöveget az alaprendszerben, a bővítményekben és a sablonokban, és mit mond róla a szójegyzék."
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Sign in"
+msgstr "Bejelentkezés"
+
+#: src/main/wporg.ts
+msgid "Sign in to WordPress.org"
+msgstr "Bejelentkezés a WordPress.org oldalra"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Sign out"
+msgstr "Kijelentkezés"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Sign-in"
+msgstr "Bejelentkezés"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Signed in"
+msgstr "Bejelentkezve"
+
+#: src/renderer/src/util.ts
+msgid "Singular"
+msgstr "Egyes szám"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Slug or a link from translate.wordpress.org"
+msgstr "Slug vagy hivatkozás a translate.wordpress.org oldalról"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Sorting"
+msgstr "Rendezés"
+
+#: src/renderer/src/components/EditorPanel.tsx
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Source"
+msgstr "Eredeti"
+
+#: src/renderer/src/components/Glossaries.tsx
+#: src/renderer/src/components/SidePanel.tsx
+msgid "Source (en)"
+msgstr "Eredeti (en)"
+
+#: src/server/app.ts
+msgid "Source removed: %s"
+msgstr "Forrás eltávolítva: %s"
+
+#: src/renderer/src/components/SidePanel.tsx
+msgid "Source term"
+msgstr "Eredeti kifejezés"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Source translation – Poedit, Loco Translate, GlotPress, further editing"
+msgstr "Szerkeszthető fordítás – Poedit, Loco Translate, GlotPress, további szerkesztés"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Spending and usage"
+msgstr "Költség és használat"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Stable (stable)"
+msgstr "Stabil (stable)"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Start Ollama, or install it from ollama.com."
+msgstr "Indítsa el az Ollamát, vagy telepítse az ollama.com oldalról."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Start translation"
+msgstr "Fordítás indítása"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/Proofread.tsx
+msgid "Stop"
+msgstr "Leállítás"
+
+#: src/renderer/src/App.tsx
+msgid "Stopped by the user."
+msgstr "A felhasználó leállította."
+
+#: src/renderer/src/components/Proofread.tsx
+msgid "Stopping…"
+msgstr "Leállítás…"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Stored on the server"
+msgstr "A kiszolgálón tárolva"
+
+#: src/renderer/src/App.tsx
+msgid "String %1$s of %2$s"
+msgstr "Karakterlánc: %1$s / %2$s"
+
+#: src/renderer/src/components/EntryList.tsx
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Strings"
+msgstr "Karakterláncok"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Style Guide"
+msgstr "Stílusútmutató"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Submission"
+msgstr "Beküldés"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Submit %s"
+msgstr "Beküldés: %s"
+
+#: src/renderer/src/App.tsx
+msgid "Submit finished strings as suggestions to translate.wordpress.org"
+msgstr "A kész karakterláncok beküldése javaslatként a translate.wordpress.org oldalra"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Submit the translation to WordPress.org"
+msgstr "A fordítás beküldése a WordPress.org oldalra"
+
+#: src/renderer/src/App.tsx
+msgid "Submit to WordPress.org"
+msgstr "Beküldés a WordPress.org oldalra"
+
+#: src/main/wporg.ts
+msgid "Submitted."
+msgstr "Beküldve."
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Submitted: %1$s to WordPress.org%2$s."
+msgstr "Beküldve a WordPress.org oldalra: %1$s%2$s."
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Submitting…"
+msgstr "Beküldés folyamatban…"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Subscription"
+msgstr "Előfizetés"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Subscription via Claude Code"
+msgstr "Előfizetés a Claude Code-on keresztül"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Suggest a translation (%s)"
+msgstr "Fordítás javaslása (%s)"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Suggest:"
+msgstr "Javaslat:"
+
+#: src/renderer/src/components/SidePanel.tsx
+msgid "Suggestions"
+msgstr "Javaslatok"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Synchronize"
+msgstr "Szinkronizálás"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Synchronizing…"
+msgstr "Szinkronizálás folyamatban…"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Target language"
+msgstr "Célnyelv"
+
+#: src/renderer/src/App.tsx
+msgid "Template"
+msgstr "POT-fájl"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Template and language"
+msgstr "POT-fájl és nyelv"
+
+#: src/main/index.ts
+msgid "Templates (POT, PO)"
+msgstr "Fordítási alapfájlok (POT, PO)"
+
+#: src/renderer/src/components/SidePanel.tsx
+msgid "Term translation"
+msgstr "A kifejezés fordítása"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Terms"
+msgstr "Kifejezések"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Terms are highlighted in the source and shown in the right panel. A plugin glossary applies only to files of that plugin (by text domain). The built-in terminology takes precedence over WordPress.org and CSV, but gives way to the custom glossary and the plugin glossary. The quality check watches all of them except TBX; terminology from TBX (e.g. Microsoft) serves only as a hint. You can download the TBX from Microsoft Terminology at learn.microsoft.com/globalization/reference/microsoft-terminology."
+msgstr "A kifejezések kiemelve jelennek meg az eredetiben, és láthatók a jobb oldali panelen. Egy bővítmény szójegyzéke csak az adott bővítmény fájljaira érvényes (a text domain alapján). A beépített terminológia elsőbbséget élvez a WordPress.org-gal és a CSV-vel szemben, de a saját szójegyzék és a bővítmény szójegyzéke megelőzi. A minőség-ellenőrzés a TBX kivételével mindegyiket figyeli; a TBX-ből származó terminológia (pl. Microsoft) csak tájékoztató jellegű. A Microsoft Terminology TBX-fájlja innen tölthető le: learn.microsoft.com/globalization/reference/microsoft-terminology."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Test connection"
+msgstr "Kapcsolat tesztelése"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Testing…"
+msgstr "Tesztelés…"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "That is all: %s."
+msgstr "Ez az összes: %s."
+
+#: src/core/mt/openai.ts
+msgid "The AI service address must start with https:// (http:// works only on this computer and in the home network)."
+msgstr "Az MI-szolgáltatás címének https:// előtaggal kell kezdődnie (a http:// csak ezen a számítógépen és az otthoni hálózaton működik)."
+
+#: src/core/translate.ts
+msgid "The API key for %s is missing."
+msgstr "Hiányzik az API-kulcs ehhez: %s."
+
+#: src/core/translate.ts
+msgid "The Claude API key is missing."
+msgstr "Hiányzik a Claude API-kulcsa."
+
+#: src/core/translate.ts
+#: src/main/index.ts
+msgid "The DeepL API key is missing."
+msgstr "Hiányzik a DeepL API-kulcsa."
+
+#: src/main/remote.ts
+msgid "The DeepL key is not set on the server (DEEPL_API_KEY in .env)."
+msgstr "A DeepL-kulcs nincs beállítva a kiszolgálón (DEEPL_API_KEY a .env fájlban)."
+
+#: src/main/wporgForm.ts
+msgid "The WordPress.org suggestions page looks different from what Glosa knows."
+msgstr "A WordPress.org javaslatoldala eltér attól, amit a Glosa ismer."
+
+#: src/main/index.ts
+msgid "The app is not in the “My server” mode."
+msgstr "Az alkalmazás nincs „Saját kiszolgáló” módban."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "The backup contains settings, glossaries and the translation memory. It does not include device keys and the log."
+msgstr "A biztonsági mentés a beállításokat, a szójegyzékeket és a fordítási memóriát tartalmazza. Az eszközkulcsokat és a naplót nem."
+
+#: src/server/app.ts
+msgid "The backup is damaged (the glossary or memory has an invalid form)."
+msgstr "A biztonsági mentés sérült (a szójegyzék vagy a memória formátuma érvénytelen)."
+
+#: src/renderer/src/components/Updates.tsx
+msgid "The check failed: %s"
+msgstr "Az ellenőrzés sikertelen: %s"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "The claude.ai subscription does not cover the API – you need a key from platform.claude.com or the “ant auth login” sign-in. To use your subscription, switch to the “My server” mode."
+msgstr "A claude.ai-előfizetés nem tartalmazza az API-t – a platform.claude.com oldalról származó kulcs vagy az „ant auth login” bejelentkezés szükséges. Az előfizetés használatához váltson „Saját kiszolgáló” módra."
+
+#: src/main/remote.ts
+msgid "The connection to the server was lost during the translation."
+msgstr "A fordítás közben megszakadt a kapcsolat a kiszolgálóval."
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "The copies will be marked for review, the context may differ."
+msgstr "A másolatok ellenőrzésre lesznek megjelölve, mert a környezet eltérhet."
+
+#: src/core/paths.ts
+msgid "The data folder is not set."
+msgstr "Az adatmappa nincs beállítva."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "The default is claude-opus-5-5; claude-sonnet-5-5 or claude-haiku-5-5 are cheaper."
+msgstr "Az alapértelmezett a claude-opus-5-5; a claude-sonnet-5-5 és a claude-haiku-5-5 olcsóbb."
+
+#: src/main/remote.ts
+msgid "The device key is missing (Settings → Connection)."
+msgstr "Hiányzik az eszközkulcs (Beállítások → Kapcsolat)."
+
+#: src/main/wporg.ts
+msgid "The file has no finished strings to submit."
+msgstr "A fájlban nincs beküldhető kész karakterlánc."
+
+#: src/core/glossary.ts
+msgid "The file has no terms (expected columns: source, translation, part of speech, description)."
+msgstr "A fájlban nincsenek kifejezések (várt oszlopok: eredeti, fordítás, szófaj, leírás)."
+
+#: src/core/glossary.ts
+msgid "The file has no terms for the language “%1$s”%2$s."
+msgstr "A fájlban nincsenek kifejezések ehhez a nyelvhez: „%1$s”%2$s."
+
+#: src/main/index.ts
+msgid "The file is not a Glosa backup (it cannot be read as JSON)."
+msgstr "A fájl nem Glosa biztonsági mentés (nem olvasható JSON-ként)."
+
+#: src/server/app.ts
+msgid "The file is not a Glosa backup."
+msgstr "A fájl nem Glosa biztonsági mentés."
+
+#: src/renderer/src/components/Tools.tsx
+msgid "The file on the disk was changed later. If you restore the work and save it, that change will be overwritten."
+msgstr "A lemezen lévő fájl később megváltozott. Ha visszaállítja és menti a munkát, ez a módosítás felülíródik."
+
+#: src/shared/qa.ts
+msgid "The final punctuation differs%s."
+msgstr "A záró írásjel eltér%s."
+
+#: src/renderer/src/components/Tools.tsx
+msgid "The first %1$s of %2$s are shown. Change them and run the tool again for the others."
+msgstr "Az első %1$s látható, összesen: %2$s. Módosítsa őket, majd a többihez futtassa újra az eszközt."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "The first %1$s of %2$s are shown. To go through all of them, open the project in the editor and use the Warnings filter."
+msgstr "Az első %1$s látható, összesen: %2$s. Az összes átnézéséhez nyissa meg a projektet a szerkesztőben, és használja a Figyelmeztetések szűrőt."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "The glossary and similar translations are sent with every batch."
+msgstr "A szójegyzék és a hasonló fordítások minden köteggel elküldésre kerülnek."
+
+#: src/core/glossary.ts
+msgid "The glossary for “%s” is empty."
+msgstr "Üres a szójegyzék ehhez: „%s”."
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "The glossary in DeepL contains %s."
+msgstr "A DeepL-ben lévő szójegyzék tartalma: %s."
+
+#: src/server/app.ts
+msgid "The glossary was not found."
+msgstr "A szójegyzék nem található."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "The glossary, memory, translators and logs are on your server. The app keeps a local copy, so it also works offline."
+msgstr "A szójegyzék, a memória, a fordítómotorok és a naplók az Ön kiszolgálóján vannak. Az alkalmazás helyi másolatot tart, így internet nélkül is működik."
+
+#: src/main/settings.ts
+msgid "The key cannot be stored safely: the system has no available keyring. On Linux, install and unlock GNOME Keyring or KWallet and start Glosa again. Nothing was saved."
+msgstr "A kulcs nem tárolható biztonságosan: a rendszerben nincs elérhető kulcstartó. Linuxon telepítse és oldja fel a GNOME Keyringet vagy a KWalletet, majd indítsa újra a Glosát. Semmi sem lett mentve."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "The key is only in the .env file on the server, it is never sent to the app."
+msgstr "A kulcs csak a kiszolgáló .env fájljában van, az alkalmazás soha nem kapja meg."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "The key is sent only to this address."
+msgstr "A kulcs csak erre a címre lesz elküldve."
+
+#: src/main/updater.ts
+msgid "The latest.yml file contains no version."
+msgstr "A latest.yml fájl nem tartalmaz verziót."
+
+#: src/server/app.ts
+msgid "The local AI is not enabled on the server (OLLAMA_URL)."
+msgstr "A helyi MI nincs engedélyezve a kiszolgálón (OLLAMA_URL)."
+
+#: src/server/app.ts
+msgid "The local AI is not enabled on the server."
+msgstr "A helyi MI nincs engedélyezve a kiszolgálón."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "The local copy is up to date."
+msgstr "A helyi másolat naprakész."
+
+#: src/server/app.ts
+msgid "The name or language is missing."
+msgstr "Hiányzik a név vagy a nyelv."
+
+#: src/server/app.ts
+msgid "The name, kind or language of the glossary is missing."
+msgstr "Hiányzik a szójegyzék neve, típusa vagy nyelve."
+
+#: src/core/glossary.ts
+msgid "The plugin “%1$s” has no glossary for the language %2$s on translate.wordpress.org."
+msgstr "A(z) „%1$s” bővítménynek nincs szójegyzéke ezen a nyelven: %2$s a translate.wordpress.org oldalon."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "The price of Claude is an estimate based on the price list and used tokens."
+msgstr "A Claude ára az árlista és a felhasznált tokenek alapján készült becslés."
+
+#: src/server/app.ts
+msgid "The project or language is missing."
+msgstr "Hiányzik a projekt vagy a nyelv."
+
+#: src/main/wporg.ts
+msgid "The project “%1$s” in the language “%2$s” is not on translate.wordpress.org."
+msgstr "A(z) „%1$s” projekt „%2$s” nyelven nem található a translate.wordpress.org oldalon."
+
+#: src/core/resources.ts
+msgid "The project “%s” was not found on translate.wordpress.org."
+msgstr "A(z) „%s” projekt nem található a translate.wordpress.org oldalon."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "The reason and the comment will be public on WordPress.org under your name."
+msgstr "Az indoklás és a megjegyzés nyilvánosan, az Ön neve alatt jelenik meg a WordPress.org oldalon."
+
+#: src/main/wporg.ts
+msgid "The response is not a .po file (the project may have no strings)."
+msgstr "A válasz nem .po fájl (lehet, hogy a projektben nincsenek karakterláncok)."
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "The same text is untranslated in %s more place."
+msgid_plural "The same text is untranslated in %s more places."
+msgstr[0] "Ugyanez a szöveg még %s helyen nincs lefordítva."
+msgstr[1] "Ugyanez a szöveg még %s helyen nincs lefordítva."
+
+#: src/main/remote.ts
+msgid "The server address is not set (Settings → Connection)."
+msgstr "Nincs beállítva a kiszolgáló címe (Beállítások → Kapcsolat)."
+
+#: src/main/remote.ts
+msgid "The server denied access (403)."
+msgstr "A kiszolgáló megtagadta a hozzáférést (403)."
+
+#: src/main/remote.ts
+msgid "The server did not respond in time (%s)."
+msgstr "A kiszolgáló nem válaszolt időben (%s)."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "The server is available"
+msgstr "A kiszolgáló elérhető"
+
+#: src/renderer/src/App.tsx
+msgid "The server is available (%s)"
+msgstr "A kiszolgáló elérhető (%s)"
+
+#: src/main/remote.ts
+msgid "The server is not available (%s)."
+msgstr "A kiszolgáló nem érhető el (%s)."
+
+#: src/main/remote.ts
+msgid "The server is not responding in the home network and no public address is set."
+msgstr "A kiszolgáló nem válaszol az otthoni hálózaton, és nincs beállítva nyilvános cím."
+
+#: src/renderer/src/components/Proofread.tsx
+msgid "The server is older and cannot proofread yet. Update it first."
+msgstr "A kiszolgáló régebbi, és még nem tud lektorálni. Előbb frissítse."
+
+#: src/main/remote.ts
+msgid "The server is unavailable (the tunnel is running, but the Glosa app is not responding)."
+msgstr "A kiszolgáló nem érhető el (az alagút működik, de a Glosa alkalmazás nem válaszol)."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "The server is unavailable – you are working with the local copy"
+msgstr "A kiszolgáló nem érhető el – a helyi másolattal dolgozik"
+
+#: src/renderer/src/App.tsx
+msgid "The server is unavailable – you are working with the local copy%s"
+msgstr "A kiszolgáló nem érhető el – a helyi másolattal dolgozik%s"
+
+#: src/main/remote.ts
+msgid "The server rejected the device key – it is invalid or revoked."
+msgstr "A kiszolgáló elutasította az eszközkulcsot – érvénytelen vagy visszavonták."
+
+#: src/main/remote.ts
+msgid "The server returned HTTP error %s."
+msgstr "A kiszolgáló HTTP-hibát adott vissza: %s."
+
+#: src/main/remote.ts
+msgid "The server sent no response."
+msgstr "A kiszolgáló nem küldött választ."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "The server uses the token from “claude setup-token”; translations count towards the limits of your Claude subscription."
+msgstr "A kiszolgáló a „claude setup-token” parancs tokenjét használja; a fordítások beleszámítanak a Claude-előfizetés kereteibe."
+
+#: src/server/app.ts
+msgid "The source was not found."
+msgstr "A forrás nem található."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "The state of translations on translate.wordpress.org. Click a project to open its parts and waiting suggestions."
+msgstr "A fordítások állapota a translate.wordpress.org oldalon. Kattintson egy projektre a részeinek és a várakozó javaslatainak megnyitásához."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "The suggestion is rejected, but the reason was not sent: %s"
+msgstr "A javaslat el lett utasítva, de az indoklás elküldése nem sikerült: %s"
+
+#: src/renderer/src/App.tsx
+msgid "The term was added to the custom glossary."
+msgstr "A kifejezés bekerült a saját szójegyzékbe."
+
+#: src/main/wporg.ts
+msgid "The translate.wordpress.org page looks different from what Glosa knows."
+msgstr "A translate.wordpress.org oldal eltér attól, amit a Glosa ismer."
+
+#: src/main/index.ts
+msgid "The translation has unsaved changes. Do you really want to close?"
+msgstr "A fordításban nem mentett módosítások vannak. Biztosan bezárja?"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "The translation is marked for review – confirming it saves it as finished."
+msgstr "A fordítás ellenőrzésre van megjelölve – jóváhagyáskor készként mentődik."
+
+#: src/shared/qa.ts
+msgid "The translation is missing%s."
+msgstr "Hiányzik a fordítás%s."
+
+#: src/shared/qa.ts
+msgid "The translation is the same as the source."
+msgstr "A fordítás megegyezik az eredetivel."
+
+#: src/renderer/src/components/SidePanel.tsx
+msgid "The translation memory is empty – download it in the Resources and AI section."
+msgstr "A fordítási memória üres – töltse le a Források és MI részben."
+
+#: src/main/remote.ts
+msgid "The translation on the server failed."
+msgstr "A fordítás a kiszolgálón nem sikerült."
+
+#: src/renderer/src/App.tsx
+msgid "The translator returned no result."
+msgstr "A fordítómotor nem adott vissza eredményt."
+
+#: src/server/app.ts
+msgid "The value of %s is too long."
+msgstr "A(z) %s értéke túl hosszú."
+
+#: src/core/resources.ts
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/NewTranslation.tsx
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Theme"
+msgstr "Sablon"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Themes"
+msgstr "Sablonok"
+
+#: src/main/wporg.ts
+msgid "There is no form on the import page. You may not have access to the project, or the WordPress.org page has changed."
+msgstr "Az importálási oldalon nincs űrlap. Lehet, hogy nincs hozzáférése a projekthez, vagy megváltozott a WordPress.org oldala."
+
+#: src/main/updater.ts
+msgid "There is no release on GitHub yet (or the repository is private)."
+msgstr "Még nincs kiadás a GitHubon (vagy a tároló privát)."
+
+#: src/main/updater.ts
+msgid "There is no release on GitHub yet."
+msgstr "Még nincs kiadás a GitHubon."
+
+#: src/renderer/src/components/SidePanel.tsx
+msgid "There is no similar translation in the memory. Try AI."
+msgstr "Nincs hasonló fordítás a memóriában. Próbálja meg az MI-t."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "There is nothing in the glossary. You can download the WordPress.org glossary in the Resources and AI section."
+msgstr "A szójegyzékben nincs semmi. A WordPress.org-szójegyzéket a Források és MI részben töltheti le."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "This computer only"
+msgstr "Csak ez a számítógép"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "This device"
+msgstr "Ez az eszköz"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "This month %s"
+msgstr "Ebben a hónapban: %s"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "This will take a while…"
+msgstr "Ez eltart egy ideig…"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Time"
+msgstr "Idő"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "To approve"
+msgstr "Jóváhagyandó"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "To upload: %1$s · in DeepL %2$s · last %3$s. It is uploaded automatically before a translation when the glossary changes."
+msgstr "Feltöltendő: %1$s · a DeepL-ben: %2$s · utoljára: %3$s. Ha a szójegyzék változik, a fordítás előtt automatikusan feltöltődik."
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "To use a glossary in DeepL, set the DeepL key first."
+msgstr "Ha szójegyzéket szeretne használni a DeepL-ben, előbb állítsa be a DeepL-kulcsot."
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Toggle “needs review” (%s+U)"
+msgstr "„Ellenőrizendő” be- vagy kikapcsolása (%s+U)"
+
+#: src/renderer/src/App.tsx
+msgid "Tools"
+msgstr "Eszközök"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Total"
+msgstr "Összesen"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Translate %s"
+msgstr "Fordítás: %s"
+
+#: src/renderer/src/App.tsx
+msgid "Translate remaining"
+msgstr "Hátralévők fordítása"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Translate with AI"
+msgstr "Fordítás MI-vel"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Translated"
+msgstr "Lefordítva"
+
+#: src/renderer/src/App.tsx
+msgid "Translated %1$s / %2$s · %3$s %"
+msgstr "Lefordítva: %1$s / %2$s · %3$s %"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Translated %s"
+msgstr "Lefordítva: %s"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Translating %1$s / %2$s…"
+msgstr "Fordítás: %1$s / %2$s…"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Translating…"
+msgstr "Fordítás folyamatban…"
+
+#: src/renderer/src/App.tsx
+#: src/renderer/src/components/EditorPanel.tsx
+#: src/renderer/src/components/Glossaries.tsx
+#: src/renderer/src/components/ServerTab.tsx
+#: src/renderer/src/components/SidePanel.tsx
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Translation"
+msgstr "Fordítás"
+
+#: src/renderer/src/components/Home.tsx
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Translation memory"
+msgstr "Fordítási memória"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Translation memory · %s"
+msgstr "Fordítási memória · %s"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Translation style for AI"
+msgstr "Fordítási stílus az MI számára"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Translation variants: %s"
+msgstr "Fordítási változatok: %s"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Translation – form %s"
+msgstr "Fordítás – alak: %s"
+
+#: src/main/index.ts
+msgid "Translations (PO, POT, MO)"
+msgstr "Fordítások (PO, POT, MO)"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Translations for JavaScript and editor blocks"
+msgstr "Fordítások a JavaScripthez és a szerkesztő blokkjaihoz"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Translations on WordPress.org"
+msgstr "Fordítások a WordPress.org oldalon"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/Proofread.tsx
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Translator"
+msgstr "Fordítómotor"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Translator's note…"
+msgstr "A fordító megjegyzése…"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/Home.tsx
+msgid "Translators"
+msgstr "Fordítómotorok"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Translators, glossary and logs on the server"
+msgstr "Fordítómotorok, szójegyzék és naplók a kiszolgálón"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Turned off in Settings → DeepL."
+msgstr "Kikapcsolva itt: Beállítások → DeepL."
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Type"
+msgstr "Típus"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Typo"
+msgstr "Elírás"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Typography"
+msgstr "Tipográfia"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Unchanged strings"
+msgstr "Változatlan karakterláncok"
+
+#: src/main/index.ts
+msgid "Undo"
+msgstr "Visszavonás"
+
+#: src/main/wporg.ts
+msgid "Unexpected address for the feedback."
+msgstr "Váratlan cím az indoklás elküldéséhez."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Unfinished"
+msgstr "Befejezetlen"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Unfinished only"
+msgstr "Csak a befejezetlenek"
+
+#: src/main/wporg.ts
+msgid "Unknown suggestion status."
+msgstr "Ismeretlen javaslatállapot."
+
+#: src/main/index.ts
+msgid "Unsaved changes"
+msgstr "Nem mentett módosítások"
+
+#: src/renderer/src/App.tsx
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Untranslated"
+msgstr "Lefordítatlan"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Untranslated, at most"
+msgstr "Legfeljebb ennyi lefordítatlan"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Up to %s"
+msgstr "Legfeljebb %s"
+
+#: src/renderer/src/components/Glossaries.tsx
+#: src/renderer/src/components/Tools.tsx
+msgid "Update"
+msgstr "Frissítés"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Update from a template"
+msgstr "Frissítés POT-fájlból"
+
+#: src/renderer/src/App.tsx
+msgid "Update from a template…"
+msgstr "Frissítés POT-fájlból…"
+
+#: src/renderer/src/App.tsx
+msgid "Updated from the template %s."
+msgstr "Frissítve ebből a POT-fájlból: %s."
+
+#: src/renderer/src/App.tsx
+#: src/renderer/src/components/Updates.tsx
+msgid "Updates"
+msgstr "Frissítések"
+
+#: src/main/updater.ts
+msgid "Updates are not set up: the app was not built from a GitHub repository."
+msgstr "A frissítések nincsenek beállítva: az alkalmazás nem GitHub-tárolóból készült."
+
+#: src/renderer/src/components/Updates.tsx
+msgid "Updates are turned off."
+msgstr "A frissítések ki vannak kapcsolva."
+
+#: src/main/updater.ts
+msgid "Updates work only in the built app."
+msgstr "A frissítések csak a csomagolt alkalmazásban működnek."
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Upload to DeepL now"
+msgstr "Feltöltés most a DeepL-be"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Uploaded"
+msgstr "Feltöltve"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Uploading…"
+msgstr "Feltöltés folyamatban…"
+
+#: src/shared/typography.ts
+msgid "Use one character … instead of three dots."
+msgstr "Három pont helyett használja az egyetlen … karaktert."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Use the custom glossary and built-in terminology in DeepL (they are uploaded to your DeepL account)"
+msgstr "A saját szójegyzék és a beépített terminológia használata a DeepL-ben (feltöltés a DeepL-fiókjába)"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Use there too"
+msgstr "Használat ott is"
+
+#: src/renderer/src/App.tsx
+msgid "Used %1$s of %2$s characters this month"
+msgstr "Felhasznált karakterek ebben a hónapban: %1$s / %2$s"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Used %1$s of %2$s characters this month · <1>%3$s</1> left"
+msgstr "Felhasznált karakterek ebben a hónapban: %1$s / %2$s · maradt: <1>%3$s</1>"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Used %1$s of %2$s this month"
+msgstr "Felhasználva ebben a hónapban: %1$s / %2$s"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Used directly at home, over Cloudflare elsewhere."
+msgstr "Otthon közvetlenül, máshol a Cloudflare-en keresztül használja az alkalmazás."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Uses up to %s characters"
+msgstr "Legfeljebb %s karaktert használ fel"
+
+#: src/shared/qa.ts
+msgid "Variables {…} do not match the source%s."
+msgstr "A változók {…} nem egyeznek az eredetivel%s."
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Version"
+msgstr "Verzió"
+
+#: src/renderer/src/components/Updates.tsx
+msgid "Version %1$s is available.%2$s"
+msgstr "Elérhető a(z) %1$s verzió.%2$s"
+
+#: src/renderer/src/components/Updates.tsx
+msgid "Version %s is downloaded. It will be installed after a restart (or the next time the app is closed)."
+msgstr "A(z) %s verzió letöltve. Újraindítás után (vagy az alkalmazás következő bezárásakor) települ."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Waiting"
+msgstr "Várakozó"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Waiting and needing review"
+msgstr "Várakozó és ellenőrizendő"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Waiting for approval"
+msgstr "Jóváhagyásra vár"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Waiting for sign-in…"
+msgstr "Várakozás a bejelentkezésre…"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Waiting suggestions"
+msgstr "Várakozó javaslatok"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Waiting to be sent"
+msgstr "Küldésre vár"
+
+#: src/renderer/src/App.tsx
+msgid "Warnings"
+msgstr "Figyelmeztetések"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "What was done here"
+msgstr "Ami itt történt"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "What will happen"
+msgstr "Mi fog történni"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Where Glosa takes translation suggestions from. Everything is stored on your computer."
+msgstr "Innen veszi a Glosa a fordítási javaslatokat. Minden az Ön számítógépén tárolódik."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Where the translators run"
+msgstr "Hol futnak a fordítómotorok"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Where to save"
+msgstr "Mentés helye"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Whole words only"
+msgstr "Csak egész szavak"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Will be created"
+msgstr "Létrejön"
+
+#: src/main/index.ts
+msgid "Window"
+msgstr "Ablak"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Without a key, use the sign-in from the “ant auth login” command or the ANTHROPIC_API_KEY variable"
+msgstr "Kulcs nélkül az „ant auth login” parancs bejelentkezésének vagy az ANTHROPIC_API_KEY változónak a használata"
+
+#: src/core/resources.ts
+msgid "WordPress (core)"
+msgstr "WordPress (alaprendszer)"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "WordPress core"
+msgstr "WordPress-alaprendszer"
+
+#: src/main/wporg.ts
+msgid "WordPress.org did not allow the import – your sign-in has probably expired. Sign in again."
+msgstr "A WordPress.org nem engedélyezte az importálást – valószínűleg lejárt a bejelentkezése. Jelentkezzen be újra."
+
+#: src/main/wporg.ts
+msgid "WordPress.org did not confirm the change. Load the suggestions again and check your sign-in."
+msgstr "A WordPress.org nem erősítette meg a módosítást. Töltse be újra a javaslatokat, és ellenőrizze a bejelentkezését."
+
+#: src/renderer/src/components/Glossaries.tsx
+#: src/renderer/src/components/Home.tsx
+msgid "WordPress.org glossary"
+msgstr "WordPress.org-szójegyzék"
+
+#: src/server/app.ts
+msgid "WordPress.org glossary %1$s: %2$s terms"
+msgstr "WordPress.org-szójegyzék, %1$s: %2$s kifejezés"
+
+#: src/renderer/src/App.tsx
+#: src/renderer/src/components/WporgPage.tsx
+msgid "WordPress.org overview"
+msgstr "WordPress.org-áttekintés"
+
+#: src/main/wporg.ts
+msgid "WordPress.org rejected the change (%1$s)%2$s. Try loading the suggestions again."
+msgstr "A WordPress.org elutasította a módosítást (%1$s)%2$s. Próbálja újra betölteni a javaslatokat."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "WordPress.org reports a warning for this suggestion."
+msgstr "A WordPress.org figyelmeztetést jelez ennél a javaslatnál."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Working with files"
+msgstr "Fájlkezelés"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Write the translation…"
+msgstr "Írja be a fordítást…"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "You are a translation editor of this project. If unchecked, the translations will be submitted as suggestions waiting for approval."
+msgstr "Ön ennek a projektnek a fordításszerkesztője. Ha nincs bejelölve, a fordítások jóváhagyásra váró javaslatként lesznek beküldve."
+
+#: src/main/updater.ts
+msgid "You are not connected to the internet."
+msgstr "Nincs internetkapcsolat."
+
+#: src/main/wporg.ts
+msgid "You are not signed in to WordPress.org."
+msgstr "Nincs bejelentkezve a WordPress.org oldalra."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "You can find the model name in the documentation of the service."
+msgstr "A modell nevét a szolgáltatás dokumentációjában találja."
+
+#: src/server/app.ts
+msgid "You cannot revoke this device from itself. Use another device or the server command line."
+msgstr "Ezt az eszközt nem vonhatja vissza saját magáról. Használjon másik eszközt vagy a kiszolgáló parancssorát."
+
+#: src/main/wporg.ts
+msgid "You do not have permission for this change on WordPress.org."
+msgstr "Nincs jogosultsága ehhez a módosításhoz a WordPress.org oldalon."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "You do not have permission to approve suggestions of this project, you can only view them."
+msgstr "Nincs jogosultsága a projekt javaslatainak jóváhagyásához, csak megtekintheti őket."
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "You enter the password directly on the WordPress.org page, Glosa does not see it."
+msgstr "A jelszót közvetlenül a WordPress.org oldalán kell megadni, a Glosa nem látja."
+
+#: src/renderer/src/components/Home.tsx
+msgid "You have not opened anything in Glosa yet."
+msgstr "Még semmit sem nyitott meg a Glosában."
+
+#: src/renderer/src/components/Updates.tsx
+msgid "You have the latest version."
+msgstr "A legújabb verziót használja."
+
+#: src/renderer/src/App.tsx
+msgid "You have unsaved changes. Continue without saving?"
+msgstr "Nem mentett módosításai vannak. Folytatja mentés nélkül?"
+
+#: src/renderer/src/components/Updates.tsx
+msgid "You have unsaved changes. Restart without saving?"
+msgstr "Nem mentett módosításai vannak. Újraindítja mentés nélkül?"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Your binding terms: they take precedence over other glossaries, the quality check watches them, and they are sent to AI and DeepL."
+msgstr "Az Ön kötelező kifejezései: elsőbbséget élveznek a többi szójegyzékkel szemben, a minőség-ellenőrzés figyeli őket, és az MI és a DeepL is megkapja őket."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Your own .po / .mo…"
+msgstr "Saját .po / .mo…"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Your own key"
+msgstr "Saját kulcs"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Your style rules (formal/informal address, typography, established phrases…)."
+msgstr "Saját stílusszabályok (magázás/tegezés, tipográfia, bevett fordulatok…)."
+
+#: src/renderer/src/components/Home.tsx
+msgid "Your translations"
+msgstr "Saját fordítások"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "approved %s"
+msgstr "jóváhagyva: %s"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "characters left"
+msgstr "karakter maradt"
+
+#: src/renderer/src/components/Home.tsx
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "done"
+msgstr "kész"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "downloaded"
+msgstr "letöltve"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "e.g. contact-form-7"
+msgstr "pl. contact-form-7"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "e.g. gemma3:27b"
+msgstr "pl. gemma3:27b"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "e.g. http://localhost:1234/v1"
+msgstr "pl. http://localhost:1234/v1"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "exact model name"
+msgstr "a modell pontos neve"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "failed"
+msgstr "sikertelen"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/ServerTab.tsx
+msgid "free"
+msgstr "ingyenes"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "glossary"
+msgstr "szójegyzék"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "high"
+msgstr "magas"
+
+#: src/main/remote.ts
+#: src/renderer/src/App.tsx
+msgid "home network"
+msgstr "otthoni hálózat"
+
+#: src/core/mt/deeplGlossary.ts
+msgid "invalid API key"
+msgstr "érvénytelen API-kulcs"
+
+#: src/renderer/src/components/Home.tsx
+msgid "just now"
+msgstr "az imént"
+
+#: src/renderer/src/components/Home.tsx
+msgid "key saved"
+msgstr "kulcs mentve"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "key set"
+msgstr "kulcs beállítva"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "language"
+msgstr "nyelv"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "language name"
+msgstr "a nyelv neve"
+
+#: src/renderer/src/components/Home.tsx
+msgid "language not specified"
+msgstr "nincs megadva nyelv"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "last time %s"
+msgstr "utoljára: %s"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "local AI model"
+msgstr "a helyi MI modellje"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "low"
+msgstr "alacsony"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "medium"
+msgstr "közepes"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "model is not downloaded"
+msgstr "a modell nincs letöltve"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "model of OpenAI or another service"
+msgstr "az OpenAI vagy más szolgáltatás modellje"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/Glossaries.tsx
+msgid "never"
+msgstr "soha"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "no change"
+msgstr "nincs változás"
+
+#: src/renderer/src/components/Home.tsx
+#: src/renderer/src/components/ServerTab.tsx
+msgid "no key"
+msgstr "nincs kulcs"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/ServerTab.tsx
+msgid "no model selected"
+msgstr "nincs kiválasztott modell"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "no translator is set up (Settings)"
+msgstr "nincs beállítva fordítómotor (Beállítások)"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "not downloaded"
+msgstr "nincs letöltve"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "not found"
+msgstr "nem található"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "not running"
+msgstr "nem fut"
+
+#: src/renderer/src/components/Home.tsx
+msgid "not set up"
+msgstr "nincs beállítva"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "nothing"
+msgstr "semmi"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "of them with a similar older translation (needs review)"
+msgstr "ebből hasonló régebbi fordítással (ellenőrizendő)"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "optional – requires a powerful computer with a graphics card"
+msgstr "nem kötelező – erős, grafikus kártyával rendelkező számítógépet igényel"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "over Cloudflare"
+msgstr "a Cloudflare-en keresztül"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "over the home network"
+msgstr "az otthoni hálózaton keresztül"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "part of the app"
+msgstr "az alkalmazás része"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "plugin glossary: slug, e.g. woocommerce"
+msgstr "a bővítmény szójegyzéke: slug, pl. woocommerce"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "plugin template"
+msgstr "bővítmény POT-fájlja"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "rejected %s"
+msgstr "elutasítva: %s"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "revoked"
+msgstr "visszavonva"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "saving mode"
+msgstr "takarékos mód"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "slug, e.g. contact-form-7"
+msgstr "slug, pl. contact-form-7"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "spent ~$%s"
+msgstr "elköltve: ~$%s"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "submitted %s"
+msgstr "beküldve: %s"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "subscription"
+msgstr "előfizetés"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "theme template"
+msgstr "sablon POT-fájlja"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "this month in Glosa"
+msgstr "ebben a hónapban a Glosában"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "this one"
+msgstr "ez"
+
+#: src/main/wporg.ts
+msgid "translate.wordpress.org returned error %s."
+msgstr "A translate.wordpress.org hibát adott vissza: %s."
+
+#: src/core/mt/claudecode.ts
+msgid "translation failed"
+msgstr "a fordítás sikertelen"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "translation style"
+msgstr "fordítási stílus"
+
+#: src/renderer/src/components/Updates.tsx
+msgid "unknown error"
+msgstr "ismeretlen hiba"
+
+#: src/renderer/src/components/Updates.tsx
+msgid "updated by hand"
+msgstr "kézzel frissítve"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "waiting for approval %s"
+msgstr "jóváhagyásra vár: %s"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "wp-plugins/contact-form-7/stable (separate multiple projects with a comma)"
+msgstr "wp-plugins/contact-form-7/stable (több projektet vesszővel válasszon el)"
+
+#: src/renderer/src/components/Home.tsx
+msgid "yesterday"
+msgstr "tegnap"
+
+#: src/renderer/src/components/Home.tsx
+msgid "· %1$s · opened %2$s"
+msgstr "· %1$s · megnyitva: %2$s"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "· %s marked for review will not be submitted"
+msgstr "· %s ellenőrizendő nem lesz beküldve"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "· hint only"
+msgstr "· csak tájékoztató"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "— select —"
+msgstr "— válasszon —"
+
+#: src/shared/qa.ts
+msgid "“%s”"
+msgstr "„%s”"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "•••••••• (saved – enter a new one to change it)"
+msgstr "•••••••• (mentve – a módosításhoz adjon meg újat)"
+
+#: src/main/index.ts
+msgctxt "menu"
+msgid "Edit"
+msgstr "Szerkesztés"
+

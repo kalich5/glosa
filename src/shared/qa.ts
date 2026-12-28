@@ -72,7 +72,7 @@ export function checkEntry(e: PoEntry, glossary: GlossaryHit[] = [], forms: stri
     const variants = group.flatMap((g) => g.target.split(/[,;/]/)).map((v) => v.trim()).filter(Boolean)
     if (variants.some((v) => v.toLowerCase() === src)) continue
     const ok = variants.some((v) => v.split(/\s+/).every((w) => all.includes(stem(w))))
-    if (!ok) issues.push({ level: 'warning', kind: 'glossary', message: __('Glossary: “%1$s” → %2$s', group[0].source, [...new Set(variants)].map((v) => `„${v}“`).join(' / ')) })
+    if (!ok) issues.push({ level: 'warning', kind: 'glossary', message: __('Glossary: “%1$s” → %2$s', group[0].source, [...new Set(variants)].map((v) => __('“%s”', v)).join(' / ')) })
   }
   return issues
 }

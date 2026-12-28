@@ -1,0 +1,3519 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Glosa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl_NL\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Domain: glosa\n"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid " (approved)"
+msgstr " (goedgekeurd)"
+
+#: src/shared/qa.ts
+msgid " (form %s)"
+msgstr " (vorm %s)"
+
+#: src/core/glossary.ts
+msgid " (it contains: %s)"
+msgstr " (bevat: %s)"
+
+#: src/renderer/src/components/Updates.tsx
+msgid " This installation does not update itself – download the new version from GitHub."
+msgstr " Deze installatie werkt zichzelf niet bij – download de nieuwe versie van GitHub."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid " · %s free from memory"
+msgstr " · %s gratis uit het geheugen"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid " · %s marked for review will not be written to MO, PHP and JSON"
+msgstr " · gemarkeerd voor controle en dus niet opgenomen in MO, PHP en JSON: %s"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid " · API"
+msgstr " · API"
+
+#: src/renderer/src/components/SidePanel.tsx
+msgid " · hint"
+msgstr " · hint"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid " · home network does not work: %s"
+msgstr " · thuisnetwerk werkt niet: %s"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid " · subscription"
+msgstr " · abonnement"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "%1$s via %2$s"
+msgstr "%1$s via %2$s"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "%1$s · %2$s characters · machine translations will be marked for review"
+msgstr "%1$s · %2$s tekens · machinevertalingen worden gemarkeerd voor controle"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "%1$s · effort %2$s"
+msgstr "%1$s · inspanning %2$s"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "%1$s · last change %2$s"
+msgstr "%1$s · laatste wijziging %2$s"
+
+#: src/renderer/src/components/Home.tsx
+msgid "%1$s · this month $%2$s"
+msgstr "%1$s · deze maand $%2$s"
+
+#: src/renderer/src/App.tsx
+msgid "%1$s+Enter confirm · %2$s+1–4 suggestion · %3$s+↑↓ move"
+msgstr "%1$s+Enter bevestigen · %2$s+1–4 suggestie · %3$s+↑↓ verplaatsen"
+
+#: src/main/wporg.ts
+msgid "%1$s: ERROR – %2$s"
+msgstr "%1$s: FOUT – %2$s"
+
+#: src/core/mt/openai.ts
+msgid "%1$s: HTTP error %2$s %3$s"
+msgstr "%1$s: HTTP-fout %2$s %3$s"
+
+#: src/core/mt/openai.ts
+msgid "%1$s: empty response %2$s"
+msgstr "%1$s: leeg antwoord %2$s"
+
+#: src/core/mt/openai.ts
+msgid "%1$s: the service is not responding (%2$s)."
+msgstr "%1$s: de dienst reageert niet (%2$s)."
+
+#: src/main/remote.ts
+msgid "%s AI translation is not available now; the glossary and memory work from the local copy."
+msgstr "%s AI-vertaling is nu niet beschikbaar; de woordenlijst en het geheugen werken vanuit de lokale kopie."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "%s API key"
+msgstr "API-sleutel voor %s"
+
+#: src/renderer/src/components/Home.tsx
+#: src/renderer/src/components/ServerTab.tsx
+msgid "%s characters left"
+msgstr "%s tekens over"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "%s characters remaining"
+msgstr "%s tekens resterend"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "%s chars"
+msgstr "%s tekens"
+
+#: src/renderer/src/util.ts
+msgid "%s file"
+msgid_plural "%s files"
+msgstr[0] "%s bestand"
+msgstr[1] "%s bestanden"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "%s form"
+msgid_plural "%s forms"
+msgstr[0] "%s vorm"
+msgstr[1] "%s vormen"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "%s from the translation memory"
+msgstr "%s uit het vertaalgeheugen"
+
+#: src/renderer/src/components/Home.tsx
+msgid "%s h ago"
+msgstr "%s uur geleden"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "%s is not set up – see Settings"
+msgstr "%s is niet ingesteld – zie Instellingen"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "%s item"
+msgid_plural "%s items"
+msgstr[0] "%s item"
+msgstr[1] "%s items"
+
+#: src/renderer/src/components/Home.tsx
+msgid "%s left"
+msgstr "%s over"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "%s matches at 100%"
+msgstr "%s overeenkomsten van 100%"
+
+#: src/renderer/src/components/Home.tsx
+msgid "%s min ago"
+msgstr "%s min. geleden"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "%s removed"
+msgstr "%s verwijderd"
+
+#: src/renderer/src/util.ts
+msgid "%s string"
+msgid_plural "%s strings"
+msgstr[0] "%s string"
+msgstr[1] "%s strings"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "%s term"
+msgid_plural "%s terms"
+msgstr[0] "%s term"
+msgstr[1] "%s termen"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "%s tok."
+msgstr "%s tok."
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "%s untranslated"
+msgstr "%s niet vertaald"
+
+#: src/renderer/src/components/Home.tsx
+msgid "%s · free"
+msgstr "%s · gratis"
+
+#: src/renderer/src/components/Home.tsx
+msgid "%s · subscription (Claude Code)"
+msgstr "%s · abonnement (Claude Code)"
+
+#: src/core/mt/openai.ts
+msgid "%s: invalid API key."
+msgstr "%s: ongeldige API-sleutel."
+
+#: src/core/mt/openai.ts
+msgid "%s: the model did not return valid JSON. Try a smaller batch or another model."
+msgstr "%s: het model gaf geen geldige JSON terug. Probeer een kleinere batch of een ander model."
+
+#: src/core/mt/openai.ts
+msgid "%s: the model name is missing in Settings."
+msgstr "%s: de modelnaam ontbreekt in Instellingen."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "%s× memory"
+msgstr "%s× geheugen"
+
+#: src/renderer/src/components/SidePanel.tsx
+msgid "+ Term"
+msgstr "+ Term"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid ", minus the matches from memory"
+msgstr ", minus de overeenkomsten uit het geheugen"
+
+#: src/renderer/src/util.ts
+msgid "5 or more"
+msgstr "5 of meer"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "A key ending with “:fx” is automatically used with the free API (500,000 characters per month)."
+msgstr "Een sleutel die eindigt op “:fx” wordt automatisch gebruikt met de gratis API (500.000 tekens per maand)."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "A service with an OpenAI-like interface, such as LM Studio. If it does not need a key, enter anything."
+msgstr "Een dienst met een interface zoals die van OpenAI, bijvoorbeeld LM Studio. Is er geen sleutel nodig, vul dan iets willekeurigs in."
+
+#: src/shared/typography.ts
+msgid "A space is missing before %."
+msgstr "Er ontbreekt een spatie vóór %."
+
+#: src/renderer/src/components/SidePanel.tsx
+msgid "AI"
+msgstr "AI"
+
+#: src/renderer/src/components/Proofread.tsx
+msgid "AI found nothing to correct."
+msgstr "AI heeft niets gevonden om te corrigeren."
+
+#: src/renderer/src/components/Proofread.tsx
+msgid "AI looks for mistakes in finished translations. It changes nothing by itself, you pick the corrections."
+msgstr "AI zoekt naar fouten in voltooide vertalingen. Er wordt niets vanzelf gewijzigd, jij kiest de correcties."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "AI service model"
+msgstr "Model van de AI-dienst"
+
+#: src/renderer/src/App.tsx
+msgid "AI spending: $%s"
+msgstr "AI-uitgaven: $%s"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "API key"
+msgstr "API-sleutel"
+
+#: src/main/index.ts
+msgid "About Glosa"
+msgstr "Over Glosa"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "According to %s pricing"
+msgstr "Volgens de prijslijst van %s"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "According to Anthropic pricing"
+msgstr "Volgens de prijslijst van Anthropic"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Add %s to the .env file on the server and restart the container."
+msgstr "Voeg %s toe aan het .env-bestand op de server en herstart de container."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Add CLAUDE_CODE_OAUTH_TOKEN (subscription) or ANTHROPIC_API_KEY (paid API) on the server."
+msgstr "Voeg op de server CLAUDE_CODE_OAUTH_TOKEN (abonnement) of ANTHROPIC_API_KEY (betaalde API) toe."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Add a new computer on the server: <1>docker compose exec glosa node server.js device add \"Name\"</1>"
+msgstr "Voeg een nieuwe computer toe op de server: <1>docker compose exec glosa node server.js device add \"Naam\"</1>"
+
+#: src/renderer/src/components/SidePanel.tsx
+msgid "Add a term to the custom glossary"
+msgstr "Een term toevoegen aan de eigen woordenlijst"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Add term"
+msgstr "Term toevoegen"
+
+#: src/renderer/src/components/SidePanel.tsx
+msgid "Add to the custom glossary"
+msgstr "Toevoegen aan de eigen woordenlijst"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Add translations to the memory"
+msgstr "Vertalingen toevoegen aan het geheugen"
+
+#: src/main/index.ts
+msgid "Add “%s” to the dictionary"
+msgstr "“%s” toevoegen aan het woordenboek"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Address in the home network (optional)"
+msgstr "Adres in het thuisnetwerk (optioneel)"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "After saving, the app downloads the glossary and memory from the server, and translator settings will be saved there."
+msgstr "Na het opslaan downloadt de app de woordenlijst en het geheugen van de server. De instellingen van de vertaaldiensten worden dan daar opgeslagen."
+
+#: src/renderer/src/components/Tools.tsx
+msgid "After the update the file will have %s. Translations of removed strings stay at the end of the file as obsolete. The file on the disk changes only after you save it; the update cannot be undone with Ctrl+Z."
+msgstr "Na het bijwerken bevat het bestand %s. Vertalingen van verwijderde strings blijven als verouderd aan het einde van het bestand staan. Het bestand op de schijf verandert pas als je het opslaat; het bijwerken kan niet met Ctrl+Z ongedaan worden gemaakt."
+
+#: src/renderer/src/App.tsx
+#: src/renderer/src/components/WporgPage.tsx
+msgid "All"
+msgstr "Alle"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "All events"
+msgstr "Alle gebeurtenissen"
+
+#: src/main/index.ts
+msgid "All files"
+msgstr "Alle bestanden"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Also add terms from the WordPress.org glossary (DeepL then always takes the first translation variant)"
+msgstr "Ook termen uit de WordPress.org-woordenlijst toevoegen (DeepL gebruikt dan altijd de eerste vertaalvariant)"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Also create a .mo file when saving"
+msgstr "Bij het opslaan ook een .mo-bestand maken"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Also translate strings that need review again (%s)"
+msgstr "Ook te controleren strings opnieuw vertalen (%s)"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Also use translations of the WordPress core and other projects in the memory"
+msgstr "Ook vertalingen van de WordPress core en andere projecten in het geheugen gebruiken"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Anthropic API key"
+msgstr "Anthropic-API-sleutel"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Any size"
+msgstr "Elke grootte"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Appearance"
+msgstr "Weergave"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Approve"
+msgstr "Goedkeuren"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Approved"
+msgstr "Goedgekeurd"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Approved translations from translate.wordpress.org – they are offered as matches and serve as a style example for AI."
+msgstr "Goedgekeurde vertalingen van translate.wordpress.org – ze worden aangeboden als overeenkomsten en dienen als stijlvoorbeeld voor AI."
+
+#: src/renderer/src/components/SidePanel.tsx
+msgid "Assistant"
+msgstr "Assistent"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "At most about %s"
+msgstr "Maximaal ongeveer %s"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Author: %s · "
+msgstr "Auteur: %s · "
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Back to the overview"
+msgstr "Terug naar het overzicht"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Back to the project"
+msgstr "Terug naar het project"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Backup"
+msgstr "Back-up"
+
+#: src/server/app.ts
+msgid "Backup downloaded: %1$s glossaries, %2$s memory sources"
+msgstr "Back-up gedownload: %1$s woordenlijsten, %2$s geheugenbronnen"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Backup saved: %s"
+msgstr "Back-up opgeslagen: %s"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Bad quality (AI?)"
+msgstr "Slechte kwaliteit (AI?)"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Batch size for DeepL, Claude and other AI"
+msgstr "Batchgrootte voor DeepL, Claude en andere AI"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Batch size for the local AI (strings per request)"
+msgstr "Batchgrootte voor de lokale AI (strings per aanvraag)"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Branding"
+msgstr "Merknaam"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Built-in terminology of the translation editor"
+msgstr "Ingebouwde terminologie van de vertaalredacteur"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "CLAUDE_CODE_OAUTH_TOKEN (subscription) or ANTHROPIC_API_KEY"
+msgstr "CLAUDE_CODE_OAUTH_TOKEN (abonnement) of ANTHROPIC_API_KEY"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "CSV table"
+msgstr "CSV-tabel"
+
+#: src/main/index.ts
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/NewTranslation.tsx
+#: src/renderer/src/components/Proofread.tsx
+#: src/renderer/src/components/SidePanel.tsx
+#: src/renderer/src/components/Tools.tsx
+#: src/renderer/src/components/WporgDialog.tsx
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Cancel"
+msgstr "Annuleren"
+
+#: src/renderer/src/components/Proofread.tsx
+#: src/renderer/src/components/Tools.tsx
+msgid "Change %s string"
+msgid_plural "Change %s strings"
+msgstr[0] "%s string wijzigen"
+msgstr[1] "%s strings wijzigen"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Change folder…"
+msgstr "Map wijzigen…"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Changed plural (needs review)"
+msgstr "Gewijzigd meervoud (te controleren)"
+
+#: src/renderer/src/App.tsx
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Changed: %s"
+msgstr "Gewijzigd: %s"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Characters / tokens"
+msgstr "Tekens / tokens"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Check approved"
+msgstr "Goedgekeurde controleren"
+
+#: src/renderer/src/components/Updates.tsx
+msgid "Check for updates"
+msgstr "Controleren op updates"
+
+#: src/renderer/src/components/Updates.tsx
+msgid "Check for updates automatically"
+msgstr "Automatisch controleren op updates"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Check of approved translations"
+msgstr "Controle van goedgekeurde vertalingen"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Checked: %1$s, something to look at: %2$s. Nothing changes on WordPress.org."
+msgstr "Gecontroleerd: %1$s, te bekijken: %2$s. Er verandert niets op WordPress.org."
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Checking sign-in…"
+msgstr "Aanmelding controleren…"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Checking…"
+msgstr "Controleren…"
+
+#: src/renderer/src/components/Home.tsx
+msgid "Choose a .pot template – Glosa creates the translation and reuses finished translations"
+msgstr "Kies een .pot-template – Glosa maakt de vertaling aan en neemt voltooide vertalingen over"
+
+#: src/core/mt/claudecode.ts
+msgid "Claude Code failed (code %1$s)%2$s"
+msgstr "Claude Code is mislukt (code %1$s)%2$s"
+
+#: src/core/mt/claudecode.ts
+msgid "Claude Code is not installed on the server (the “claude” program was not found)."
+msgstr "Claude Code is niet op de server geïnstalleerd (het programma “claude” is niet gevonden)."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Claude Code on the server translates with your Claude subscription. You pay only for the subscription; batches count towards its limits."
+msgstr "Claude Code op de server vertaalt met je Claude-abonnement. Je betaalt alleen het abonnement; batches tellen mee voor de limieten ervan."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Claude Code with a subscription"
+msgstr "Claude Code met een abonnement"
+
+#: src/core/mt/claudecode.ts
+msgid "Claude Code: sign-in failed – the token from “claude setup-token” is invalid or has expired."
+msgstr "Claude Code: aanmelden mislukt – de token van “claude setup-token” is ongeldig of verlopen."
+
+#: src/core/mt/claudecode.ts
+msgid "Claude Code: the subscription limit is used up, try again later."
+msgstr "Claude Code: de limiet van het abonnement is bereikt, probeer het later opnieuw."
+
+#: src/core/mt/claudecode.ts
+msgid "Claude Code: the translation took too long, use a smaller batch size."
+msgstr "Claude Code: de vertaling duurde te lang, gebruik een kleinere batchgrootte."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Claude effort"
+msgstr "Claude-inspanning"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Claude model"
+msgstr "Claude-model"
+
+#: src/core/mt/claude.ts
+msgid "Claude refused to translate this request."
+msgstr "Claude weigerde deze aanvraag te vertalen."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Claude runs on the subscription – tokens are for your information, they are not paid separately."
+msgstr "Claude werkt via het abonnement – de tokens zijn ter informatie, je betaalt er niet apart voor."
+
+#: src/core/mt/claude.ts
+msgid "Claude: API error %1$s %2$s"
+msgstr "Claude: API-fout %1$s %2$s"
+
+#: src/core/mt/claude.ts
+msgid "Claude: invalid API key."
+msgstr "Claude: ongeldige API-sleutel."
+
+#: src/core/mt/claude.ts
+msgid "Claude: request limit exceeded, try again in a moment."
+msgstr "Claude: aanvraaglimiet overschreden, probeer het zo opnieuw."
+
+#: src/core/mt/claude.ts
+msgid "Claude: the API key is missing. Enter it in Settings, or set ANTHROPIC_API_KEY, or sign in with “ant auth login”."
+msgstr "Claude: de API-sleutel ontbreekt. Voer deze in bij Instellingen, stel ANTHROPIC_API_KEY in of meld je aan met “ant auth login”."
+
+#: src/core/mt/claude.ts
+msgid "Claude: the response was too long, use a smaller batch size."
+msgstr "Claude: het antwoord was te lang, gebruik een kleinere batchgrootte."
+
+#: src/renderer/src/components/SidePanel.tsx
+msgid "Click to insert into the translation"
+msgstr "Klik om in de vertaling in te voegen"
+
+#: src/renderer/src/components/SidePanel.tsx
+msgid "Click to use"
+msgstr "Klik om te gebruiken"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Click “Load models” and select the downloaded model – the choice is saved on the server and applies to all your computers."
+msgstr "Klik op “Modellen laden” en selecteer het gedownloade model – de keuze wordt op de server opgeslagen en geldt voor al je computers."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Click “Load models” and select the downloaded model."
+msgstr "Klik op “Modellen laden” en selecteer het gedownloade model."
+
+#: src/main/index.ts
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/Proofread.tsx
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Close"
+msgstr "Sluiten"
+
+#: src/main/index.ts
+msgid "Close without saving"
+msgstr "Sluiten zonder op te slaan"
+
+#: src/main/remote.ts
+msgid "Cloudflare Access denied access – check the Client ID and Client Secret of the service token."
+msgstr "Cloudflare Access heeft de toegang geweigerd – controleer de Client ID en Client Secret van de servicetoken."
+
+#: src/server/auth.ts
+msgid "Cloudflare Access verification is missing or invalid."
+msgstr "De verificatie van Cloudflare Access ontbreekt of is ongeldig."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Cloudflare tunnel"
+msgstr "Cloudflare-tunnel"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Comment for the author"
+msgstr "Reactie voor de auteur"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Comment for the author (optional)"
+msgstr "Reactie voor de auteur (optioneel)"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Compare with the project translations"
+msgstr "Vergelijken met de projectvertalingen"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Compare with the translation memory (project, core and others)"
+msgstr "Vergelijken met het vertaalgeheugen (project, core en andere)"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Compiled file read by WordPress and other PHP apps"
+msgstr "Gecompileerd bestand dat WordPress en andere PHP-apps lezen"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Confirm and next"
+msgstr "Bevestigen en volgende"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Connected %1$s · device “%2$s” · server %3$s"
+msgstr "Verbonden %1$s · apparaat “%2$s” · server %3$s"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Connected via"
+msgstr "Verbonden via"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Connection"
+msgstr "Verbinding"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Consistency"
+msgstr "Consistentie"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Context: %s"
+msgstr "Context: %s"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Context: <1>%s</1>"
+msgstr "Context: <1>%s</1>"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Continuing without them."
+msgstr "We gaan verder zonder."
+
+#: src/main/index.ts
+msgid "Copy"
+msgstr "Kopiëren"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Copy the source (%s+B)"
+msgstr "Origineel kopiëren (%s+B)"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Core"
+msgstr "Core"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Correct the typography"
+msgstr "Typografie corrigeren"
+
+#: src/core/resources.ts
+msgid "Could not download the WordPress core translations."
+msgstr "De vertalingen van de WordPress core konden niet worden gedownload."
+
+#: src/core/glossary.ts
+msgid "Could not download the glossary for “%1$s” (HTTP %2$s)."
+msgstr "De woordenlijst voor “%1$s” kon niet worden gedownload (HTTP %2$s)."
+
+#: src/core/glossary.ts
+msgid "Could not download the glossary of the plugin “%1$s” (HTTP %2$s)."
+msgstr "De woordenlijst van de plugin “%1$s” kon niet worden gedownload (HTTP %2$s)."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Could not load the limit status."
+msgstr "De status van de limiet kon niet worden geladen."
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Create and reuse translations"
+msgstr "Aanmaken en vertalingen overnemen"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Create it on the server: docker compose exec glosa node server.js device add \"Computer name\""
+msgstr "Maak deze aan op de server: docker compose exec glosa node server.js device add \"Computernaam\""
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Custom"
+msgstr "Eigen"
+
+#: src/shared/aiServices.ts
+msgid "Custom AI"
+msgstr "Eigen AI"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Custom glossary"
+msgstr "Eigen woordenlijst"
+
+#: src/core/glossary.ts
+msgid "Custom glossary (%s)"
+msgstr "Eigen woordenlijst (%s)"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Custom glossary · %s"
+msgstr "Eigen woordenlijst · %s"
+
+#: src/core/resources.ts
+msgid "Custom: %s"
+msgstr "Eigen: %s"
+
+#: src/main/index.ts
+msgid "Cut"
+msgstr "Knippen"
+
+#: src/shared/typography.ts
+msgid "Czech quotation marks are „ and “."
+msgstr "Tsjechische aanhalingstekens zijn „ en “."
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Czech typography"
+msgstr "Tsjechische typografie"
+
+#: src/renderer/src/App.tsx
+msgid "Czech typography…"
+msgstr "Tsjechische typografie…"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Dark"
+msgstr "Donker"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "DeepL API key"
+msgstr "DeepL-API-sleutel"
+
+#: src/core/translate.ts
+msgid "DeepL cannot proofread, choose an AI."
+msgstr "DeepL kan niet proeflezen, kies een AI."
+
+#: src/core/mt/deeplGlossary.ts
+msgid "DeepL did not accept the glossary: %s"
+msgstr "DeepL heeft de woordenlijst niet geaccepteerd: %s"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "DeepL formality"
+msgstr "DeepL-formaliteit"
+
+#: src/renderer/src/App.tsx
+msgid "DeepL: %s characters left"
+msgstr "DeepL: nog %s tekens over"
+
+#: src/core/mt/deepl.ts
+msgid "DeepL: HTTP error %1$s %2$s"
+msgstr "DeepL: HTTP-fout %1$s %2$s"
+
+#: src/core/mt/deepl.ts
+msgid "DeepL: HTTP error %s"
+msgstr "DeepL: HTTP-fout %s"
+
+#: src/core/mt/deepl.ts
+msgid "DeepL: invalid API key."
+msgstr "DeepL: ongeldige API-sleutel."
+
+#: src/core/mt/deepl.ts
+msgid "DeepL: the monthly character limit is used up."
+msgstr "DeepL: de maandelijkse tekenlimiet is bereikt."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Default"
+msgstr "Standaard"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Delete"
+msgstr "Verwijderen"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Delete the saved key"
+msgstr "De opgeslagen sleutel verwijderen"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Details"
+msgstr "Details"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Developer note: %s"
+msgstr "Opmerking van de ontwikkelaar: %s"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Development (dev)"
+msgstr "Ontwikkeling (dev)"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Device"
+msgstr "Apparaat"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Device key"
+msgstr "Apparaatsleutel"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Devices"
+msgstr "Apparaten"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Discard it"
+msgstr "Weggooien"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Discard unsaved changes?"
+msgstr "Niet-opgeslagen wijzigingen weggooien?"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Do not reuse"
+msgstr "Niet overnemen"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Done"
+msgstr "Klaar"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Download"
+msgstr "Downloaden"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Download a model on the command line, e.g. <1>ollama pull gemma3:27b</1>. With 128 GB of RAM you can run larger models too (e.g. <2>llama3.3:70b</2>); a larger model = better translations, but slower."
+msgstr "Download een model via de opdrachtregel, bijv. <1>ollama pull gemma3:27b</1>. Met 128 GB RAM kun je ook grotere modellen draaien (bijv. <2>llama3.3:70b</2>); een groter model = betere, maar tragere vertalingen."
+
+#: src/renderer/src/components/Home.tsx
+msgid "Download a plugin or theme translation from translate.wordpress.org"
+msgstr "Een plugin- of themavertaling downloaden van translate.wordpress.org"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Download and install Ollama from ollama.com."
+msgstr "Download en installeer Ollama via ollama.com."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Download backup…"
+msgstr "Back-up downloaden…"
+
+#: src/renderer/src/components/Updates.tsx
+msgid "Download from GitHub"
+msgstr "Downloaden van GitHub"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Download glossary (%s)"
+msgstr "Woordenlijst downloaden (%s)"
+
+#: src/renderer/src/components/Home.tsx
+msgid "Download it in the Resources and AI section."
+msgstr "Download deze in het onderdeel “Bronnen en AI”."
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Download plugin glossary"
+msgstr "Plugin-woordenlijst downloaden"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Download translations of the plugin “%s”"
+msgstr "Vertalingen van de plugin “%s” downloaden"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Download translations of the theme “%s”"
+msgstr "Vertalingen van het thema “%s” downloaden"
+
+#: src/renderer/src/components/Home.tsx
+msgid "Downloaded"
+msgstr "Gedownload"
+
+#: src/server/app.ts
+msgid "Downloaded from WordPress.org: %1$s (%2$s)"
+msgstr "Gedownload van WordPress.org: %1$s (%2$s)"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Downloaded: %s."
+msgstr "Gedownload: %s."
+
+#: src/core/resources.ts
+msgid "Downloading %1$s failed (HTTP %2$s)."
+msgstr "Downloaden van %1$s mislukt (HTTP %2$s)."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Downloading core…"
+msgstr "Core downloaden…"
+
+#: src/renderer/src/components/Updates.tsx
+msgid "Downloading version %1$s… %2$s %"
+msgstr "Versie %1$s downloaden… %2$s%"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/Glossaries.tsx
+#: src/renderer/src/components/ServerTab.tsx
+#: src/renderer/src/components/WporgDialog.tsx
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Downloading…"
+msgstr "Downloaden…"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Downloads the current translation of a plugin, a theme or the WordPress core including untranslated strings. When finished, you can submit it back as suggestions."
+msgstr "Downloadt de huidige vertaling van een plugin, een thema of de WordPress core, inclusief niet-vertaalde strings. Als je klaar bent, kun je de vertaling weer als suggesties indienen."
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Downloads the development version of the core: front end, administration, network administration, and continents and cities (wp/dev, …) as one file. When submitting, each subproject gets only its own strings."
+msgstr "Downloadt de ontwikkelversie van de core: voorkant, beheer, netwerkbeheer en continenten en steden (wp/dev, …) als één bestand. Bij het indienen krijgt elk subproject alleen zijn eigen strings."
+
+#: src/renderer/src/components/Home.tsx
+msgid "Drop a <1>.po</1>, <2>.pot</2> or <3>.mo</3> file here"
+msgstr "Sleep een <1>.po</1>-, <2>.pot</2>- of <3>.mo</3>-bestand hierheen"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "E.g. cs, sk, de, pt-br. Applies to the glossary and new translations."
+msgstr "Bijv. cs, sk, de, pt-br. Geldt voor de woordenlijst en nieuwe vertalingen."
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Edit"
+msgstr "Bewerken"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Edit in Settings"
+msgstr "Bewerken in Instellingen"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Edit on the web"
+msgstr "Bewerken op het web"
+
+#: src/renderer/src/App.tsx
+msgid "Editor"
+msgstr "Editor"
+
+#: src/renderer/src/App.tsx
+msgid "Editor (open a file first)"
+msgstr "Editor (open eerst een bestand)"
+
+#: src/renderer/src/App.tsx
+msgid "Editor – %s"
+msgstr "Editor – %s"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Effort"
+msgstr "Inspanning"
+
+#: src/renderer/src/components/Home.tsx
+msgid "Empty – start with the WordPress core."
+msgstr "Leeg – begin met de WordPress core."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "English source"
+msgstr "Engels origineel"
+
+#: src/core/glossary.ts
+msgid "Enter a plugin slug, e.g. woocommerce."
+msgstr "Voer een plugin-slug in, bijv. woocommerce."
+
+#: src/main/wporgForm.ts
+msgid "Enter a slug (e.g. contact-form-7) or a link from translate.wordpress.org."
+msgstr "Voer een slug (bijv. contact-form-7) of een link van translate.wordpress.org in."
+
+#: src/core/resources.ts
+msgid "Enter a valid slug (e.g. woocommerce)."
+msgstr "Voer een geldige slug in (bijv. woocommerce)."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Enter the key from your DeepL API Free account in Settings."
+msgstr "Voer in Instellingen de sleutel van je DeepL API Free-account in."
+
+#: src/renderer/src/components/Glossaries.tsx
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Error"
+msgstr "Fout"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Error: "
+msgstr "Fout: "
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Errors"
+msgstr "Fouten"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Estimate"
+msgstr "Schatting"
+
+#: src/renderer/src/components/Proofread.tsx
+msgid "Estimated price: at most about %s"
+msgstr "Geschatte prijs: maximaal ongeveer %s"
+
+#: src/renderer/src/App.tsx
+msgid "Estimated spending on paid AI since the app was started"
+msgstr "Geschatte uitgaven aan betaalde AI sinds de app is gestart"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Event"
+msgstr "Gebeurtenis"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Everything is fine, there is nothing to correct."
+msgstr "Alles is in orde, er valt niets te corrigeren."
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Everything is translated. Just review it and save."
+msgstr "Alles is vertaald. Je hoeft het alleen nog te controleren en op te slaan."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Exact English source, e.g. Upgrade to Pro"
+msgstr "Exact Engels origineel, bijv. Upgrade to Pro"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Exactly this source is not translated on WordPress.org yet."
+msgstr "Precies dit origineel is op WordPress.org nog niet vertaald."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Examples"
+msgstr "Voorbeelden"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Excel, proofreading, handover to a translator"
+msgstr "Excel, proeflezen, overdracht aan een vertaler"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Export"
+msgstr "Export"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Export %s"
+msgstr "%s exporteren"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Export CSV"
+msgstr "CSV exporteren"
+
+#: src/main/index.ts
+msgid "Export custom glossary"
+msgstr "Eigen woordenlijst exporteren"
+
+#: src/main/index.ts
+msgid "Export folder"
+msgstr "Exportmap"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Export translation"
+msgstr "Vertaling exporteren"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Exported %1$s to %2$s"
+msgstr "Geëxporteerd: %1$s naar %2$s"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Exporting…"
+msgstr "Exporteren…"
+
+#: src/renderer/src/App.tsx
+msgid "Export…"
+msgstr "Exporteren…"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Fastest loading in recent WordPress, next to .mo"
+msgstr "Laadt het snelst in recente WordPress-versies, naast .mo"
+
+#: src/server/app.ts
+msgid "File uploaded: %s"
+msgstr "Bestand geüpload: %s"
+
+#: src/core/resources.ts
+#: src/server/app.ts
+msgid "File: %s"
+msgstr "Bestand: %s"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Fill in the rest with AI"
+msgstr "De rest invullen met AI"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Fill in with AI"
+msgstr "Invullen met AI"
+
+#: src/renderer/src/App.tsx
+msgid "Filled in and marked for review: %s"
+msgstr "Ingevuld en gemarkeerd voor controle: %s"
+
+#: src/renderer/src/App.tsx
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Filter"
+msgstr "Filter"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Find"
+msgstr "Zoeken"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Find and replace"
+msgstr "Zoeken en vervangen"
+
+#: src/renderer/src/App.tsx
+msgid "Find and replace…"
+msgstr "Zoeken en vervangen…"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Finished strings: <1>%s</1>"
+msgstr "Voltooide strings: <1>%s</1>"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "First use the free translation memory from a match of"
+msgstr "Gebruik eerst gratis het vertaalgeheugen, vanaf een overeenkomst van"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Follow the system"
+msgstr "Systeem volgen"
+
+#: src/renderer/src/components/EditorPanel.tsx
+#: src/renderer/src/util.ts
+msgid "Form %s"
+msgstr "Vorm %s"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Formality"
+msgstr "Formaliteit"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Formats"
+msgstr "Formaten"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Free"
+msgstr "Gratis"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Free limit of 500,000 characters/month"
+msgstr "Gratis limiet van 500.000 tekens/maand"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Free, runs on your computer"
+msgstr "Gratis, draait op je computer"
+
+#: src/renderer/src/components/Home.tsx
+msgid "From WordPress.org…"
+msgstr "Van WordPress.org…"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "From memory"
+msgstr "Uit geheugen"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "From the service token (Zero Trust → Access → Service Auth)."
+msgstr "Uit de servicetoken (Zero Trust → Access → Service Auth)."
+
+#: src/main/index.ts
+msgid "Full Screen"
+msgstr "Volledig scherm"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Get it at %s. The key is sent only to this service."
+msgstr "Verkrijgbaar op %s. De sleutel wordt alleen naar deze dienst verzonden."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Get it at platform.claude.com → API Keys. The API is paid separately, the claude.ai subscription (Pro/Max) does not cover it."
+msgstr "Verkrijgbaar op platform.claude.com → API Keys. De API wordt apart betaald, het claude.ai-abonnement (Pro/Max) dekt deze niet."
+
+#: src/main/updater.ts
+msgid "GitHub returned error %s."
+msgstr "GitHub gaf fout %s terug."
+
+#: src/renderer/src/components/Updates.tsx
+msgid "Glosa asks GitHub for a new version after start and then every 6 hours. Nothing else is sent. When turned off, it asks only when you click the button."
+msgstr "Glosa vraagt GitHub na het starten en daarna elke 6 uur om een nieuwe versie. Er wordt verder niets verzonden. Als dit is uitgeschakeld, gebeurt dat alleen wanneer je op de knop klikt."
+
+#: src/main/index.ts
+msgid "Glosa backup"
+msgstr "Glosa-back-up"
+
+#: src/main/wporg.ts
+msgid "Glosa does not know which WordPress.org project the file belongs to."
+msgstr "Glosa weet niet bij welk WordPress.org-project het bestand hoort."
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Glosa downloads the community translations of the project from translate.wordpress.org and reuses all strings that match 100%. You can send the rest straight to machine translation (DeepL, Claude)."
+msgstr "Glosa downloadt de communityvertalingen van het project van translate.wordpress.org en neemt alle strings over die voor 100% overeenkomen. De rest kun je meteen naar machinevertaling sturen (DeepL, Claude)."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Glosa remembers the formats and the folder for each project."
+msgstr "Glosa onthoudt de formaten en de map voor elk project."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Glosa server %s"
+msgstr "Glosa-server %s"
+
+#: src/core/glossary.ts
+msgid "Glosa terminology (%s)"
+msgstr "Glosa-terminologie (%s)"
+
+#: src/main/index.ts
+msgid "Glossaries (TBX, CSV)"
+msgstr "Woordenlijsten (TBX, CSV)"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Glossaries · %1$s · %2$s"
+msgstr "Woordenlijsten · %1$s · %2$s"
+
+#: src/renderer/src/components/Glossaries.tsx
+#: src/renderer/src/components/ServerTab.tsx
+#: src/renderer/src/components/SidePanel.tsx
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Glossary"
+msgstr "Woordenlijst"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Glossary and memory"
+msgstr "Woordenlijst en geheugen"
+
+#: src/server/app.ts
+msgid "Glossary downloaded: %s"
+msgstr "Woordenlijst gedownload: %s"
+
+#: src/server/app.ts
+msgid "Glossary edited: %s"
+msgstr "Woordenlijst bewerkt: %s"
+
+#: src/server/app.ts
+msgid "Glossary imported: %s"
+msgstr "Woordenlijst geïmporteerd: %s"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Glossary in DeepL"
+msgstr "Woordenlijst in DeepL"
+
+#: src/server/app.ts
+msgid "Glossary removed: %s"
+msgstr "Woordenlijst verwijderd: %s"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Glossary terms"
+msgstr "Termen uit de woordenlijst"
+
+#: src/server/app.ts
+msgid "Glossary uploaded to DeepL"
+msgstr "Woordenlijst geüpload naar DeepL"
+
+#: src/shared/qa.ts
+msgid "Glossary: “%1$s” → %2$s"
+msgstr "Woordenlijst: “%1$s” → %2$s"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "GlotPress skips translations that are already the same on WordPress.org."
+msgstr "GlotPress slaat vertalingen over die al hetzelfde zijn op WordPress.org."
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Go through by hand"
+msgstr "Handmatig doorlopen"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Go through suggestions"
+msgstr "Suggesties doorlopen"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Grammar"
+msgstr "Grammatica"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Guessed from the template header – please check."
+msgstr "Afgeleid uit de header van de template – controleer dit."
+
+#: src/shared/qa.ts
+msgid "HTML tags do not match the source%s."
+msgstr "HTML-tags komen niet overeen met het origineel%s."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Hide"
+msgstr "Verbergen"
+
+#: src/main/index.ts
+msgid "Hide Glosa"
+msgstr "Verberg Glosa"
+
+#: src/main/index.ts
+msgid "Hide Others"
+msgstr "Verberg andere"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "High – most careful"
+msgstr "Hoog – zorgvuldigst"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "History"
+msgstr "Geschiedenis"
+
+#: src/renderer/src/App.tsx
+msgid "Home"
+msgstr "Start"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Home network"
+msgstr "Thuisnetwerk"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "How to set up the local AI"
+msgstr "De lokale AI instellen"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Import TBX / CSV…"
+msgstr "TBX / CSV importeren…"
+
+#: src/main/index.ts
+msgid "Import glossary"
+msgstr "Woordenlijst importeren"
+
+#: src/main/index.ts
+msgid "Import translations into the memory"
+msgstr "Vertalingen importeren in het geheugen"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Imported: %s."
+msgstr "Geïmporteerd: %s."
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Importing…"
+msgstr "Importeren…"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Included in the subscription"
+msgstr "Inbegrepen in het abonnement"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Incomplete"
+msgstr "Onvolledig"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Interface language"
+msgstr "Interfacetaal"
+
+#: src/server/app.ts
+msgid "Invalid JSON."
+msgstr "Ongeldige JSON."
+
+#: src/server/app.ts
+msgid "Invalid events."
+msgstr "Ongeldige gebeurtenissen."
+
+#: src/server/app.ts
+msgid "Invalid glossary data."
+msgstr "Ongeldige woordenlijstgegevens."
+
+#: src/server/app.ts
+msgid "Invalid glossary term."
+msgstr "Ongeldige term in de woordenlijst."
+
+#: src/server/app.ts
+msgid "Invalid item to translate."
+msgstr "Ongeldig item om te vertalen."
+
+#: src/server/app.ts
+msgid "Invalid items to translate."
+msgstr "Ongeldige items om te vertalen."
+
+#: src/server/app.ts
+msgid "Invalid language code."
+msgstr "Ongeldige taalcode."
+
+#: src/server/app.ts
+msgid "Invalid month."
+msgstr "Ongeldige maand."
+
+#: src/server/auth.ts
+msgid "Invalid or revoked device key."
+msgstr "Ongeldige of ingetrokken apparaatsleutel."
+
+#: src/server/app.ts
+msgid "Invalid plugin slug or language code."
+msgstr "Ongeldige plugin-slug of taalcode."
+
+#: src/server/app.ts
+msgid "Invalid project kind."
+msgstr "Ongeldig soort project."
+
+#: src/main/wporg.ts
+msgid "Invalid project path “%s”."
+msgstr "Ongeldig projectpad “%s”."
+
+#: src/server/app.ts
+msgid "Invalid slug."
+msgstr "Ongeldige slug."
+
+#: src/server/app.ts
+msgid "Invalid translation memory data."
+msgstr "Ongeldige gegevens van het vertaalgeheugen."
+
+#: src/server/app.ts
+msgid "Invalid translation memory item."
+msgstr "Ongeldig item in het vertaalgeheugen."
+
+#: src/server/app.ts
+msgid "Invalid translator."
+msgstr "Ongeldige vertaaldienst."
+
+#: src/server/app.ts
+msgid "Invalid value of %s."
+msgstr "Ongeldige waarde voor %s."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "It runs on a computer with a graphics card; the server connects to it using the address <1>OLLAMA_URL</1> in the file <2>deploy/.env</2>."
+msgstr "Deze draait op een computer met een grafische kaart; de server maakt verbinding via het adres <1>OLLAMA_URL</1> in het bestand <2>deploy/.env</2>."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Keys and data are here"
+msgstr "Sleutels en gegevens staan hier"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Language"
+msgstr "Taal"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Language (code on translate.wordpress.org)"
+msgstr "Taal (code op translate.wordpress.org)"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Language name for AI"
+msgstr "Taalnaam voor AI"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Last seen"
+msgstr "Laatst gezien"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Last synchronization"
+msgstr "Laatste synchronisatie"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Last time Glosa did not close properly and the translation was not saved."
+msgstr "Glosa is de vorige keer niet goed afgesloten en de vertaling is niet opgeslagen."
+
+#: src/shared/qa.ts
+msgid "Leading or trailing spaces differ%s."
+msgstr "Spaties aan het begin of einde verschillen%s."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Least left"
+msgstr "Minste over"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Left to translate: %s. You can fill them in with machine translation, or go through them by hand."
+msgstr "Nog te vertalen: %s. Je kunt ze met machinevertaling invullen of handmatig doorlopen."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Light"
+msgstr "Licht"
+
+#: src/renderer/src/App.tsx
+msgid "List of strings"
+msgstr "Lijst met strings"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Load again"
+msgstr "Opnieuw laden"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Load models"
+msgstr "Modellen laden"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Load more"
+msgstr "Meer laden"
+
+#: src/renderer/src/components/Glossaries.tsx
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Loading…"
+msgstr "Laden…"
+
+#: src/renderer/src/App.tsx
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/Home.tsx
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Local AI"
+msgstr "Lokale AI"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Local AI (Ollama)"
+msgstr "Lokale AI (Ollama)"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Local AI:"
+msgstr "Lokale AI:"
+
+#: src/renderer/src/App.tsx
+msgid "Local AI: %s tokens free"
+msgstr "Lokale AI: %s tokens gratis"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Log"
+msgstr "Log"
+
+#: src/renderer/src/components/Updates.tsx
+msgid "Looking for a new version…"
+msgstr "Zoeken naar een nieuwe versie…"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Low – fast and cheap"
+msgstr "Laag – snel en goedkoop"
+
+#: src/renderer/src/App.tsx
+msgid "Main navigation"
+msgstr "Hoofdnavigatie"
+
+#: src/renderer/src/components/Home.tsx
+msgid "Manage resources and AI →"
+msgstr "Bronnen en AI beheren →"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Mark machine translations for review"
+msgstr "Machinevertalingen markeren voor controle"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Match case"
+msgstr "Hoofdlettergevoelig"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Matches below 100% will be marked for review."
+msgstr "Overeenkomsten onder 100% worden gemarkeerd voor controle."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Medium"
+msgstr "Gemiddeld"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Memory"
+msgstr "Geheugen"
+
+#: src/main/index.ts
+msgid "Minimize"
+msgstr "Minimaliseren"
+
+#: src/renderer/src/components/Home.tsx
+msgid "Missing"
+msgstr "Ontbreekt"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Missing on the server"
+msgstr "Ontbreekt op de server"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Model"
+msgstr "Model"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Most complete"
+msgstr "Meest voltooid"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Most left"
+msgstr "Meeste over"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Most popular"
+msgstr "Populairst"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Most strings of the template are not in this file. Is it a template of the same project?"
+msgstr "De meeste strings van de template staan niet in dit bestand. Is het een template van hetzelfde project?"
+
+#: src/renderer/src/App.tsx
+#: src/renderer/src/components/Dialogs.tsx
+msgid "My server"
+msgstr "Mijn server"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Name"
+msgstr "Naam"
+
+#: src/renderer/src/App.tsx
+#: src/renderer/src/components/EditorPanel.tsx
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Needs review"
+msgstr "Te controleren"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Needs up to %1$s characters, only %2$s left"
+msgstr "Heeft maximaal %1$s tekens nodig, nog maar %2$s over"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "New strings"
+msgstr "Nieuwe strings"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "New translation"
+msgstr "Nieuwe vertaling"
+
+#: src/renderer/src/components/Home.tsx
+msgid "New translation from a template"
+msgstr "Nieuwe vertaling vanuit een template"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Next to the source file"
+msgstr "Naast het bronbestand"
+
+#: src/renderer/src/components/Proofread.tsx
+msgid "No AI is set up. DeepL cannot proofread."
+msgstr "Er is geen AI ingesteld. DeepL kan niet proeflezen."
+
+#: src/main/wporg.ts
+msgid "No finished string belongs to a project on WordPress.org."
+msgstr "Geen enkele voltooide string hoort bij een project op WordPress.org."
+
+#: src/renderer/src/components/SidePanel.tsx
+msgid "No glossary terms."
+msgstr "Geen termen uit de woordenlijst."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "No key"
+msgstr "Geen sleutel"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "No model"
+msgstr "Geen model"
+
+#: src/core/translate.ts
+msgid "No model is selected for the local AI (Ollama)."
+msgstr "Er is geen model geselecteerd voor de lokale AI (Ollama)."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "No project has waiting suggestions."
+msgstr "Geen enkel project heeft wachtende suggesties."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "No records yet."
+msgstr "Nog geen vermeldingen."
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "No sign-in is needed to download."
+msgstr "Je hoeft niet aangemeld te zijn om te downloaden."
+
+#: src/renderer/src/components/EntryList.tsx
+msgid "No strings match the filter."
+msgstr "Geen strings die aan het filter voldoen."
+
+#: src/main/index.ts
+msgid "No suggestions"
+msgstr "Geen suggesties"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "No terms yet. Add the first one, or add them right from the editor with the “+” button next to the glossary."
+msgstr "Nog geen termen. Voeg de eerste toe, of voeg ze rechtstreeks vanuit de editor toe met de knop “+” naast de woordenlijst."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "No translator is set up."
+msgstr "Er is geen vertaaldienst ingesteld."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "No waiting suggestions."
+msgstr "Geen wachtende suggesties."
+
+#: src/renderer/src/components/Updates.tsx
+msgid "Not checked yet."
+msgstr "Nog niet gecontroleerd."
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Not filled in"
+msgstr "Niet ingevuld"
+
+#: src/server/app.ts
+msgid "Not found."
+msgstr "Niet gevonden."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Not running"
+msgstr "Niet actief"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Not set up"
+msgstr "Niet ingesteld"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Not set up – see Settings"
+msgstr "Niet ingesteld – zie Instellingen"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Not signed in"
+msgstr "Niet aangemeld"
+
+#: src/renderer/src/components/EditorPanel.tsx
+#: src/renderer/src/components/EntryList.tsx
+msgid "Not translated"
+msgstr "Niet vertaald"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Not uploaded"
+msgstr "Niet geüpload"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Note"
+msgstr "Opmerking"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Nothing found."
+msgstr "Niets gevonden."
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Nothing to replace."
+msgstr "Niets te vervangen."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Nothing was translated this month."
+msgstr "Er is deze maand niets vertaald."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Nothing yet. Every submission, approval and rejection from this Glosa is recorded here."
+msgstr "Nog niets. Elke indiening, goedkeuring en afwijzing vanuit deze Glosa wordt hier vastgelegd."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Nothing yet. Start by downloading the WordPress core."
+msgstr "Nog niets. Begin met het downloaden van de WordPress core."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Occurrences"
+msgstr "Voorkomens"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Off"
+msgstr "Uit"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Ollama address"
+msgstr "Ollama-adres"
+
+#: src/server/app.ts
+msgid "Ollama is not responding."
+msgstr "Ollama reageert niet."
+
+#: src/core/mt/ollama.ts
+msgid "Ollama is not running at %s. Start the Ollama app (icon in the system tray) and try again."
+msgstr "Ollama is niet actief op %s. Start de Ollama-app (pictogram in het systeemvak) en probeer het opnieuw."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Ollama is running, but no model is downloaded. See the instructions below."
+msgstr "Ollama is actief, maar er is geen model gedownload. Zie de instructies hieronder."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Ollama · %s · free, data does not leave the computer"
+msgstr "Ollama · %s · gratis, gegevens verlaten de computer niet"
+
+#: src/core/mt/ollama.ts
+msgid "Ollama: HTTP error %1$s %2$s"
+msgstr "Ollama: HTTP-fout %1$s %2$s"
+
+#: src/core/mt/ollama.ts
+msgid "Ollama: HTTP error %s"
+msgstr "Ollama: HTTP-fout %s"
+
+#: src/core/mt/ollama.ts
+msgid "Ollama: the model did not return valid JSON. Try a smaller batch or another model."
+msgstr "Ollama: het model gaf geen geldige JSON terug. Probeer een kleinere batch of een ander model."
+
+#: src/core/mt/ollama.ts
+msgid "Ollama: the model “%1$s” is not downloaded. Run in a terminal: ollama pull %2$s"
+msgstr "Ollama: het model “%1$s” is niet gedownload. Voer uit in een terminal: ollama pull %2$s"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "On the computer with Ollama, download a model, e.g. <1>ollama pull gemma3:27b</1>. The server has the address of that computer in <2>OLLAMA_URL</2> (see deploy/README.md)."
+msgstr "Download op de computer met Ollama een model, bijv. <1>ollama pull gemma3:27b</1>. Het adres van die computer staat op de server in <2>OLLAMA_URL</2> (zie deploy/README.md)."
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Only finished strings are submitted; WordPress.org saves them directly as approved."
+msgstr "Alleen voltooide strings worden ingediend; WordPress.org slaat ze direct op als goedgekeurd."
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Only finished strings are submitted; on WordPress.org they appear as suggestions waiting for approval."
+msgstr "Alleen voltooide strings worden ingediend; op WordPress.org verschijnen ze als suggesties die op goedkeuring wachten."
+
+#: src/renderer/src/components/Proofread.tsx
+msgid "Only strings in the current filter and search (%s)"
+msgstr "Alleen strings in het huidige filter en de huidige zoekopdracht (%s)"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Open"
+msgstr "Openen"
+
+#: src/renderer/src/components/Home.tsx
+msgid "Open .po / .mo"
+msgstr ".po / .mo openen"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/Proofread.tsx
+msgid "Open Settings"
+msgstr "Instellingen openen"
+
+#: src/renderer/src/components/Home.tsx
+msgid "Open a file you are working on, or start a new translation from a .pot template."
+msgstr "Open een bestand waaraan je werkt, of begin een nieuwe vertaling vanuit een .pot-template."
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Open a translation from WordPress.org"
+msgstr "Een vertaling van WordPress.org openen"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Open in the editor"
+msgstr "Openen in de editor"
+
+#: src/main/index.ts
+msgid "Open translation"
+msgstr "Vertaling openen"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "OpenAI and others"
+msgstr "OpenAI en andere"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "OpenAI, Gemini and other AI"
+msgstr "OpenAI, Gemini en andere AI"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Other"
+msgstr "Overig"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Other (custom address)"
+msgstr "Andere (eigen adres)"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Paid"
+msgstr "Betaald"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Paid API"
+msgstr "Betaalde API"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Part"
+msgstr "Onderdeel"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Part of speech"
+msgstr "Woordsoort"
+
+#: src/main/index.ts
+msgid "Paste"
+msgstr "Plakken"
+
+#: src/shared/qa.ts
+msgid "Placeholders (%%s, %%d…) do not match the source%s."
+msgstr "Placeholders (%%s, %%d…) komen niet overeen met het origineel%s."
+
+#: src/core/resources.ts
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/NewTranslation.tsx
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Plugin"
+msgstr "Plugin"
+
+#: src/core/glossary.ts
+msgid "Plugin %1$s (%2$s)"
+msgstr "Plugin %1$s (%2$s)"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Plugin slug for the project glossary"
+msgstr "Plugin-slug voor de projectwoordenlijst"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Plugins"
+msgstr "Plugins"
+
+#: src/renderer/src/util.ts
+msgid "Plural"
+msgstr "Meervoud"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Plural:"
+msgstr "Meervoud:"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Previous source text: %s"
+msgstr "Vorige originele tekst: %s"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Price"
+msgstr "Prijs"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Progress"
+msgstr "Voortgang"
+
+#: src/renderer/src/components/WporgDialog.tsx
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Project"
+msgstr "Project"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Project on WordPress.org"
+msgstr "Project op WordPress.org"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Project type"
+msgstr "Projecttype"
+
+#: src/renderer/src/components/Proofread.tsx
+msgid "Proofread %1$s of %2$s, proposals: %3$s"
+msgstr "%1$s van %2$s nagelezen, voorgestelde correcties: %3$s"
+
+#: src/renderer/src/components/Proofread.tsx
+msgid "Proofread %s"
+msgstr "%s proeflezen"
+
+#: src/renderer/src/components/Proofread.tsx
+msgid "Proofread with AI"
+msgstr "Proeflezen met AI"
+
+#: src/renderer/src/App.tsx
+msgid "Proofread with AI…"
+msgstr "Proeflezen met AI…"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Punctuation"
+msgstr "Interpunctie"
+
+#: src/main/index.ts
+msgid "Quit Glosa"
+msgstr "Glosa afsluiten"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Quotation marks „ “, the character … and non-breaking spaces before % and after one-letter words. Placeholders, tags, shortcodes and addresses stay as they are."
+msgstr "Aanhalingstekens „ “, het teken … en vaste spaties vóór % en na woorden van één letter. Placeholders, tags, shortcodes en adressen blijven ongewijzigd."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Rather formal"
+msgstr "Eerder formeel (u)"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Rather informal"
+msgstr "Eerder informeel (je)"
+
+#: src/renderer/src/components/Home.tsx
+msgid "Ready to work"
+msgstr "Klaar voor gebruik"
+
+#: src/renderer/src/components/Home.tsx
+msgid "Recent"
+msgstr "Recent"
+
+#: src/main/index.ts
+msgid "Redo"
+msgstr "Opnieuw"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Refresh"
+msgstr "Vernieuwen"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Reject"
+msgstr "Afwijzen"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Reject and send"
+msgstr "Afwijzen en verzenden"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Reject with a reason…"
+msgstr "Afwijzen met een reden…"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Rejected"
+msgstr "Afgewezen"
+
+#: src/server/auth.ts
+msgid "Rejected: Cloudflare Access verification is missing or invalid %s"
+msgstr "Geweigerd: verificatie van Cloudflare Access ontbreekt of is ongeldig %s"
+
+#: src/server/auth.ts
+msgid "Rejected: invalid device key %s"
+msgstr "Geweigerd: ongeldige apparaatsleutel %s"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Remove"
+msgstr "Weghalen"
+
+#: src/renderer/src/components/Home.tsx
+msgid "Remove from the list"
+msgstr "Uit de lijst verwijderen"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Removed strings"
+msgstr "Verwijderde strings"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Replace with"
+msgstr "Vervangen door"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Requests"
+msgstr "Aanvragen"
+
+#: src/renderer/src/App.tsx
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Resources and AI"
+msgstr "Bronnen en AI"
+
+#: src/renderer/src/components/Updates.tsx
+msgid "Restart and install"
+msgstr "Opnieuw starten en installeren"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Restore"
+msgstr "Herstellen"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Restore from backup…"
+msgstr "Herstellen vanuit back-up…"
+
+#: src/main/index.ts
+msgid "Restore the server from a backup"
+msgstr "De server herstellen vanuit een back-up"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Restore the server from a backup? The current glossaries, translation memory and settings on the server will be replaced by the backup. Devices and the log will stay."
+msgstr "De server herstellen vanuit een back-up? De huidige woordenlijsten, het vertaalgeheugen en de instellingen op de server worden vervangen door de back-up. Apparaten en het log blijven behouden."
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Restore unsaved work?"
+msgstr "Niet-opgeslagen werk herstellen?"
+
+#: src/server/app.ts
+msgid "Restored from a backup: %1$s glossaries, %2$s memory sources"
+msgstr "Hersteld vanuit een back-up: %1$s woordenlijsten, %2$s geheugenbronnen"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Restored from the backup – glossaries: %1$s, memory sources: %2$s."
+msgstr "Hersteld vanuit de back-up – woordenlijsten: %1$s, geheugenbronnen: %2$s."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Restoring…"
+msgstr "Herstellen…"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Result"
+msgstr "Resultaat"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Reuse from WordPress.org"
+msgstr "Overnemen van WordPress.org"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Reused %1$s of %2$s strings"
+msgstr "%1$s van %2$s strings overgenomen"
+
+#: src/renderer/src/App.tsx
+msgid "Reused %1$s of %2$s strings."
+msgstr "%1$s van %2$s strings overgenomen."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Review of suggestions"
+msgstr "Controle van suggesties"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Review the results"
+msgstr "De resultaten controleren"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Revoke"
+msgstr "Intrekken"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Revoke the device key “%s”? This device will no longer be able to connect to the server."
+msgstr "De apparaatsleutel “%s” intrekken? Dit apparaat kan dan geen verbinding meer maken met de server."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Running"
+msgstr "Actief"
+
+#: src/renderer/src/App.tsx
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Save"
+msgstr "Opslaan"
+
+#: src/renderer/src/App.tsx
+msgid "Save as (%s+Shift+S)"
+msgstr "Opslaan als (%s+Shift+S)"
+
+#: src/renderer/src/App.tsx
+msgid "Save as…"
+msgstr "Opslaan als…"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Save directly as approved"
+msgstr "Direct opslaan als goedgekeurd"
+
+#: src/main/index.ts
+msgid "Save server backup"
+msgstr "Serverback-up opslaan"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Save settings"
+msgstr "Instellingen opslaan"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Save the connection settings first"
+msgstr "Sla eerst de verbindingsinstellingen op"
+
+#: src/main/index.ts
+msgid "Save translation"
+msgstr "Vertaling opslaan"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Saved to %s"
+msgstr "Opgeslagen in %s"
+
+#: src/renderer/src/App.tsx
+msgid "Saved: %1$s%2$s"
+msgstr "Opgeslagen: %1$s%2$s"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Saved: %s."
+msgstr "Opgeslagen: %s."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Saving"
+msgstr "Opslaan"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Saving mode"
+msgstr "Spaarstand"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Saving mode: use memory matches from"
+msgstr "Spaarstand: overeenkomsten uit het geheugen gebruiken vanaf"
+
+#: src/main/index.ts
+msgid "Saving to the translation memory failed"
+msgstr "Opslaan in het vertaalgeheugen mislukt"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Saving…"
+msgstr "Opslaan…"
+
+#: src/renderer/src/App.tsx
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Search"
+msgstr "Zoeken"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Search for a project"
+msgstr "Project zoeken"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Search for a project and confirm with Enter"
+msgstr "Zoek een project en bevestig met Enter"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Search for a project, source or translation"
+msgstr "Project, origineel of vertaling zoeken"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Search for a term…"
+msgstr "Term zoeken…"
+
+#: src/renderer/src/App.tsx
+msgid "Search in source and translation…"
+msgstr "Zoeken in origineel en vertaling…"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Search in the history"
+msgstr "Zoeken in de geschiedenis"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Searches the translations of the whole file, never the source texts."
+msgstr "Doorzoekt de vertalingen van het hele bestand, nooit de originele teksten."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Searching on WordPress.org…"
+msgstr "Zoeken op WordPress.org…"
+
+#: src/main/index.ts
+msgid "Select All"
+msgstr "Alles selecteren"
+
+#: src/renderer/src/App.tsx
+msgid "Select a string on the left."
+msgstr "Selecteer links een string."
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Select all"
+msgstr "Alles selecteren"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Select at least one format."
+msgstr "Selecteer minstens één formaat."
+
+#: src/main/index.ts
+msgid "Select the new template"
+msgstr "Selecteer de nieuwe template"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Server"
+msgstr "Server"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Server address (Cloudflare)"
+msgstr "Serveradres (Cloudflare)"
+
+#: src/server/app.ts
+msgid "Server error."
+msgstr "Serverfout."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Service"
+msgstr "Dienst"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Service address"
+msgstr "Adres van de dienst"
+
+#: src/renderer/src/App.tsx
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Settings"
+msgstr "Instellingen"
+
+#: src/renderer/src/App.tsx
+msgid "Settings saved."
+msgstr "Instellingen opgeslagen."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Show strings"
+msgstr "Strings tonen"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Show the translation on translate.wordpress.org"
+msgstr "De vertaling bekijken op translate.wordpress.org"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Show the waiting suggestions on translate.wordpress.org"
+msgstr "De wachtende suggesties bekijken op translate.wordpress.org"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Showing the first 500 of %s."
+msgstr "De eerste 500 van %s worden getoond."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Shown only once, when the token is created."
+msgstr "Wordt maar één keer getoond, bij het aanmaken van de token."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Shows how the same text is translated in the core, plugins and themes, and what the glossary says about it."
+msgstr "Toont hoe dezelfde tekst is vertaald in de core, plugins en thema's, en wat de woordenlijst erover zegt."
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Sign in"
+msgstr "Aanmelden"
+
+#: src/main/wporg.ts
+msgid "Sign in to WordPress.org"
+msgstr "Aanmelden bij WordPress.org"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Sign out"
+msgstr "Afmelden"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Sign-in"
+msgstr "Aanmelding"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Signed in"
+msgstr "Aangemeld"
+
+#: src/renderer/src/util.ts
+msgid "Singular"
+msgstr "Enkelvoud"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Slug or a link from translate.wordpress.org"
+msgstr "Slug of een link van translate.wordpress.org"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Sorting"
+msgstr "Sortering"
+
+#: src/renderer/src/components/EditorPanel.tsx
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Source"
+msgstr "Origineel"
+
+#: src/renderer/src/components/Glossaries.tsx
+#: src/renderer/src/components/SidePanel.tsx
+msgid "Source (en)"
+msgstr "Origineel (en)"
+
+#: src/server/app.ts
+msgid "Source removed: %s"
+msgstr "Bron verwijderd: %s"
+
+#: src/renderer/src/components/SidePanel.tsx
+msgid "Source term"
+msgstr "Originele term"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Source translation – Poedit, Loco Translate, GlotPress, further editing"
+msgstr "Bronvertaling – Poedit, Loco Translate, GlotPress, verder bewerken"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Spending and usage"
+msgstr "Uitgaven en gebruik"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Stable (stable)"
+msgstr "Stabiel (stable)"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Start Ollama, or install it from ollama.com."
+msgstr "Start Ollama of installeer het via ollama.com."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Start translation"
+msgstr "Vertaling starten"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/Proofread.tsx
+msgid "Stop"
+msgstr "Stoppen"
+
+#: src/renderer/src/App.tsx
+msgid "Stopped by the user."
+msgstr "Gestopt door de gebruiker."
+
+#: src/renderer/src/components/Proofread.tsx
+msgid "Stopping…"
+msgstr "Stoppen…"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Stored on the server"
+msgstr "Opgeslagen op de server"
+
+#: src/renderer/src/App.tsx
+msgid "String %1$s of %2$s"
+msgstr "String %1$s van %2$s"
+
+#: src/renderer/src/components/EntryList.tsx
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Strings"
+msgstr "Strings"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Style Guide"
+msgstr "Stijlgids"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Submission"
+msgstr "Indiening"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Submit %s"
+msgstr "%s indienen"
+
+#: src/renderer/src/App.tsx
+msgid "Submit finished strings as suggestions to translate.wordpress.org"
+msgstr "Voltooide strings als suggesties indienen bij translate.wordpress.org"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Submit the translation to WordPress.org"
+msgstr "De vertaling indienen bij WordPress.org"
+
+#: src/renderer/src/App.tsx
+msgid "Submit to WordPress.org"
+msgstr "Indienen bij WordPress.org"
+
+#: src/main/wporg.ts
+msgid "Submitted."
+msgstr "Ingediend."
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Submitted: %1$s to WordPress.org%2$s."
+msgstr "Ingediend: %1$s bij WordPress.org%2$s."
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Submitting…"
+msgstr "Indienen…"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Subscription"
+msgstr "Abonnement"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Subscription via Claude Code"
+msgstr "Abonnement via Claude Code"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Suggest a translation (%s)"
+msgstr "Vertaling voorstellen (%s)"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Suggest:"
+msgstr "Voorstellen:"
+
+#: src/renderer/src/components/SidePanel.tsx
+msgid "Suggestions"
+msgstr "Suggesties"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Synchronize"
+msgstr "Synchroniseren"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Synchronizing…"
+msgstr "Synchroniseren…"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Target language"
+msgstr "Doeltaal"
+
+#: src/renderer/src/App.tsx
+msgid "Template"
+msgstr "Template"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Template and language"
+msgstr "Template en taal"
+
+#: src/main/index.ts
+msgid "Templates (POT, PO)"
+msgstr "Templates (POT, PO)"
+
+#: src/renderer/src/components/SidePanel.tsx
+msgid "Term translation"
+msgstr "Vertaling van de term"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Terms"
+msgstr "Termen"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Terms are highlighted in the source and shown in the right panel. A plugin glossary applies only to files of that plugin (by text domain). The built-in terminology takes precedence over WordPress.org and CSV, but gives way to the custom glossary and the plugin glossary. The quality check watches all of them except TBX; terminology from TBX (e.g. Microsoft) serves only as a hint. You can download the TBX from Microsoft Terminology at learn.microsoft.com/globalization/reference/microsoft-terminology."
+msgstr "Termen worden in het origineel gemarkeerd en in het rechterpaneel getoond. Een plugin-woordenlijst geldt alleen voor bestanden van die plugin (op basis van het tekstdomein). De ingebouwde terminologie heeft voorrang op WordPress.org en CSV, maar wijkt voor de eigen woordenlijst en de plugin-woordenlijst. De kwaliteitscontrole let op alle behalve TBX; terminologie uit TBX (bijv. Microsoft) dient alleen als hint. Je kunt de TBX van Microsoft Terminology downloaden op learn.microsoft.com/globalization/reference/microsoft-terminology."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Test connection"
+msgstr "Verbinding testen"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Testing…"
+msgstr "Testen…"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "That is all: %s."
+msgstr "Dat is alles: %s."
+
+#: src/core/mt/openai.ts
+msgid "The AI service address must start with https:// (http:// works only on this computer and in the home network)."
+msgstr "Het adres van de AI-dienst moet beginnen met https:// (http:// werkt alleen op deze computer en in het thuisnetwerk)."
+
+#: src/core/translate.ts
+msgid "The API key for %s is missing."
+msgstr "De API-sleutel voor %s ontbreekt."
+
+#: src/core/translate.ts
+msgid "The Claude API key is missing."
+msgstr "De Claude-API-sleutel ontbreekt."
+
+#: src/core/translate.ts
+#: src/main/index.ts
+msgid "The DeepL API key is missing."
+msgstr "De DeepL-API-sleutel ontbreekt."
+
+#: src/main/remote.ts
+msgid "The DeepL key is not set on the server (DEEPL_API_KEY in .env)."
+msgstr "De DeepL-sleutel is niet ingesteld op de server (DEEPL_API_KEY in .env)."
+
+#: src/main/wporgForm.ts
+msgid "The WordPress.org suggestions page looks different from what Glosa knows."
+msgstr "De pagina met suggesties op WordPress.org ziet er anders uit dan Glosa kent."
+
+#: src/main/index.ts
+msgid "The app is not in the “My server” mode."
+msgstr "De app staat niet in de modus “Mijn server”."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "The backup contains settings, glossaries and the translation memory. It does not include device keys and the log."
+msgstr "De back-up bevat instellingen, woordenlijsten en het vertaalgeheugen. Apparaatsleutels en het log zitten er niet in."
+
+#: src/server/app.ts
+msgid "The backup is damaged (the glossary or memory has an invalid form)."
+msgstr "De back-up is beschadigd (de woordenlijst of het geheugen heeft een ongeldige vorm)."
+
+#: src/renderer/src/components/Updates.tsx
+msgid "The check failed: %s"
+msgstr "De controle is mislukt: %s"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "The claude.ai subscription does not cover the API – you need a key from platform.claude.com or the “ant auth login” sign-in. To use your subscription, switch to the “My server” mode."
+msgstr "Het claude.ai-abonnement dekt de API niet – je hebt een sleutel van platform.claude.com nodig of de aanmelding met “ant auth login”. Schakel over naar de modus “Mijn server” om je abonnement te gebruiken."
+
+#: src/main/remote.ts
+msgid "The connection to the server was lost during the translation."
+msgstr "De verbinding met de server is tijdens het vertalen verbroken."
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "The copies will be marked for review, the context may differ."
+msgstr "De kopieën worden gemarkeerd voor controle, de context kan verschillen."
+
+#: src/core/paths.ts
+msgid "The data folder is not set."
+msgstr "De gegevensmap is niet ingesteld."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "The default is claude-opus-5-5; claude-sonnet-5-5 or claude-haiku-5-5 are cheaper."
+msgstr "Standaard is claude-opus-5-5; claude-sonnet-5-5 of claude-haiku-5-5 zijn goedkoper."
+
+#: src/main/remote.ts
+msgid "The device key is missing (Settings → Connection)."
+msgstr "De apparaatsleutel ontbreekt (Instellingen → Verbinding)."
+
+#: src/main/wporg.ts
+msgid "The file has no finished strings to submit."
+msgstr "Het bestand heeft geen voltooide strings om in te dienen."
+
+#: src/core/glossary.ts
+msgid "The file has no terms (expected columns: source, translation, part of speech, description)."
+msgstr "Het bestand bevat geen termen (verwachte kolommen: origineel, vertaling, woordsoort, beschrijving)."
+
+#: src/core/glossary.ts
+msgid "The file has no terms for the language “%1$s”%2$s."
+msgstr "Het bestand bevat geen termen voor de taal “%1$s”%2$s."
+
+#: src/main/index.ts
+msgid "The file is not a Glosa backup (it cannot be read as JSON)."
+msgstr "Het bestand is geen Glosa-back-up (het kan niet als JSON worden gelezen)."
+
+#: src/server/app.ts
+msgid "The file is not a Glosa backup."
+msgstr "Het bestand is geen Glosa-back-up."
+
+#: src/renderer/src/components/Tools.tsx
+msgid "The file on the disk was changed later. If you restore the work and save it, that change will be overwritten."
+msgstr "Het bestand op de schijf is daarna gewijzigd. Als je het werk herstelt en opslaat, wordt die wijziging overschreven."
+
+#: src/shared/qa.ts
+msgid "The final punctuation differs%s."
+msgstr "Het leesteken aan het einde verschilt%s."
+
+#: src/renderer/src/components/Tools.tsx
+msgid "The first %1$s of %2$s are shown. Change them and run the tool again for the others."
+msgstr "De eerste %1$s van %2$s worden getoond. Wijzig ze en voer de functie opnieuw uit voor de overige."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "The first %1$s of %2$s are shown. To go through all of them, open the project in the editor and use the Warnings filter."
+msgstr "De eerste %1$s van %2$s worden getoond. Open het project in de editor en gebruik het filter “Waarschuwingen” om ze allemaal te doorlopen."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "The glossary and similar translations are sent with every batch."
+msgstr "De woordenlijst en vergelijkbare vertalingen worden met elke batch meegestuurd."
+
+#: src/core/glossary.ts
+msgid "The glossary for “%s” is empty."
+msgstr "De woordenlijst voor “%s” is leeg."
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "The glossary in DeepL contains %s."
+msgstr "De woordenlijst in DeepL bevat %s."
+
+#: src/server/app.ts
+msgid "The glossary was not found."
+msgstr "De woordenlijst is niet gevonden."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "The glossary, memory, translators and logs are on your server. The app keeps a local copy, so it also works offline."
+msgstr "De woordenlijst, het geheugen, de vertaaldiensten en de logs staan op je server. De app bewaart een lokale kopie en werkt dus ook offline."
+
+#: src/main/settings.ts
+msgid "The key cannot be stored safely: the system has no available keyring. On Linux, install and unlock GNOME Keyring or KWallet and start Glosa again. Nothing was saved."
+msgstr "De sleutel kan niet veilig worden opgeslagen: het systeem heeft geen beschikbare sleutelbos. Installeer en ontgrendel op Linux GNOME Keyring of KWallet en start Glosa opnieuw. Er is niets opgeslagen."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "The key is only in the .env file on the server, it is never sent to the app."
+msgstr "De sleutel staat alleen in het .env-bestand op de server en wordt nooit naar de app verzonden."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "The key is sent only to this address."
+msgstr "De sleutel wordt alleen naar dit adres verzonden."
+
+#: src/main/updater.ts
+msgid "The latest.yml file contains no version."
+msgstr "Het bestand latest.yml bevat geen versie."
+
+#: src/server/app.ts
+msgid "The local AI is not enabled on the server (OLLAMA_URL)."
+msgstr "De lokale AI is niet ingeschakeld op de server (OLLAMA_URL)."
+
+#: src/server/app.ts
+msgid "The local AI is not enabled on the server."
+msgstr "De lokale AI is niet ingeschakeld op de server."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "The local copy is up to date."
+msgstr "De lokale kopie is up-to-date."
+
+#: src/server/app.ts
+msgid "The name or language is missing."
+msgstr "De naam of taal ontbreekt."
+
+#: src/server/app.ts
+msgid "The name, kind or language of the glossary is missing."
+msgstr "De naam, het soort of de taal van de woordenlijst ontbreekt."
+
+#: src/core/glossary.ts
+msgid "The plugin “%1$s” has no glossary for the language %2$s on translate.wordpress.org."
+msgstr "De plugin “%1$s” heeft op translate.wordpress.org geen woordenlijst voor de taal %2$s."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "The price of Claude is an estimate based on the price list and used tokens."
+msgstr "De prijs van Claude is een schatting op basis van de prijslijst en de gebruikte tokens."
+
+#: src/server/app.ts
+msgid "The project or language is missing."
+msgstr "Het project of de taal ontbreekt."
+
+#: src/main/wporg.ts
+msgid "The project “%1$s” in the language “%2$s” is not on translate.wordpress.org."
+msgstr "Het project “%1$s” in de taal “%2$s” staat niet op translate.wordpress.org."
+
+#: src/core/resources.ts
+msgid "The project “%s” was not found on translate.wordpress.org."
+msgstr "Het project “%s” is niet gevonden op translate.wordpress.org."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "The reason and the comment will be public on WordPress.org under your name."
+msgstr "De reden en de reactie zijn op WordPress.org openbaar zichtbaar onder je naam."
+
+#: src/main/wporg.ts
+msgid "The response is not a .po file (the project may have no strings)."
+msgstr "Het antwoord is geen .po-bestand (het project heeft mogelijk geen strings)."
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "The same text is untranslated in %s more place."
+msgid_plural "The same text is untranslated in %s more places."
+msgstr[0] "Dezelfde tekst is op nog %s plaats niet vertaald."
+msgstr[1] "Dezelfde tekst is op nog %s plaatsen niet vertaald."
+
+#: src/main/remote.ts
+msgid "The server address is not set (Settings → Connection)."
+msgstr "Het serveradres is niet ingesteld (Instellingen → Verbinding)."
+
+#: src/main/remote.ts
+msgid "The server denied access (403)."
+msgstr "De server heeft de toegang geweigerd (403)."
+
+#: src/main/remote.ts
+msgid "The server did not respond in time (%s)."
+msgstr "De server heeft niet op tijd gereageerd (%s)."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "The server is available"
+msgstr "De server is beschikbaar"
+
+#: src/renderer/src/App.tsx
+msgid "The server is available (%s)"
+msgstr "De server is beschikbaar (%s)"
+
+#: src/main/remote.ts
+msgid "The server is not available (%s)."
+msgstr "De server is niet beschikbaar (%s)."
+
+#: src/main/remote.ts
+msgid "The server is not responding in the home network and no public address is set."
+msgstr "De server reageert niet in het thuisnetwerk en er is geen openbaar adres ingesteld."
+
+#: src/renderer/src/components/Proofread.tsx
+msgid "The server is older and cannot proofread yet. Update it first."
+msgstr "De server is ouder en kan nog niet proeflezen. Werk deze eerst bij."
+
+#: src/main/remote.ts
+msgid "The server is unavailable (the tunnel is running, but the Glosa app is not responding)."
+msgstr "De server is niet beschikbaar (de tunnel is actief, maar de Glosa-app reageert niet)."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "The server is unavailable – you are working with the local copy"
+msgstr "De server is niet beschikbaar – je werkt met de lokale kopie"
+
+#: src/renderer/src/App.tsx
+msgid "The server is unavailable – you are working with the local copy%s"
+msgstr "De server is niet beschikbaar – je werkt met de lokale kopie%s"
+
+#: src/main/remote.ts
+msgid "The server rejected the device key – it is invalid or revoked."
+msgstr "De server heeft de apparaatsleutel geweigerd – deze is ongeldig of ingetrokken."
+
+#: src/main/remote.ts
+msgid "The server returned HTTP error %s."
+msgstr "De server gaf HTTP-fout %s terug."
+
+#: src/main/remote.ts
+msgid "The server sent no response."
+msgstr "De server heeft geen antwoord gestuurd."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "The server uses the token from “claude setup-token”; translations count towards the limits of your Claude subscription."
+msgstr "De server gebruikt de token van “claude setup-token”; vertalingen tellen mee voor de limieten van je Claude-abonnement."
+
+#: src/server/app.ts
+msgid "The source was not found."
+msgstr "De bron is niet gevonden."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "The state of translations on translate.wordpress.org. Click a project to open its parts and waiting suggestions."
+msgstr "De status van vertalingen op translate.wordpress.org. Klik op een project om de onderdelen en wachtende suggesties te openen."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "The suggestion is rejected, but the reason was not sent: %s"
+msgstr "De suggestie is afgewezen, maar de reden is niet verzonden: %s"
+
+#: src/renderer/src/App.tsx
+msgid "The term was added to the custom glossary."
+msgstr "De term is toegevoegd aan de eigen woordenlijst."
+
+#: src/main/wporg.ts
+msgid "The translate.wordpress.org page looks different from what Glosa knows."
+msgstr "De pagina translate.wordpress.org ziet er anders uit dan Glosa kent."
+
+#: src/main/index.ts
+msgid "The translation has unsaved changes. Do you really want to close?"
+msgstr "De vertaling heeft niet-opgeslagen wijzigingen. Wil je echt sluiten?"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "The translation is marked for review – confirming it saves it as finished."
+msgstr "De vertaling is gemarkeerd voor controle – door te bevestigen sla je die op als voltooid."
+
+#: src/shared/qa.ts
+msgid "The translation is missing%s."
+msgstr "De vertaling ontbreekt%s."
+
+#: src/shared/qa.ts
+msgid "The translation is the same as the source."
+msgstr "De vertaling is gelijk aan het origineel."
+
+#: src/renderer/src/components/SidePanel.tsx
+msgid "The translation memory is empty – download it in the Resources and AI section."
+msgstr "Het vertaalgeheugen is leeg – download het in het onderdeel “Bronnen en AI”."
+
+#: src/main/remote.ts
+msgid "The translation on the server failed."
+msgstr "De vertaling op de server is mislukt."
+
+#: src/renderer/src/App.tsx
+msgid "The translator returned no result."
+msgstr "De vertaaldienst gaf geen resultaat."
+
+#: src/server/app.ts
+msgid "The value of %s is too long."
+msgstr "De waarde voor %s is te lang."
+
+#: src/core/resources.ts
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/NewTranslation.tsx
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Theme"
+msgstr "Thema"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Themes"
+msgstr "Thema's"
+
+#: src/main/wporg.ts
+msgid "There is no form on the import page. You may not have access to the project, or the WordPress.org page has changed."
+msgstr "Er staat geen formulier op de importpagina. Misschien heb je geen toegang tot het project, of is de pagina van WordPress.org gewijzigd."
+
+#: src/main/updater.ts
+msgid "There is no release on GitHub yet (or the repository is private)."
+msgstr "Er is nog geen release op GitHub (of de repository is privé)."
+
+#: src/main/updater.ts
+msgid "There is no release on GitHub yet."
+msgstr "Er is nog geen release op GitHub."
+
+#: src/renderer/src/components/SidePanel.tsx
+msgid "There is no similar translation in the memory. Try AI."
+msgstr "Er staat geen vergelijkbare vertaling in het geheugen. Probeer AI."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "There is nothing in the glossary. You can download the WordPress.org glossary in the Resources and AI section."
+msgstr "De woordenlijst bevat hier niets over. Je kunt de WordPress.org-woordenlijst downloaden in het onderdeel “Bronnen en AI”."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "This computer only"
+msgstr "Alleen deze computer"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "This device"
+msgstr "Dit apparaat"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "This month %s"
+msgstr "Deze maand %s"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "This will take a while…"
+msgstr "Dit duurt even…"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Time"
+msgstr "Tijd"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "To approve"
+msgstr "Goed te keuren"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "To upload: %1$s · in DeepL %2$s · last %3$s. It is uploaded automatically before a translation when the glossary changes."
+msgstr "Te uploaden: %1$s · in DeepL %2$s · laatst %3$s. Als de woordenlijst is gewijzigd, wordt die vóór een vertaling automatisch geüpload."
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "To use a glossary in DeepL, set the DeepL key first."
+msgstr "Stel eerst de DeepL-sleutel in om een woordenlijst in DeepL te gebruiken."
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Toggle “needs review” (%s+U)"
+msgstr "“Te controleren” in-/uitschakelen (%s+U)"
+
+#: src/renderer/src/App.tsx
+msgid "Tools"
+msgstr "Gereedschap"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Total"
+msgstr "Totaal"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Translate %s"
+msgstr "%s vertalen"
+
+#: src/renderer/src/App.tsx
+msgid "Translate remaining"
+msgstr "Resterende vertalen"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Translate with AI"
+msgstr "Vertalen met AI"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Translated"
+msgstr "Vertaald"
+
+#: src/renderer/src/App.tsx
+msgid "Translated %1$s / %2$s · %3$s %"
+msgstr "Vertaald %1$s / %2$s · %3$s%"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Translated %s"
+msgstr "Vertaald: %s"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Translating %1$s / %2$s…"
+msgstr "%1$s / %2$s vertalen…"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Translating…"
+msgstr "Vertalen…"
+
+#: src/renderer/src/App.tsx
+#: src/renderer/src/components/EditorPanel.tsx
+#: src/renderer/src/components/Glossaries.tsx
+#: src/renderer/src/components/ServerTab.tsx
+#: src/renderer/src/components/SidePanel.tsx
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Translation"
+msgstr "Vertaling"
+
+#: src/renderer/src/components/Home.tsx
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Translation memory"
+msgstr "Vertaalgeheugen"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Translation memory · %s"
+msgstr "Vertaalgeheugen · %s"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Translation style for AI"
+msgstr "Vertaalstijl voor AI"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Translation variants: %s"
+msgstr "Vertaalvarianten: %s"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Translation – form %s"
+msgstr "Vertaling – vorm %s"
+
+#: src/main/index.ts
+msgid "Translations (PO, POT, MO)"
+msgstr "Vertalingen (PO, POT, MO)"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Translations for JavaScript and editor blocks"
+msgstr "Vertalingen voor JavaScript en editorblokken"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Translations on WordPress.org"
+msgstr "Vertalingen op WordPress.org"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/Proofread.tsx
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Translator"
+msgstr "Vertaaldienst"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Translator's note…"
+msgstr "Opmerking van de vertaler…"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/Home.tsx
+msgid "Translators"
+msgstr "Vertaaldiensten"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Translators, glossary and logs on the server"
+msgstr "Vertaaldiensten, woordenlijst en logs op de server"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Turned off in Settings → DeepL."
+msgstr "Uitgeschakeld in Instellingen → DeepL."
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Type"
+msgstr "Type"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Typo"
+msgstr "Typefout"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Typography"
+msgstr "Typografie"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Unchanged strings"
+msgstr "Ongewijzigde strings"
+
+#: src/main/index.ts
+msgid "Undo"
+msgstr "Ongedaan maken"
+
+#: src/main/wporg.ts
+msgid "Unexpected address for the feedback."
+msgstr "Onverwacht adres voor de feedback."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Unfinished"
+msgstr "Onvoltooid"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Unfinished only"
+msgstr "Alleen onvoltooide"
+
+#: src/main/wporg.ts
+msgid "Unknown suggestion status."
+msgstr "Onbekende status van de suggestie."
+
+#: src/main/index.ts
+msgid "Unsaved changes"
+msgstr "Niet-opgeslagen wijzigingen"
+
+#: src/renderer/src/App.tsx
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Untranslated"
+msgstr "Niet vertaald"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Untranslated, at most"
+msgstr "Niet vertaald (max.)"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Up to %s"
+msgstr "Tot %s"
+
+#: src/renderer/src/components/Glossaries.tsx
+#: src/renderer/src/components/Tools.tsx
+msgid "Update"
+msgstr "Bijwerken"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Update from a template"
+msgstr "Bijwerken vanuit een template"
+
+#: src/renderer/src/App.tsx
+msgid "Update from a template…"
+msgstr "Bijwerken vanuit een template…"
+
+#: src/renderer/src/App.tsx
+msgid "Updated from the template %s."
+msgstr "Bijgewerkt vanuit de template %s."
+
+#: src/renderer/src/App.tsx
+#: src/renderer/src/components/Updates.tsx
+msgid "Updates"
+msgstr "Updates"
+
+#: src/main/updater.ts
+msgid "Updates are not set up: the app was not built from a GitHub repository."
+msgstr "Updates zijn niet ingesteld: de app is niet gebouwd vanuit een GitHub-repository."
+
+#: src/renderer/src/components/Updates.tsx
+msgid "Updates are turned off."
+msgstr "Updates zijn uitgeschakeld."
+
+#: src/main/updater.ts
+msgid "Updates work only in the built app."
+msgstr "Updates werken alleen in de gebouwde app."
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Upload to DeepL now"
+msgstr "Nu uploaden naar DeepL"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Uploaded"
+msgstr "Geüpload"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Uploading…"
+msgstr "Uploaden…"
+
+#: src/shared/typography.ts
+msgid "Use one character … instead of three dots."
+msgstr "Gebruik één teken … in plaats van drie punten."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Use the custom glossary and built-in terminology in DeepL (they are uploaded to your DeepL account)"
+msgstr "De eigen woordenlijst en ingebouwde terminologie in DeepL gebruiken (ze worden geüpload naar je DeepL-account)"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Use there too"
+msgstr "Daar ook gebruiken"
+
+#: src/renderer/src/App.tsx
+msgid "Used %1$s of %2$s characters this month"
+msgstr "%1$s van %2$s tekens gebruikt deze maand"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Used %1$s of %2$s characters this month · <1>%3$s</1> left"
+msgstr "%1$s van %2$s tekens gebruikt deze maand · nog <1>%3$s</1> over"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Used %1$s of %2$s this month"
+msgstr "%1$s van %2$s gebruikt deze maand"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Used directly at home, over Cloudflare elsewhere."
+msgstr "Wordt thuis rechtstreeks gebruikt, elders via Cloudflare."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Uses up to %s characters"
+msgstr "Verbruikt maximaal %s tekens"
+
+#: src/shared/qa.ts
+msgid "Variables {…} do not match the source%s."
+msgstr "Variabelen {…} komen niet overeen met het origineel%s."
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Version"
+msgstr "Versie"
+
+#: src/renderer/src/components/Updates.tsx
+msgid "Version %1$s is available.%2$s"
+msgstr "Versie %1$s is beschikbaar.%2$s"
+
+#: src/renderer/src/components/Updates.tsx
+msgid "Version %s is downloaded. It will be installed after a restart (or the next time the app is closed)."
+msgstr "Versie %s is gedownload. Deze wordt geïnstalleerd na opnieuw starten (of de volgende keer dat de app wordt gesloten)."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Waiting"
+msgstr "Wachtend"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Waiting and needing review"
+msgstr "Wachtend en te controleren"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Waiting for approval"
+msgstr "Wacht op goedkeuring"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Waiting for sign-in…"
+msgstr "Wachten op aanmelding…"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Waiting suggestions"
+msgstr "Wachtende suggesties"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Waiting to be sent"
+msgstr "Wacht op verzending"
+
+#: src/renderer/src/App.tsx
+msgid "Warnings"
+msgstr "Waarschuwingen"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "What was done here"
+msgstr "Wat hier is gedaan"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "What will happen"
+msgstr "Wat er gaat gebeuren"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Where Glosa takes translation suggestions from. Everything is stored on your computer."
+msgstr "Waar Glosa vertaalsuggesties vandaan haalt. Alles wordt op je computer opgeslagen."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Where the translators run"
+msgstr "Waar de vertaaldiensten draaien"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Where to save"
+msgstr "Opslaglocatie"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Whole words only"
+msgstr "Alleen hele woorden"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Will be created"
+msgstr "Wordt aangemaakt"
+
+#: src/main/index.ts
+msgid "Window"
+msgstr "Venster"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Without a key, use the sign-in from the “ant auth login” command or the ANTHROPIC_API_KEY variable"
+msgstr "Zonder sleutel de aanmelding van het commando “ant auth login” of de variabele ANTHROPIC_API_KEY gebruiken"
+
+#: src/core/resources.ts
+msgid "WordPress (core)"
+msgstr "WordPress (core)"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "WordPress core"
+msgstr "WordPress core"
+
+#: src/main/wporg.ts
+msgid "WordPress.org did not allow the import – your sign-in has probably expired. Sign in again."
+msgstr "WordPress.org stond de import niet toe – je aanmelding is waarschijnlijk verlopen. Meld je opnieuw aan."
+
+#: src/main/wporg.ts
+msgid "WordPress.org did not confirm the change. Load the suggestions again and check your sign-in."
+msgstr "WordPress.org heeft de wijziging niet bevestigd. Laad de suggesties opnieuw en controleer je aanmelding."
+
+#: src/renderer/src/components/Glossaries.tsx
+#: src/renderer/src/components/Home.tsx
+msgid "WordPress.org glossary"
+msgstr "WordPress.org-woordenlijst"
+
+#: src/server/app.ts
+msgid "WordPress.org glossary %1$s: %2$s terms"
+msgstr "WordPress.org-woordenlijst %1$s: %2$s termen"
+
+#: src/renderer/src/App.tsx
+#: src/renderer/src/components/WporgPage.tsx
+msgid "WordPress.org overview"
+msgstr "WordPress.org-overzicht"
+
+#: src/main/wporg.ts
+msgid "WordPress.org rejected the change (%1$s)%2$s. Try loading the suggestions again."
+msgstr "WordPress.org heeft de wijziging geweigerd (%1$s)%2$s. Probeer de suggesties opnieuw te laden."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "WordPress.org reports a warning for this suggestion."
+msgstr "WordPress.org meldt een waarschuwing voor deze suggestie."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Working with files"
+msgstr "Werken met bestanden"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Write the translation…"
+msgstr "Schrijf de vertaling…"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "You are a translation editor of this project. If unchecked, the translations will be submitted as suggestions waiting for approval."
+msgstr "Je bent vertaalredacteur van dit project. Zonder vinkje worden de vertalingen ingediend als suggesties die op goedkeuring wachten."
+
+#: src/main/updater.ts
+msgid "You are not connected to the internet."
+msgstr "Je bent niet verbonden met internet."
+
+#: src/main/wporg.ts
+msgid "You are not signed in to WordPress.org."
+msgstr "Je bent niet aangemeld bij WordPress.org."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "You can find the model name in the documentation of the service."
+msgstr "De modelnaam vind je in de documentatie van de dienst."
+
+#: src/server/app.ts
+msgid "You cannot revoke this device from itself. Use another device or the server command line."
+msgstr "Je kunt dit apparaat niet vanaf het apparaat zelf intrekken. Gebruik een ander apparaat of de opdrachtregel van de server."
+
+#: src/main/wporg.ts
+msgid "You do not have permission for this change on WordPress.org."
+msgstr "Je hebt op WordPress.org geen rechten voor deze wijziging."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "You do not have permission to approve suggestions of this project, you can only view them."
+msgstr "Je hebt geen rechten om suggesties van dit project goed te keuren, je kunt ze alleen bekijken."
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "You enter the password directly on the WordPress.org page, Glosa does not see it."
+msgstr "Je voert het wachtwoord rechtstreeks op de pagina van WordPress.org in, Glosa ziet het niet."
+
+#: src/renderer/src/components/Home.tsx
+msgid "You have not opened anything in Glosa yet."
+msgstr "Je hebt nog niets geopend in Glosa."
+
+#: src/renderer/src/components/Updates.tsx
+msgid "You have the latest version."
+msgstr "Je hebt de nieuwste versie."
+
+#: src/renderer/src/App.tsx
+msgid "You have unsaved changes. Continue without saving?"
+msgstr "Je hebt niet-opgeslagen wijzigingen. Doorgaan zonder op te slaan?"
+
+#: src/renderer/src/components/Updates.tsx
+msgid "You have unsaved changes. Restart without saving?"
+msgstr "Je hebt niet-opgeslagen wijzigingen. Opnieuw starten zonder op te slaan?"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Your binding terms: they take precedence over other glossaries, the quality check watches them, and they are sent to AI and DeepL."
+msgstr "Je bindende termen: ze hebben voorrang op andere woordenlijsten, de kwaliteitscontrole let erop en ze worden naar AI en DeepL verzonden."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Your own .po / .mo…"
+msgstr "Eigen .po / .mo…"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Your own key"
+msgstr "Eigen sleutel"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Your style rules (formal/informal address, typography, established phrases…)."
+msgstr "Je stijlregels (formele/informele aanspreekvorm, typografie, vaste formuleringen…)."
+
+#: src/renderer/src/components/Home.tsx
+msgid "Your translations"
+msgstr "Je vertalingen"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "approved %s"
+msgstr "goedgekeurd %s"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "characters left"
+msgstr "tekens over"
+
+#: src/renderer/src/components/Home.tsx
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "done"
+msgstr "klaar"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "downloaded"
+msgstr "gedownload"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "e.g. contact-form-7"
+msgstr "bijv. contact-form-7"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "e.g. gemma3:27b"
+msgstr "bijv. gemma3:27b"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "e.g. http://localhost:1234/v1"
+msgstr "bijv. http://localhost:1234/v1"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "exact model name"
+msgstr "exacte modelnaam"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "failed"
+msgstr "mislukt"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/ServerTab.tsx
+msgid "free"
+msgstr "gratis"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "glossary"
+msgstr "woordenlijst"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "high"
+msgstr "hoog"
+
+#: src/main/remote.ts
+#: src/renderer/src/App.tsx
+msgid "home network"
+msgstr "thuisnetwerk"
+
+#: src/core/mt/deeplGlossary.ts
+msgid "invalid API key"
+msgstr "ongeldige API-sleutel"
+
+#: src/renderer/src/components/Home.tsx
+msgid "just now"
+msgstr "zojuist"
+
+#: src/renderer/src/components/Home.tsx
+msgid "key saved"
+msgstr "sleutel opgeslagen"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "key set"
+msgstr "sleutel ingesteld"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "language"
+msgstr "taal"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "language name"
+msgstr "taalnaam"
+
+#: src/renderer/src/components/Home.tsx
+msgid "language not specified"
+msgstr "taal niet opgegeven"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "last time %s"
+msgstr "laatst %s"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "local AI model"
+msgstr "model van de lokale AI"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "low"
+msgstr "laag"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "medium"
+msgstr "gemiddeld"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "model is not downloaded"
+msgstr "model is niet gedownload"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "model of OpenAI or another service"
+msgstr "model van OpenAI of een andere dienst"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/Glossaries.tsx
+msgid "never"
+msgstr "nooit"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "no change"
+msgstr "geen wijziging"
+
+#: src/renderer/src/components/Home.tsx
+#: src/renderer/src/components/ServerTab.tsx
+msgid "no key"
+msgstr "geen sleutel"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/ServerTab.tsx
+msgid "no model selected"
+msgstr "geen model geselecteerd"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "no translator is set up (Settings)"
+msgstr "geen vertaaldienst ingesteld (Instellingen)"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "not downloaded"
+msgstr "niet gedownload"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "not found"
+msgstr "niet gevonden"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "not running"
+msgstr "niet actief"
+
+#: src/renderer/src/components/Home.tsx
+msgid "not set up"
+msgstr "niet ingesteld"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "nothing"
+msgstr "niets"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "of them with a similar older translation (needs review)"
+msgstr "waarvan met een vergelijkbare oudere vertaling (te controleren)"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "optional – requires a powerful computer with a graphics card"
+msgstr "optioneel – vereist een krachtige computer met een grafische kaart"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "over Cloudflare"
+msgstr "via Cloudflare"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "over the home network"
+msgstr "via het thuisnetwerk"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "part of the app"
+msgstr "onderdeel van de app"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "plugin glossary: slug, e.g. woocommerce"
+msgstr "plugin-woordenlijst: slug, bijv. woocommerce"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "plugin template"
+msgstr "plugin-template"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "rejected %s"
+msgstr "afgewezen %s"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "revoked"
+msgstr "ingetrokken"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "saving mode"
+msgstr "spaarstand"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "slug, e.g. contact-form-7"
+msgstr "slug, bijv. contact-form-7"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "spent ~$%s"
+msgstr "uitgegeven ~$%s"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "submitted %s"
+msgstr "ingediend %s"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "subscription"
+msgstr "abonnement"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "theme template"
+msgstr "thematemplate"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "this month in Glosa"
+msgstr "deze maand in Glosa"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "this one"
+msgstr "dit apparaat"
+
+#: src/main/wporg.ts
+msgid "translate.wordpress.org returned error %s."
+msgstr "translate.wordpress.org gaf fout %s terug."
+
+#: src/core/mt/claudecode.ts
+msgid "translation failed"
+msgstr "vertaling mislukt"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "translation style"
+msgstr "vertaalstijl"
+
+#: src/renderer/src/components/Updates.tsx
+msgid "unknown error"
+msgstr "onbekende fout"
+
+#: src/renderer/src/components/Updates.tsx
+msgid "updated by hand"
+msgstr "wordt handmatig bijgewerkt"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "waiting for approval %s"
+msgstr "wacht op goedkeuring %s"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "wp-plugins/contact-form-7/stable (separate multiple projects with a comma)"
+msgstr "wp-plugins/contact-form-7/stable (scheid meerdere projecten met een komma)"
+
+#: src/renderer/src/components/Home.tsx
+msgid "yesterday"
+msgstr "gisteren"
+
+#: src/renderer/src/components/Home.tsx
+msgid "· %1$s · opened %2$s"
+msgstr "· %1$s · geopend: %2$s"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "· %s marked for review will not be submitted"
+msgstr "· gemarkeerd voor controle en dus niet ingediend: %s"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "· hint only"
+msgstr "· alleen hint"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "— select —"
+msgstr "— selecteren —"
+
+#: src/shared/qa.ts
+msgid "“%s”"
+msgstr "“%s”"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "•••••••• (saved – enter a new one to change it)"
+msgstr "•••••••• (opgeslagen – voer een nieuwe in om te wijzigen)"
+
+#: src/main/index.ts
+msgctxt "menu"
+msgid "Edit"
+msgstr "Bewerken"
+

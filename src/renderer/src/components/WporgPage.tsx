@@ -132,7 +132,7 @@ export function WporgPage({ locale, confirmDiscard, onOpened }: { locale: string
                   <input type="checkbox" checked={unfinished} onChange={(e) => setUnfinished(e.target.checked)} />
                   <span>{__('Unfinished only')}</span>
                 </label>
-                <select aria-label={__('Most untranslated')} value={max} onChange={(e) => setMax(Number(e.target.value))}>
+                <select aria-label={__('Untranslated, at most')} value={max} onChange={(e) => setMax(Number(e.target.value))}>
                   <option value={0}>{__('Any size')}</option>
                   {[50, 200, 1000].map((n) => (
                     <option key={n} value={n}>

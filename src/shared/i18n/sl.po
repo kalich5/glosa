@@ -1,0 +1,3533 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Glosa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sl_SI\n"
+"Plural-Forms: nplurals=4; plural=(n%100==1 ? 0 : n%100==2 ? 1 : n%100==3 || n%100==4 ? 2 : 3);\n"
+"X-Domain: glosa\n"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid " (approved)"
+msgstr " (odobreno)"
+
+#: src/shared/qa.ts
+msgid " (form %s)"
+msgstr " (oblika %s)"
+
+#: src/core/glossary.ts
+msgid " (it contains: %s)"
+msgstr " (vsebuje: %s)"
+
+#: src/renderer/src/components/Updates.tsx
+msgid " This installation does not update itself – download the new version from GitHub."
+msgstr " Ta namestitev se ne posodablja sama – novo različico prenesite z GitHuba."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid " · %s free from memory"
+msgstr " · brezplačno iz pomnilnika: %s"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid " · %s marked for review will not be written to MO, PHP and JSON"
+msgstr " · nizi za pregled (%s) ne bodo zapisani v MO, PHP in JSON"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid " · API"
+msgstr " · API"
+
+#: src/renderer/src/components/SidePanel.tsx
+msgid " · hint"
+msgstr " · namig"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid " · home network does not work: %s"
+msgstr " · domače omrežje ne deluje: %s"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid " · subscription"
+msgstr " · naročnina"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "%1$s via %2$s"
+msgstr "%1$s prek %2$s"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "%1$s · %2$s characters · machine translations will be marked for review"
+msgstr "%1$s · znakov: %2$s · strojni prevodi bodo označeni za pregled"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "%1$s · effort %2$s"
+msgstr "%1$s · napor: %2$s"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "%1$s · last change %2$s"
+msgstr "%1$s · zadnja sprememba %2$s"
+
+#: src/renderer/src/components/Home.tsx
+msgid "%1$s · this month $%2$s"
+msgstr "%1$s · ta mesec $%2$s"
+
+#: src/renderer/src/App.tsx
+msgid "%1$s+Enter confirm · %2$s+1–4 suggestion · %3$s+↑↓ move"
+msgstr "%1$s+Enter potrditev · %2$s+1–4 predlog · %3$s+↑↓ premik"
+
+#: src/main/wporg.ts
+msgid "%1$s: ERROR – %2$s"
+msgstr "%1$s: NAPAKA – %2$s"
+
+#: src/core/mt/openai.ts
+msgid "%1$s: HTTP error %2$s %3$s"
+msgstr "%1$s: napaka HTTP %2$s %3$s"
+
+#: src/core/mt/openai.ts
+msgid "%1$s: empty response %2$s"
+msgstr "%1$s: prazen odgovor %2$s"
+
+#: src/core/mt/openai.ts
+msgid "%1$s: the service is not responding (%2$s)."
+msgstr "%1$s: storitev se ne odziva (%2$s)."
+
+#: src/main/remote.ts
+msgid "%s AI translation is not available now; the glossary and memory work from the local copy."
+msgstr "%s Prevajanje z UI trenutno ni na voljo; slovarček in pomnilnik delujeta iz lokalne kopije."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "%s API key"
+msgstr "Ključ API za %s"
+
+#: src/renderer/src/components/Home.tsx
+#: src/renderer/src/components/ServerTab.tsx
+msgid "%s characters left"
+msgstr "preostalo znakov: %s"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "%s characters remaining"
+msgstr "Preostalo znakov: %s"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "%s chars"
+msgstr "%s zn."
+
+#: src/renderer/src/util.ts
+msgid "%s file"
+msgid_plural "%s files"
+msgstr[0] "%s datoteka"
+msgstr[1] "%s datoteki"
+msgstr[2] "%s datoteke"
+msgstr[3] "%s datotek"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "%s form"
+msgid_plural "%s forms"
+msgstr[0] "%s oblika"
+msgstr[1] "%s obliki"
+msgstr[2] "%s oblike"
+msgstr[3] "%s oblik"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "%s from the translation memory"
+msgstr "iz pomnilnika prevodov: %s"
+
+#: src/renderer/src/components/Home.tsx
+msgid "%s h ago"
+msgstr "pred %s h"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "%s is not set up – see Settings"
+msgstr "%s: ni nastavljeno – glejte nastavitve"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "%s item"
+msgid_plural "%s items"
+msgstr[0] "%s element"
+msgstr[1] "%s elementa"
+msgstr[2] "%s elementi"
+msgstr[3] "%s elementov"
+
+#: src/renderer/src/components/Home.tsx
+msgid "%s left"
+msgstr "preostalo: %s"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "%s matches at 100%"
+msgstr "100-odstotna ujemanja: %s"
+
+#: src/renderer/src/components/Home.tsx
+msgid "%s min ago"
+msgstr "pred %s min"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "%s removed"
+msgstr "odstranjeno: %s"
+
+#: src/renderer/src/util.ts
+msgid "%s string"
+msgid_plural "%s strings"
+msgstr[0] "%s niz"
+msgstr[1] "%s niza"
+msgstr[2] "%s nizi"
+msgstr[3] "%s nizov"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "%s term"
+msgid_plural "%s terms"
+msgstr[0] "%s izraz"
+msgstr[1] "%s izraza"
+msgstr[2] "%s izrazi"
+msgstr[3] "%s izrazov"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "%s tok."
+msgstr "%s žet."
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "%s untranslated"
+msgstr "neprevedeno: %s"
+
+#: src/renderer/src/components/Home.tsx
+msgid "%s · free"
+msgstr "%s · brezplačno"
+
+#: src/renderer/src/components/Home.tsx
+msgid "%s · subscription (Claude Code)"
+msgstr "%s · naročnina (Claude Code)"
+
+#: src/core/mt/openai.ts
+msgid "%s: invalid API key."
+msgstr "%s: neveljaven ključ API."
+
+#: src/core/mt/openai.ts
+msgid "%s: the model did not return valid JSON. Try a smaller batch or another model."
+msgstr "%s: model ni vrnil veljavnega JSON. Poskusite z manjšim paketom ali drugim modelom."
+
+#: src/core/mt/openai.ts
+msgid "%s: the model name is missing in Settings."
+msgstr "%s: v nastavitvah manjka ime modela."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "%s× memory"
+msgstr "%s× pomnilnik"
+
+#: src/renderer/src/components/SidePanel.tsx
+msgid "+ Term"
+msgstr "+ Izraz"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid ", minus the matches from memory"
+msgstr ", brez ujemanj iz pomnilnika"
+
+#: src/renderer/src/util.ts
+msgid "5 or more"
+msgstr "5 ali več"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "A key ending with “:fx” is automatically used with the free API (500,000 characters per month)."
+msgstr "Ključ, ki se konča z »:fx«, se samodejno uporabi z brezplačnim API-jem (500.000 znakov na mesec)."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "A service with an OpenAI-like interface, such as LM Studio. If it does not need a key, enter anything."
+msgstr "Storitev z vmesnikom, podobnim OpenAI, na primer LM Studio. Če ključa ne potrebuje, vnesite karkoli."
+
+#: src/shared/typography.ts
+msgid "A space is missing before %."
+msgstr "Pred znakom % manjka presledek."
+
+#: src/renderer/src/components/SidePanel.tsx
+msgid "AI"
+msgstr "UI"
+
+#: src/renderer/src/components/Proofread.tsx
+msgid "AI found nothing to correct."
+msgstr "UI ni našla ničesar za popravek."
+
+#: src/renderer/src/components/Proofread.tsx
+msgid "AI looks for mistakes in finished translations. It changes nothing by itself, you pick the corrections."
+msgstr "UI išče napake v dokončanih prevodih. Sama ne spremeni ničesar, popravke izberete vi."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "AI service model"
+msgstr "Model storitve UI"
+
+#: src/renderer/src/App.tsx
+msgid "AI spending: $%s"
+msgstr "Poraba za UI: $%s"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "API key"
+msgstr "Ključ API"
+
+#: src/main/index.ts
+msgid "About Glosa"
+msgstr "O aplikaciji Glosa"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "According to %s pricing"
+msgstr "Po ceniku %s"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "According to Anthropic pricing"
+msgstr "Po ceniku Anthropic"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Add %s to the .env file on the server and restart the container."
+msgstr "Dodajte %s v datoteko .env na strežniku in znova zaženite vsebnik."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Add CLAUDE_CODE_OAUTH_TOKEN (subscription) or ANTHROPIC_API_KEY (paid API) on the server."
+msgstr "Na strežniku dodajte CLAUDE_CODE_OAUTH_TOKEN (naročnina) ali ANTHROPIC_API_KEY (plačljivi API)."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Add a new computer on the server: <1>docker compose exec glosa node server.js device add \"Name\"</1>"
+msgstr "Nov računalnik dodate na strežniku: <1>docker compose exec glosa node server.js device add \"Ime\"</1>"
+
+#: src/renderer/src/components/SidePanel.tsx
+msgid "Add a term to the custom glossary"
+msgstr "Dodajte izraz v slovarček po meri"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Add term"
+msgstr "Dodaj izraz"
+
+#: src/renderer/src/components/SidePanel.tsx
+msgid "Add to the custom glossary"
+msgstr "Dodaj v slovarček po meri"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Add translations to the memory"
+msgstr "Dodaj prevode v pomnilnik"
+
+#: src/main/index.ts
+msgid "Add “%s” to the dictionary"
+msgstr "Dodaj »%s« v slovar"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Address in the home network (optional)"
+msgstr "Naslov v domačem omrežju (izbirno)"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "After saving, the app downloads the glossary and memory from the server, and translator settings will be saved there."
+msgstr "Po shranjevanju aplikacija prenese slovarček in pomnilnik s strežnika, tam pa se bodo shranjevale tudi nastavitve prevajalnikov."
+
+#: src/renderer/src/components/Tools.tsx
+msgid "After the update the file will have %s. Translations of removed strings stay at the end of the file as obsolete. The file on the disk changes only after you save it; the update cannot be undone with Ctrl+Z."
+msgstr "Vsebina datoteke po posodobitvi: %s. Prevodi odstranjenih nizov ostanejo na koncu datoteke kot zastareli. Datoteka na disku se spremeni šele, ko jo shranite; posodobitve ni mogoče razveljaviti s Ctrl+Z."
+
+#: src/renderer/src/App.tsx
+#: src/renderer/src/components/WporgPage.tsx
+msgid "All"
+msgstr "Vse"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "All events"
+msgstr "Vsi dogodki"
+
+#: src/main/index.ts
+msgid "All files"
+msgstr "Vse datoteke"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Also add terms from the WordPress.org glossary (DeepL then always takes the first translation variant)"
+msgstr "Dodaj tudi izraze iz slovarčka WordPress.org (DeepL potem vedno uporabi prvo različico prevoda)"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Also create a .mo file when saving"
+msgstr "Ob shranjevanju ustvari tudi datoteko .mo"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Also translate strings that need review again (%s)"
+msgstr "Znova prevedi tudi nize za pregled (%s)"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Also use translations of the WordPress core and other projects in the memory"
+msgstr "Uporabi tudi prevode jedra WordPressa in drugih projektov v pomnilniku"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Anthropic API key"
+msgstr "Ključ API za Anthropic"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Any size"
+msgstr "Poljubna velikost"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Appearance"
+msgstr "Videz"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Approve"
+msgstr "Odobri"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Approved"
+msgstr "Odobreno"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Approved translations from translate.wordpress.org – they are offered as matches and serve as a style example for AI."
+msgstr "Odobreni prevodi s translate.wordpress.org – ponujeni so kot ujemanja in služijo UI kot zgled sloga."
+
+#: src/renderer/src/components/SidePanel.tsx
+msgid "Assistant"
+msgstr "Pomočnik"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "At most about %s"
+msgstr "Največ približno %s"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Author: %s · "
+msgstr "Avtor: %s · "
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Back to the overview"
+msgstr "Nazaj na pregled"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Back to the project"
+msgstr "Nazaj na projekt"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Backup"
+msgstr "Varnostna kopija"
+
+#: src/server/app.ts
+msgid "Backup downloaded: %1$s glossaries, %2$s memory sources"
+msgstr "Varnostna kopija je prenesena – slovarčki: %1$s, viri pomnilnika: %2$s"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Backup saved: %s"
+msgstr "Varnostna kopija je shranjena: %s"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Bad quality (AI?)"
+msgstr "Slaba kakovost (UI?)"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Batch size for DeepL, Claude and other AI"
+msgstr "Velikost paketa za DeepL, Claude in drugo UI"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Batch size for the local AI (strings per request)"
+msgstr "Velikost paketa za lokalno UI (nizov na zahtevo)"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Branding"
+msgstr "Ime blagovne znamke"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Built-in terminology of the translation editor"
+msgstr "Vgrajena terminologija urejevalnika prevodov"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "CLAUDE_CODE_OAUTH_TOKEN (subscription) or ANTHROPIC_API_KEY"
+msgstr "CLAUDE_CODE_OAUTH_TOKEN (naročnina) ali ANTHROPIC_API_KEY"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "CSV table"
+msgstr "Tabela CSV"
+
+#: src/main/index.ts
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/NewTranslation.tsx
+#: src/renderer/src/components/Proofread.tsx
+#: src/renderer/src/components/SidePanel.tsx
+#: src/renderer/src/components/Tools.tsx
+#: src/renderer/src/components/WporgDialog.tsx
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Cancel"
+msgstr "Prekliči"
+
+#: src/renderer/src/components/Proofread.tsx
+#: src/renderer/src/components/Tools.tsx
+msgid "Change %s string"
+msgid_plural "Change %s strings"
+msgstr[0] "Spremeni %s niz"
+msgstr[1] "Spremeni %s niza"
+msgstr[2] "Spremeni %s nize"
+msgstr[3] "Spremeni %s nizov"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Change folder…"
+msgstr "Spremeni mapo…"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Changed plural (needs review)"
+msgstr "Spremenjena množina (za pregled)"
+
+#: src/renderer/src/App.tsx
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Changed: %s"
+msgstr "Spremenjeno: %s"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Characters / tokens"
+msgstr "Znaki / žetoni"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Check approved"
+msgstr "Preveri odobrene"
+
+#: src/renderer/src/components/Updates.tsx
+msgid "Check for updates"
+msgstr "Preveri posodobitve"
+
+#: src/renderer/src/components/Updates.tsx
+msgid "Check for updates automatically"
+msgstr "Samodejno preverjaj posodobitve"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Check of approved translations"
+msgstr "Preverjanje odobrenih prevodov"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Checked: %1$s, something to look at: %2$s. Nothing changes on WordPress.org."
+msgstr "Preverjeno: %1$s, za presojo: %2$s. Na WordPress.org se nič ne spremeni."
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Checking sign-in…"
+msgstr "Preverjanje prijave…"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Checking…"
+msgstr "Preverjanje…"
+
+#: src/renderer/src/components/Home.tsx
+msgid "Choose a .pot template – Glosa creates the translation and reuses finished translations"
+msgstr "Izberite predlogo .pot – Glosa ustvari prevod in prevzame že dokončane prevode"
+
+#: src/core/mt/claudecode.ts
+msgid "Claude Code failed (code %1$s)%2$s"
+msgstr "Claude Code se je končal z napako (koda %1$s)%2$s"
+
+#: src/core/mt/claudecode.ts
+msgid "Claude Code is not installed on the server (the “claude” program was not found)."
+msgstr "Claude Code ni nameščen na strežniku (programa »claude« ni bilo mogoče najti)."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Claude Code on the server translates with your Claude subscription. You pay only for the subscription; batches count towards its limits."
+msgstr "Prevaja Claude Code na strežniku z vašo naročnino na Claude. Plačate samo naročnino; paketi se štejejo v njene omejitve."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Claude Code with a subscription"
+msgstr "Claude Code z naročnino"
+
+#: src/core/mt/claudecode.ts
+msgid "Claude Code: sign-in failed – the token from “claude setup-token” is invalid or has expired."
+msgstr "Claude Code: prijava ni uspela – žeton iz »claude setup-token« ni veljaven ali je potekel."
+
+#: src/core/mt/claudecode.ts
+msgid "Claude Code: the subscription limit is used up, try again later."
+msgstr "Claude Code: omejitev naročnine je porabljena, poskusite znova pozneje."
+
+#: src/core/mt/claudecode.ts
+msgid "Claude Code: the translation took too long, use a smaller batch size."
+msgstr "Claude Code: prevajanje je trajalo predolgo, zmanjšajte velikost paketa."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Claude effort"
+msgstr "napor Claude"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Claude model"
+msgstr "model Claude"
+
+#: src/core/mt/claude.ts
+msgid "Claude refused to translate this request."
+msgstr "Claude je zavrnil prevod te zahteve."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Claude runs on the subscription – tokens are for your information, they are not paid separately."
+msgstr "Claude deluje prek naročnine – žetoni so prikazani le informativno in se ne plačujejo posebej."
+
+#: src/core/mt/claude.ts
+msgid "Claude: API error %1$s %2$s"
+msgstr "Claude: napaka API %1$s %2$s"
+
+#: src/core/mt/claude.ts
+msgid "Claude: invalid API key."
+msgstr "Claude: neveljaven ključ API."
+
+#: src/core/mt/claude.ts
+msgid "Claude: request limit exceeded, try again in a moment."
+msgstr "Claude: omejitev zahtev je presežena, poskusite znova čez nekaj trenutkov."
+
+#: src/core/mt/claude.ts
+msgid "Claude: the API key is missing. Enter it in Settings, or set ANTHROPIC_API_KEY, or sign in with “ant auth login”."
+msgstr "Claude: ključ API manjka. Vnesite ga v nastavitvah, nastavite ANTHROPIC_API_KEY ali se prijavite z »ant auth login«."
+
+#: src/core/mt/claude.ts
+msgid "Claude: the response was too long, use a smaller batch size."
+msgstr "Claude: odgovor je bil predolg, zmanjšajte velikost paketa."
+
+#: src/renderer/src/components/SidePanel.tsx
+msgid "Click to insert into the translation"
+msgstr "Kliknite za vstavljanje v prevod"
+
+#: src/renderer/src/components/SidePanel.tsx
+msgid "Click to use"
+msgstr "Kliknite za uporabo"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Click “Load models” and select the downloaded model – the choice is saved on the server and applies to all your computers."
+msgstr "Kliknite »Naloži modele« in izberite preneseni model – izbira se shrani na strežnik in velja za vse vaše računalnike."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Click “Load models” and select the downloaded model."
+msgstr "Kliknite »Naloži modele« in izberite preneseni model."
+
+#: src/main/index.ts
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/Proofread.tsx
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Close"
+msgstr "Zapri"
+
+#: src/main/index.ts
+msgid "Close without saving"
+msgstr "Zapri brez shranjevanja"
+
+#: src/main/remote.ts
+msgid "Cloudflare Access denied access – check the Client ID and Client Secret of the service token."
+msgstr "Cloudflare Access je zavrnil dostop – preverite Client ID in Client Secret storitvenega žetona."
+
+#: src/server/auth.ts
+msgid "Cloudflare Access verification is missing or invalid."
+msgstr "Preverjanje Cloudflare Access manjka ali ni veljavno."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Cloudflare tunnel"
+msgstr "Predor Cloudflare"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Comment for the author"
+msgstr "Komentar za avtorja"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Comment for the author (optional)"
+msgstr "Komentar za avtorja (izbirno)"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Compare with the project translations"
+msgstr "Primerjava s prevodi projekta"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Compare with the translation memory (project, core and others)"
+msgstr "Primerjava s pomnilnikom prevodov (projekt, jedro in drugo)"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Compiled file read by WordPress and other PHP apps"
+msgstr "Prevedena (binarna) datoteka, ki jo berejo WordPress in druge aplikacije PHP"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Confirm and next"
+msgstr "Potrdi in naprej"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Connected %1$s · device “%2$s” · server %3$s"
+msgstr "Povezano %1$s · naprava »%2$s« · strežnik %3$s"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Connected via"
+msgstr "Povezava prek"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Connection"
+msgstr "Povezava"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Consistency"
+msgstr "Doslednost"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Context: %s"
+msgstr "Kontekst: %s"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Context: <1>%s</1>"
+msgstr "Kontekst: <1>%s</1>"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Continuing without them."
+msgstr "Nadaljevanje brez njih."
+
+#: src/main/index.ts
+msgid "Copy"
+msgstr "Kopiraj"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Copy the source (%s+B)"
+msgstr "Kopiraj izvirnik (%s+B)"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Core"
+msgstr "Jedro"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Correct the typography"
+msgstr "Popravi tipografijo"
+
+#: src/core/resources.ts
+msgid "Could not download the WordPress core translations."
+msgstr "Prevodov jedra WordPressa ni bilo mogoče prenesti."
+
+#: src/core/glossary.ts
+msgid "Could not download the glossary for “%1$s” (HTTP %2$s)."
+msgstr "Slovarčka za »%1$s« ni bilo mogoče prenesti (HTTP %2$s)."
+
+#: src/core/glossary.ts
+msgid "Could not download the glossary of the plugin “%1$s” (HTTP %2$s)."
+msgstr "Slovarčka vtičnika »%1$s« ni bilo mogoče prenesti (HTTP %2$s)."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Could not load the limit status."
+msgstr "Stanja omejitve ni bilo mogoče naložiti."
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Create and reuse translations"
+msgstr "Ustvari in prevzemi prevode"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Create it on the server: docker compose exec glosa node server.js device add \"Computer name\""
+msgstr "Ustvarite ga na strežniku: docker compose exec glosa node server.js device add \"Ime računalnika\""
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Custom"
+msgstr "Po meri"
+
+#: src/shared/aiServices.ts
+msgid "Custom AI"
+msgstr "UI po meri"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Custom glossary"
+msgstr "Slovarček po meri"
+
+#: src/core/glossary.ts
+msgid "Custom glossary (%s)"
+msgstr "Slovarček po meri (%s)"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Custom glossary · %s"
+msgstr "Slovarček po meri · %s"
+
+#: src/core/resources.ts
+msgid "Custom: %s"
+msgstr "Po meri: %s"
+
+#: src/main/index.ts
+msgid "Cut"
+msgstr "Izreži"
+
+#: src/shared/typography.ts
+msgid "Czech quotation marks are „ and “."
+msgstr "Češki narekovaji so „ in “."
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Czech typography"
+msgstr "Češka tipografija"
+
+#: src/renderer/src/App.tsx
+msgid "Czech typography…"
+msgstr "Češka tipografija…"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Dark"
+msgstr "Temno"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "DeepL API key"
+msgstr "Ključ API za DeepL"
+
+#: src/core/translate.ts
+msgid "DeepL cannot proofread, choose an AI."
+msgstr "DeepL ne zna lektorirati, izberite UI."
+
+#: src/core/mt/deeplGlossary.ts
+msgid "DeepL did not accept the glossary: %s"
+msgstr "DeepL ni sprejel slovarčka: %s"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "DeepL formality"
+msgstr "formalnost DeepL"
+
+#: src/renderer/src/App.tsx
+msgid "DeepL: %s characters left"
+msgstr "DeepL: preostalo znakov: %s"
+
+#: src/core/mt/deepl.ts
+msgid "DeepL: HTTP error %1$s %2$s"
+msgstr "DeepL: napaka HTTP %1$s %2$s"
+
+#: src/core/mt/deepl.ts
+msgid "DeepL: HTTP error %s"
+msgstr "DeepL: napaka HTTP %s"
+
+#: src/core/mt/deepl.ts
+msgid "DeepL: invalid API key."
+msgstr "DeepL: neveljaven ključ API."
+
+#: src/core/mt/deepl.ts
+msgid "DeepL: the monthly character limit is used up."
+msgstr "DeepL: mesečna omejitev znakov je porabljena."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Default"
+msgstr "Privzeto"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Delete"
+msgstr "Izbriši"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Delete the saved key"
+msgstr "Izbriši shranjeni ključ"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Details"
+msgstr "Podrobnosti"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Developer note: %s"
+msgstr "Opomba razvijalca: %s"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Development (dev)"
+msgstr "Razvojna (dev)"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Device"
+msgstr "Naprava"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Device key"
+msgstr "Ključ naprave"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Devices"
+msgstr "Naprave"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Discard it"
+msgstr "Zavrzi"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Discard unsaved changes?"
+msgstr "Želite zavreči neshranjene spremembe?"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Do not reuse"
+msgstr "Ne prevzemi"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Done"
+msgstr "Končano"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Download"
+msgstr "Prenesi"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Download a model on the command line, e.g. <1>ollama pull gemma3:27b</1>. With 128 GB of RAM you can run larger models too (e.g. <2>llama3.3:70b</2>); a larger model = better translations, but slower."
+msgstr "V ukazni vrstici prenesite model, npr. <1>ollama pull gemma3:27b</1>. S 128 GB pomnilnika RAM lahko uporabljate tudi večje modele (npr. <2>llama3.3:70b</2>); večji model pomeni boljše, a počasnejše prevode."
+
+#: src/renderer/src/components/Home.tsx
+msgid "Download a plugin or theme translation from translate.wordpress.org"
+msgstr "Prenesite prevod vtičnika ali teme s translate.wordpress.org"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Download and install Ollama from ollama.com."
+msgstr "Prenesite in namestite Ollamo z ollama.com."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Download backup…"
+msgstr "Prenesi varnostno kopijo…"
+
+#: src/renderer/src/components/Updates.tsx
+msgid "Download from GitHub"
+msgstr "Prenesi z GitHuba"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Download glossary (%s)"
+msgstr "Prenos slovarčka (%s)"
+
+#: src/renderer/src/components/Home.tsx
+msgid "Download it in the Resources and AI section."
+msgstr "Prenesite ga v razdelku Viri in UI."
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Download plugin glossary"
+msgstr "Prenesi slovarček vtičnika"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Download translations of the plugin “%s”"
+msgstr "Prenos prevodov vtičnika »%s«"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Download translations of the theme “%s”"
+msgstr "Prenos prevodov teme »%s«"
+
+#: src/renderer/src/components/Home.tsx
+msgid "Downloaded"
+msgstr "Preneseno"
+
+#: src/server/app.ts
+msgid "Downloaded from WordPress.org: %1$s (%2$s)"
+msgstr "Preneseno z WordPress.org: %1$s (%2$s)"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Downloaded: %s."
+msgstr "Preneseno: %s."
+
+#: src/core/resources.ts
+msgid "Downloading %1$s failed (HTTP %2$s)."
+msgstr "Prenos %1$s ni uspel (HTTP %2$s)."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Downloading core…"
+msgstr "Prenašanje jedra…"
+
+#: src/renderer/src/components/Updates.tsx
+msgid "Downloading version %1$s… %2$s %"
+msgstr "Prenašanje različice %1$s… %2$s %"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/Glossaries.tsx
+#: src/renderer/src/components/ServerTab.tsx
+#: src/renderer/src/components/WporgDialog.tsx
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Downloading…"
+msgstr "Prenašanje…"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Downloads the current translation of a plugin, a theme or the WordPress core including untranslated strings. When finished, you can submit it back as suggestions."
+msgstr "Prenese trenutni prevod vtičnika, teme ali jedra WordPressa, vključno z neprevedenimi nizi. Ko končate, ga lahko pošljete nazaj kot predloge."
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Downloads the development version of the core: front end, administration, network administration, and continents and cities (wp/dev, …) as one file. When submitting, each subproject gets only its own strings."
+msgstr "Prenese razvojno različico jedra: spletišče, skrbništvo, skrbništvo omrežja ter celine in mesta (wp/dev, …) v eni datoteki. Ob pošiljanju vsak podprojekt dobi samo svoje nize."
+
+#: src/renderer/src/components/Home.tsx
+msgid "Drop a <1>.po</1>, <2>.pot</2> or <3>.mo</3> file here"
+msgstr "Sem spustite datoteko <1>.po</1>, <2>.pot</2> ali <3>.mo</3>"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "E.g. cs, sk, de, pt-br. Applies to the glossary and new translations."
+msgstr "Npr. cs, sk, de, pt-br. Velja za slovarček in nove prevode."
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Edit"
+msgstr "Uredi"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Edit in Settings"
+msgstr "Uredi v nastavitvah"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Edit on the web"
+msgstr "Uredi na spletu"
+
+#: src/renderer/src/App.tsx
+msgid "Editor"
+msgstr "Urejevalnik"
+
+#: src/renderer/src/App.tsx
+msgid "Editor (open a file first)"
+msgstr "Urejevalnik (najprej odprite datoteko)"
+
+#: src/renderer/src/App.tsx
+msgid "Editor – %s"
+msgstr "Urejevalnik – %s"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Effort"
+msgstr "Napor"
+
+#: src/renderer/src/components/Home.tsx
+msgid "Empty – start with the WordPress core."
+msgstr "Prazno – začnite z jedrom WordPressa."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "English source"
+msgstr "Angleški izvirnik"
+
+#: src/core/glossary.ts
+msgid "Enter a plugin slug, e.g. woocommerce."
+msgstr "Vnesite slug vtičnika, npr. woocommerce."
+
+#: src/main/wporgForm.ts
+msgid "Enter a slug (e.g. contact-form-7) or a link from translate.wordpress.org."
+msgstr "Vnesite slug (npr. contact-form-7) ali povezavo s translate.wordpress.org."
+
+#: src/core/resources.ts
+msgid "Enter a valid slug (e.g. woocommerce)."
+msgstr "Vnesite veljaven slug (npr. woocommerce)."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Enter the key from your DeepL API Free account in Settings."
+msgstr "V nastavitvah vnesite ključ iz svojega računa DeepL API Free."
+
+#: src/renderer/src/components/Glossaries.tsx
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Error"
+msgstr "Napaka"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Error: "
+msgstr "Napaka: "
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Errors"
+msgstr "Napake"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Estimate"
+msgstr "Ocena"
+
+#: src/renderer/src/components/Proofread.tsx
+msgid "Estimated price: at most about %s"
+msgstr "Ocenjena cena: največ približno %s"
+
+#: src/renderer/src/App.tsx
+msgid "Estimated spending on paid AI since the app was started"
+msgstr "Ocenjena poraba za plačljivo UI od zagona aplikacije"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Event"
+msgstr "Dogodek"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Everything is fine, there is nothing to correct."
+msgstr "Vse je v redu, ni česa popravljati."
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Everything is translated. Just review it and save."
+msgstr "Vse je prevedeno. Samo še preglejte in shranite."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Exact English source, e.g. Upgrade to Pro"
+msgstr "Točen angleški izvirnik, npr. Upgrade to Pro"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Exactly this source is not translated on WordPress.org yet."
+msgstr "Natanko ta izvirnik na WordPress.org še ni preveden."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Examples"
+msgstr "Primeri"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Excel, proofreading, handover to a translator"
+msgstr "Excel, lektoriranje, predaja prevajalcu"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Export"
+msgstr "Izvoz"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Export %s"
+msgstr "Izvozi: %s"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Export CSV"
+msgstr "Izvozi CSV"
+
+#: src/main/index.ts
+msgid "Export custom glossary"
+msgstr "Izvoz slovarčka po meri"
+
+#: src/main/index.ts
+msgid "Export folder"
+msgstr "Mapa za izvoz"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Export translation"
+msgstr "Izvoz prevoda"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Exported %1$s to %2$s"
+msgstr "Izvoženo: %1$s v %2$s"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Exporting…"
+msgstr "Izvažanje…"
+
+#: src/renderer/src/App.tsx
+msgid "Export…"
+msgstr "Izvoz…"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Fastest loading in recent WordPress, next to .mo"
+msgstr "Najhitrejše nalaganje v novejšem WordPressu, poleg .mo"
+
+#: src/server/app.ts
+msgid "File uploaded: %s"
+msgstr "Datoteka je naložena: %s"
+
+#: src/core/resources.ts
+#: src/server/app.ts
+msgid "File: %s"
+msgstr "Datoteka: %s"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Fill in the rest with AI"
+msgstr "Preostalo dopolni z UI"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Fill in with AI"
+msgstr "Dopolni z UI"
+
+#: src/renderer/src/App.tsx
+msgid "Filled in and marked for review: %s"
+msgstr "Izpolnjeno in označeno za pregled: %s"
+
+#: src/renderer/src/App.tsx
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Filter"
+msgstr "Filter"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Find"
+msgstr "Najdi"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Find and replace"
+msgstr "Najdi in zamenjaj"
+
+#: src/renderer/src/App.tsx
+msgid "Find and replace…"
+msgstr "Najdi in zamenjaj…"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Finished strings: <1>%s</1>"
+msgstr "Dokončani nizi: <1>%s</1>"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "First use the free translation memory from a match of"
+msgstr "Najprej uporabi brezplačni pomnilnik prevodov pri ujemanju od"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Follow the system"
+msgstr "Kot v sistemu"
+
+#: src/renderer/src/components/EditorPanel.tsx
+#: src/renderer/src/util.ts
+msgid "Form %s"
+msgstr "Oblika %s"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Formality"
+msgstr "Formalnost"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Formats"
+msgstr "Oblike zapisa"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Free"
+msgstr "Brezplačno"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Free limit of 500,000 characters/month"
+msgstr "Brezplačna omejitev 500.000 znakov/mesec"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Free, runs on your computer"
+msgstr "Brezplačno, deluje na vašem računalniku"
+
+#: src/renderer/src/components/Home.tsx
+msgid "From WordPress.org…"
+msgstr "Z WordPress.org…"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "From memory"
+msgstr "Iz pomnilnika"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "From the service token (Zero Trust → Access → Service Auth)."
+msgstr "Iz storitvenega žetona (Zero Trust → Access → Service Auth)."
+
+#: src/main/index.ts
+msgid "Full Screen"
+msgstr "Celozaslonski način"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Get it at %s. The key is sent only to this service."
+msgstr "Dobite ga na %s. Ključ se pošilja samo tej storitvi."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Get it at platform.claude.com → API Keys. The API is paid separately, the claude.ai subscription (Pro/Max) does not cover it."
+msgstr "Dobite ga na platform.claude.com → API Keys. API se plačuje posebej, naročnina claude.ai (Pro/Max) ga ne krije."
+
+#: src/main/updater.ts
+msgid "GitHub returned error %s."
+msgstr "GitHub je vrnil napako %s."
+
+#: src/renderer/src/components/Updates.tsx
+msgid "Glosa asks GitHub for a new version after start and then every 6 hours. Nothing else is sent. When turned off, it asks only when you click the button."
+msgstr "Glosa po zagonu in nato vsakih 6 ur pri GitHubu preveri, ali je na voljo nova različica. Nič drugega se ne pošlje. Če je to izklopljeno, preveri samo ob kliku na gumb."
+
+#: src/main/index.ts
+msgid "Glosa backup"
+msgstr "Varnostna kopija Glose"
+
+#: src/main/wporg.ts
+msgid "Glosa does not know which WordPress.org project the file belongs to."
+msgstr "Glosa ne ve, kateremu projektu na WordPress.org pripada datoteka."
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Glosa downloads the community translations of the project from translate.wordpress.org and reuses all strings that match 100%. You can send the rest straight to machine translation (DeepL, Claude)."
+msgstr "Glosa s translate.wordpress.org prenese prevode skupnosti za ta projekt in prevzame vse nize s 100-odstotnim ujemanjem. Preostale lahko takoj pošljete v strojno prevajanje (DeepL, Claude)."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Glosa remembers the formats and the folder for each project."
+msgstr "Glosa si za vsak projekt zapomni oblike zapisa in mapo."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Glosa server %s"
+msgstr "Strežnik Glosa %s"
+
+#: src/core/glossary.ts
+msgid "Glosa terminology (%s)"
+msgstr "Terminologija Glose (%s)"
+
+#: src/main/index.ts
+msgid "Glossaries (TBX, CSV)"
+msgstr "Slovarčki (TBX, CSV)"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Glossaries · %1$s · %2$s"
+msgstr "Slovarčki · %1$s · %2$s"
+
+#: src/renderer/src/components/Glossaries.tsx
+#: src/renderer/src/components/ServerTab.tsx
+#: src/renderer/src/components/SidePanel.tsx
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Glossary"
+msgstr "Slovarček"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Glossary and memory"
+msgstr "Slovarček in pomnilnik"
+
+#: src/server/app.ts
+msgid "Glossary downloaded: %s"
+msgstr "Slovarček je prenesen: %s"
+
+#: src/server/app.ts
+msgid "Glossary edited: %s"
+msgstr "Slovarček je urejen: %s"
+
+#: src/server/app.ts
+msgid "Glossary imported: %s"
+msgstr "Slovarček je uvožen: %s"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Glossary in DeepL"
+msgstr "Slovarček v DeepL"
+
+#: src/server/app.ts
+msgid "Glossary removed: %s"
+msgstr "Slovarček je odstranjen: %s"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Glossary terms"
+msgstr "Izrazi iz slovarčka"
+
+#: src/server/app.ts
+msgid "Glossary uploaded to DeepL"
+msgstr "Slovarček je naložen v DeepL"
+
+#: src/shared/qa.ts
+msgid "Glossary: “%1$s” → %2$s"
+msgstr "Slovarček: »%1$s« → %2$s"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "GlotPress skips translations that are already the same on WordPress.org."
+msgstr "GlotPress preskoči prevode, ki so na WordPress.org že enaki."
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Go through by hand"
+msgstr "Preglej ročno"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Go through suggestions"
+msgstr "Preglej predloge"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Grammar"
+msgstr "Slovnica"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Guessed from the template header – please check."
+msgstr "Ugotovljeno iz glave predloge – preverite."
+
+#: src/shared/qa.ts
+msgid "HTML tags do not match the source%s."
+msgstr "Oznake HTML se ne ujemajo z izvirnikom%s."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Hide"
+msgstr "Skrij"
+
+#: src/main/index.ts
+msgid "Hide Glosa"
+msgstr "Skrij Gloso"
+
+#: src/main/index.ts
+msgid "Hide Others"
+msgstr "Skrij druge"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "High – most careful"
+msgstr "Visok – najbolj skrbno"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "History"
+msgstr "Zgodovina"
+
+#: src/renderer/src/App.tsx
+msgid "Home"
+msgstr "Domov"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Home network"
+msgstr "Domače omrežje"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "How to set up the local AI"
+msgstr "Kako nastaviti lokalno UI"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Import TBX / CSV…"
+msgstr "Uvozi TBX / CSV…"
+
+#: src/main/index.ts
+msgid "Import glossary"
+msgstr "Uvoz slovarčka"
+
+#: src/main/index.ts
+msgid "Import translations into the memory"
+msgstr "Uvoz prevodov v pomnilnik"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Imported: %s."
+msgstr "Uvoženo: %s."
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Importing…"
+msgstr "Uvažanje…"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Included in the subscription"
+msgstr "Vključeno v naročnino"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Incomplete"
+msgstr "Nepopolno"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Interface language"
+msgstr "Jezik vmesnika"
+
+#: src/server/app.ts
+msgid "Invalid JSON."
+msgstr "Neveljaven JSON."
+
+#: src/server/app.ts
+msgid "Invalid events."
+msgstr "Neveljavni dogodki."
+
+#: src/server/app.ts
+msgid "Invalid glossary data."
+msgstr "Neveljavni podatki slovarčka."
+
+#: src/server/app.ts
+msgid "Invalid glossary term."
+msgstr "Neveljaven izraz v slovarčku."
+
+#: src/server/app.ts
+msgid "Invalid item to translate."
+msgstr "Neveljaven element za prevajanje."
+
+#: src/server/app.ts
+msgid "Invalid items to translate."
+msgstr "Neveljavni elementi za prevajanje."
+
+#: src/server/app.ts
+msgid "Invalid language code."
+msgstr "Neveljavna koda jezika."
+
+#: src/server/app.ts
+msgid "Invalid month."
+msgstr "Neveljaven mesec."
+
+#: src/server/auth.ts
+msgid "Invalid or revoked device key."
+msgstr "Ključ naprave ni veljaven ali je bil preklican."
+
+#: src/server/app.ts
+msgid "Invalid plugin slug or language code."
+msgstr "Neveljaven slug vtičnika ali koda jezika."
+
+#: src/server/app.ts
+msgid "Invalid project kind."
+msgstr "Neveljavna vrsta projekta."
+
+#: src/main/wporg.ts
+msgid "Invalid project path “%s”."
+msgstr "Neveljavna pot projekta »%s«."
+
+#: src/server/app.ts
+msgid "Invalid slug."
+msgstr "Neveljaven slug."
+
+#: src/server/app.ts
+msgid "Invalid translation memory data."
+msgstr "Neveljavni podatki pomnilnika prevodov."
+
+#: src/server/app.ts
+msgid "Invalid translation memory item."
+msgstr "Neveljaven element pomnilnika prevodov."
+
+#: src/server/app.ts
+msgid "Invalid translator."
+msgstr "Neveljaven prevajalnik."
+
+#: src/server/app.ts
+msgid "Invalid value of %s."
+msgstr "Neveljavna vrednost %s."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "It runs on a computer with a graphics card; the server connects to it using the address <1>OLLAMA_URL</1> in the file <2>deploy/.env</2>."
+msgstr "Deluje na računalniku z grafično kartico; strežnik se z njim poveže prek naslova <1>OLLAMA_URL</1> v datoteki <2>deploy/.env</2>."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Keys and data are here"
+msgstr "Ključi in podatki so tukaj"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Language"
+msgstr "Jezik"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Language (code on translate.wordpress.org)"
+msgstr "Jezik (koda na translate.wordpress.org)"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Language name for AI"
+msgstr "Ime jezika za UI"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Last seen"
+msgstr "Nazadnje aktivno"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Last synchronization"
+msgstr "Zadnja sinhronizacija"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Last time Glosa did not close properly and the translation was not saved."
+msgstr "Glosa se zadnjič ni pravilno zaprla in prevod ni bil shranjen."
+
+#: src/shared/qa.ts
+msgid "Leading or trailing spaces differ%s."
+msgstr "Presledki na začetku ali koncu se razlikujejo%s."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Least left"
+msgstr "Najmanj preostalih"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Left to translate: %s. You can fill them in with machine translation, or go through them by hand."
+msgstr "Še za prevesti: %s. Dopolnite lahko s strojnim prevodom ali pa pregledate ročno."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Light"
+msgstr "Svetlo"
+
+#: src/renderer/src/App.tsx
+msgid "List of strings"
+msgstr "Seznam nizov"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Load again"
+msgstr "Naloži znova"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Load models"
+msgstr "Naloži modele"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Load more"
+msgstr "Naloži več"
+
+#: src/renderer/src/components/Glossaries.tsx
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Loading…"
+msgstr "Nalaganje…"
+
+#: src/renderer/src/App.tsx
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/Home.tsx
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Local AI"
+msgstr "Lokalna UI"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Local AI (Ollama)"
+msgstr "Lokalna UI (Ollama)"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Local AI:"
+msgstr "Lokalna UI:"
+
+#: src/renderer/src/App.tsx
+msgid "Local AI: %s tokens free"
+msgstr "Lokalna UI · brezplačnih žetonov: %s"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Log"
+msgstr "Dnevnik"
+
+#: src/renderer/src/components/Updates.tsx
+msgid "Looking for a new version…"
+msgstr "Iskanje nove različice…"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Low – fast and cheap"
+msgstr "Nizek – hitro in poceni"
+
+#: src/renderer/src/App.tsx
+msgid "Main navigation"
+msgstr "Glavna navigacija"
+
+#: src/renderer/src/components/Home.tsx
+msgid "Manage resources and AI →"
+msgstr "Upravljanje virov in UI →"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Mark machine translations for review"
+msgstr "Označi strojne prevode za pregled"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Match case"
+msgstr "Razlikuj velike in male črke"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Matches below 100% will be marked for review."
+msgstr "Ujemanja pod 100 % bodo označena za pregled."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Medium"
+msgstr "Srednji"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Memory"
+msgstr "Pomnilnik"
+
+#: src/main/index.ts
+msgid "Minimize"
+msgstr "Minimiraj"
+
+#: src/renderer/src/components/Home.tsx
+msgid "Missing"
+msgstr "Manjka"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Missing on the server"
+msgstr "Manjka na strežniku"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Model"
+msgstr "Model"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Most complete"
+msgstr "Najbolj dokončani"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Most left"
+msgstr "Največ preostalih"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Most popular"
+msgstr "Najbolj priljubljeni"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Most strings of the template are not in this file. Is it a template of the same project?"
+msgstr "Večine nizov iz predloge ni v tej datoteki. Je to predloga istega projekta?"
+
+#: src/renderer/src/App.tsx
+#: src/renderer/src/components/Dialogs.tsx
+msgid "My server"
+msgstr "Moj strežnik"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Name"
+msgstr "Ime"
+
+#: src/renderer/src/App.tsx
+#: src/renderer/src/components/EditorPanel.tsx
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Needs review"
+msgstr "Za pregled"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Needs up to %1$s characters, only %2$s left"
+msgstr "Potrebnih znakov: do %1$s, preostalo le še: %2$s"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "New strings"
+msgstr "Novi nizi"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "New translation"
+msgstr "Nov prevod"
+
+#: src/renderer/src/components/Home.tsx
+msgid "New translation from a template"
+msgstr "Nov prevod iz predloge"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Next to the source file"
+msgstr "Ob izvorni datoteki"
+
+#: src/renderer/src/components/Proofread.tsx
+msgid "No AI is set up. DeepL cannot proofread."
+msgstr "Nobena UI ni nastavljena. DeepL ne zna lektorirati."
+
+#: src/main/wporg.ts
+msgid "No finished string belongs to a project on WordPress.org."
+msgstr "Noben dokončan niz ne pripada projektu na WordPress.org."
+
+#: src/renderer/src/components/SidePanel.tsx
+msgid "No glossary terms."
+msgstr "Ni izrazov iz slovarčka."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "No key"
+msgstr "Brez ključa"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "No model"
+msgstr "Brez modela"
+
+#: src/core/translate.ts
+msgid "No model is selected for the local AI (Ollama)."
+msgstr "Za lokalno UI (Ollama) ni izbran noben model."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "No project has waiting suggestions."
+msgstr "Noben projekt nima čakajočih predlogov."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "No records yet."
+msgstr "Zapisov še ni."
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "No sign-in is needed to download."
+msgstr "Za prenos prijava ni potrebna."
+
+#: src/renderer/src/components/EntryList.tsx
+msgid "No strings match the filter."
+msgstr "Filtru ne ustreza noben niz."
+
+#: src/main/index.ts
+msgid "No suggestions"
+msgstr "Ni predlogov"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "No terms yet. Add the first one, or add them right from the editor with the “+” button next to the glossary."
+msgstr "Izrazov še ni. Dodajte prvega ali pa jih dodajajte kar v urejevalniku z gumbom »+« ob slovarčku."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "No translator is set up."
+msgstr "Noben prevajalnik ni nastavljen."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "No waiting suggestions."
+msgstr "Ni čakajočih predlogov."
+
+#: src/renderer/src/components/Updates.tsx
+msgid "Not checked yet."
+msgstr "Še ni preverjeno."
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Not filled in"
+msgstr "Ni izpolnjeno"
+
+#: src/server/app.ts
+msgid "Not found."
+msgstr "Ni najdeno."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Not running"
+msgstr "Se ne izvaja"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Not set up"
+msgstr "Ni nastavljeno"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Not set up – see Settings"
+msgstr "Ni nastavljeno – glejte nastavitve"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Not signed in"
+msgstr "Niste prijavljeni"
+
+#: src/renderer/src/components/EditorPanel.tsx
+#: src/renderer/src/components/EntryList.tsx
+msgid "Not translated"
+msgstr "Ni prevedeno"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Not uploaded"
+msgstr "Ni naloženo"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Note"
+msgstr "Opomba"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Nothing found."
+msgstr "Nič ni bilo najdeno."
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Nothing to replace."
+msgstr "Ni ničesar za zamenjavo."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Nothing was translated this month."
+msgstr "Ta mesec ni bilo nič prevedeno."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Nothing yet. Every submission, approval and rejection from this Glosa is recorded here."
+msgstr "Zaenkrat nič. Tu se beležijo vsa pošiljanja, odobritve in zavrnitve iz te Glose."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Nothing yet. Start by downloading the WordPress core."
+msgstr "Zaenkrat nič. Začnite s prenosom jedra WordPressa."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Occurrences"
+msgstr "Pojavitve"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Off"
+msgstr "Izklopljeno"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Ollama address"
+msgstr "Naslov Ollame"
+
+#: src/server/app.ts
+msgid "Ollama is not responding."
+msgstr "Ollama se ne odziva."
+
+#: src/core/mt/ollama.ts
+msgid "Ollama is not running at %s. Start the Ollama app (icon in the system tray) and try again."
+msgstr "Ollama se ne izvaja na %s. Zaženite aplikacijo Ollama (ikona v sistemski vrstici) in poskusite znova."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Ollama is running, but no model is downloaded. See the instructions below."
+msgstr "Ollama se izvaja, vendar ni prenesen noben model. Glejte navodila spodaj."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Ollama · %s · free, data does not leave the computer"
+msgstr "Ollama · %s · brezplačno, podatki ne zapustijo računalnika"
+
+#: src/core/mt/ollama.ts
+msgid "Ollama: HTTP error %1$s %2$s"
+msgstr "Ollama: napaka HTTP %1$s %2$s"
+
+#: src/core/mt/ollama.ts
+msgid "Ollama: HTTP error %s"
+msgstr "Ollama: napaka HTTP %s"
+
+#: src/core/mt/ollama.ts
+msgid "Ollama: the model did not return valid JSON. Try a smaller batch or another model."
+msgstr "Ollama: model ni vrnil veljavnega JSON. Poskusite z manjšim paketom ali drugim modelom."
+
+#: src/core/mt/ollama.ts
+msgid "Ollama: the model “%1$s” is not downloaded. Run in a terminal: ollama pull %2$s"
+msgstr "Ollama: model »%1$s« ni prenesen. V terminalu zaženite: ollama pull %2$s"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "On the computer with Ollama, download a model, e.g. <1>ollama pull gemma3:27b</1>. The server has the address of that computer in <2>OLLAMA_URL</2> (see deploy/README.md)."
+msgstr "Na računalniku z Ollamo prenesite model, npr. <1>ollama pull gemma3:27b</1>. Strežnik ima naslov tega računalnika v <2>OLLAMA_URL</2> (glejte deploy/README.md)."
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Only finished strings are submitted; WordPress.org saves them directly as approved."
+msgstr "Pošljejo se samo dokončani nizi; WordPress.org jih shrani neposredno kot odobrene."
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Only finished strings are submitted; on WordPress.org they appear as suggestions waiting for approval."
+msgstr "Pošljejo se samo dokončani nizi; na WordPress.org se prikažejo kot predlogi, ki čakajo na odobritev."
+
+#: src/renderer/src/components/Proofread.tsx
+msgid "Only strings in the current filter and search (%s)"
+msgstr "Samo nizi v trenutnem filtru in iskanju (%s)"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Open"
+msgstr "Odpri"
+
+#: src/renderer/src/components/Home.tsx
+msgid "Open .po / .mo"
+msgstr "Odpri .po / .mo"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/Proofread.tsx
+msgid "Open Settings"
+msgstr "Odpri nastavitve"
+
+#: src/renderer/src/components/Home.tsx
+msgid "Open a file you are working on, or start a new translation from a .pot template."
+msgstr "Odprite datoteko, na kateri delate, ali začnite nov prevod iz predloge .pot."
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Open a translation from WordPress.org"
+msgstr "Odpri prevod z WordPress.org"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Open in the editor"
+msgstr "Odpri v urejevalniku"
+
+#: src/main/index.ts
+msgid "Open translation"
+msgstr "Odpri prevod"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "OpenAI and others"
+msgstr "OpenAI in drugi"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "OpenAI, Gemini and other AI"
+msgstr "OpenAI, Gemini in druga UI"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Other"
+msgstr "Drugo"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Other (custom address)"
+msgstr "Drugo (naslov po meri)"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Paid"
+msgstr "Plačljivo"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Paid API"
+msgstr "Plačljivi API"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Part"
+msgstr "Del"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Part of speech"
+msgstr "Besedna vrsta"
+
+#: src/main/index.ts
+msgid "Paste"
+msgstr "Prilepi"
+
+#: src/shared/qa.ts
+msgid "Placeholders (%%s, %%d…) do not match the source%s."
+msgstr "Označbe mest (%%s, %%d…) se ne ujemajo z izvirnikom%s."
+
+#: src/core/resources.ts
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/NewTranslation.tsx
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Plugin"
+msgstr "Vtičnik"
+
+#: src/core/glossary.ts
+msgid "Plugin %1$s (%2$s)"
+msgstr "Vtičnik %1$s (%2$s)"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Plugin slug for the project glossary"
+msgstr "Slug vtičnika za slovarček projekta"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Plugins"
+msgstr "Vtičniki"
+
+#: src/renderer/src/util.ts
+msgid "Plural"
+msgstr "Množina"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Plural:"
+msgstr "Množina:"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Previous source text: %s"
+msgstr "Prejšnje besedilo izvirnika: %s"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Price"
+msgstr "Cena"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Progress"
+msgstr "Potek"
+
+#: src/renderer/src/components/WporgDialog.tsx
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Project"
+msgstr "Projekt"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Project on WordPress.org"
+msgstr "Projekt na WordPress.org"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Project type"
+msgstr "Vrsta projekta"
+
+#: src/renderer/src/components/Proofread.tsx
+msgid "Proofread %1$s of %2$s, proposals: %3$s"
+msgstr "Pregledano %1$s od %2$s, predlogov: %3$s"
+
+#: src/renderer/src/components/Proofread.tsx
+msgid "Proofread %s"
+msgstr "Lektoriraj: %s"
+
+#: src/renderer/src/components/Proofread.tsx
+msgid "Proofread with AI"
+msgstr "Lektoriranje z UI"
+
+#: src/renderer/src/App.tsx
+msgid "Proofread with AI…"
+msgstr "Lektoriranje z UI…"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Punctuation"
+msgstr "Ločila"
+
+#: src/main/index.ts
+msgid "Quit Glosa"
+msgstr "Zapri Gloso"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Quotation marks „ “, the character … and non-breaking spaces before % and after one-letter words. Placeholders, tags, shortcodes and addresses stay as they are."
+msgstr "Narekovaji „ “, znak … in nedeljivi presledki pred % in za enočrkovnimi besedami. Označbe mest, oznake, kratke kode in naslovi ostanejo nespremenjeni."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Rather formal"
+msgstr "Bolj formalno (vikanje)"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Rather informal"
+msgstr "Bolj neformalno (tikanje)"
+
+#: src/renderer/src/components/Home.tsx
+msgid "Ready to work"
+msgstr "Pripravljenost na delo"
+
+#: src/renderer/src/components/Home.tsx
+msgid "Recent"
+msgstr "Nedavno"
+
+#: src/main/index.ts
+msgid "Redo"
+msgstr "Uveljavi"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Refresh"
+msgstr "Osveži"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Reject"
+msgstr "Zavrni"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Reject and send"
+msgstr "Zavrni in pošlji"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Reject with a reason…"
+msgstr "Zavrni z razlogom…"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Rejected"
+msgstr "Zavrnjeno"
+
+#: src/server/auth.ts
+msgid "Rejected: Cloudflare Access verification is missing or invalid %s"
+msgstr "Zavrnjeno: preverjanje Cloudflare Access manjka ali ni veljavno %s"
+
+#: src/server/auth.ts
+msgid "Rejected: invalid device key %s"
+msgstr "Zavrnjeno: neveljaven ključ naprave %s"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Remove"
+msgstr "Odstrani"
+
+#: src/renderer/src/components/Home.tsx
+msgid "Remove from the list"
+msgstr "Odstrani s seznama"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Removed strings"
+msgstr "Odstranjeni nizi"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Replace with"
+msgstr "Zamenjaj z"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Requests"
+msgstr "Zahteve"
+
+#: src/renderer/src/App.tsx
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Resources and AI"
+msgstr "Viri in UI"
+
+#: src/renderer/src/components/Updates.tsx
+msgid "Restart and install"
+msgstr "Znova zaženi in namesti"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Restore"
+msgstr "Obnovi"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Restore from backup…"
+msgstr "Obnovi iz varnostne kopije…"
+
+#: src/main/index.ts
+msgid "Restore the server from a backup"
+msgstr "Obnovitev strežnika iz varnostne kopije"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Restore the server from a backup? The current glossaries, translation memory and settings on the server will be replaced by the backup. Devices and the log will stay."
+msgstr "Želite strežnik obnoviti iz varnostne kopije? Trenutne slovarčke, pomnilnik prevodov in nastavitve na strežniku bo nadomestila vsebina varnostne kopije. Naprave in dnevnik bodo ostali."
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Restore unsaved work?"
+msgstr "Želite obnoviti neshranjeno delo?"
+
+#: src/server/app.ts
+msgid "Restored from a backup: %1$s glossaries, %2$s memory sources"
+msgstr "Obnovljeno iz varnostne kopije – slovarčki: %1$s, viri pomnilnika: %2$s"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Restored from the backup – glossaries: %1$s, memory sources: %2$s."
+msgstr "Obnovljeno iz varnostne kopije – slovarčki: %1$s, viri pomnilnika: %2$s."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Restoring…"
+msgstr "Obnavljanje…"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Result"
+msgstr "Rezultat"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Reuse from WordPress.org"
+msgstr "Prevzem z WordPress.org"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Reused %1$s of %2$s strings"
+msgstr "Prevzeti nizi: %1$s od %2$s"
+
+#: src/renderer/src/App.tsx
+msgid "Reused %1$s of %2$s strings."
+msgstr "Prevzeti nizi: %1$s od %2$s."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Review of suggestions"
+msgstr "Pregled predlogov"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Review the results"
+msgstr "Preglej rezultate"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Revoke"
+msgstr "Prekliči veljavnost"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Revoke the device key “%s”? This device will no longer be able to connect to the server."
+msgstr "Želite preklicati ključ naprave »%s«? Ta naprava se ne bo mogla več povezati s strežnikom."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Running"
+msgstr "Se izvaja"
+
+#: src/renderer/src/App.tsx
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Save"
+msgstr "Shrani"
+
+#: src/renderer/src/App.tsx
+msgid "Save as (%s+Shift+S)"
+msgstr "Shrani kot (%s+Shift+S)"
+
+#: src/renderer/src/App.tsx
+msgid "Save as…"
+msgstr "Shrani kot…"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Save directly as approved"
+msgstr "Shrani neposredno kot odobreno"
+
+#: src/main/index.ts
+msgid "Save server backup"
+msgstr "Shrani varnostno kopijo strežnika"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Save settings"
+msgstr "Shrani nastavitve"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Save the connection settings first"
+msgstr "Najprej shranite nastavitve povezave"
+
+#: src/main/index.ts
+msgid "Save translation"
+msgstr "Shrani prevod"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Saved to %s"
+msgstr "Shranjeno v %s"
+
+#: src/renderer/src/App.tsx
+msgid "Saved: %1$s%2$s"
+msgstr "Shranjeno: %1$s%2$s"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Saved: %s."
+msgstr "Shranjeno: %s."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Saving"
+msgstr "Shranjevanje"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Saving mode"
+msgstr "Varčni način"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Saving mode: use memory matches from"
+msgstr "Varčni način: uporabi ujemanja iz pomnilnika od"
+
+#: src/main/index.ts
+msgid "Saving to the translation memory failed"
+msgstr "Shranjevanje v pomnilnik prevodov ni uspelo"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Saving…"
+msgstr "Shranjevanje…"
+
+#: src/renderer/src/App.tsx
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Search"
+msgstr "Iskanje"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Search for a project"
+msgstr "Iskanje projekta"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Search for a project and confirm with Enter"
+msgstr "Poiščite projekt in potrdite s tipko Enter"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Search for a project, source or translation"
+msgstr "Iskanje projekta, izvirnika ali prevoda"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Search for a term…"
+msgstr "Iskanje izraza…"
+
+#: src/renderer/src/App.tsx
+msgid "Search in source and translation…"
+msgstr "Iskanje po izvirniku in prevodu…"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Search in the history"
+msgstr "Iskanje po zgodovini"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Searches the translations of the whole file, never the source texts."
+msgstr "Išče po prevodih v celotni datoteki, nikoli po izvirnikih."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Searching on WordPress.org…"
+msgstr "Iskanje na WordPress.org…"
+
+#: src/main/index.ts
+msgid "Select All"
+msgstr "Izberi vse"
+
+#: src/renderer/src/App.tsx
+msgid "Select a string on the left."
+msgstr "Izberite niz na levi."
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Select all"
+msgstr "Izberi vse"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Select at least one format."
+msgstr "Izberite vsaj eno obliko zapisa."
+
+#: src/main/index.ts
+msgid "Select the new template"
+msgstr "Izberite novo predlogo"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Server"
+msgstr "Strežnik"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Server address (Cloudflare)"
+msgstr "Naslov strežnika (Cloudflare)"
+
+#: src/server/app.ts
+msgid "Server error."
+msgstr "Napaka strežnika."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Service"
+msgstr "Storitev"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Service address"
+msgstr "Naslov storitve"
+
+#: src/renderer/src/App.tsx
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Settings"
+msgstr "Nastavitve"
+
+#: src/renderer/src/App.tsx
+msgid "Settings saved."
+msgstr "Nastavitve so shranjene."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Show strings"
+msgstr "Pokaži nize"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Show the translation on translate.wordpress.org"
+msgstr "Prikaži prevod na translate.wordpress.org"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Show the waiting suggestions on translate.wordpress.org"
+msgstr "Prikaži čakajoče predloge na translate.wordpress.org"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Showing the first 500 of %s."
+msgstr "Prikazanih je prvih 500. Skupaj: %s."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Shown only once, when the token is created."
+msgstr "Prikaže se samo enkrat, ob ustvarjanju žetona."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Shows how the same text is translated in the core, plugins and themes, and what the glossary says about it."
+msgstr "Prikaže, kako je isto besedilo prevedeno v jedru, vtičnikih in temah ter kaj o njem pravi slovarček."
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Sign in"
+msgstr "Prijava"
+
+#: src/main/wporg.ts
+msgid "Sign in to WordPress.org"
+msgstr "Prijava v WordPress.org"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Sign out"
+msgstr "Odjava"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Sign-in"
+msgstr "Prijava"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Signed in"
+msgstr "Prijavljeni ste"
+
+#: src/renderer/src/util.ts
+msgid "Singular"
+msgstr "Ednina"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Slug or a link from translate.wordpress.org"
+msgstr "Slug ali povezava s translate.wordpress.org"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Sorting"
+msgstr "Razvrščanje"
+
+#: src/renderer/src/components/EditorPanel.tsx
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Source"
+msgstr "Izvirnik"
+
+#: src/renderer/src/components/Glossaries.tsx
+#: src/renderer/src/components/SidePanel.tsx
+msgid "Source (en)"
+msgstr "Izvirnik (en)"
+
+#: src/server/app.ts
+msgid "Source removed: %s"
+msgstr "Vir je odstranjen: %s"
+
+#: src/renderer/src/components/SidePanel.tsx
+msgid "Source term"
+msgstr "Izvirni izraz"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Source translation – Poedit, Loco Translate, GlotPress, further editing"
+msgstr "Izvorni prevod – Poedit, Loco Translate, GlotPress, nadaljnje urejanje"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Spending and usage"
+msgstr "Stroški in poraba"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Stable (stable)"
+msgstr "Stabilna (stable)"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Start Ollama, or install it from ollama.com."
+msgstr "Zaženite Ollamo ali jo namestite z ollama.com."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Start translation"
+msgstr "Začni prevajanje"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/Proofread.tsx
+msgid "Stop"
+msgstr "Ustavi"
+
+#: src/renderer/src/App.tsx
+msgid "Stopped by the user."
+msgstr "Ustavil uporabnik."
+
+#: src/renderer/src/components/Proofread.tsx
+msgid "Stopping…"
+msgstr "Ustavljanje…"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Stored on the server"
+msgstr "Shranjeno na strežniku"
+
+#: src/renderer/src/App.tsx
+msgid "String %1$s of %2$s"
+msgstr "Niz %1$s od %2$s"
+
+#: src/renderer/src/components/EntryList.tsx
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Strings"
+msgstr "Nizi"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Style Guide"
+msgstr "Slogovni priročnik"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Submission"
+msgstr "Pošiljanje"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Submit %s"
+msgstr "Pošlji: %s"
+
+#: src/renderer/src/App.tsx
+msgid "Submit finished strings as suggestions to translate.wordpress.org"
+msgstr "Pošlji dokončane nize kot predloge na translate.wordpress.org"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Submit the translation to WordPress.org"
+msgstr "Pošlji prevod na WordPress.org"
+
+#: src/renderer/src/App.tsx
+msgid "Submit to WordPress.org"
+msgstr "Pošlji na WordPress.org"
+
+#: src/main/wporg.ts
+msgid "Submitted."
+msgstr "Poslano."
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Submitted: %1$s to WordPress.org%2$s."
+msgstr "Poslano na WordPress.org: %1$s%2$s."
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Submitting…"
+msgstr "Pošiljanje…"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Subscription"
+msgstr "Naročnina"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Subscription via Claude Code"
+msgstr "Naročnina prek Claude Code"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Suggest a translation (%s)"
+msgstr "Predlagaj prevod (%s)"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Suggest:"
+msgstr "Predlagaj:"
+
+#: src/renderer/src/components/SidePanel.tsx
+msgid "Suggestions"
+msgstr "Predlogi"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Synchronize"
+msgstr "Sinhroniziraj"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Synchronizing…"
+msgstr "Sinhroniziranje…"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Target language"
+msgstr "Ciljni jezik"
+
+#: src/renderer/src/App.tsx
+msgid "Template"
+msgstr "Predloga"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Template and language"
+msgstr "Predloga in jezik"
+
+#: src/main/index.ts
+msgid "Templates (POT, PO)"
+msgstr "Predloge (POT, PO)"
+
+#: src/renderer/src/components/SidePanel.tsx
+msgid "Term translation"
+msgstr "Prevod izraza"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Terms"
+msgstr "Izrazi"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Terms are highlighted in the source and shown in the right panel. A plugin glossary applies only to files of that plugin (by text domain). The built-in terminology takes precedence over WordPress.org and CSV, but gives way to the custom glossary and the plugin glossary. The quality check watches all of them except TBX; terminology from TBX (e.g. Microsoft) serves only as a hint. You can download the TBX from Microsoft Terminology at learn.microsoft.com/globalization/reference/microsoft-terminology."
+msgstr "Izrazi so označeni v izvirniku in prikazani v desnem podoknu. Slovarček vtičnika velja samo za datoteke tega vtičnika (glede na text domain). Vgrajena terminologija ima prednost pred WordPress.org in CSV, a se umakne slovarčku po meri in slovarčku vtičnika. Preverjanje kakovosti upošteva vse razen TBX; terminologija iz TBX (npr. Microsoftova) je le namig. TBX z Microsoftovo terminologijo lahko prenesete na learn.microsoft.com/globalization/reference/microsoft-terminology."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Test connection"
+msgstr "Preizkusi povezavo"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Testing…"
+msgstr "Preizkušanje…"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "That is all: %s."
+msgstr "To je vse: %s."
+
+#: src/core/mt/openai.ts
+msgid "The AI service address must start with https:// (http:// works only on this computer and in the home network)."
+msgstr "Naslov storitve UI se mora začeti s https:// (http:// deluje samo v tem računalniku in domačem omrežju)."
+
+#: src/core/translate.ts
+msgid "The API key for %s is missing."
+msgstr "Manjka ključ API za %s."
+
+#: src/core/translate.ts
+msgid "The Claude API key is missing."
+msgstr "Manjka ključ API za Claude."
+
+#: src/core/translate.ts
+#: src/main/index.ts
+msgid "The DeepL API key is missing."
+msgstr "Manjka ključ API za DeepL."
+
+#: src/main/remote.ts
+msgid "The DeepL key is not set on the server (DEEPL_API_KEY in .env)."
+msgstr "Na strežniku ni nastavljen ključ DeepL (DEEPL_API_KEY v .env)."
+
+#: src/main/wporgForm.ts
+msgid "The WordPress.org suggestions page looks different from what Glosa knows."
+msgstr "Stran s predlogi na WordPress.org je drugačna, kot jo pozna Glosa."
+
+#: src/main/index.ts
+msgid "The app is not in the “My server” mode."
+msgstr "Aplikacija ni v načinu »Moj strežnik«."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "The backup contains settings, glossaries and the translation memory. It does not include device keys and the log."
+msgstr "Varnostna kopija vsebuje nastavitve, slovarčke in pomnilnik prevodov. Ključev naprav in dnevnika ne vsebuje."
+
+#: src/server/app.ts
+msgid "The backup is damaged (the glossary or memory has an invalid form)."
+msgstr "Varnostna kopija je poškodovana (slovarček ali pomnilnik nima veljavne oblike)."
+
+#: src/renderer/src/components/Updates.tsx
+msgid "The check failed: %s"
+msgstr "Preverjanje ni uspelo: %s"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "The claude.ai subscription does not cover the API – you need a key from platform.claude.com or the “ant auth login” sign-in. To use your subscription, switch to the “My server” mode."
+msgstr "Naročnina claude.ai ne krije API-ja – potrebujete ključ s platform.claude.com ali prijavo »ant auth login«. Če želite uporabiti naročnino, preklopite v način »Moj strežnik«."
+
+#: src/main/remote.ts
+msgid "The connection to the server was lost during the translation."
+msgstr "Povezava s strežnikom se je med prevajanjem prekinila."
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "The copies will be marked for review, the context may differ."
+msgstr "Kopije bodo označene za pregled, kontekst je lahko drugačen."
+
+#: src/core/paths.ts
+msgid "The data folder is not set."
+msgstr "Mapa s podatki ni nastavljena."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "The default is claude-opus-5-5; claude-sonnet-5-5 or claude-haiku-5-5 are cheaper."
+msgstr "Privzeti model je claude-opus-5-5; claude-sonnet-5-5 in claude-haiku-5-5 sta cenejša."
+
+#: src/main/remote.ts
+msgid "The device key is missing (Settings → Connection)."
+msgstr "Manjka ključ naprave (Nastavitve → Povezava)."
+
+#: src/main/wporg.ts
+msgid "The file has no finished strings to submit."
+msgstr "Datoteka nima dokončanih nizov za pošiljanje."
+
+#: src/core/glossary.ts
+msgid "The file has no terms (expected columns: source, translation, part of speech, description)."
+msgstr "V datoteki ni izrazov (pričakovani stolpci: izvirnik, prevod, besedna vrsta, opis)."
+
+#: src/core/glossary.ts
+msgid "The file has no terms for the language “%1$s”%2$s."
+msgstr "V datoteki ni izrazov za jezik »%1$s«%2$s."
+
+#: src/main/index.ts
+msgid "The file is not a Glosa backup (it cannot be read as JSON)."
+msgstr "Datoteka ni varnostna kopija Glose (ni je mogoče prebrati kot JSON)."
+
+#: src/server/app.ts
+msgid "The file is not a Glosa backup."
+msgstr "Datoteka ni varnostna kopija Glose."
+
+#: src/renderer/src/components/Tools.tsx
+msgid "The file on the disk was changed later. If you restore the work and save it, that change will be overwritten."
+msgstr "Datoteka na disku se je pozneje spremenila. Če delo obnovite in shranite, bo ta sprememba prepisana."
+
+#: src/shared/qa.ts
+msgid "The final punctuation differs%s."
+msgstr "Končno ločilo se razlikuje%s."
+
+#: src/renderer/src/components/Tools.tsx
+msgid "The first %1$s of %2$s are shown. Change them and run the tool again for the others."
+msgstr "Prikazani so prvi zadetki: %1$s od %2$s. Spremenite jih in za preostale znova zaženite orodje."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "The first %1$s of %2$s are shown. To go through all of them, open the project in the editor and use the Warnings filter."
+msgstr "Prikazani so prvi zadetki: %1$s od %2$s. Za pregled vseh odprite projekt v urejevalniku in uporabite filter Opozorila."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "The glossary and similar translations are sent with every batch."
+msgstr "Slovarček in podobni prevodi se pošljejo z vsakim paketom."
+
+#: src/core/glossary.ts
+msgid "The glossary for “%s” is empty."
+msgstr "Slovarček za »%s« je prazen."
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "The glossary in DeepL contains %s."
+msgstr "Slovarček v DeepL vsebuje: %s."
+
+#: src/server/app.ts
+msgid "The glossary was not found."
+msgstr "Slovarčka ni bilo mogoče najti."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "The glossary, memory, translators and logs are on your server. The app keeps a local copy, so it also works offline."
+msgstr "Slovarček, pomnilnik, prevajalniki in dnevniki so na vašem strežniku. Aplikacija hrani lokalno kopijo, zato deluje tudi brez povezave."
+
+#: src/main/settings.ts
+msgid "The key cannot be stored safely: the system has no available keyring. On Linux, install and unlock GNOME Keyring or KWallet and start Glosa again. Nothing was saved."
+msgstr "Ključa ni mogoče varno shraniti: v sistemu ni na voljo zbirka ključev. V Linuxu namestite in odklenite GNOME Keyring ali KWallet ter znova zaženite Gloso. Nič ni bilo shranjeno."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "The key is only in the .env file on the server, it is never sent to the app."
+msgstr "Ključ je samo v datoteki .env na strežniku in se nikoli ne pošlje aplikaciji."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "The key is sent only to this address."
+msgstr "Ključ se pošilja samo na ta naslov."
+
+#: src/main/updater.ts
+msgid "The latest.yml file contains no version."
+msgstr "V datoteki latest.yml ni različice."
+
+#: src/server/app.ts
+msgid "The local AI is not enabled on the server (OLLAMA_URL)."
+msgstr "Lokalna UI na strežniku ni omogočena (OLLAMA_URL)."
+
+#: src/server/app.ts
+msgid "The local AI is not enabled on the server."
+msgstr "Lokalna UI na strežniku ni omogočena."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "The local copy is up to date."
+msgstr "Lokalna kopija je posodobljena."
+
+#: src/server/app.ts
+msgid "The name or language is missing."
+msgstr "Manjka ime ali jezik."
+
+#: src/server/app.ts
+msgid "The name, kind or language of the glossary is missing."
+msgstr "Manjka ime, vrsta ali jezik slovarčka."
+
+#: src/core/glossary.ts
+msgid "The plugin “%1$s” has no glossary for the language %2$s on translate.wordpress.org."
+msgstr "Vtičnik »%1$s« na translate.wordpress.org nima slovarčka za jezik %2$s."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "The price of Claude is an estimate based on the price list and used tokens."
+msgstr "Cena za Claude je ocena na podlagi cenika in porabljenih žetonov."
+
+#: src/server/app.ts
+msgid "The project or language is missing."
+msgstr "Manjka projekt ali jezik."
+
+#: src/main/wporg.ts
+msgid "The project “%1$s” in the language “%2$s” is not on translate.wordpress.org."
+msgstr "Projekta »%1$s« v jeziku »%2$s« ni na translate.wordpress.org."
+
+#: src/core/resources.ts
+msgid "The project “%s” was not found on translate.wordpress.org."
+msgstr "Projekta »%s« ni bilo mogoče najti na translate.wordpress.org."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "The reason and the comment will be public on WordPress.org under your name."
+msgstr "Razlog in komentar bosta na WordPress.org javno vidna pod vašim imenom."
+
+#: src/main/wporg.ts
+msgid "The response is not a .po file (the project may have no strings)."
+msgstr "Odgovor ni datoteka .po (projekt morda nima nizov)."
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "The same text is untranslated in %s more place."
+msgid_plural "The same text is untranslated in %s more places."
+msgstr[0] "Isto besedilo ni prevedeno še na %s mestu."
+msgstr[1] "Isto besedilo ni prevedeno še na %s mestih."
+msgstr[2] "Isto besedilo ni prevedeno še na %s mestih."
+msgstr[3] "Isto besedilo ni prevedeno še na %s mestih."
+
+#: src/main/remote.ts
+msgid "The server address is not set (Settings → Connection)."
+msgstr "Naslov strežnika ni nastavljen (Nastavitve → Povezava)."
+
+#: src/main/remote.ts
+msgid "The server denied access (403)."
+msgstr "Strežnik je zavrnil dostop (403)."
+
+#: src/main/remote.ts
+msgid "The server did not respond in time (%s)."
+msgstr "Strežnik se ni pravočasno odzval (%s)."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "The server is available"
+msgstr "Strežnik je na voljo"
+
+#: src/renderer/src/App.tsx
+msgid "The server is available (%s)"
+msgstr "Strežnik je na voljo (%s)"
+
+#: src/main/remote.ts
+msgid "The server is not available (%s)."
+msgstr "Strežnik ni na voljo (%s)."
+
+#: src/main/remote.ts
+msgid "The server is not responding in the home network and no public address is set."
+msgstr "Strežnik se v domačem omrežju ne odziva, javni naslov pa ni nastavljen."
+
+#: src/renderer/src/components/Proofread.tsx
+msgid "The server is older and cannot proofread yet. Update it first."
+msgstr "Strežnik je starejši in še ne podpira lektoriranja. Najprej ga posodobite."
+
+#: src/main/remote.ts
+msgid "The server is unavailable (the tunnel is running, but the Glosa app is not responding)."
+msgstr "Strežnik ni na voljo (predor deluje, vendar se aplikacija Glosa ne odziva)."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "The server is unavailable – you are working with the local copy"
+msgstr "Strežnik ni na voljo – delate z lokalno kopijo"
+
+#: src/renderer/src/App.tsx
+msgid "The server is unavailable – you are working with the local copy%s"
+msgstr "Strežnik ni na voljo – delate z lokalno kopijo%s"
+
+#: src/main/remote.ts
+msgid "The server rejected the device key – it is invalid or revoked."
+msgstr "Strežnik je zavrnil ključ naprave – ni veljaven ali je bil preklican."
+
+#: src/main/remote.ts
+msgid "The server returned HTTP error %s."
+msgstr "Strežnik je vrnil napako HTTP %s."
+
+#: src/main/remote.ts
+msgid "The server sent no response."
+msgstr "Strežnik ni poslal odgovora."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "The server uses the token from “claude setup-token”; translations count towards the limits of your Claude subscription."
+msgstr "Strežnik uporablja žeton iz »claude setup-token«; prevodi se štejejo v omejitve vaše naročnine na Claude."
+
+#: src/server/app.ts
+msgid "The source was not found."
+msgstr "Vira ni bilo mogoče najti."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "The state of translations on translate.wordpress.org. Click a project to open its parts and waiting suggestions."
+msgstr "Stanje prevodov na translate.wordpress.org. Kliknite projekt, da odprete njegove dele in čakajoče predloge."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "The suggestion is rejected, but the reason was not sent: %s"
+msgstr "Predlog je zavrnjen, vendar razlog ni bil poslan: %s"
+
+#: src/renderer/src/App.tsx
+msgid "The term was added to the custom glossary."
+msgstr "Izraz je dodan v slovarček po meri."
+
+#: src/main/wporg.ts
+msgid "The translate.wordpress.org page looks different from what Glosa knows."
+msgstr "Stran translate.wordpress.org je drugačna, kot jo pozna Glosa."
+
+#: src/main/index.ts
+msgid "The translation has unsaved changes. Do you really want to close?"
+msgstr "Prevod vsebuje neshranjene spremembe. Ali ga res želite zapreti?"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "The translation is marked for review – confirming it saves it as finished."
+msgstr "Prevod je označen za pregled – ob potrditvi se shrani kot dokončan."
+
+#: src/shared/qa.ts
+msgid "The translation is missing%s."
+msgstr "Prevod manjka%s."
+
+#: src/shared/qa.ts
+msgid "The translation is the same as the source."
+msgstr "Prevod je enak izvirniku."
+
+#: src/renderer/src/components/SidePanel.tsx
+msgid "The translation memory is empty – download it in the Resources and AI section."
+msgstr "Pomnilnik prevodov je prazen – prenesite ga v razdelku Viri in UI."
+
+#: src/main/remote.ts
+msgid "The translation on the server failed."
+msgstr "Prevajanje na strežniku ni uspelo."
+
+#: src/renderer/src/App.tsx
+msgid "The translator returned no result."
+msgstr "Prevajalnik ni vrnil rezultata."
+
+#: src/server/app.ts
+msgid "The value of %s is too long."
+msgstr "Vrednost %s je predolga."
+
+#: src/core/resources.ts
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/NewTranslation.tsx
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Theme"
+msgstr "Tema"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Themes"
+msgstr "Teme"
+
+#: src/main/wporg.ts
+msgid "There is no form on the import page. You may not have access to the project, or the WordPress.org page has changed."
+msgstr "Na strani za uvoz ni obrazca. Morda nimate dostopa do projekta ali pa se je stran WordPress.org spremenila."
+
+#: src/main/updater.ts
+msgid "There is no release on GitHub yet (or the repository is private)."
+msgstr "Na GitHubu še ni nobene izdaje (ali pa je repozitorij zaseben)."
+
+#: src/main/updater.ts
+msgid "There is no release on GitHub yet."
+msgstr "Na GitHubu še ni nobene izdaje."
+
+#: src/renderer/src/components/SidePanel.tsx
+msgid "There is no similar translation in the memory. Try AI."
+msgstr "V pomnilniku ni podobnega prevoda. Poskusite z UI."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "There is nothing in the glossary. You can download the WordPress.org glossary in the Resources and AI section."
+msgstr "V slovarčku ni ničesar. Slovarček WordPress.org lahko prenesete v razdelku Viri in UI."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "This computer only"
+msgstr "Samo ta računalnik"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "This device"
+msgstr "Ta naprava"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "This month %s"
+msgstr "Ta mesec %s"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "This will take a while…"
+msgstr "To bo trajalo nekaj časa…"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Time"
+msgstr "Čas"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "To approve"
+msgstr "Za odobritev"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "To upload: %1$s · in DeepL %2$s · last %3$s. It is uploaded automatically before a translation when the glossary changes."
+msgstr "Za nalaganje: %1$s · v DeepL: %2$s · nazadnje: %3$s. Ob spremembi slovarčka se samodejno naloži pred prevajanjem."
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "To use a glossary in DeepL, set the DeepL key first."
+msgstr "Za uporabo slovarčka v DeepL najprej nastavite ključ DeepL."
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Toggle “needs review” (%s+U)"
+msgstr "Preklopi »za pregled« (%s+U)"
+
+#: src/renderer/src/App.tsx
+msgid "Tools"
+msgstr "Orodja"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Total"
+msgstr "Skupaj"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Translate %s"
+msgstr "Prevedi: %s"
+
+#: src/renderer/src/App.tsx
+msgid "Translate remaining"
+msgstr "Prevedi preostalo"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Translate with AI"
+msgstr "Prevedi z UI"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Translated"
+msgstr "Prevedeno"
+
+#: src/renderer/src/App.tsx
+msgid "Translated %1$s / %2$s · %3$s %"
+msgstr "Prevedeno %1$s / %2$s · %3$s %"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Translated %s"
+msgstr "Prevedeno: %s"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Translating %1$s / %2$s…"
+msgstr "Prevajanje %1$s / %2$s…"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Translating…"
+msgstr "Prevajanje…"
+
+#: src/renderer/src/App.tsx
+#: src/renderer/src/components/EditorPanel.tsx
+#: src/renderer/src/components/Glossaries.tsx
+#: src/renderer/src/components/ServerTab.tsx
+#: src/renderer/src/components/SidePanel.tsx
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Translation"
+msgstr "Prevod"
+
+#: src/renderer/src/components/Home.tsx
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Translation memory"
+msgstr "Pomnilnik prevodov"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Translation memory · %s"
+msgstr "Pomnilnik prevodov · %s"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Translation style for AI"
+msgstr "Slog prevoda za UI"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Translation variants: %s"
+msgstr "Različice prevoda: %s"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Translation – form %s"
+msgstr "Prevod – oblika %s"
+
+#: src/main/index.ts
+msgid "Translations (PO, POT, MO)"
+msgstr "Prevodi (PO, POT, MO)"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Translations for JavaScript and editor blocks"
+msgstr "Prevodi za JavaScript in bloke urejevalnika"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Translations on WordPress.org"
+msgstr "Prevodi na WordPress.org"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/Proofread.tsx
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Translator"
+msgstr "Prevajalnik"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Translator's note…"
+msgstr "Opomba prevajalca…"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/Home.tsx
+msgid "Translators"
+msgstr "Prevajalniki"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Translators, glossary and logs on the server"
+msgstr "Prevajalniki, slovarček in dnevniki na strežniku"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Turned off in Settings → DeepL."
+msgstr "Izklopljeno v Nastavitve → DeepL."
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Type"
+msgstr "Vrsta"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Typo"
+msgstr "Tipkarska napaka"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Typography"
+msgstr "Tipografija"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Unchanged strings"
+msgstr "Nespremenjeni nizi"
+
+#: src/main/index.ts
+msgid "Undo"
+msgstr "Razveljavi"
+
+#: src/main/wporg.ts
+msgid "Unexpected address for the feedback."
+msgstr "Nepričakovan naslov za pošiljanje povratne informacije."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Unfinished"
+msgstr "Nedokončano"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Unfinished only"
+msgstr "Samo nedokončano"
+
+#: src/main/wporg.ts
+msgid "Unknown suggestion status."
+msgstr "Neznano stanje predloga."
+
+#: src/main/index.ts
+msgid "Unsaved changes"
+msgstr "Neshranjene spremembe"
+
+#: src/renderer/src/App.tsx
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Untranslated"
+msgstr "Neprevedeno"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Untranslated, at most"
+msgstr "Največ neprevedenih"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Up to %s"
+msgstr "Do %s"
+
+#: src/renderer/src/components/Glossaries.tsx
+#: src/renderer/src/components/Tools.tsx
+msgid "Update"
+msgstr "Posodobi"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Update from a template"
+msgstr "Posodobitev iz predloge"
+
+#: src/renderer/src/App.tsx
+msgid "Update from a template…"
+msgstr "Posodobi iz predloge…"
+
+#: src/renderer/src/App.tsx
+msgid "Updated from the template %s."
+msgstr "Posodobljeno iz predloge %s."
+
+#: src/renderer/src/App.tsx
+#: src/renderer/src/components/Updates.tsx
+msgid "Updates"
+msgstr "Posodobitve"
+
+#: src/main/updater.ts
+msgid "Updates are not set up: the app was not built from a GitHub repository."
+msgstr "Posodobitve niso nastavljene: aplikacija ni bila zgrajena iz repozitorija GitHub."
+
+#: src/renderer/src/components/Updates.tsx
+msgid "Updates are turned off."
+msgstr "Posodobitve so izklopljene."
+
+#: src/main/updater.ts
+msgid "Updates work only in the built app."
+msgstr "Posodobitve delujejo samo v zgrajeni aplikaciji."
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Upload to DeepL now"
+msgstr "Naloži v DeepL zdaj"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Uploaded"
+msgstr "Naloženo"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Uploading…"
+msgstr "Nalaganje…"
+
+#: src/shared/typography.ts
+msgid "Use one character … instead of three dots."
+msgstr "Uporabite en znak … namesto treh pik."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Use the custom glossary and built-in terminology in DeepL (they are uploaded to your DeepL account)"
+msgstr "Uporabi slovarček po meri in vgrajeno terminologijo v DeepL (naložita se v vaš račun DeepL)"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Use there too"
+msgstr "Uporabi tudi tam"
+
+#: src/renderer/src/App.tsx
+msgid "Used %1$s of %2$s characters this month"
+msgstr "Porabljeni znaki v tem mesecu: %1$s od %2$s"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Used %1$s of %2$s characters this month · <1>%3$s</1> left"
+msgstr "Porabljeni znaki v tem mesecu: %1$s od %2$s · preostalo: <1>%3$s</1>"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Used %1$s of %2$s this month"
+msgstr "Porabljeno ta mesec: %1$s od %2$s"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Used directly at home, over Cloudflare elsewhere."
+msgstr "Doma se uporablja neposredno, drugje prek Cloudflare."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Uses up to %s characters"
+msgstr "Poraba znakov: do %s"
+
+#: src/shared/qa.ts
+msgid "Variables {…} do not match the source%s."
+msgstr "Spremenljivke {…} se ne ujemajo z izvirnikom%s."
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Version"
+msgstr "Različica"
+
+#: src/renderer/src/components/Updates.tsx
+msgid "Version %1$s is available.%2$s"
+msgstr "Na voljo je različica %1$s.%2$s"
+
+#: src/renderer/src/components/Updates.tsx
+msgid "Version %s is downloaded. It will be installed after a restart (or the next time the app is closed)."
+msgstr "Različica %s je prenesena. Namestila se bo po ponovnem zagonu (ali ob naslednjem zaprtju aplikacije)."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Waiting"
+msgstr "Čakajoče"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Waiting and needing review"
+msgstr "Čakajoče in za pregled"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Waiting for approval"
+msgstr "Čaka na odobritev"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Waiting for sign-in…"
+msgstr "Čakanje na prijavo…"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Waiting suggestions"
+msgstr "Čakajoči predlogi"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Waiting to be sent"
+msgstr "Čaka na pošiljanje"
+
+#: src/renderer/src/App.tsx
+msgid "Warnings"
+msgstr "Opozorila"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "What was done here"
+msgstr "Kaj je bilo tu narejeno"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "What will happen"
+msgstr "Kaj se bo zgodilo"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Where Glosa takes translation suggestions from. Everything is stored on your computer."
+msgstr "Od kod Glosa jemlje predloge prevodov. Vse je shranjeno v vašem računalniku."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Where the translators run"
+msgstr "Kje delujejo prevajalniki"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Where to save"
+msgstr "Kam shraniti"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Whole words only"
+msgstr "Samo cele besede"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Will be created"
+msgstr "Ustvarjeno bo"
+
+#: src/main/index.ts
+msgid "Window"
+msgstr "Okno"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Without a key, use the sign-in from the “ant auth login” command or the ANTHROPIC_API_KEY variable"
+msgstr "Brez ključa uporabi prijavo z ukazom »ant auth login« ali spremenljivko ANTHROPIC_API_KEY"
+
+#: src/core/resources.ts
+msgid "WordPress (core)"
+msgstr "WordPress (jedro)"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "WordPress core"
+msgstr "Jedro WordPressa"
+
+#: src/main/wporg.ts
+msgid "WordPress.org did not allow the import – your sign-in has probably expired. Sign in again."
+msgstr "WordPress.org ni dovolil uvoza – vaša prijava je verjetno potekla. Prijavite se znova."
+
+#: src/main/wporg.ts
+msgid "WordPress.org did not confirm the change. Load the suggestions again and check your sign-in."
+msgstr "WordPress.org ni potrdil spremembe. Znova naložite predloge in preverite prijavo."
+
+#: src/renderer/src/components/Glossaries.tsx
+#: src/renderer/src/components/Home.tsx
+msgid "WordPress.org glossary"
+msgstr "Slovarček WordPress.org"
+
+#: src/server/app.ts
+msgid "WordPress.org glossary %1$s: %2$s terms"
+msgstr "Slovarček WordPress.org %1$s, izrazov: %2$s"
+
+#: src/renderer/src/App.tsx
+#: src/renderer/src/components/WporgPage.tsx
+msgid "WordPress.org overview"
+msgstr "Pregled WordPress.org"
+
+#: src/main/wporg.ts
+msgid "WordPress.org rejected the change (%1$s)%2$s. Try loading the suggestions again."
+msgstr "WordPress.org je zavrnil spremembo (%1$s)%2$s. Poskusite znova naložiti predloge."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "WordPress.org reports a warning for this suggestion."
+msgstr "WordPress.org za ta predlog javlja opozorilo."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Working with files"
+msgstr "Delo z datotekami"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Write the translation…"
+msgstr "Vnesite prevod…"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "You are a translation editor of this project. If unchecked, the translations will be submitted as suggestions waiting for approval."
+msgstr "Ste urednik prevodov tega projekta. Če možnost ni označena, bodo prevodi poslani kot predlogi, ki čakajo na odobritev."
+
+#: src/main/updater.ts
+msgid "You are not connected to the internet."
+msgstr "Niste povezani z internetom."
+
+#: src/main/wporg.ts
+msgid "You are not signed in to WordPress.org."
+msgstr "Niste prijavljeni v WordPress.org."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "You can find the model name in the documentation of the service."
+msgstr "Ime modela najdete v dokumentaciji storitve."
+
+#: src/server/app.ts
+msgid "You cannot revoke this device from itself. Use another device or the server command line."
+msgstr "Ključa te naprave ne morete preklicati z nje same. Uporabite drugo napravo ali ukazno vrstico strežnika."
+
+#: src/main/wporg.ts
+msgid "You do not have permission for this change on WordPress.org."
+msgstr "Na WordPress.org nimate dovoljenja za to spremembo."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "You do not have permission to approve suggestions of this project, you can only view them."
+msgstr "Nimate dovoljenja za odobritev predlogov tega projekta, lahko si jih samo ogledate."
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "You enter the password directly on the WordPress.org page, Glosa does not see it."
+msgstr "Geslo vnesete neposredno na strani WordPress.org, Glosa ga ne vidi."
+
+#: src/renderer/src/components/Home.tsx
+msgid "You have not opened anything in Glosa yet."
+msgstr "V Glosi še niste odprli ničesar."
+
+#: src/renderer/src/components/Updates.tsx
+msgid "You have the latest version."
+msgstr "Imate najnovejšo različico."
+
+#: src/renderer/src/App.tsx
+msgid "You have unsaved changes. Continue without saving?"
+msgstr "Imate neshranjene spremembe. Želite nadaljevati brez shranjevanja?"
+
+#: src/renderer/src/components/Updates.tsx
+msgid "You have unsaved changes. Restart without saving?"
+msgstr "Imate neshranjene spremembe. Želite znova zagnati brez shranjevanja?"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Your binding terms: they take precedence over other glossaries, the quality check watches them, and they are sent to AI and DeepL."
+msgstr "Vaši obvezni izrazi: imajo prednost pred drugimi slovarčki, preverjanje kakovosti jih upošteva, pošiljajo pa se tudi UI in DeepL."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Your own .po / .mo…"
+msgstr "Lastna .po / .mo…"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Your own key"
+msgstr "Lastni ključ"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Your style rules (formal/informal address, typography, established phrases…)."
+msgstr "Vaša slogovna pravila (vikanje/tikanje, tipografija, ustaljene besedne zveze…)."
+
+#: src/renderer/src/components/Home.tsx
+msgid "Your translations"
+msgstr "Vaši prevodi"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "approved %s"
+msgstr "odobreno: %s"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "characters left"
+msgstr "preostalih znakov"
+
+#: src/renderer/src/components/Home.tsx
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "done"
+msgstr "končano"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "downloaded"
+msgstr "preneseno"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "e.g. contact-form-7"
+msgstr "npr. contact-form-7"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "e.g. gemma3:27b"
+msgstr "npr. gemma3:27b"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "e.g. http://localhost:1234/v1"
+msgstr "npr. http://localhost:1234/v1"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "exact model name"
+msgstr "točno ime modela"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "failed"
+msgstr "ni uspelo"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/ServerTab.tsx
+msgid "free"
+msgstr "brezplačno"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "glossary"
+msgstr "slovarček"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "high"
+msgstr "visok"
+
+#: src/main/remote.ts
+#: src/renderer/src/App.tsx
+msgid "home network"
+msgstr "domače omrežje"
+
+#: src/core/mt/deeplGlossary.ts
+msgid "invalid API key"
+msgstr "neveljaven ključ API"
+
+#: src/renderer/src/components/Home.tsx
+msgid "just now"
+msgstr "pravkar"
+
+#: src/renderer/src/components/Home.tsx
+msgid "key saved"
+msgstr "ključ je shranjen"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "key set"
+msgstr "ključ je nastavljen"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "language"
+msgstr "jezik"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "language name"
+msgstr "ime jezika"
+
+#: src/renderer/src/components/Home.tsx
+msgid "language not specified"
+msgstr "jezik ni naveden"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "last time %s"
+msgstr "nazadnje %s"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "local AI model"
+msgstr "model lokalne UI"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "low"
+msgstr "nizek"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "medium"
+msgstr "srednji"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "model is not downloaded"
+msgstr "model ni prenesen"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "model of OpenAI or another service"
+msgstr "model OpenAI ali druge storitve"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/Glossaries.tsx
+msgid "never"
+msgstr "nikoli"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "no change"
+msgstr "brez spremembe"
+
+#: src/renderer/src/components/Home.tsx
+#: src/renderer/src/components/ServerTab.tsx
+msgid "no key"
+msgstr "brez ključa"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/ServerTab.tsx
+msgid "no model selected"
+msgstr "model ni izbran"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "no translator is set up (Settings)"
+msgstr "noben prevajalnik ni nastavljen (Nastavitve)"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "not downloaded"
+msgstr "ni preneseno"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "not found"
+msgstr "ni najdeno"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "not running"
+msgstr "se ne izvaja"
+
+#: src/renderer/src/components/Home.tsx
+msgid "not set up"
+msgstr "ni nastavljeno"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "nothing"
+msgstr "nič"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "of them with a similar older translation (needs review)"
+msgstr "od tega s podobnim starejšim prevodom (za pregled)"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "optional – requires a powerful computer with a graphics card"
+msgstr "izbirno – potreben je zmogljiv računalnik z grafično kartico"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "over Cloudflare"
+msgstr "prek Cloudflare"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "over the home network"
+msgstr "prek domačega omrežja"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "part of the app"
+msgstr "del aplikacije"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "plugin glossary: slug, e.g. woocommerce"
+msgstr "slovarček vtičnika: slug, npr. woocommerce"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "plugin template"
+msgstr "predloga vtičnika"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "rejected %s"
+msgstr "zavrnjeno: %s"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "revoked"
+msgstr "preklicano"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "saving mode"
+msgstr "varčni način"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "slug, e.g. contact-form-7"
+msgstr "slug, npr. contact-form-7"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "spent ~$%s"
+msgstr "porabljeno ~$%s"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "submitted %s"
+msgstr "poslano: %s"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "subscription"
+msgstr "naročnina"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "theme template"
+msgstr "predloga teme"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "this month in Glosa"
+msgstr "ta mesec v Glosi"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "this one"
+msgstr "ta"
+
+#: src/main/wporg.ts
+msgid "translate.wordpress.org returned error %s."
+msgstr "translate.wordpress.org je vrnil napako %s."
+
+#: src/core/mt/claudecode.ts
+msgid "translation failed"
+msgstr "prevod ni uspel"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "translation style"
+msgstr "slog prevoda"
+
+#: src/renderer/src/components/Updates.tsx
+msgid "unknown error"
+msgstr "neznana napaka"
+
+#: src/renderer/src/components/Updates.tsx
+msgid "updated by hand"
+msgstr "posodablja se ročno"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "waiting for approval %s"
+msgstr "čaka na odobritev: %s"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "wp-plugins/contact-form-7/stable (separate multiple projects with a comma)"
+msgstr "wp-plugins/contact-form-7/stable (več projektov ločite z vejico)"
+
+#: src/renderer/src/components/Home.tsx
+msgid "yesterday"
+msgstr "včeraj"
+
+#: src/renderer/src/components/Home.tsx
+msgid "· %1$s · opened %2$s"
+msgstr "· %1$s · odprto %2$s"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "· %s marked for review will not be submitted"
+msgstr "· nizi za pregled (%s) ne bodo poslani"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "· hint only"
+msgstr "· samo namig"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "— select —"
+msgstr "— izberite —"
+
+#: src/shared/qa.ts
+msgid "“%s”"
+msgstr "»%s«"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "•••••••• (saved – enter a new one to change it)"
+msgstr "•••••••• (shranjeno – za spremembo vnesite novega)"
+
+#: src/main/index.ts
+msgctxt "menu"
+msgid "Edit"
+msgstr "Urejanje"
+

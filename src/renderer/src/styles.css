@@ -377,6 +377,11 @@ table.data tbody tr:hover td { background: var(--panel); }
 @media (max-width: 1100px) {
   .list-col { width: 250px; }
   .side { width: 210px; padding: 20px 14px; }
+  /* One line even with long labels (German, French); the first button gives way. */
+  .topbar { flex-wrap: nowrap; gap: 6px; }
+  .topbar > .btn { flex: none; padding-inline: 9px; }
+  .topbar > .btn:not(.icon) svg { display: none; }
+  .topbar > .spacer + .btn { flex: 0 1 auto; min-width: 0; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .search-box kbd, .statusbar .keys { display: none; }
   .home, .page { padding: 24px; }
   .home { flex-direction: column; }

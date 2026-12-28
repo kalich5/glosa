@@ -227,7 +227,7 @@ export function ServerTab({ state, onSynced }: { state: ServerState | null; onSy
                   <td className="num">{num(r.requests)}</td>
                   <td className="num">{num(r.items)}</td>
                   <td className="num">{r.engine === 'deepl' ? __('%s chars', num(r.chars)) : __('%s tok.', num(r.inTokens + r.outTokens))}</td>
-                  <td className="num">{r.engine === 'ollama' ? 'zdarma' : r.engine === 'deepl' ? 'free' : r.engine === 'claude' && st?.engines.claudeVia === 'subscription' && !r.costUsd ? __('subscription') : usd(r.costUsd)}</td>
+                  <td className="num">{r.engine === 'ollama' ? __('Free') : r.engine === 'deepl' ? 'Free' : r.engine === 'claude' && st?.engines.claudeVia === 'subscription' && !r.costUsd ? __('subscription') : usd(r.costUsd)}</td>
                 </tr>
               ))}
               {usage && usage.rows.length === 0 && !usage.memory && (

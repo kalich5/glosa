@@ -1122,6 +1122,7 @@ msgid "Formats"
 msgstr "Formáty"
 
 #: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/ServerTab.tsx
 msgid "Free"
 msgstr "Zdarma"
 
@@ -1555,10 +1556,6 @@ msgstr "Nejpoužívanější"
 #: src/renderer/src/components/Tools.tsx
 msgid "Most strings of the template are not in this file. Is it a template of the same project?"
 msgstr "Většina řetězců šablony v tomto souboru není. Je to šablona stejného projektu?"
-
-#: src/renderer/src/components/WporgPage.tsx
-msgid "Most untranslated"
-msgstr "Nejvýš nepřeložených"
 
 #: src/renderer/src/App.tsx
 #: src/renderer/src/components/Dialogs.tsx
@@ -2968,6 +2965,10 @@ msgid "Untranslated"
 msgstr "Nepřeložené"
 
 #: src/renderer/src/components/WporgPage.tsx
+msgid "Untranslated, at most"
+msgstr "Nejvýš nepřeložených"
+
+#: src/renderer/src/components/WporgPage.tsx
 msgid "Up to %s"
 msgstr "Do %s"
 
@@ -3509,6 +3510,10 @@ msgstr "· jen nápověda"
 #: src/renderer/src/components/Dialogs.tsx
 msgid "— select —"
 msgstr "— vyberte —"
+
+#: src/shared/qa.ts
+msgid "“%s”"
+msgstr "„%s“"
 
 #: src/renderer/src/components/Dialogs.tsx
 msgid "•••••••• (saved – enter a new one to change it)"

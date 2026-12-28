@@ -154,7 +154,7 @@ export default function App() {
     setTimeout(() => setToast((t) => (t?.text === text ? null : t)), error ? 8000 : 3000)
   }, [])
 
-  // ---------- Soubory ----------
+  // ---------- Files ----------
 
   const confirmDiscard = () => !dirty || window.confirm(__('You have unsaved changes. Continue without saving?'))
 
@@ -755,7 +755,7 @@ export default function App() {
               <header className="topbar">
                 <span className="muted">{pos >= 0 ? __('String %1$s of %2$s', pos + 1, visible.length) : strings(visible.length)}</span>
                 <span className="spacer" />
-                <button className="btn" onClick={() => setDialog('batch')} disabled={!counts.untranslated && !counts.fuzzy}>
+                <button className="btn" onClick={() => setDialog('batch')} disabled={!counts.untranslated && !counts.fuzzy} title={__('Translate remaining')}>
                   <Icon name="bolt" size={16} />{' '}{__('Translate remaining')}
                 </button>
                 {doc.headers['X-Glosa-Wporg'] && (

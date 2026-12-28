@@ -11,11 +11,12 @@ const MAC = navigator.platform.startsWith('Mac')
 /** Texts are translated while rendering, so a re-render after this call is enough. */
 export function applyLanguage(code: string): void {
   setLanguage(code)
+  if (!MAC) MOD = code === 'de' ? 'Strg' : 'Ctrl' // the label on German keyboards
   document.documentElement.lang = code
 }
 
 /** Shortcut key: Cmd on a Mac, Ctrl elsewhere. */
-export const MOD = MAC ? 'Cmd' : 'Ctrl'
+export let MOD = MAC ? 'Cmd' : 'Ctrl'
 export const modKey = (e: { ctrlKey: boolean; metaKey: boolean }): boolean => (MAC ? e.metaKey : e.ctrlKey)
 
 export const api = (): GlosaApi => window.glosa

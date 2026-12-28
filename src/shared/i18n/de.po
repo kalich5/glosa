@@ -1,0 +1,3519 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Glosa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: de_DE\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Domain: glosa\n"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid " (approved)"
+msgstr " (genehmigt)"
+
+#: src/shared/qa.ts
+msgid " (form %s)"
+msgstr " (Form %s)"
+
+#: src/core/glossary.ts
+msgid " (it contains: %s)"
+msgstr " (enthalten: %s)"
+
+#: src/renderer/src/components/Updates.tsx
+msgid " This installation does not update itself – download the new version from GitHub."
+msgstr " Diese Installation aktualisiert sich nicht selbst – lade die neue Version von GitHub herunter."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid " · %s free from memory"
+msgstr " · %s kostenlos aus dem Speicher"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid " · %s marked for review will not be written to MO, PHP and JSON"
+msgstr " · zur Prüfung markiert und daher nicht in MO, PHP und JSON enthalten: %s"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid " · API"
+msgstr " · API"
+
+#: src/renderer/src/components/SidePanel.tsx
+msgid " · hint"
+msgstr " · Hinweis"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid " · home network does not work: %s"
+msgstr " · Heimnetzwerk funktioniert nicht: %s"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid " · subscription"
+msgstr " · Abonnement"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "%1$s via %2$s"
+msgstr "%1$s über %2$s"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "%1$s · %2$s characters · machine translations will be marked for review"
+msgstr "%1$s · %2$s Zeichen · maschinelle Übersetzungen werden zur Prüfung markiert"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "%1$s · effort %2$s"
+msgstr "%1$s · Aufwand %2$s"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "%1$s · last change %2$s"
+msgstr "%1$s · letzte Änderung %2$s"
+
+#: src/renderer/src/components/Home.tsx
+msgid "%1$s · this month $%2$s"
+msgstr "%1$s · diesen Monat $%2$s"
+
+#: src/renderer/src/App.tsx
+msgid "%1$s+Enter confirm · %2$s+1–4 suggestion · %3$s+↑↓ move"
+msgstr "%1$s+Enter bestätigen · %2$s+1–4 Vorschlag · %3$s+↑↓ bewegen"
+
+#: src/main/wporg.ts
+msgid "%1$s: ERROR – %2$s"
+msgstr "%1$s: FEHLER – %2$s"
+
+#: src/core/mt/openai.ts
+msgid "%1$s: HTTP error %2$s %3$s"
+msgstr "%1$s: HTTP-Fehler %2$s %3$s"
+
+#: src/core/mt/openai.ts
+msgid "%1$s: empty response %2$s"
+msgstr "%1$s: leere Antwort %2$s"
+
+#: src/core/mt/openai.ts
+msgid "%1$s: the service is not responding (%2$s)."
+msgstr "%1$s: Der Dienst antwortet nicht (%2$s)."
+
+#: src/main/remote.ts
+msgid "%s AI translation is not available now; the glossary and memory work from the local copy."
+msgstr "%s KI-Übersetzung ist gerade nicht verfügbar; Glossar und Speicher funktionieren mit der lokalen Kopie."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "%s API key"
+msgstr "API-Schlüssel für %s"
+
+#: src/renderer/src/components/Home.tsx
+#: src/renderer/src/components/ServerTab.tsx
+msgid "%s characters left"
+msgstr "%s Zeichen übrig"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "%s characters remaining"
+msgstr "%s Zeichen verbleibend"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "%s chars"
+msgstr "%s Zeichen"
+
+#: src/renderer/src/util.ts
+msgid "%s file"
+msgid_plural "%s files"
+msgstr[0] "%s Datei"
+msgstr[1] "%s Dateien"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "%s form"
+msgid_plural "%s forms"
+msgstr[0] "%s Form"
+msgstr[1] "%s Formen"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "%s from the translation memory"
+msgstr "%s aus dem Übersetzungsspeicher"
+
+#: src/renderer/src/components/Home.tsx
+msgid "%s h ago"
+msgstr "vor %s Std."
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "%s is not set up – see Settings"
+msgstr "%s ist nicht eingerichtet – siehe Einstellungen"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "%s item"
+msgid_plural "%s items"
+msgstr[0] "%s Element"
+msgstr[1] "%s Elemente"
+
+#: src/renderer/src/components/Home.tsx
+msgid "%s left"
+msgstr "%s übrig"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "%s matches at 100%"
+msgstr "%s Treffer mit 100 %"
+
+#: src/renderer/src/components/Home.tsx
+msgid "%s min ago"
+msgstr "vor %s Min."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "%s removed"
+msgstr "%s entfernt"
+
+#: src/renderer/src/util.ts
+msgid "%s string"
+msgid_plural "%s strings"
+msgstr[0] "%s String"
+msgstr[1] "%s Strings"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "%s term"
+msgid_plural "%s terms"
+msgstr[0] "%s Begriff"
+msgstr[1] "%s Begriffe"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "%s tok."
+msgstr "%s Tok."
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "%s untranslated"
+msgstr "%s nicht übersetzt"
+
+#: src/renderer/src/components/Home.tsx
+msgid "%s · free"
+msgstr "%s · kostenlos"
+
+#: src/renderer/src/components/Home.tsx
+msgid "%s · subscription (Claude Code)"
+msgstr "%s · Abonnement (Claude Code)"
+
+#: src/core/mt/openai.ts
+msgid "%s: invalid API key."
+msgstr "%s: ungültiger API-Schlüssel."
+
+#: src/core/mt/openai.ts
+msgid "%s: the model did not return valid JSON. Try a smaller batch or another model."
+msgstr "%s: Das Modell hat kein gültiges JSON geliefert. Versuche es mit einem kleineren Stapel oder einem anderen Modell."
+
+#: src/core/mt/openai.ts
+msgid "%s: the model name is missing in Settings."
+msgstr "%s: In den Einstellungen fehlt der Modellname."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "%s× memory"
+msgstr "%s× Speicher"
+
+#: src/renderer/src/components/SidePanel.tsx
+msgid "+ Term"
+msgstr "+ Begriff"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid ", minus the matches from memory"
+msgstr ", abzüglich der Treffer aus dem Speicher"
+
+#: src/renderer/src/util.ts
+msgid "5 or more"
+msgstr "5 oder mehr"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "A key ending with “:fx” is automatically used with the free API (500,000 characters per month)."
+msgstr "Ein Schlüssel mit der Endung „:fx“ wird automatisch mit der kostenlosen API verwendet (500.000 Zeichen pro Monat)."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "A service with an OpenAI-like interface, such as LM Studio. If it does not need a key, enter anything."
+msgstr "Ein Dienst mit OpenAI-ähnlicher Schnittstelle, zum Beispiel LM Studio. Falls er keinen Schlüssel benötigt, gib etwas Beliebiges ein."
+
+#: src/shared/typography.ts
+msgid "A space is missing before %."
+msgstr "Vor % fehlt ein Leerzeichen."
+
+#: src/renderer/src/components/SidePanel.tsx
+msgid "AI"
+msgstr "KI"
+
+#: src/renderer/src/components/Proofread.tsx
+msgid "AI found nothing to correct."
+msgstr "Die KI hat nichts zu korrigieren gefunden."
+
+#: src/renderer/src/components/Proofread.tsx
+msgid "AI looks for mistakes in finished translations. It changes nothing by itself, you pick the corrections."
+msgstr "Die KI sucht Fehler in fertigen Übersetzungen. Sie ändert nichts von selbst, du wählst die Korrekturen aus."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "AI service model"
+msgstr "Modell des KI-Dienstes"
+
+#: src/renderer/src/App.tsx
+msgid "AI spending: $%s"
+msgstr "KI-Ausgaben: $%s"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "API key"
+msgstr "API-Schlüssel"
+
+#: src/main/index.ts
+msgid "About Glosa"
+msgstr "Über Glosa"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "According to %s pricing"
+msgstr "Laut Preisliste von %s"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "According to Anthropic pricing"
+msgstr "Laut Preisliste von Anthropic"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Add %s to the .env file on the server and restart the container."
+msgstr "Füge %s in die Datei .env auf dem Server ein und starte den Container neu."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Add CLAUDE_CODE_OAUTH_TOKEN (subscription) or ANTHROPIC_API_KEY (paid API) on the server."
+msgstr "Füge auf dem Server CLAUDE_CODE_OAUTH_TOKEN (Abonnement) oder ANTHROPIC_API_KEY (kostenpflichtige API) hinzu."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Add a new computer on the server: <1>docker compose exec glosa node server.js device add \"Name\"</1>"
+msgstr "Einen neuen Computer fügst du auf dem Server hinzu: <1>docker compose exec glosa node server.js device add \"Name\"</1>"
+
+#: src/renderer/src/components/SidePanel.tsx
+msgid "Add a term to the custom glossary"
+msgstr "Begriff zum eigenen Glossar hinzufügen"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Add term"
+msgstr "Begriff hinzufügen"
+
+#: src/renderer/src/components/SidePanel.tsx
+msgid "Add to the custom glossary"
+msgstr "Zum eigenen Glossar hinzufügen"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Add translations to the memory"
+msgstr "Übersetzungen zum Speicher hinzufügen"
+
+#: src/main/index.ts
+msgid "Add “%s” to the dictionary"
+msgstr "„%s“ zum Wörterbuch hinzufügen"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Address in the home network (optional)"
+msgstr "Adresse im Heimnetzwerk (optional)"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "After saving, the app downloads the glossary and memory from the server, and translator settings will be saved there."
+msgstr "Nach dem Speichern lädt die App Glossar und Übersetzungsspeicher vom Server herunter; die Einstellungen der Übersetzungsdienste werden dann dort gespeichert."
+
+#: src/renderer/src/components/Tools.tsx
+msgid "After the update the file will have %s. Translations of removed strings stay at the end of the file as obsolete. The file on the disk changes only after you save it; the update cannot be undone with Ctrl+Z."
+msgstr "Nach der Aktualisierung enthält die Datei %s. Übersetzungen entfernter Strings bleiben als veraltet am Ende der Datei. Die Datei auf dem Datenträger ändert sich erst, wenn du sie speicherst; die Aktualisierung lässt sich nicht mit Strg+Z rückgängig machen."
+
+#: src/renderer/src/App.tsx
+#: src/renderer/src/components/WporgPage.tsx
+msgid "All"
+msgstr "Alle"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "All events"
+msgstr "Alle Ereignisse"
+
+#: src/main/index.ts
+msgid "All files"
+msgstr "Alle Dateien"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Also add terms from the WordPress.org glossary (DeepL then always takes the first translation variant)"
+msgstr "Auch Begriffe aus dem WordPress.org-Glossar hinzufügen (DeepL nimmt dann immer die erste Übersetzungsvariante)"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Also create a .mo file when saving"
+msgstr "Beim Speichern auch eine .mo-Datei erstellen"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Also translate strings that need review again (%s)"
+msgstr "Zu prüfende Strings ebenfalls neu übersetzen (%s)"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Also use translations of the WordPress core and other projects in the memory"
+msgstr "Auch Übersetzungen des WordPress-Cores und anderer Projekte im Speicher verwenden"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Anthropic API key"
+msgstr "Anthropic-API-Schlüssel"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Any size"
+msgstr "Beliebige Größe"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Appearance"
+msgstr "Darstellung"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Approve"
+msgstr "Genehmigen"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Approved"
+msgstr "Genehmigt"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Approved translations from translate.wordpress.org – they are offered as matches and serve as a style example for AI."
+msgstr "Genehmigte Übersetzungen von translate.wordpress.org – sie werden als Treffer angeboten und dienen der KI als Stilvorlage."
+
+#: src/renderer/src/components/SidePanel.tsx
+msgid "Assistant"
+msgstr "Assistent"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "At most about %s"
+msgstr "Höchstens etwa %s"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Author: %s · "
+msgstr "Autor: %s · "
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Back to the overview"
+msgstr "Zurück zur Übersicht"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Back to the project"
+msgstr "Zurück zum Projekt"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Backup"
+msgstr "Backup"
+
+#: src/server/app.ts
+msgid "Backup downloaded: %1$s glossaries, %2$s memory sources"
+msgstr "Backup heruntergeladen: %1$s Glossare, %2$s Speicherquellen"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Backup saved: %s"
+msgstr "Backup gespeichert: %s"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Bad quality (AI?)"
+msgstr "Schlechte Qualität (KI?)"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Batch size for DeepL, Claude and other AI"
+msgstr "Stapelgröße für DeepL, Claude und andere KI"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Batch size for the local AI (strings per request)"
+msgstr "Stapelgröße für die lokale KI (Strings pro Anfrage)"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Branding"
+msgstr "Markenname"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Built-in terminology of the translation editor"
+msgstr "Integrierte Terminologie des Translation Editors"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "CLAUDE_CODE_OAUTH_TOKEN (subscription) or ANTHROPIC_API_KEY"
+msgstr "CLAUDE_CODE_OAUTH_TOKEN (Abonnement) oder ANTHROPIC_API_KEY"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "CSV table"
+msgstr "CSV-Tabelle"
+
+#: src/main/index.ts
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/NewTranslation.tsx
+#: src/renderer/src/components/Proofread.tsx
+#: src/renderer/src/components/SidePanel.tsx
+#: src/renderer/src/components/Tools.tsx
+#: src/renderer/src/components/WporgDialog.tsx
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#: src/renderer/src/components/Proofread.tsx
+#: src/renderer/src/components/Tools.tsx
+msgid "Change %s string"
+msgid_plural "Change %s strings"
+msgstr[0] "%s String ändern"
+msgstr[1] "%s Strings ändern"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Change folder…"
+msgstr "Ordner ändern…"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Changed plural (needs review)"
+msgstr "Geänderter Plural (zu prüfen)"
+
+#: src/renderer/src/App.tsx
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Changed: %s"
+msgstr "Geändert: %s"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Characters / tokens"
+msgstr "Zeichen / Token"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Check approved"
+msgstr "Genehmigte prüfen"
+
+#: src/renderer/src/components/Updates.tsx
+msgid "Check for updates"
+msgstr "Nach Aktualisierungen suchen"
+
+#: src/renderer/src/components/Updates.tsx
+msgid "Check for updates automatically"
+msgstr "Automatisch nach Aktualisierungen suchen"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Check of approved translations"
+msgstr "Prüfung genehmigter Übersetzungen"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Checked: %1$s, something to look at: %2$s. Nothing changes on WordPress.org."
+msgstr "Geprüft: %1$s, auffällig: %2$s. Auf WordPress.org ändert sich nichts."
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Checking sign-in…"
+msgstr "Anmeldung wird geprüft…"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Checking…"
+msgstr "Wird geprüft…"
+
+#: src/renderer/src/components/Home.tsx
+msgid "Choose a .pot template – Glosa creates the translation and reuses finished translations"
+msgstr "Wähle eine .pot-Vorlage – Glosa legt die Übersetzung an und übernimmt fertige Übersetzungen"
+
+#: src/core/mt/claudecode.ts
+msgid "Claude Code failed (code %1$s)%2$s"
+msgstr "Claude Code ist fehlgeschlagen (Code %1$s)%2$s"
+
+#: src/core/mt/claudecode.ts
+msgid "Claude Code is not installed on the server (the “claude” program was not found)."
+msgstr "Claude Code ist auf dem Server nicht installiert (das Programm „claude“ wurde nicht gefunden)."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Claude Code on the server translates with your Claude subscription. You pay only for the subscription; batches count towards its limits."
+msgstr "Claude Code übersetzt auf dem Server mit deinem Claude-Abonnement. Du zahlst nur das Abonnement; die Stapel werden auf dessen Limits angerechnet."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Claude Code with a subscription"
+msgstr "Claude Code mit Abonnement"
+
+#: src/core/mt/claudecode.ts
+msgid "Claude Code: sign-in failed – the token from “claude setup-token” is invalid or has expired."
+msgstr "Claude Code: Anmeldung fehlgeschlagen – das Token von „claude setup-token“ ist ungültig oder abgelaufen."
+
+#: src/core/mt/claudecode.ts
+msgid "Claude Code: the subscription limit is used up, try again later."
+msgstr "Claude Code: Das Limit des Abonnements ist ausgeschöpft, versuche es später noch einmal."
+
+#: src/core/mt/claudecode.ts
+msgid "Claude Code: the translation took too long, use a smaller batch size."
+msgstr "Claude Code: Die Übersetzung hat zu lange gedauert, verwende eine kleinere Stapelgröße."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Claude effort"
+msgstr "Claude-Aufwand"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Claude model"
+msgstr "Claude-Modell"
+
+#: src/core/mt/claude.ts
+msgid "Claude refused to translate this request."
+msgstr "Claude hat die Übersetzung dieser Anfrage abgelehnt."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Claude runs on the subscription – tokens are for your information, they are not paid separately."
+msgstr "Claude läuft über das Abonnement – die Token dienen nur zur Information und werden nicht separat bezahlt."
+
+#: src/core/mt/claude.ts
+msgid "Claude: API error %1$s %2$s"
+msgstr "Claude: API-Fehler %1$s %2$s"
+
+#: src/core/mt/claude.ts
+msgid "Claude: invalid API key."
+msgstr "Claude: ungültiger API-Schlüssel."
+
+#: src/core/mt/claude.ts
+msgid "Claude: request limit exceeded, try again in a moment."
+msgstr "Claude: Anfragelimit überschritten, versuche es gleich noch einmal."
+
+#: src/core/mt/claude.ts
+msgid "Claude: the API key is missing. Enter it in Settings, or set ANTHROPIC_API_KEY, or sign in with “ant auth login”."
+msgstr "Claude: Der API-Schlüssel fehlt. Gib ihn in den Einstellungen ein, setze ANTHROPIC_API_KEY oder melde dich mit „ant auth login“ an."
+
+#: src/core/mt/claude.ts
+msgid "Claude: the response was too long, use a smaller batch size."
+msgstr "Claude: Die Antwort war zu lang, verwende eine kleinere Stapelgröße."
+
+#: src/renderer/src/components/SidePanel.tsx
+msgid "Click to insert into the translation"
+msgstr "Klicken, um in die Übersetzung einzufügen"
+
+#: src/renderer/src/components/SidePanel.tsx
+msgid "Click to use"
+msgstr "Klicken, um zu verwenden"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Click “Load models” and select the downloaded model – the choice is saved on the server and applies to all your computers."
+msgstr "Klicke auf „Modelle laden“ und wähle das heruntergeladene Modell aus – die Auswahl wird auf dem Server gespeichert und gilt für alle deine Computer."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Click “Load models” and select the downloaded model."
+msgstr "Klicke auf „Modelle laden“ und wähle das heruntergeladene Modell aus."
+
+#: src/main/index.ts
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/Proofread.tsx
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Close"
+msgstr "Schließen"
+
+#: src/main/index.ts
+msgid "Close without saving"
+msgstr "Schließen ohne zu speichern"
+
+#: src/main/remote.ts
+msgid "Cloudflare Access denied access – check the Client ID and Client Secret of the service token."
+msgstr "Cloudflare Access hat den Zugriff verweigert – überprüfe Client ID und Client Secret des Service-Tokens."
+
+#: src/server/auth.ts
+msgid "Cloudflare Access verification is missing or invalid."
+msgstr "Die Cloudflare-Access-Verifizierung fehlt oder ist ungültig."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Cloudflare tunnel"
+msgstr "Cloudflare-Tunnel"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Comment for the author"
+msgstr "Kommentar für den Autor"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Comment for the author (optional)"
+msgstr "Kommentar für den Autor (optional)"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Compare with the project translations"
+msgstr "Mit den Übersetzungen des Projekts vergleichen"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Compare with the translation memory (project, core and others)"
+msgstr "Mit dem Übersetzungsspeicher vergleichen (Projekt, Core und andere)"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Compiled file read by WordPress and other PHP apps"
+msgstr "Kompilierte Datei, die WordPress und andere PHP-Anwendungen lesen"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Confirm and next"
+msgstr "Bestätigen und weiter"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Connected %1$s · device “%2$s” · server %3$s"
+msgstr "Verbunden %1$s · Gerät „%2$s“ · Server %3$s"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Connected via"
+msgstr "Verbunden über"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Connection"
+msgstr "Verbindung"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Consistency"
+msgstr "Konsistenz"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Context: %s"
+msgstr "Kontext: %s"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Context: <1>%s</1>"
+msgstr "Kontext: <1>%s</1>"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Continuing without them."
+msgstr "Es geht ohne sie weiter."
+
+#: src/main/index.ts
+msgid "Copy"
+msgstr "Kopieren"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Copy the source (%s+B)"
+msgstr "Original kopieren (%s+B)"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Core"
+msgstr "Core"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Correct the typography"
+msgstr "Typografie korrigieren"
+
+#: src/core/resources.ts
+msgid "Could not download the WordPress core translations."
+msgstr "Die Übersetzungen des WordPress-Cores konnten nicht heruntergeladen werden."
+
+#: src/core/glossary.ts
+msgid "Could not download the glossary for “%1$s” (HTTP %2$s)."
+msgstr "Das Glossar für „%1$s“ konnte nicht heruntergeladen werden (HTTP %2$s)."
+
+#: src/core/glossary.ts
+msgid "Could not download the glossary of the plugin “%1$s” (HTTP %2$s)."
+msgstr "Das Glossar des Plugins „%1$s“ konnte nicht heruntergeladen werden (HTTP %2$s)."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Could not load the limit status."
+msgstr "Der Stand des Limits konnte nicht geladen werden."
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Create and reuse translations"
+msgstr "Erstellen und Übersetzungen übernehmen"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Create it on the server: docker compose exec glosa node server.js device add \"Computer name\""
+msgstr "Erstelle ihn auf dem Server: docker compose exec glosa node server.js device add \"Computername\""
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Custom"
+msgstr "Eigene"
+
+#: src/shared/aiServices.ts
+msgid "Custom AI"
+msgstr "Eigene KI"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Custom glossary"
+msgstr "Eigenes Glossar"
+
+#: src/core/glossary.ts
+msgid "Custom glossary (%s)"
+msgstr "Eigenes Glossar (%s)"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Custom glossary · %s"
+msgstr "Eigenes Glossar · %s"
+
+#: src/core/resources.ts
+msgid "Custom: %s"
+msgstr "Eigene: %s"
+
+#: src/main/index.ts
+msgid "Cut"
+msgstr "Ausschneiden"
+
+#: src/shared/typography.ts
+msgid "Czech quotation marks are „ and “."
+msgstr "Tschechische Anführungszeichen sind „ und “."
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Czech typography"
+msgstr "Tschechische Typografie"
+
+#: src/renderer/src/App.tsx
+msgid "Czech typography…"
+msgstr "Tschechische Typografie…"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Dark"
+msgstr "Dunkel"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "DeepL API key"
+msgstr "DeepL-API-Schlüssel"
+
+#: src/core/translate.ts
+msgid "DeepL cannot proofread, choose an AI."
+msgstr "DeepL kann nicht Korrektur lesen, wähle eine KI aus."
+
+#: src/core/mt/deeplGlossary.ts
+msgid "DeepL did not accept the glossary: %s"
+msgstr "DeepL hat das Glossar nicht angenommen: %s"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "DeepL formality"
+msgstr "DeepL-Förmlichkeit"
+
+#: src/renderer/src/App.tsx
+msgid "DeepL: %s characters left"
+msgstr "DeepL: %s Zeichen übrig"
+
+#: src/core/mt/deepl.ts
+msgid "DeepL: HTTP error %1$s %2$s"
+msgstr "DeepL: HTTP-Fehler %1$s %2$s"
+
+#: src/core/mt/deepl.ts
+msgid "DeepL: HTTP error %s"
+msgstr "DeepL: HTTP-Fehler %s"
+
+#: src/core/mt/deepl.ts
+msgid "DeepL: invalid API key."
+msgstr "DeepL: ungültiger API-Schlüssel."
+
+#: src/core/mt/deepl.ts
+msgid "DeepL: the monthly character limit is used up."
+msgstr "DeepL: Das monatliche Zeichenlimit ist ausgeschöpft."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Default"
+msgstr "Standard"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Delete"
+msgstr "Löschen"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Delete the saved key"
+msgstr "Gespeicherten Schlüssel löschen"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Details"
+msgstr "Details"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Developer note: %s"
+msgstr "Entwicklerhinweis: %s"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Development (dev)"
+msgstr "Entwicklung (dev)"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Device"
+msgstr "Gerät"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Device key"
+msgstr "Geräteschlüssel"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Devices"
+msgstr "Geräte"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Discard it"
+msgstr "Verwerfen"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Discard unsaved changes?"
+msgstr "Ungespeicherte Änderungen verwerfen?"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Do not reuse"
+msgstr "Nicht übernehmen"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Done"
+msgstr "Fertig"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Download"
+msgstr "Herunterladen"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Download a model on the command line, e.g. <1>ollama pull gemma3:27b</1>. With 128 GB of RAM you can run larger models too (e.g. <2>llama3.3:70b</2>); a larger model = better translations, but slower."
+msgstr "Lade in der Befehlszeile ein Modell herunter, z. B. <1>ollama pull gemma3:27b</1>. Mit 128 GB RAM laufen auch größere Modelle (z. B. <2>llama3.3:70b</2>); ein größeres Modell = bessere, aber langsamere Übersetzungen."
+
+#: src/renderer/src/components/Home.tsx
+msgid "Download a plugin or theme translation from translate.wordpress.org"
+msgstr "Übersetzung eines Plugins oder Themes von translate.wordpress.org herunterladen"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Download and install Ollama from ollama.com."
+msgstr "Lade Ollama von ollama.com herunter und installiere es."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Download backup…"
+msgstr "Backup herunterladen…"
+
+#: src/renderer/src/components/Updates.tsx
+msgid "Download from GitHub"
+msgstr "Von GitHub herunterladen"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Download glossary (%s)"
+msgstr "Glossar herunterladen (%s)"
+
+#: src/renderer/src/components/Home.tsx
+msgid "Download it in the Resources and AI section."
+msgstr "Lade es im Bereich „Ressourcen und KI“ herunter."
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Download plugin glossary"
+msgstr "Plugin-Glossar herunterladen"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Download translations of the plugin “%s”"
+msgstr "Übersetzungen des Plugins „%s“ herunterladen"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Download translations of the theme “%s”"
+msgstr "Übersetzungen des Themes „%s“ herunterladen"
+
+#: src/renderer/src/components/Home.tsx
+msgid "Downloaded"
+msgstr "Heruntergeladen"
+
+#: src/server/app.ts
+msgid "Downloaded from WordPress.org: %1$s (%2$s)"
+msgstr "Von WordPress.org heruntergeladen: %1$s (%2$s)"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Downloaded: %s."
+msgstr "Heruntergeladen: %s."
+
+#: src/core/resources.ts
+msgid "Downloading %1$s failed (HTTP %2$s)."
+msgstr "Herunterladen von %1$s fehlgeschlagen (HTTP %2$s)."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Downloading core…"
+msgstr "Core wird heruntergeladen…"
+
+#: src/renderer/src/components/Updates.tsx
+msgid "Downloading version %1$s… %2$s %"
+msgstr "Version %1$s wird heruntergeladen… %2$s %"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/Glossaries.tsx
+#: src/renderer/src/components/ServerTab.tsx
+#: src/renderer/src/components/WporgDialog.tsx
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Downloading…"
+msgstr "Wird heruntergeladen…"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Downloads the current translation of a plugin, a theme or the WordPress core including untranslated strings. When finished, you can submit it back as suggestions."
+msgstr "Lädt die aktuelle Übersetzung eines Plugins, eines Themes oder des WordPress-Cores einschließlich nicht übersetzter Strings herunter. Wenn du fertig bist, kannst du sie wieder als Vorschläge einreichen."
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Downloads the development version of the core: front end, administration, network administration, and continents and cities (wp/dev, …) as one file. When submitting, each subproject gets only its own strings."
+msgstr "Lädt die Entwicklungsversion des Cores herunter: Frontend, Administration, Netzwerkverwaltung sowie Kontinente und Städte (wp/dev, …) als eine Datei. Beim Einreichen erhält jedes Unterprojekt nur seine eigenen Strings."
+
+#: src/renderer/src/components/Home.tsx
+msgid "Drop a <1>.po</1>, <2>.pot</2> or <3>.mo</3> file here"
+msgstr "Ziehe eine <1>.po</1>-, <2>.pot</2>- oder <3>.mo</3>-Datei hierher"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "E.g. cs, sk, de, pt-br. Applies to the glossary and new translations."
+msgstr "Z. B. cs, sk, de, pt-br. Gilt für das Glossar und neue Übersetzungen."
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Edit"
+msgstr "Bearbeiten"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Edit in Settings"
+msgstr "In den Einstellungen bearbeiten"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Edit on the web"
+msgstr "Im Web bearbeiten"
+
+#: src/renderer/src/App.tsx
+msgid "Editor"
+msgstr "Editor"
+
+#: src/renderer/src/App.tsx
+msgid "Editor (open a file first)"
+msgstr "Editor (zuerst eine Datei öffnen)"
+
+#: src/renderer/src/App.tsx
+msgid "Editor – %s"
+msgstr "Editor – %s"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Effort"
+msgstr "Aufwand"
+
+#: src/renderer/src/components/Home.tsx
+msgid "Empty – start with the WordPress core."
+msgstr "Leer – beginne mit dem WordPress-Core."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "English source"
+msgstr "Englisches Original"
+
+#: src/core/glossary.ts
+msgid "Enter a plugin slug, e.g. woocommerce."
+msgstr "Gib einen Plugin-Slug ein, z. B. woocommerce."
+
+#: src/main/wporgForm.ts
+msgid "Enter a slug (e.g. contact-form-7) or a link from translate.wordpress.org."
+msgstr "Gib einen Slug (z. B. contact-form-7) oder einen Link von translate.wordpress.org ein."
+
+#: src/core/resources.ts
+msgid "Enter a valid slug (e.g. woocommerce)."
+msgstr "Gib einen gültigen Slug ein (z. B. woocommerce)."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Enter the key from your DeepL API Free account in Settings."
+msgstr "Gib den Schlüssel aus deinem DeepL-API-Free-Konto in den Einstellungen ein."
+
+#: src/renderer/src/components/Glossaries.tsx
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Error"
+msgstr "Fehler"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Error: "
+msgstr "Fehler: "
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Errors"
+msgstr "Fehler"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Estimate"
+msgstr "Schätzung"
+
+#: src/renderer/src/components/Proofread.tsx
+msgid "Estimated price: at most about %s"
+msgstr "Geschätzter Preis: höchstens etwa %s"
+
+#: src/renderer/src/App.tsx
+msgid "Estimated spending on paid AI since the app was started"
+msgstr "Geschätzte Ausgaben für kostenpflichtige KI seit dem Start der App"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Event"
+msgstr "Ereignis"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Everything is fine, there is nothing to correct."
+msgstr "Alles in Ordnung, es gibt nichts zu korrigieren."
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Everything is translated. Just review it and save."
+msgstr "Alles ist übersetzt. Du musst es nur noch prüfen und speichern."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Exact English source, e.g. Upgrade to Pro"
+msgstr "Exaktes englisches Original, z. B. Upgrade to Pro"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Exactly this source is not translated on WordPress.org yet."
+msgstr "Genau dieses Original ist auf WordPress.org noch nicht übersetzt."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Examples"
+msgstr "Beispiele"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Excel, proofreading, handover to a translator"
+msgstr "Excel, Korrekturlesen, Übergabe an Übersetzer"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Export"
+msgstr "Export"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Export %s"
+msgstr "%s exportieren"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Export CSV"
+msgstr "CSV exportieren"
+
+#: src/main/index.ts
+msgid "Export custom glossary"
+msgstr "Eigenes Glossar exportieren"
+
+#: src/main/index.ts
+msgid "Export folder"
+msgstr "Exportordner"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Export translation"
+msgstr "Übersetzung exportieren"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Exported %1$s to %2$s"
+msgstr "Exportiert: %1$s nach %2$s"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Exporting…"
+msgstr "Wird exportiert…"
+
+#: src/renderer/src/App.tsx
+msgid "Export…"
+msgstr "Exportieren…"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Fastest loading in recent WordPress, next to .mo"
+msgstr "Schnellstes Laden in neueren WordPress-Versionen, zusätzlich zur .mo-Datei"
+
+#: src/server/app.ts
+msgid "File uploaded: %s"
+msgstr "Datei hochgeladen: %s"
+
+#: src/core/resources.ts
+#: src/server/app.ts
+msgid "File: %s"
+msgstr "Datei: %s"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Fill in the rest with AI"
+msgstr "Rest mit KI ausfüllen"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Fill in with AI"
+msgstr "Mit KI ausfüllen"
+
+#: src/renderer/src/App.tsx
+msgid "Filled in and marked for review: %s"
+msgstr "Ausgefüllt und zur Prüfung markiert: %s"
+
+#: src/renderer/src/App.tsx
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Filter"
+msgstr "Filter"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Find"
+msgstr "Suchen"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Find and replace"
+msgstr "Suchen und ersetzen"
+
+#: src/renderer/src/App.tsx
+msgid "Find and replace…"
+msgstr "Suchen und ersetzen…"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Finished strings: <1>%s</1>"
+msgstr "Fertige Strings: <1>%s</1>"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "First use the free translation memory from a match of"
+msgstr "Zuerst kostenlos den Übersetzungsspeicher nutzen, ab einer Übereinstimmung von"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Follow the system"
+msgstr "Wie im System"
+
+#: src/renderer/src/components/EditorPanel.tsx
+#: src/renderer/src/util.ts
+msgid "Form %s"
+msgstr "Form %s"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Formality"
+msgstr "Förmlichkeit"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Formats"
+msgstr "Formate"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Free"
+msgstr "Kostenlos"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Free limit of 500,000 characters/month"
+msgstr "Kostenloses Limit von 500.000 Zeichen/Monat"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Free, runs on your computer"
+msgstr "Kostenlos, läuft auf deinem Computer"
+
+#: src/renderer/src/components/Home.tsx
+msgid "From WordPress.org…"
+msgstr "Von WordPress.org…"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "From memory"
+msgstr "Aus dem Speicher"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "From the service token (Zero Trust → Access → Service Auth)."
+msgstr "Aus dem Service-Token (Zero Trust → Access → Service Auth)."
+
+#: src/main/index.ts
+msgid "Full Screen"
+msgstr "Vollbild"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Get it at %s. The key is sent only to this service."
+msgstr "Du bekommst ihn unter %s. Der Schlüssel wird nur an diesen Dienst gesendet."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Get it at platform.claude.com → API Keys. The API is paid separately, the claude.ai subscription (Pro/Max) does not cover it."
+msgstr "Du bekommst ihn unter platform.claude.com → API Keys. Die API wird separat bezahlt, das claude.ai-Abonnement (Pro/Max) deckt sie nicht ab."
+
+#: src/main/updater.ts
+msgid "GitHub returned error %s."
+msgstr "GitHub hat den Fehler %s zurückgegeben."
+
+#: src/renderer/src/components/Updates.tsx
+msgid "Glosa asks GitHub for a new version after start and then every 6 hours. Nothing else is sent. When turned off, it asks only when you click the button."
+msgstr "Glosa fragt nach dem Start und dann alle 6 Stunden bei GitHub nach einer neuen Version. Sonst wird nichts gesendet. Wenn ausgeschaltet, wird nur beim Klick auf den Button gefragt."
+
+#: src/main/index.ts
+msgid "Glosa backup"
+msgstr "Glosa-Backup"
+
+#: src/main/wporg.ts
+msgid "Glosa does not know which WordPress.org project the file belongs to."
+msgstr "Glosa weiß nicht, zu welchem WordPress.org-Projekt die Datei gehört."
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Glosa downloads the community translations of the project from translate.wordpress.org and reuses all strings that match 100%. You can send the rest straight to machine translation (DeepL, Claude)."
+msgstr "Glosa lädt die Community-Übersetzungen des Projekts von translate.wordpress.org herunter und übernimmt alle Strings, die zu 100 % übereinstimmen. Den Rest kannst du direkt maschinell übersetzen lassen (DeepL, Claude)."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Glosa remembers the formats and the folder for each project."
+msgstr "Glosa merkt sich Formate und Ordner für jedes Projekt."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Glosa server %s"
+msgstr "Glosa-Server %s"
+
+#: src/core/glossary.ts
+msgid "Glosa terminology (%s)"
+msgstr "Glosa-Terminologie (%s)"
+
+#: src/main/index.ts
+msgid "Glossaries (TBX, CSV)"
+msgstr "Glossare (TBX, CSV)"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Glossaries · %1$s · %2$s"
+msgstr "Glossare · %1$s · %2$s"
+
+#: src/renderer/src/components/Glossaries.tsx
+#: src/renderer/src/components/ServerTab.tsx
+#: src/renderer/src/components/SidePanel.tsx
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Glossary"
+msgstr "Glossar"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Glossary and memory"
+msgstr "Glossar und Speicher"
+
+#: src/server/app.ts
+msgid "Glossary downloaded: %s"
+msgstr "Glossar heruntergeladen: %s"
+
+#: src/server/app.ts
+msgid "Glossary edited: %s"
+msgstr "Glossar bearbeitet: %s"
+
+#: src/server/app.ts
+msgid "Glossary imported: %s"
+msgstr "Glossar importiert: %s"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Glossary in DeepL"
+msgstr "Glossar in DeepL"
+
+#: src/server/app.ts
+msgid "Glossary removed: %s"
+msgstr "Glossar entfernt: %s"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Glossary terms"
+msgstr "Glossarbegriffe"
+
+#: src/server/app.ts
+msgid "Glossary uploaded to DeepL"
+msgstr "Glossar zu DeepL hochgeladen"
+
+#: src/shared/qa.ts
+msgid "Glossary: “%1$s” → %2$s"
+msgstr "Glossar: „%1$s“ → %2$s"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "GlotPress skips translations that are already the same on WordPress.org."
+msgstr "GlotPress überspringt Übersetzungen, die auf WordPress.org bereits identisch vorhanden sind."
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Go through by hand"
+msgstr "Manuell durchgehen"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Go through suggestions"
+msgstr "Vorschläge durchgehen"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Grammar"
+msgstr "Grammatik"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Guessed from the template header – please check."
+msgstr "Aus dem Header der Vorlage erraten – bitte überprüfen."
+
+#: src/shared/qa.ts
+msgid "HTML tags do not match the source%s."
+msgstr "HTML-Tags stimmen nicht mit dem Original überein%s."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Hide"
+msgstr "Ausblenden"
+
+#: src/main/index.ts
+msgid "Hide Glosa"
+msgstr "Glosa ausblenden"
+
+#: src/main/index.ts
+msgid "Hide Others"
+msgstr "Andere ausblenden"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "High – most careful"
+msgstr "Hoch – am sorgfältigsten"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "History"
+msgstr "Verlauf"
+
+#: src/renderer/src/App.tsx
+msgid "Home"
+msgstr "Start"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Home network"
+msgstr "Heimnetzwerk"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "How to set up the local AI"
+msgstr "So richtest du die lokale KI ein"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Import TBX / CSV…"
+msgstr "TBX / CSV importieren…"
+
+#: src/main/index.ts
+msgid "Import glossary"
+msgstr "Glossar importieren"
+
+#: src/main/index.ts
+msgid "Import translations into the memory"
+msgstr "Übersetzungen in den Speicher importieren"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Imported: %s."
+msgstr "Importiert: %s."
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Importing…"
+msgstr "Wird importiert…"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Included in the subscription"
+msgstr "Im Abonnement enthalten"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Incomplete"
+msgstr "Unvollständig"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Interface language"
+msgstr "Sprache der Oberfläche"
+
+#: src/server/app.ts
+msgid "Invalid JSON."
+msgstr "Ungültiges JSON."
+
+#: src/server/app.ts
+msgid "Invalid events."
+msgstr "Ungültige Ereignisse."
+
+#: src/server/app.ts
+msgid "Invalid glossary data."
+msgstr "Ungültige Glossardaten."
+
+#: src/server/app.ts
+msgid "Invalid glossary term."
+msgstr "Ungültiger Glossarbegriff."
+
+#: src/server/app.ts
+msgid "Invalid item to translate."
+msgstr "Ungültiges Element zum Übersetzen."
+
+#: src/server/app.ts
+msgid "Invalid items to translate."
+msgstr "Ungültige Elemente zum Übersetzen."
+
+#: src/server/app.ts
+msgid "Invalid language code."
+msgstr "Ungültiger Sprachcode."
+
+#: src/server/app.ts
+msgid "Invalid month."
+msgstr "Ungültiger Monat."
+
+#: src/server/auth.ts
+msgid "Invalid or revoked device key."
+msgstr "Ungültiger oder widerrufener Geräteschlüssel."
+
+#: src/server/app.ts
+msgid "Invalid plugin slug or language code."
+msgstr "Ungültiger Plugin-Slug oder Sprachcode."
+
+#: src/server/app.ts
+msgid "Invalid project kind."
+msgstr "Ungültige Projektart."
+
+#: src/main/wporg.ts
+msgid "Invalid project path “%s”."
+msgstr "Ungültiger Projektpfad „%s“."
+
+#: src/server/app.ts
+msgid "Invalid slug."
+msgstr "Ungültiger Slug."
+
+#: src/server/app.ts
+msgid "Invalid translation memory data."
+msgstr "Ungültige Daten des Übersetzungsspeichers."
+
+#: src/server/app.ts
+msgid "Invalid translation memory item."
+msgstr "Ungültiges Element des Übersetzungsspeichers."
+
+#: src/server/app.ts
+msgid "Invalid translator."
+msgstr "Ungültiger Übersetzungsdienst."
+
+#: src/server/app.ts
+msgid "Invalid value of %s."
+msgstr "Ungültiger Wert für %s."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "It runs on a computer with a graphics card; the server connects to it using the address <1>OLLAMA_URL</1> in the file <2>deploy/.env</2>."
+msgstr "Sie läuft auf einem Computer mit Grafikkarte; der Server verbindet sich mit ihr über die Adresse <1>OLLAMA_URL</1> in der Datei <2>deploy/.env</2>."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Keys and data are here"
+msgstr "Schlüssel und Daten liegen hier"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Language"
+msgstr "Sprache"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Language (code on translate.wordpress.org)"
+msgstr "Sprache (Code auf translate.wordpress.org)"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Language name for AI"
+msgstr "Sprachname für die KI"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Last seen"
+msgstr "Zuletzt gesehen"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Last synchronization"
+msgstr "Letzte Synchronisierung"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Last time Glosa did not close properly and the translation was not saved."
+msgstr "Glosa wurde beim letzten Mal nicht richtig beendet und die Übersetzung wurde nicht gespeichert."
+
+#: src/shared/qa.ts
+msgid "Leading or trailing spaces differ%s."
+msgstr "Leerzeichen am Anfang oder Ende weichen ab%s."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Least left"
+msgstr "Am wenigsten übrig"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Left to translate: %s. You can fill them in with machine translation, or go through them by hand."
+msgstr "Noch zu übersetzen: %s. Du kannst sie maschinell übersetzen lassen oder manuell durchgehen."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Light"
+msgstr "Hell"
+
+#: src/renderer/src/App.tsx
+msgid "List of strings"
+msgstr "Liste der Strings"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Load again"
+msgstr "Erneut laden"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Load models"
+msgstr "Modelle laden"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Load more"
+msgstr "Mehr laden"
+
+#: src/renderer/src/components/Glossaries.tsx
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Loading…"
+msgstr "Wird geladen…"
+
+#: src/renderer/src/App.tsx
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/Home.tsx
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Local AI"
+msgstr "Lokale KI"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Local AI (Ollama)"
+msgstr "Lokale KI (Ollama)"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Local AI:"
+msgstr "Lokale KI:"
+
+#: src/renderer/src/App.tsx
+msgid "Local AI: %s tokens free"
+msgstr "Lokale KI: %s Token kostenlos"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Log"
+msgstr "Protokoll"
+
+#: src/renderer/src/components/Updates.tsx
+msgid "Looking for a new version…"
+msgstr "Suche nach einer neuen Version…"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Low – fast and cheap"
+msgstr "Niedrig – schnell und günstig"
+
+#: src/renderer/src/App.tsx
+msgid "Main navigation"
+msgstr "Hauptnavigation"
+
+#: src/renderer/src/components/Home.tsx
+msgid "Manage resources and AI →"
+msgstr "Ressourcen und KI verwalten →"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Mark machine translations for review"
+msgstr "Maschinelle Übersetzungen zur Prüfung markieren"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Match case"
+msgstr "Groß-/Kleinschreibung beachten"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Matches below 100% will be marked for review."
+msgstr "Treffer unter 100 % werden zur Prüfung markiert."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Medium"
+msgstr "Mittel"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Memory"
+msgstr "Speicher"
+
+#: src/main/index.ts
+msgid "Minimize"
+msgstr "Minimieren"
+
+#: src/renderer/src/components/Home.tsx
+msgid "Missing"
+msgstr "Fehlt"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Missing on the server"
+msgstr "Fehlt auf dem Server"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Model"
+msgstr "Modell"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Most complete"
+msgstr "Am vollständigsten"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Most left"
+msgstr "Am meisten übrig"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Most popular"
+msgstr "Am beliebtesten"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Most strings of the template are not in this file. Is it a template of the same project?"
+msgstr "Die meisten Strings der Vorlage sind nicht in dieser Datei. Ist es eine Vorlage desselben Projekts?"
+
+#: src/renderer/src/App.tsx
+#: src/renderer/src/components/Dialogs.tsx
+msgid "My server"
+msgstr "Mein Server"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Name"
+msgstr "Name"
+
+#: src/renderer/src/App.tsx
+#: src/renderer/src/components/EditorPanel.tsx
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Needs review"
+msgstr "Zu prüfen"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Needs up to %1$s characters, only %2$s left"
+msgstr "Benötigt bis zu %1$s Zeichen, nur noch %2$s übrig"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "New strings"
+msgstr "Neue Strings"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "New translation"
+msgstr "Neue Übersetzung"
+
+#: src/renderer/src/components/Home.tsx
+msgid "New translation from a template"
+msgstr "Neue Übersetzung aus Vorlage"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Next to the source file"
+msgstr "Neben der Quelldatei"
+
+#: src/renderer/src/components/Proofread.tsx
+msgid "No AI is set up. DeepL cannot proofread."
+msgstr "Es ist keine KI eingerichtet. DeepL kann nicht Korrektur lesen."
+
+#: src/main/wporg.ts
+msgid "No finished string belongs to a project on WordPress.org."
+msgstr "Kein fertiger String gehört zu einem Projekt auf WordPress.org."
+
+#: src/renderer/src/components/SidePanel.tsx
+msgid "No glossary terms."
+msgstr "Keine Glossarbegriffe."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "No key"
+msgstr "Kein Schlüssel"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "No model"
+msgstr "Kein Modell"
+
+#: src/core/translate.ts
+msgid "No model is selected for the local AI (Ollama)."
+msgstr "Für die lokale KI (Ollama) ist kein Modell ausgewählt."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "No project has waiting suggestions."
+msgstr "Kein Projekt hat wartende Vorschläge."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "No records yet."
+msgstr "Noch keine Einträge."
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "No sign-in is needed to download."
+msgstr "Zum Herunterladen ist keine Anmeldung nötig."
+
+#: src/renderer/src/components/EntryList.tsx
+msgid "No strings match the filter."
+msgstr "Keine Strings entsprechen dem Filter."
+
+#: src/main/index.ts
+msgid "No suggestions"
+msgstr "Keine Vorschläge"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "No terms yet. Add the first one, or add them right from the editor with the “+” button next to the glossary."
+msgstr "Noch keine Begriffe. Füge den ersten hinzu oder ergänze sie direkt im Editor mit dem Button „+“ neben dem Glossar."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "No translator is set up."
+msgstr "Es ist kein Übersetzungsdienst eingerichtet."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "No waiting suggestions."
+msgstr "Keine wartenden Vorschläge."
+
+#: src/renderer/src/components/Updates.tsx
+msgid "Not checked yet."
+msgstr "Noch nicht geprüft."
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Not filled in"
+msgstr "Nicht ausgefüllt"
+
+#: src/server/app.ts
+msgid "Not found."
+msgstr "Nicht gefunden."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Not running"
+msgstr "Läuft nicht"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Not set up"
+msgstr "Nicht eingerichtet"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Not set up – see Settings"
+msgstr "Nicht eingerichtet – siehe Einstellungen"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Not signed in"
+msgstr "Nicht angemeldet"
+
+#: src/renderer/src/components/EditorPanel.tsx
+#: src/renderer/src/components/EntryList.tsx
+msgid "Not translated"
+msgstr "Nicht übersetzt"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Not uploaded"
+msgstr "Nicht hochgeladen"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Note"
+msgstr "Notiz"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Nothing found."
+msgstr "Nichts gefunden."
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Nothing to replace."
+msgstr "Nichts zu ersetzen."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Nothing was translated this month."
+msgstr "In diesem Monat wurde nichts übersetzt."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Nothing yet. Every submission, approval and rejection from this Glosa is recorded here."
+msgstr "Noch nichts vorhanden. Hier wird jede Einreichung, Genehmigung und Ablehnung aus diesem Glosa aufgezeichnet."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Nothing yet. Start by downloading the WordPress core."
+msgstr "Noch nichts vorhanden. Lade zuerst den WordPress-Core herunter."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Occurrences"
+msgstr "Vorkommen"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Off"
+msgstr "Aus"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Ollama address"
+msgstr "Ollama-Adresse"
+
+#: src/server/app.ts
+msgid "Ollama is not responding."
+msgstr "Ollama antwortet nicht."
+
+#: src/core/mt/ollama.ts
+msgid "Ollama is not running at %s. Start the Ollama app (icon in the system tray) and try again."
+msgstr "Ollama läuft nicht unter %s. Starte die Ollama-App (Symbol im Infobereich) und versuche es noch einmal."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Ollama is running, but no model is downloaded. See the instructions below."
+msgstr "Ollama läuft, aber es ist kein Modell heruntergeladen. Siehe Anleitung unten."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Ollama · %s · free, data does not leave the computer"
+msgstr "Ollama · %s · kostenlos, die Daten verlassen den Computer nicht"
+
+#: src/core/mt/ollama.ts
+msgid "Ollama: HTTP error %1$s %2$s"
+msgstr "Ollama: HTTP-Fehler %1$s %2$s"
+
+#: src/core/mt/ollama.ts
+msgid "Ollama: HTTP error %s"
+msgstr "Ollama: HTTP-Fehler %s"
+
+#: src/core/mt/ollama.ts
+msgid "Ollama: the model did not return valid JSON. Try a smaller batch or another model."
+msgstr "Ollama: Das Modell hat kein gültiges JSON geliefert. Versuche es mit einem kleineren Stapel oder einem anderen Modell."
+
+#: src/core/mt/ollama.ts
+msgid "Ollama: the model “%1$s” is not downloaded. Run in a terminal: ollama pull %2$s"
+msgstr "Ollama: Das Modell „%1$s“ ist nicht heruntergeladen. Führe im Terminal aus: ollama pull %2$s"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "On the computer with Ollama, download a model, e.g. <1>ollama pull gemma3:27b</1>. The server has the address of that computer in <2>OLLAMA_URL</2> (see deploy/README.md)."
+msgstr "Lade auf dem Computer mit Ollama ein Modell herunter, z. B. <1>ollama pull gemma3:27b</1>. Die Adresse dieses Computers steht auf dem Server in <2>OLLAMA_URL</2> (siehe deploy/README.md)."
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Only finished strings are submitted; WordPress.org saves them directly as approved."
+msgstr "Es werden nur fertige Strings eingereicht; WordPress.org speichert sie direkt als genehmigt."
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Only finished strings are submitted; on WordPress.org they appear as suggestions waiting for approval."
+msgstr "Es werden nur fertige Strings eingereicht; auf WordPress.org erscheinen sie als Vorschläge, die auf Genehmigung warten."
+
+#: src/renderer/src/components/Proofread.tsx
+msgid "Only strings in the current filter and search (%s)"
+msgstr "Nur Strings im aktuellen Filter und in der aktuellen Suche (%s)"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Open"
+msgstr "Öffnen"
+
+#: src/renderer/src/components/Home.tsx
+msgid "Open .po / .mo"
+msgstr ".po / .mo öffnen"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/Proofread.tsx
+msgid "Open Settings"
+msgstr "Einstellungen öffnen"
+
+#: src/renderer/src/components/Home.tsx
+msgid "Open a file you are working on, or start a new translation from a .pot template."
+msgstr "Öffne eine Datei, an der du arbeitest, oder beginne eine neue Übersetzung aus einer .pot-Vorlage."
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Open a translation from WordPress.org"
+msgstr "Übersetzung von WordPress.org öffnen"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Open in the editor"
+msgstr "Im Editor öffnen"
+
+#: src/main/index.ts
+msgid "Open translation"
+msgstr "Übersetzung öffnen"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "OpenAI and others"
+msgstr "OpenAI und andere"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "OpenAI, Gemini and other AI"
+msgstr "OpenAI, Gemini und andere KI"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Other"
+msgstr "Sonstige"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Other (custom address)"
+msgstr "Anderer (eigene Adresse)"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Paid"
+msgstr "Kostenpflichtig"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Paid API"
+msgstr "Kostenpflichtige API"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Part"
+msgstr "Teil"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Part of speech"
+msgstr "Wortart"
+
+#: src/main/index.ts
+msgid "Paste"
+msgstr "Einfügen"
+
+#: src/shared/qa.ts
+msgid "Placeholders (%%s, %%d…) do not match the source%s."
+msgstr "Platzhalter (%%s, %%d…) stimmen nicht mit dem Original überein%s."
+
+#: src/core/resources.ts
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/NewTranslation.tsx
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Plugin"
+msgstr "Plugin"
+
+#: src/core/glossary.ts
+msgid "Plugin %1$s (%2$s)"
+msgstr "Plugin %1$s (%2$s)"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Plugin slug for the project glossary"
+msgstr "Plugin-Slug für das Projektglossar"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Plugins"
+msgstr "Plugins"
+
+#: src/renderer/src/util.ts
+msgid "Plural"
+msgstr "Plural"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Plural:"
+msgstr "Plural:"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Previous source text: %s"
+msgstr "Bisheriger Originaltext: %s"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Price"
+msgstr "Preis"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Progress"
+msgstr "Fortschritt"
+
+#: src/renderer/src/components/WporgDialog.tsx
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Project"
+msgstr "Projekt"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Project on WordPress.org"
+msgstr "Projekt auf WordPress.org"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Project type"
+msgstr "Projekttyp"
+
+#: src/renderer/src/components/Proofread.tsx
+msgid "Proofread %1$s of %2$s, proposals: %3$s"
+msgstr "%1$s von %2$s durchgesehen, Korrekturvorschläge: %3$s"
+
+#: src/renderer/src/components/Proofread.tsx
+msgid "Proofread %s"
+msgstr "%s durchsehen"
+
+#: src/renderer/src/components/Proofread.tsx
+msgid "Proofread with AI"
+msgstr "Mit KI Korrektur lesen"
+
+#: src/renderer/src/App.tsx
+msgid "Proofread with AI…"
+msgstr "Mit KI Korrektur lesen…"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Punctuation"
+msgstr "Zeichensetzung"
+
+#: src/main/index.ts
+msgid "Quit Glosa"
+msgstr "Glosa beenden"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Quotation marks „ “, the character … and non-breaking spaces before % and after one-letter words. Placeholders, tags, shortcodes and addresses stay as they are."
+msgstr "Anführungszeichen „ “, das Zeichen … und geschützte Leerzeichen vor % und nach Wörtern aus einem Buchstaben. Platzhalter, Tags, Shortcodes und Adressen bleiben unverändert."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Rather formal"
+msgstr "Eher förmlich (Sie)"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Rather informal"
+msgstr "Eher locker (du)"
+
+#: src/renderer/src/components/Home.tsx
+msgid "Ready to work"
+msgstr "Bereit zum Arbeiten"
+
+#: src/renderer/src/components/Home.tsx
+msgid "Recent"
+msgstr "Zuletzt verwendet"
+
+#: src/main/index.ts
+msgid "Redo"
+msgstr "Wiederholen"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Refresh"
+msgstr "Neu laden"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Reject"
+msgstr "Ablehnen"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Reject and send"
+msgstr "Ablehnen und senden"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Reject with a reason…"
+msgstr "Mit Begründung ablehnen…"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Rejected"
+msgstr "Abgelehnt"
+
+#: src/server/auth.ts
+msgid "Rejected: Cloudflare Access verification is missing or invalid %s"
+msgstr "Abgelehnt: Cloudflare-Access-Verifizierung fehlt oder ist ungültig %s"
+
+#: src/server/auth.ts
+msgid "Rejected: invalid device key %s"
+msgstr "Abgelehnt: ungültiger Geräteschlüssel %s"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Remove"
+msgstr "Entfernen"
+
+#: src/renderer/src/components/Home.tsx
+msgid "Remove from the list"
+msgstr "Aus der Liste entfernen"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Removed strings"
+msgstr "Entfernte Strings"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Replace with"
+msgstr "Ersetzen durch"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Requests"
+msgstr "Anfragen"
+
+#: src/renderer/src/App.tsx
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Resources and AI"
+msgstr "Ressourcen und KI"
+
+#: src/renderer/src/components/Updates.tsx
+msgid "Restart and install"
+msgstr "Neu starten und installieren"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Restore"
+msgstr "Wiederherstellen"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Restore from backup…"
+msgstr "Aus Backup wiederherstellen…"
+
+#: src/main/index.ts
+msgid "Restore the server from a backup"
+msgstr "Server aus einem Backup wiederherstellen"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Restore the server from a backup? The current glossaries, translation memory and settings on the server will be replaced by the backup. Devices and the log will stay."
+msgstr "Server aus einem Backup wiederherstellen? Die aktuellen Glossare, der Übersetzungsspeicher und die Einstellungen auf dem Server werden durch das Backup ersetzt. Geräte und Protokoll bleiben erhalten."
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Restore unsaved work?"
+msgstr "Ungespeicherte Arbeit wiederherstellen?"
+
+#: src/server/app.ts
+msgid "Restored from a backup: %1$s glossaries, %2$s memory sources"
+msgstr "Aus einem Backup wiederhergestellt: %1$s Glossare, %2$s Speicherquellen"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Restored from the backup – glossaries: %1$s, memory sources: %2$s."
+msgstr "Aus dem Backup wiederhergestellt – Glossare: %1$s, Speicherquellen: %2$s."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Restoring…"
+msgstr "Wird wiederhergestellt…"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Result"
+msgstr "Ergebnis"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Reuse from WordPress.org"
+msgstr "Von WordPress.org übernehmen"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Reused %1$s of %2$s strings"
+msgstr "%1$s von %2$s Strings übernommen"
+
+#: src/renderer/src/App.tsx
+msgid "Reused %1$s of %2$s strings."
+msgstr "%1$s von %2$s Strings übernommen."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Review of suggestions"
+msgstr "Prüfung der Vorschläge"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Review the results"
+msgstr "Ergebnisse prüfen"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Revoke"
+msgstr "Widerrufen"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Revoke the device key “%s”? This device will no longer be able to connect to the server."
+msgstr "Geräteschlüssel „%s“ widerrufen? Dieses Gerät kann sich dann nicht mehr mit dem Server verbinden."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Running"
+msgstr "Läuft"
+
+#: src/renderer/src/App.tsx
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Save"
+msgstr "Speichern"
+
+#: src/renderer/src/App.tsx
+msgid "Save as (%s+Shift+S)"
+msgstr "Speichern unter (%s+Umschalt+S)"
+
+#: src/renderer/src/App.tsx
+msgid "Save as…"
+msgstr "Speichern unter…"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Save directly as approved"
+msgstr "Direkt als genehmigt speichern"
+
+#: src/main/index.ts
+msgid "Save server backup"
+msgstr "Server-Backup speichern"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Save settings"
+msgstr "Einstellungen speichern"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Save the connection settings first"
+msgstr "Speichere zuerst die Verbindungseinstellungen"
+
+#: src/main/index.ts
+msgid "Save translation"
+msgstr "Übersetzung speichern"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Saved to %s"
+msgstr "Gespeichert in %s"
+
+#: src/renderer/src/App.tsx
+msgid "Saved: %1$s%2$s"
+msgstr "Gespeichert: %1$s%2$s"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Saved: %s."
+msgstr "Gespeichert: %s."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Saving"
+msgstr "Speichern"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Saving mode"
+msgstr "Sparmodus"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Saving mode: use memory matches from"
+msgstr "Sparmodus: Treffer aus dem Speicher verwenden ab"
+
+#: src/main/index.ts
+msgid "Saving to the translation memory failed"
+msgstr "Speichern im Übersetzungsspeicher fehlgeschlagen"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Saving…"
+msgstr "Wird gespeichert…"
+
+#: src/renderer/src/App.tsx
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Search"
+msgstr "Suchen"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Search for a project"
+msgstr "Projekt suchen"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Search for a project and confirm with Enter"
+msgstr "Projekt suchen und mit Enter bestätigen"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Search for a project, source or translation"
+msgstr "Projekt, Original oder Übersetzung suchen"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Search for a term…"
+msgstr "Begriff suchen…"
+
+#: src/renderer/src/App.tsx
+msgid "Search in source and translation…"
+msgstr "In Original und Übersetzung suchen…"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Search in the history"
+msgstr "Im Verlauf suchen"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Searches the translations of the whole file, never the source texts."
+msgstr "Durchsucht die Übersetzungen der gesamten Datei, nie die Originaltexte."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Searching on WordPress.org…"
+msgstr "Suche auf WordPress.org…"
+
+#: src/main/index.ts
+msgid "Select All"
+msgstr "Alles auswählen"
+
+#: src/renderer/src/App.tsx
+msgid "Select a string on the left."
+msgstr "Wähle links einen String aus."
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Select all"
+msgstr "Alle auswählen"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Select at least one format."
+msgstr "Wähle mindestens ein Format aus."
+
+#: src/main/index.ts
+msgid "Select the new template"
+msgstr "Neue Vorlage auswählen"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Server"
+msgstr "Server"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Server address (Cloudflare)"
+msgstr "Serveradresse (Cloudflare)"
+
+#: src/server/app.ts
+msgid "Server error."
+msgstr "Serverfehler."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Service"
+msgstr "Dienst"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Service address"
+msgstr "Adresse des Dienstes"
+
+#: src/renderer/src/App.tsx
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Settings"
+msgstr "Einstellungen"
+
+#: src/renderer/src/App.tsx
+msgid "Settings saved."
+msgstr "Einstellungen gespeichert."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Show strings"
+msgstr "Strings anzeigen"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Show the translation on translate.wordpress.org"
+msgstr "Übersetzung auf translate.wordpress.org anzeigen"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Show the waiting suggestions on translate.wordpress.org"
+msgstr "Wartende Vorschläge auf translate.wordpress.org anzeigen"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Showing the first 500 of %s."
+msgstr "Die ersten 500 von %s werden angezeigt."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Shown only once, when the token is created."
+msgstr "Wird nur einmal beim Erstellen des Tokens angezeigt."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Shows how the same text is translated in the core, plugins and themes, and what the glossary says about it."
+msgstr "Zeigt, wie derselbe Text im Core, in Plugins und in Themes übersetzt ist und was das Glossar dazu sagt."
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Sign in"
+msgstr "Anmelden"
+
+#: src/main/wporg.ts
+msgid "Sign in to WordPress.org"
+msgstr "Bei WordPress.org anmelden"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Sign out"
+msgstr "Abmelden"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Sign-in"
+msgstr "Anmeldung"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Signed in"
+msgstr "Angemeldet"
+
+#: src/renderer/src/util.ts
+msgid "Singular"
+msgstr "Singular"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Slug or a link from translate.wordpress.org"
+msgstr "Slug oder Link von translate.wordpress.org"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Sorting"
+msgstr "Sortierung"
+
+#: src/renderer/src/components/EditorPanel.tsx
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Source"
+msgstr "Original"
+
+#: src/renderer/src/components/Glossaries.tsx
+#: src/renderer/src/components/SidePanel.tsx
+msgid "Source (en)"
+msgstr "Original (en)"
+
+#: src/server/app.ts
+msgid "Source removed: %s"
+msgstr "Quelle entfernt: %s"
+
+#: src/renderer/src/components/SidePanel.tsx
+msgid "Source term"
+msgstr "Originalbegriff"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Source translation – Poedit, Loco Translate, GlotPress, further editing"
+msgstr "Quellübersetzung – Poedit, Loco Translate, GlotPress, weitere Bearbeitung"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Spending and usage"
+msgstr "Ausgaben und Nutzung"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Stable (stable)"
+msgstr "Stabil (stable)"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Start Ollama, or install it from ollama.com."
+msgstr "Starte Ollama oder installiere es von ollama.com."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Start translation"
+msgstr "Übersetzung starten"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/Proofread.tsx
+msgid "Stop"
+msgstr "Anhalten"
+
+#: src/renderer/src/App.tsx
+msgid "Stopped by the user."
+msgstr "Vom Benutzer angehalten."
+
+#: src/renderer/src/components/Proofread.tsx
+msgid "Stopping…"
+msgstr "Wird angehalten…"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Stored on the server"
+msgstr "Auf dem Server gespeichert"
+
+#: src/renderer/src/App.tsx
+msgid "String %1$s of %2$s"
+msgstr "String %1$s von %2$s"
+
+#: src/renderer/src/components/EntryList.tsx
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Strings"
+msgstr "Strings"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Style Guide"
+msgstr "Styleguide"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Submission"
+msgstr "Einreichung"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Submit %s"
+msgstr "%s einreichen"
+
+#: src/renderer/src/App.tsx
+msgid "Submit finished strings as suggestions to translate.wordpress.org"
+msgstr "Fertige Strings als Vorschläge bei translate.wordpress.org einreichen"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Submit the translation to WordPress.org"
+msgstr "Übersetzung bei WordPress.org einreichen"
+
+#: src/renderer/src/App.tsx
+msgid "Submit to WordPress.org"
+msgstr "Bei WordPress.org einreichen"
+
+#: src/main/wporg.ts
+msgid "Submitted."
+msgstr "Eingereicht."
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Submitted: %1$s to WordPress.org%2$s."
+msgstr "Eingereicht: %1$s bei WordPress.org%2$s."
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Submitting…"
+msgstr "Wird eingereicht…"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Subscription"
+msgstr "Abonnement"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Subscription via Claude Code"
+msgstr "Abonnement über Claude Code"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Suggest a translation (%s)"
+msgstr "Übersetzung vorschlagen (%s)"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Suggest:"
+msgstr "Vorschlagen:"
+
+#: src/renderer/src/components/SidePanel.tsx
+msgid "Suggestions"
+msgstr "Vorschläge"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Synchronize"
+msgstr "Synchronisieren"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Synchronizing…"
+msgstr "Wird synchronisiert…"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Target language"
+msgstr "Zielsprache"
+
+#: src/renderer/src/App.tsx
+msgid "Template"
+msgstr "Vorlage"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "Template and language"
+msgstr "Vorlage und Sprache"
+
+#: src/main/index.ts
+msgid "Templates (POT, PO)"
+msgstr "Vorlagen (POT, PO)"
+
+#: src/renderer/src/components/SidePanel.tsx
+msgid "Term translation"
+msgstr "Übersetzung des Begriffs"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Terms"
+msgstr "Begriffe"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Terms are highlighted in the source and shown in the right panel. A plugin glossary applies only to files of that plugin (by text domain). The built-in terminology takes precedence over WordPress.org and CSV, but gives way to the custom glossary and the plugin glossary. The quality check watches all of them except TBX; terminology from TBX (e.g. Microsoft) serves only as a hint. You can download the TBX from Microsoft Terminology at learn.microsoft.com/globalization/reference/microsoft-terminology."
+msgstr "Begriffe werden im Original hervorgehoben und im rechten Bereich angezeigt. Ein Plugin-Glossar gilt nur für Dateien dieses Plugins (anhand der Textdomain). Die integrierte Terminologie hat Vorrang vor WordPress.org und CSV, aber nicht vor dem eigenen Glossar und dem Plugin-Glossar. Die Qualitätsprüfung berücksichtigt alle außer TBX; Terminologie aus TBX (z. B. Microsoft) dient nur als Hinweis. Die TBX-Datei von Microsoft Terminology kannst du unter learn.microsoft.com/globalization/reference/microsoft-terminology herunterladen."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Test connection"
+msgstr "Verbindung testen"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Testing…"
+msgstr "Wird getestet…"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "That is all: %s."
+msgstr "Das ist alles: %s."
+
+#: src/core/mt/openai.ts
+msgid "The AI service address must start with https:// (http:// works only on this computer and in the home network)."
+msgstr "Die Adresse des KI-Dienstes muss mit https:// beginnen (http:// funktioniert nur auf diesem Computer und im Heimnetzwerk)."
+
+#: src/core/translate.ts
+msgid "The API key for %s is missing."
+msgstr "Der API-Schlüssel für %s fehlt."
+
+#: src/core/translate.ts
+msgid "The Claude API key is missing."
+msgstr "Der Claude-API-Schlüssel fehlt."
+
+#: src/core/translate.ts
+#: src/main/index.ts
+msgid "The DeepL API key is missing."
+msgstr "Der DeepL-API-Schlüssel fehlt."
+
+#: src/main/remote.ts
+msgid "The DeepL key is not set on the server (DEEPL_API_KEY in .env)."
+msgstr "Der DeepL-Schlüssel ist auf dem Server nicht eingerichtet (DEEPL_API_KEY in .env)."
+
+#: src/main/wporgForm.ts
+msgid "The WordPress.org suggestions page looks different from what Glosa knows."
+msgstr "Die Vorschlagsseite von WordPress.org sieht anders aus, als Glosa sie kennt."
+
+#: src/main/index.ts
+msgid "The app is not in the “My server” mode."
+msgstr "Die App ist nicht im Modus „Mein Server“."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "The backup contains settings, glossaries and the translation memory. It does not include device keys and the log."
+msgstr "Das Backup enthält Einstellungen, Glossare und den Übersetzungsspeicher. Geräteschlüssel und Protokoll sind nicht enthalten."
+
+#: src/server/app.ts
+msgid "The backup is damaged (the glossary or memory has an invalid form)."
+msgstr "Das Backup ist beschädigt (Glossar oder Speicher hat eine ungültige Form)."
+
+#: src/renderer/src/components/Updates.tsx
+msgid "The check failed: %s"
+msgstr "Die Prüfung ist fehlgeschlagen: %s"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "The claude.ai subscription does not cover the API – you need a key from platform.claude.com or the “ant auth login” sign-in. To use your subscription, switch to the “My server” mode."
+msgstr "Das claude.ai-Abonnement deckt die API nicht ab – du brauchst einen Schlüssel von platform.claude.com oder die Anmeldung mit „ant auth login“. Um dein Abonnement zu nutzen, wechsle in den Modus „Mein Server“."
+
+#: src/main/remote.ts
+msgid "The connection to the server was lost during the translation."
+msgstr "Die Verbindung zum Server wurde während der Übersetzung unterbrochen."
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "The copies will be marked for review, the context may differ."
+msgstr "Die Kopien werden zur Prüfung markiert, der Kontext kann abweichen."
+
+#: src/core/paths.ts
+msgid "The data folder is not set."
+msgstr "Der Datenordner ist nicht festgelegt."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "The default is claude-opus-5-5; claude-sonnet-5-5 or claude-haiku-5-5 are cheaper."
+msgstr "Standard ist claude-opus-5-5; claude-sonnet-5-5 oder claude-haiku-5-5 sind günstiger."
+
+#: src/main/remote.ts
+msgid "The device key is missing (Settings → Connection)."
+msgstr "Der Geräteschlüssel fehlt (Einstellungen → Verbindung)."
+
+#: src/main/wporg.ts
+msgid "The file has no finished strings to submit."
+msgstr "Die Datei enthält keine fertigen Strings zum Einreichen."
+
+#: src/core/glossary.ts
+msgid "The file has no terms (expected columns: source, translation, part of speech, description)."
+msgstr "Die Datei enthält keine Begriffe (erwartete Spalten: Original, Übersetzung, Wortart, Beschreibung)."
+
+#: src/core/glossary.ts
+msgid "The file has no terms for the language “%1$s”%2$s."
+msgstr "Die Datei enthält keine Begriffe für die Sprache „%1$s“%2$s."
+
+#: src/main/index.ts
+msgid "The file is not a Glosa backup (it cannot be read as JSON)."
+msgstr "Die Datei ist kein Glosa-Backup (sie kann nicht als JSON gelesen werden)."
+
+#: src/server/app.ts
+msgid "The file is not a Glosa backup."
+msgstr "Die Datei ist kein Glosa-Backup."
+
+#: src/renderer/src/components/Tools.tsx
+msgid "The file on the disk was changed later. If you restore the work and save it, that change will be overwritten."
+msgstr "Die Datei auf dem Datenträger wurde danach geändert. Wenn du die Arbeit wiederherstellst und speicherst, wird diese Änderung überschrieben."
+
+#: src/shared/qa.ts
+msgid "The final punctuation differs%s."
+msgstr "Das Satzzeichen am Ende weicht ab%s."
+
+#: src/renderer/src/components/Tools.tsx
+msgid "The first %1$s of %2$s are shown. Change them and run the tool again for the others."
+msgstr "Die ersten %1$s von %2$s werden angezeigt. Ändere sie und führe das Werkzeug für die übrigen erneut aus."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "The first %1$s of %2$s are shown. To go through all of them, open the project in the editor and use the Warnings filter."
+msgstr "Die ersten %1$s von %2$s werden angezeigt. Um alle durchzugehen, öffne das Projekt im Editor und nutze den Filter „Warnungen“."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "The glossary and similar translations are sent with every batch."
+msgstr "Das Glossar und ähnliche Übersetzungen werden mit jedem Stapel gesendet."
+
+#: src/core/glossary.ts
+msgid "The glossary for “%s” is empty."
+msgstr "Das Glossar für „%s“ ist leer."
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "The glossary in DeepL contains %s."
+msgstr "Das Glossar in DeepL enthält %s."
+
+#: src/server/app.ts
+msgid "The glossary was not found."
+msgstr "Das Glossar wurde nicht gefunden."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "The glossary, memory, translators and logs are on your server. The app keeps a local copy, so it also works offline."
+msgstr "Glossar, Übersetzungsspeicher, Übersetzungsdienste und Protokolle liegen auf deinem Server. Die App behält eine lokale Kopie und funktioniert daher auch offline."
+
+#: src/main/settings.ts
+msgid "The key cannot be stored safely: the system has no available keyring. On Linux, install and unlock GNOME Keyring or KWallet and start Glosa again. Nothing was saved."
+msgstr "Der Schlüssel kann nicht sicher gespeichert werden: Das System hat keinen verfügbaren Schlüsselbund. Installiere und entsperre unter Linux GNOME Keyring oder KWallet und starte Glosa neu. Es wurde nichts gespeichert."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "The key is only in the .env file on the server, it is never sent to the app."
+msgstr "Der Schlüssel steht nur in der Datei .env auf dem Server und wird nie an die App gesendet."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "The key is sent only to this address."
+msgstr "Der Schlüssel wird nur an diese Adresse gesendet."
+
+#: src/main/updater.ts
+msgid "The latest.yml file contains no version."
+msgstr "Die Datei latest.yml enthält keine Version."
+
+#: src/server/app.ts
+msgid "The local AI is not enabled on the server (OLLAMA_URL)."
+msgstr "Die lokale KI ist auf dem Server nicht aktiviert (OLLAMA_URL)."
+
+#: src/server/app.ts
+msgid "The local AI is not enabled on the server."
+msgstr "Die lokale KI ist auf dem Server nicht aktiviert."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "The local copy is up to date."
+msgstr "Die lokale Kopie ist aktuell."
+
+#: src/server/app.ts
+msgid "The name or language is missing."
+msgstr "Name oder Sprache fehlt."
+
+#: src/server/app.ts
+msgid "The name, kind or language of the glossary is missing."
+msgstr "Name, Art oder Sprache des Glossars fehlt."
+
+#: src/core/glossary.ts
+msgid "The plugin “%1$s” has no glossary for the language %2$s on translate.wordpress.org."
+msgstr "Das Plugin „%1$s“ hat auf translate.wordpress.org kein Glossar für die Sprache %2$s."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "The price of Claude is an estimate based on the price list and used tokens."
+msgstr "Der Preis für Claude ist eine Schätzung anhand der Preisliste und der verbrauchten Token."
+
+#: src/server/app.ts
+msgid "The project or language is missing."
+msgstr "Projekt oder Sprache fehlt."
+
+#: src/main/wporg.ts
+msgid "The project “%1$s” in the language “%2$s” is not on translate.wordpress.org."
+msgstr "Das Projekt „%1$s“ in der Sprache „%2$s“ gibt es auf translate.wordpress.org nicht."
+
+#: src/core/resources.ts
+msgid "The project “%s” was not found on translate.wordpress.org."
+msgstr "Das Projekt „%s“ wurde auf translate.wordpress.org nicht gefunden."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "The reason and the comment will be public on WordPress.org under your name."
+msgstr "Begründung und Kommentar sind auf WordPress.org öffentlich unter deinem Namen sichtbar."
+
+#: src/main/wporg.ts
+msgid "The response is not a .po file (the project may have no strings)."
+msgstr "Die Antwort ist keine .po-Datei (das Projekt hat möglicherweise keine Strings)."
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "The same text is untranslated in %s more place."
+msgid_plural "The same text is untranslated in %s more places."
+msgstr[0] "Derselbe Text ist an %s weiteren Stelle nicht übersetzt."
+msgstr[1] "Derselbe Text ist an %s weiteren Stellen nicht übersetzt."
+
+#: src/main/remote.ts
+msgid "The server address is not set (Settings → Connection)."
+msgstr "Die Serveradresse ist nicht festgelegt (Einstellungen → Verbindung)."
+
+#: src/main/remote.ts
+msgid "The server denied access (403)."
+msgstr "Der Server hat den Zugriff verweigert (403)."
+
+#: src/main/remote.ts
+msgid "The server did not respond in time (%s)."
+msgstr "Der Server hat nicht rechtzeitig geantwortet (%s)."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "The server is available"
+msgstr "Der Server ist verfügbar"
+
+#: src/renderer/src/App.tsx
+msgid "The server is available (%s)"
+msgstr "Der Server ist verfügbar (%s)"
+
+#: src/main/remote.ts
+msgid "The server is not available (%s)."
+msgstr "Der Server ist nicht verfügbar (%s)."
+
+#: src/main/remote.ts
+msgid "The server is not responding in the home network and no public address is set."
+msgstr "Der Server antwortet im Heimnetzwerk nicht und es ist keine öffentliche Adresse festgelegt."
+
+#: src/renderer/src/components/Proofread.tsx
+msgid "The server is older and cannot proofread yet. Update it first."
+msgstr "Der Server ist älter und kann noch nicht Korrektur lesen. Aktualisiere ihn zuerst."
+
+#: src/main/remote.ts
+msgid "The server is unavailable (the tunnel is running, but the Glosa app is not responding)."
+msgstr "Der Server ist nicht verfügbar (der Tunnel läuft, aber die Glosa-App antwortet nicht)."
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "The server is unavailable – you are working with the local copy"
+msgstr "Der Server ist nicht verfügbar – du arbeitest mit der lokalen Kopie"
+
+#: src/renderer/src/App.tsx
+msgid "The server is unavailable – you are working with the local copy%s"
+msgstr "Der Server ist nicht verfügbar – du arbeitest mit der lokalen Kopie%s"
+
+#: src/main/remote.ts
+msgid "The server rejected the device key – it is invalid or revoked."
+msgstr "Der Server hat den Geräteschlüssel abgelehnt – er ist ungültig oder widerrufen."
+
+#: src/main/remote.ts
+msgid "The server returned HTTP error %s."
+msgstr "Der Server hat den HTTP-Fehler %s zurückgegeben."
+
+#: src/main/remote.ts
+msgid "The server sent no response."
+msgstr "Der Server hat keine Antwort gesendet."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "The server uses the token from “claude setup-token”; translations count towards the limits of your Claude subscription."
+msgstr "Der Server verwendet das Token von „claude setup-token“; Übersetzungen werden auf die Limits deines Claude-Abonnements angerechnet."
+
+#: src/server/app.ts
+msgid "The source was not found."
+msgstr "Die Quelle wurde nicht gefunden."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "The state of translations on translate.wordpress.org. Click a project to open its parts and waiting suggestions."
+msgstr "Der Stand der Übersetzungen auf translate.wordpress.org. Klicke auf ein Projekt, um seine Teile und wartenden Vorschläge zu öffnen."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "The suggestion is rejected, but the reason was not sent: %s"
+msgstr "Der Vorschlag wurde abgelehnt, aber die Begründung wurde nicht gesendet: %s"
+
+#: src/renderer/src/App.tsx
+msgid "The term was added to the custom glossary."
+msgstr "Der Begriff wurde zum eigenen Glossar hinzugefügt."
+
+#: src/main/wporg.ts
+msgid "The translate.wordpress.org page looks different from what Glosa knows."
+msgstr "Die Seite translate.wordpress.org sieht anders aus, als Glosa sie kennt."
+
+#: src/main/index.ts
+msgid "The translation has unsaved changes. Do you really want to close?"
+msgstr "Die Übersetzung hat ungespeicherte Änderungen. Wirklich schließen?"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "The translation is marked for review – confirming it saves it as finished."
+msgstr "Die Übersetzung ist zur Prüfung markiert – beim Bestätigen wird sie als fertig gespeichert."
+
+#: src/shared/qa.ts
+msgid "The translation is missing%s."
+msgstr "Die Übersetzung fehlt%s."
+
+#: src/shared/qa.ts
+msgid "The translation is the same as the source."
+msgstr "Die Übersetzung ist mit dem Original identisch."
+
+#: src/renderer/src/components/SidePanel.tsx
+msgid "The translation memory is empty – download it in the Resources and AI section."
+msgstr "Der Übersetzungsspeicher ist leer – lade ihn im Bereich „Ressourcen und KI“ herunter."
+
+#: src/main/remote.ts
+msgid "The translation on the server failed."
+msgstr "Die Übersetzung auf dem Server ist fehlgeschlagen."
+
+#: src/renderer/src/App.tsx
+msgid "The translator returned no result."
+msgstr "Der Übersetzungsdienst hat kein Ergebnis geliefert."
+
+#: src/server/app.ts
+msgid "The value of %s is too long."
+msgstr "Der Wert für %s ist zu lang."
+
+#: src/core/resources.ts
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/NewTranslation.tsx
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Theme"
+msgstr "Theme"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Themes"
+msgstr "Themes"
+
+#: src/main/wporg.ts
+msgid "There is no form on the import page. You may not have access to the project, or the WordPress.org page has changed."
+msgstr "Auf der Importseite gibt es kein Formular. Möglicherweise hast du keinen Zugriff auf das Projekt oder die Seite von WordPress.org hat sich geändert."
+
+#: src/main/updater.ts
+msgid "There is no release on GitHub yet (or the repository is private)."
+msgstr "Auf GitHub gibt es noch kein Release (oder das Repository ist privat)."
+
+#: src/main/updater.ts
+msgid "There is no release on GitHub yet."
+msgstr "Auf GitHub gibt es noch kein Release."
+
+#: src/renderer/src/components/SidePanel.tsx
+msgid "There is no similar translation in the memory. Try AI."
+msgstr "Im Speicher gibt es keine ähnliche Übersetzung. Versuche es mit KI."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "There is nothing in the glossary. You can download the WordPress.org glossary in the Resources and AI section."
+msgstr "Im Glossar steht dazu nichts. Das WordPress.org-Glossar kannst du im Bereich „Ressourcen und KI“ herunterladen."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "This computer only"
+msgstr "Nur dieser Computer"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "This device"
+msgstr "Dieses Gerät"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "This month %s"
+msgstr "Diesen Monat %s"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "This will take a while…"
+msgstr "Das dauert eine Weile…"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Time"
+msgstr "Zeit"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "To approve"
+msgstr "Zu genehmigen"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "To upload: %1$s · in DeepL %2$s · last %3$s. It is uploaded automatically before a translation when the glossary changes."
+msgstr "Zum Hochladen: %1$s · in DeepL %2$s · zuletzt %3$s. Es wird vor einer Übersetzung automatisch hochgeladen, wenn sich das Glossar geändert hat."
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "To use a glossary in DeepL, set the DeepL key first."
+msgstr "Um ein Glossar in DeepL zu verwenden, richte zuerst den DeepL-Schlüssel ein."
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Toggle “needs review” (%s+U)"
+msgstr "„Zu prüfen“ umschalten (%s+U)"
+
+#: src/renderer/src/App.tsx
+msgid "Tools"
+msgstr "Werkzeuge"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Total"
+msgstr "Gesamt"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Translate %s"
+msgstr "%s übersetzen"
+
+#: src/renderer/src/App.tsx
+msgid "Translate remaining"
+msgstr "Restliche übersetzen"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Translate with AI"
+msgstr "Mit KI übersetzen"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Translated"
+msgstr "Übersetzt"
+
+#: src/renderer/src/App.tsx
+msgid "Translated %1$s / %2$s · %3$s %"
+msgstr "Übersetzt %1$s / %2$s · %3$s %"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Translated %s"
+msgstr "Übersetzt: %s"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Translating %1$s / %2$s…"
+msgstr "Wird übersetzt: %1$s / %2$s…"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Translating…"
+msgstr "Wird übersetzt…"
+
+#: src/renderer/src/App.tsx
+#: src/renderer/src/components/EditorPanel.tsx
+#: src/renderer/src/components/Glossaries.tsx
+#: src/renderer/src/components/ServerTab.tsx
+#: src/renderer/src/components/SidePanel.tsx
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Translation"
+msgstr "Übersetzung"
+
+#: src/renderer/src/components/Home.tsx
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Translation memory"
+msgstr "Übersetzungsspeicher"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Translation memory · %s"
+msgstr "Übersetzungsspeicher · %s"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Translation style for AI"
+msgstr "Übersetzungsstil für die KI"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Translation variants: %s"
+msgstr "Übersetzungsvarianten: %s"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Translation – form %s"
+msgstr "Übersetzung – Form %s"
+
+#: src/main/index.ts
+msgid "Translations (PO, POT, MO)"
+msgstr "Übersetzungen (PO, POT, MO)"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Translations for JavaScript and editor blocks"
+msgstr "Übersetzungen für JavaScript und Editor-Blöcke"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Translations on WordPress.org"
+msgstr "Übersetzungen auf WordPress.org"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/Proofread.tsx
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Translator"
+msgstr "Übersetzungsdienst"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Translator's note…"
+msgstr "Notiz zur Übersetzung…"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/Home.tsx
+msgid "Translators"
+msgstr "Übersetzungsdienste"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Translators, glossary and logs on the server"
+msgstr "Übersetzungsdienste, Glossar und Protokolle auf dem Server"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Turned off in Settings → DeepL."
+msgstr "Ausgeschaltet unter Einstellungen → DeepL."
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Type"
+msgstr "Typ"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Typo"
+msgstr "Tippfehler"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Typography"
+msgstr "Typografie"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Unchanged strings"
+msgstr "Unveränderte Strings"
+
+#: src/main/index.ts
+msgid "Undo"
+msgstr "Rückgängig"
+
+#: src/main/wporg.ts
+msgid "Unexpected address for the feedback."
+msgstr "Unerwartete Adresse für das Feedback."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Unfinished"
+msgstr "Unfertig"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Unfinished only"
+msgstr "Nur unfertige"
+
+#: src/main/wporg.ts
+msgid "Unknown suggestion status."
+msgstr "Unbekannter Status des Vorschlags."
+
+#: src/main/index.ts
+msgid "Unsaved changes"
+msgstr "Ungespeicherte Änderungen"
+
+#: src/renderer/src/App.tsx
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Untranslated"
+msgstr "Nicht übersetzt"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Untranslated, at most"
+msgstr "Nicht übersetzt (max.)"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Up to %s"
+msgstr "Bis zu %s"
+
+#: src/renderer/src/components/Glossaries.tsx
+#: src/renderer/src/components/Tools.tsx
+msgid "Update"
+msgstr "Aktualisieren"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Update from a template"
+msgstr "Aus Vorlage aktualisieren"
+
+#: src/renderer/src/App.tsx
+msgid "Update from a template…"
+msgstr "Aus Vorlage aktualisieren…"
+
+#: src/renderer/src/App.tsx
+msgid "Updated from the template %s."
+msgstr "Aus der Vorlage %s aktualisiert."
+
+#: src/renderer/src/App.tsx
+#: src/renderer/src/components/Updates.tsx
+msgid "Updates"
+msgstr "Aktualisierungen"
+
+#: src/main/updater.ts
+msgid "Updates are not set up: the app was not built from a GitHub repository."
+msgstr "Aktualisierungen sind nicht eingerichtet: Die App wurde nicht aus einem GitHub-Repository gebaut."
+
+#: src/renderer/src/components/Updates.tsx
+msgid "Updates are turned off."
+msgstr "Aktualisierungen sind ausgeschaltet."
+
+#: src/main/updater.ts
+msgid "Updates work only in the built app."
+msgstr "Aktualisierungen funktionieren nur in der gebauten App."
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Upload to DeepL now"
+msgstr "Jetzt zu DeepL hochladen"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Uploaded"
+msgstr "Hochgeladen"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Uploading…"
+msgstr "Wird hochgeladen…"
+
+#: src/shared/typography.ts
+msgid "Use one character … instead of three dots."
+msgstr "Verwende das Zeichen … statt drei Punkten."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Use the custom glossary and built-in terminology in DeepL (they are uploaded to your DeepL account)"
+msgstr "Eigenes Glossar und integrierte Terminologie in DeepL verwenden (sie werden in dein DeepL-Konto hochgeladen)"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Use there too"
+msgstr "Auch dort verwenden"
+
+#: src/renderer/src/App.tsx
+msgid "Used %1$s of %2$s characters this month"
+msgstr "%1$s von %2$s Zeichen in diesem Monat verbraucht"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Used %1$s of %2$s characters this month · <1>%3$s</1> left"
+msgstr "%1$s von %2$s Zeichen in diesem Monat verbraucht · <1>%3$s</1> übrig"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Used %1$s of %2$s this month"
+msgstr "%1$s von %2$s in diesem Monat verbraucht"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Used directly at home, over Cloudflare elsewhere."
+msgstr "Wird zu Hause direkt verwendet, anderswo über Cloudflare."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Uses up to %s characters"
+msgstr "Verbraucht bis zu %s Zeichen"
+
+#: src/shared/qa.ts
+msgid "Variables {…} do not match the source%s."
+msgstr "Variablen {…} stimmen nicht mit dem Original überein%s."
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Version"
+msgstr "Version"
+
+#: src/renderer/src/components/Updates.tsx
+msgid "Version %1$s is available.%2$s"
+msgstr "Version %1$s ist verfügbar.%2$s"
+
+#: src/renderer/src/components/Updates.tsx
+msgid "Version %s is downloaded. It will be installed after a restart (or the next time the app is closed)."
+msgstr "Version %s ist heruntergeladen. Sie wird nach einem Neustart installiert (oder beim nächsten Schließen der App)."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Waiting"
+msgstr "Wartend"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Waiting and needing review"
+msgstr "Wartend und zu prüfen"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Waiting for approval"
+msgstr "Wartet auf Genehmigung"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "Waiting for sign-in…"
+msgstr "Warten auf Anmeldung…"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "Waiting suggestions"
+msgstr "Wartende Vorschläge"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "Waiting to be sent"
+msgstr "Wartet auf Übertragung"
+
+#: src/renderer/src/App.tsx
+msgid "Warnings"
+msgstr "Warnungen"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "What was done here"
+msgstr "Was hier gemacht wurde"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "What will happen"
+msgstr "Was passiert"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Where Glosa takes translation suggestions from. Everything is stored on your computer."
+msgstr "Woher Glosa Übersetzungsvorschläge nimmt. Alles wird auf deinem Computer gespeichert."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Where the translators run"
+msgstr "Wo die Übersetzungsdienste laufen"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Where to save"
+msgstr "Speicherort"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "Whole words only"
+msgstr "Nur ganze Wörter"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Will be created"
+msgstr "Wird erstellt"
+
+#: src/main/index.ts
+msgid "Window"
+msgstr "Fenster"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Without a key, use the sign-in from the “ant auth login” command or the ANTHROPIC_API_KEY variable"
+msgstr "Ohne Schlüssel die Anmeldung über den Befehl „ant auth login“ oder die Variable ANTHROPIC_API_KEY verwenden"
+
+#: src/core/resources.ts
+msgid "WordPress (core)"
+msgstr "WordPress (Core)"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "WordPress core"
+msgstr "WordPress-Core"
+
+#: src/main/wporg.ts
+msgid "WordPress.org did not allow the import – your sign-in has probably expired. Sign in again."
+msgstr "WordPress.org hat den Import nicht erlaubt – deine Anmeldung ist wahrscheinlich abgelaufen. Melde dich erneut an."
+
+#: src/main/wporg.ts
+msgid "WordPress.org did not confirm the change. Load the suggestions again and check your sign-in."
+msgstr "WordPress.org hat die Änderung nicht bestätigt. Lade die Vorschläge erneut und überprüfe deine Anmeldung."
+
+#: src/renderer/src/components/Glossaries.tsx
+#: src/renderer/src/components/Home.tsx
+msgid "WordPress.org glossary"
+msgstr "WordPress.org-Glossar"
+
+#: src/server/app.ts
+msgid "WordPress.org glossary %1$s: %2$s terms"
+msgstr "WordPress.org-Glossar %1$s: %2$s Begriffe"
+
+#: src/renderer/src/App.tsx
+#: src/renderer/src/components/WporgPage.tsx
+msgid "WordPress.org overview"
+msgstr "WordPress.org-Übersicht"
+
+#: src/main/wporg.ts
+msgid "WordPress.org rejected the change (%1$s)%2$s. Try loading the suggestions again."
+msgstr "WordPress.org hat die Änderung abgelehnt (%1$s)%2$s. Versuche, die Vorschläge erneut zu laden."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "WordPress.org reports a warning for this suggestion."
+msgstr "WordPress.org meldet eine Warnung zu diesem Vorschlag."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Working with files"
+msgstr "Arbeiten mit Dateien"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "Write the translation…"
+msgstr "Übersetzung eingeben…"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "You are a translation editor of this project. If unchecked, the translations will be submitted as suggestions waiting for approval."
+msgstr "Du bist Translation Editor dieses Projekts. Ohne Häkchen werden die Übersetzungen als Vorschläge eingereicht, die auf Genehmigung warten."
+
+#: src/main/updater.ts
+msgid "You are not connected to the internet."
+msgstr "Du bist nicht mit dem Internet verbunden."
+
+#: src/main/wporg.ts
+msgid "You are not signed in to WordPress.org."
+msgstr "Du bist nicht bei WordPress.org angemeldet."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "You can find the model name in the documentation of the service."
+msgstr "Den Modellnamen findest du in der Dokumentation des Dienstes."
+
+#: src/server/app.ts
+msgid "You cannot revoke this device from itself. Use another device or the server command line."
+msgstr "Du kannst dieses Gerät nicht von sich selbst aus widerrufen. Verwende ein anderes Gerät oder die Befehlszeile des Servers."
+
+#: src/main/wporg.ts
+msgid "You do not have permission for this change on WordPress.org."
+msgstr "Du hast auf WordPress.org keine Berechtigung für diese Änderung."
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "You do not have permission to approve suggestions of this project, you can only view them."
+msgstr "Du darfst Vorschläge dieses Projekts nicht genehmigen, du kannst sie nur ansehen."
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "You enter the password directly on the WordPress.org page, Glosa does not see it."
+msgstr "Das Passwort gibst du direkt auf der Seite von WordPress.org ein, Glosa sieht es nicht."
+
+#: src/renderer/src/components/Home.tsx
+msgid "You have not opened anything in Glosa yet."
+msgstr "Du hast in Glosa noch nichts geöffnet."
+
+#: src/renderer/src/components/Updates.tsx
+msgid "You have the latest version."
+msgstr "Du hast die neueste Version."
+
+#: src/renderer/src/App.tsx
+msgid "You have unsaved changes. Continue without saving?"
+msgstr "Du hast ungespeicherte Änderungen. Ohne Speichern fortfahren?"
+
+#: src/renderer/src/components/Updates.tsx
+msgid "You have unsaved changes. Restart without saving?"
+msgstr "Du hast ungespeicherte Änderungen. Ohne Speichern neu starten?"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "Your binding terms: they take precedence over other glossaries, the quality check watches them, and they are sent to AI and DeepL."
+msgstr "Deine verbindlichen Begriffe: Sie haben Vorrang vor anderen Glossaren, werden von der Qualitätsprüfung überwacht und an KI und DeepL gesendet."
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Your own .po / .mo…"
+msgstr "Eigene .po / .mo…"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Your own key"
+msgstr "Eigener Schlüssel"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "Your style rules (formal/informal address, typography, established phrases…)."
+msgstr "Deine Stilregeln (förmliche/lockere Anrede, Typografie, feste Formulierungen…)."
+
+#: src/renderer/src/components/Home.tsx
+msgid "Your translations"
+msgstr "Deine Übersetzungen"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "approved %s"
+msgstr "genehmigt %s"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "characters left"
+msgstr "Zeichen übrig"
+
+#: src/renderer/src/components/Home.tsx
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "done"
+msgstr "fertig"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "downloaded"
+msgstr "heruntergeladen"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "e.g. contact-form-7"
+msgstr "z. B. contact-form-7"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "e.g. gemma3:27b"
+msgstr "z. B. gemma3:27b"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "e.g. http://localhost:1234/v1"
+msgstr "z. B. http://localhost:1234/v1"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "exact model name"
+msgstr "genauer Modellname"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "failed"
+msgstr "fehlgeschlagen"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/ServerTab.tsx
+msgid "free"
+msgstr "kostenlos"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "glossary"
+msgstr "Glossar"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "high"
+msgstr "hoch"
+
+#: src/main/remote.ts
+#: src/renderer/src/App.tsx
+msgid "home network"
+msgstr "Heimnetzwerk"
+
+#: src/core/mt/deeplGlossary.ts
+msgid "invalid API key"
+msgstr "ungültiger API-Schlüssel"
+
+#: src/renderer/src/components/Home.tsx
+msgid "just now"
+msgstr "gerade eben"
+
+#: src/renderer/src/components/Home.tsx
+msgid "key saved"
+msgstr "Schlüssel gespeichert"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "key set"
+msgstr "Schlüssel eingerichtet"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "language"
+msgstr "Sprache"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "language name"
+msgstr "Sprachname"
+
+#: src/renderer/src/components/Home.tsx
+msgid "language not specified"
+msgstr "Sprache nicht angegeben"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "last time %s"
+msgstr "zuletzt %s"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "local AI model"
+msgstr "Modell der lokalen KI"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "low"
+msgstr "niedrig"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "medium"
+msgstr "mittel"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "model is not downloaded"
+msgstr "Modell ist nicht heruntergeladen"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "model of OpenAI or another service"
+msgstr "Modell von OpenAI oder einem anderen Dienst"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/Glossaries.tsx
+msgid "never"
+msgstr "nie"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "no change"
+msgstr "keine Änderung"
+
+#: src/renderer/src/components/Home.tsx
+#: src/renderer/src/components/ServerTab.tsx
+msgid "no key"
+msgstr "kein Schlüssel"
+
+#: src/renderer/src/components/Dialogs.tsx
+#: src/renderer/src/components/ServerTab.tsx
+msgid "no model selected"
+msgstr "kein Modell ausgewählt"
+
+#: src/renderer/src/components/EditorPanel.tsx
+msgid "no translator is set up (Settings)"
+msgstr "kein Übersetzungsdienst eingerichtet (Einstellungen)"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "not downloaded"
+msgstr "nicht heruntergeladen"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "not found"
+msgstr "nicht gefunden"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "not running"
+msgstr "läuft nicht"
+
+#: src/renderer/src/components/Home.tsx
+msgid "not set up"
+msgstr "nicht eingerichtet"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "nothing"
+msgstr "nichts"
+
+#: src/renderer/src/components/Tools.tsx
+msgid "of them with a similar older translation (needs review)"
+msgstr "davon mit einer ähnlichen älteren Übersetzung (zu prüfen)"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "optional – requires a powerful computer with a graphics card"
+msgstr "optional – erfordert einen leistungsstarken Computer mit Grafikkarte"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "over Cloudflare"
+msgstr "über Cloudflare"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "over the home network"
+msgstr "über das Heimnetzwerk"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "part of the app"
+msgstr "Teil der App"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "plugin glossary: slug, e.g. woocommerce"
+msgstr "Plugin-Glossar: Slug, z. B. woocommerce"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "plugin template"
+msgstr "Plugin-Vorlage"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "rejected %s"
+msgstr "abgelehnt %s"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "revoked"
+msgstr "widerrufen"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "saving mode"
+msgstr "Sparmodus"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "slug, e.g. contact-form-7"
+msgstr "Slug, z. B. contact-form-7"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "spent ~$%s"
+msgstr "ausgegeben ~$%s"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "submitted %s"
+msgstr "eingereicht %s"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "subscription"
+msgstr "Abonnement"
+
+#: src/renderer/src/components/NewTranslation.tsx
+msgid "theme template"
+msgstr "Theme-Vorlage"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "this month in Glosa"
+msgstr "diesen Monat in Glosa"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "this one"
+msgstr "dieses"
+
+#: src/main/wporg.ts
+msgid "translate.wordpress.org returned error %s."
+msgstr "translate.wordpress.org hat den Fehler %s zurückgegeben."
+
+#: src/core/mt/claudecode.ts
+msgid "translation failed"
+msgstr "Übersetzung fehlgeschlagen"
+
+#: src/renderer/src/components/ServerTab.tsx
+msgid "translation style"
+msgstr "Übersetzungsstil"
+
+#: src/renderer/src/components/Updates.tsx
+msgid "unknown error"
+msgstr "unbekannter Fehler"
+
+#: src/renderer/src/components/Updates.tsx
+msgid "updated by hand"
+msgstr "wird manuell aktualisiert"
+
+#: src/renderer/src/components/WporgPage.tsx
+msgid "waiting for approval %s"
+msgstr "wartet auf Genehmigung %s"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "wp-plugins/contact-form-7/stable (separate multiple projects with a comma)"
+msgstr "wp-plugins/contact-form-7/stable (mehrere Projekte mit Komma trennen)"
+
+#: src/renderer/src/components/Home.tsx
+msgid "yesterday"
+msgstr "gestern"
+
+#: src/renderer/src/components/Home.tsx
+msgid "· %1$s · opened %2$s"
+msgstr "· %1$s · geöffnet %2$s"
+
+#: src/renderer/src/components/WporgDialog.tsx
+msgid "· %s marked for review will not be submitted"
+msgstr "· zur Prüfung markiert und daher nicht eingereicht: %s"
+
+#: src/renderer/src/components/Glossaries.tsx
+msgid "· hint only"
+msgstr "· nur Hinweis"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "— select —"
+msgstr "— auswählen —"
+
+#: src/shared/qa.ts
+msgid "“%s”"
+msgstr "„%s“"
+
+#: src/renderer/src/components/Dialogs.tsx
+msgid "•••••••• (saved – enter a new one to change it)"
+msgstr "•••••••• (gespeichert – zum Ändern einen neuen eingeben)"
+
+#: src/main/index.ts
+msgctxt "menu"
+msgid "Edit"
+msgstr "Bearbeiten"
+
