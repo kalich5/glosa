@@ -3,6 +3,7 @@ import { useState } from 'react'
 import type { DeeplUsage, MtEngine, ResourceStatus, Settings } from '@shared/types'
 import type { RecentFile } from '../recent'
 import { Icon } from '../icons'
+import { MOD } from '../util'
 
 const cz = (n: number) => n.toLocaleString('cs-CZ')
 
@@ -55,7 +56,7 @@ export function Home({
           <button className="btn primary lg" onClick={onOpen} title="Vyberte šablonu .pot – Glosa založí překlad a převezme hotové překlady">
             <Icon name="plus" size={16} /> Nový překlad ze šablony
           </button>
-          <button className="btn lg" onClick={onOpen} title="Ctrl+O">
+          <button className="btn lg" onClick={onOpen} title={`${MOD}+O`}>
             Otevřít .po / .mo
           </button>
           <button className="btn lg" onClick={onOpenWporg} title="Stáhnout překlad pluginu nebo motivu z translate.wordpress.org">

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { GlossaryHit, MtEngine, PoEntry, QaIssue } from '@shared/types'
 import { Highlight } from './Highlight'
 import { Icon } from '../icons'
+import { MOD, modKey } from '../util'
 
 interface Props {
   entry: PoEntry
@@ -120,7 +121,7 @@ export function EditorPanel({ entry, labels, glossary, issues, engines, busy, on
           <span className="spacer" />
           <button
             className="btn sm ghost"
-            title="Zkopírovat originál (Ctrl+B)"
+            title={`Zkopírovat originál (${MOD}+B)`}
             onClick={() => onChange({ ...entry, msgstr: entry.msgstr.map((_, i) => (i === 0 ? entry.msgid : entry.msgid_plural ?? entry.msgid)) })}
           >
             <Icon name="copy" size={14} /> Originál
@@ -136,7 +137,7 @@ export function EditorPanel({ entry, labels, glossary, issues, engines, busy, on
           onChange={(e) => setText(e.target.value)}
           onBlur={(e) => (caret.current = e.currentTarget.selectionStart)}
           onKeyDown={(e) => {
-            if (e.key === 'Enter' && e.ctrlKey) {
+            if (e.key === 'Enter' && modKey(e)) {
               e.preventDefault()
               // U množného čísla nejdřív projdeme všechny tvary.
               if (plural && form < entry.msgstr.length - 1 && !entry.msgstr[form + 1]) setForm(form + 1)
@@ -150,13 +151,13 @@ export function EditorPanel({ entry, labels, glossary, issues, engines, busy, on
         <div className="edit-foot">
           <button
             className={`fuzzy-btn ${!hasText ? 'empty' : entry.fuzzy || !complete ? 'fz' : ''}`}
-            title="Přepnout „ke kontrole“ (Ctrl+U)"
+            title={`Přepnout „ke kontrole“ (${MOD}+U)`}
             onClick={() => onChange({ ...entry, fuzzy: !entry.fuzzy })}
           >
             {!hasText ? 'Nepřeloženo' : !complete ? 'Neúplné' : entry.fuzzy ? 'Ke kontrole' : 'Hotovo'}
           </button>
           <span className="spacer" />
-          <kbd>Ctrl+Enter</kbd>
+          <kbd>{MOD}+Enter</kbd>
           <button className="btn primary" onClick={onNext}>
             Potvrdit a další
           </button>

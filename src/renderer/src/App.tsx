@@ -4,7 +4,7 @@ import type { DeeplUsage, GlossaryHit, MtEngine, PoDocument, PoEntry, ResourceSt
 import { estimateClaudeCost } from '@shared/pricing'
 import { guessDomain } from '@shared/locales'
 import { checkEntry } from '@shared/qa'
-import { api, errMsg, ollamaOff, pluralLabels, statusOf, strings } from './util'
+import { api, errMsg, MOD, modKey, ollamaOff, pluralLabels, statusOf, strings } from './util'
 import { EntryList } from './components/EntryList'
 import { EditorPanel } from './components/EditorPanel'
 import { WporgOpenDialog, WporgSubmitDialog } from './components/WporgDialog'
@@ -425,7 +425,7 @@ export default function App() {
 
   useEffect(() => {
     const h = (e: KeyboardEvent) => {
-      if (!e.ctrlKey || dialog) return
+      if (!modKey(e) || dialog) return
       const k = e.key.toLowerCase()
       // Ve vyhledávání zůstává obyčejné Zpět; jinde (i v poli překladu) se vrací změny souboru.
       if ((k === 'z' || k === 'y') && doc && e.target !== searchRef.current) {
@@ -633,7 +633,7 @@ export default function App() {
                 <label className="search-box">
                   <Icon name="search" size={16} />
                   <input ref={searchRef} aria-label="Hledat" placeholder="Hledat v originálu i překladu…" value={search} onChange={(e) => setSearch(e.target.value)} />
-                  <kbd>Ctrl F</kbd>
+                  <kbd>{MOD} F</kbd>
                 </label>
               </div>
               <EntryList entries={visible} selectedId={selectedId} errorIds={errorIds} onSelect={setSelectedId} />
@@ -646,7 +646,7 @@ export default function App() {
                 <button className="btn" onClick={() => setDialog('batch')} disabled={!counts.untranslated && !counts.fuzzy}>
                   <Icon name="bolt" size={16} /> Přeložit zbývající
                 </button>
-                <button className="btn" onClick={() => setDialog('export')} title="Ctrl+E">
+                <button className="btn" onClick={() => setDialog('export')} title={`${MOD}+E`}>
                   Export
                 </button>
                 {doc.headers['X-Glosa-Wporg'] && (
@@ -659,10 +659,10 @@ export default function App() {
                     <Icon name="upload" size={17} />
                   </button>
                 )}
-                <button className="btn" onClick={() => save(true)} title="Uložit jako (Ctrl+Shift+S)">
+                <button className="btn" onClick={() => save(true)} title={`Uložit jako (${MOD}+Shift+S)`}>
                   Uložit jako…
                 </button>
-                <button className="btn primary" onClick={() => save(false)} title="Ctrl+S">
+                <button className="btn primary" onClick={() => save(false)} title={`${MOD}+S`}>
                   Uložit
                 </button>
               </header>
@@ -688,7 +688,7 @@ export default function App() {
                 </span>
                 <SpendInfo spend={spend} deepl={deepl} />
                 <span className="spacer" />
-                <span className="keys">Ctrl+Enter potvrdit · Ctrl+1–4 návrh · Ctrl+↑↓ pohyb</span>
+                <span className="keys">{`${MOD}+Enter potvrdit · ${MOD}+1–4 návrh · ${MOD}+↑↓ pohyb`}</span>
               </footer>
             </main>
 

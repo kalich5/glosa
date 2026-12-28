@@ -2,6 +2,8 @@
   "name": "glosa",
   "version": "0.3.6",
   "description": "Chytrý editor překladů .po/.pot s glosáři WordPress.org a strojovým překladem",
+  "homepage": "https://github.com/kalich5/glosa",
+  "desktopName": "glosa.desktop",
   "main": "./out/main/index.js",
   "scripts": {
     "dev": "electron-vite dev",
@@ -10,6 +12,8 @@
     "test:e2e": "electron-vite build && npm run build:server && playwright test",
     "start": "electron-vite preview",
     "dist": "electron-vite build && electron-builder --win --x64",
+    "dist:linux": "electron-vite build && electron-builder --linux --x64",
+    "dist:mac": "electron-vite build && electron-builder --mac",
     "dist:dir": "electron-vite build && electron-builder --win --x64 --dir",
     "dist:portable": "electron-vite build && electron-builder --win portable --x64",
     "build:server": "esbuild src/server/main.ts --bundle --platform=node --target=node22 --format=cjs --outfile=out/server/server.js"

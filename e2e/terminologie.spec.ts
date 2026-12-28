@@ -64,7 +64,7 @@ test('místní režim: terminologie, jiná služba AI a její klíč', async () 
     await expect(page.locator('.tm-row', { hasText: 'Vestavěná terminologie' })).toBeVisible()
     await run(page, /^127\.0\.0\.1/)
     checkRequest(ai)
-    await page.keyboard.press('Control+s')
+    await page.keyboard.press('ControlOrMeta+s')
     await expect.poll(() => readFileSync(cs, 'utf8')).toContain('msgstr "Zadejte zadání"')
     // Překlad bez „prosím“ a se „zadání“ kontrola kvality nehlásí.
     await expect(page.getByText(/Glosář: „(please|prompt)“/)).toHaveCount(0)

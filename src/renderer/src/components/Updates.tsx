@@ -23,7 +23,7 @@ export function describeUpdate(u: UpdateState): string {
       // Hláška nese důvod, např. že na GitHubu zatím žádné vydání není.
       return u.message ?? 'Máte nejnovější verzi.'
     case 'available':
-      return `Je k dispozici verze ${u.version}.${u.portable ? ' Přenosná verze se neaktualizuje sama – stáhněte si novou z GitHubu.' : ''}`
+      return `Je k dispozici verze ${u.version}.${u.portable ? ' Tahle instalace se neaktualizuje sama – stáhněte si novou verzi z GitHubu.' : ''}`
     case 'downloading':
       return `Stahuji verzi ${u.version}… ${u.percent ?? 0} %`
     case 'ready':
@@ -46,7 +46,7 @@ export function UpdateSection({ dirty, auto, onAuto }: { dirty: boolean; auto: b
     <div className="settings-section">
       <h3>
         Aktualizace <span className="badge gray">Glosa {u.current}</span>
-        {u.portable && <span className="badge gray">přenosná</span>}
+        {u.portable && <span className="badge gray">aktualizuje se ručně</span>}
       </h3>
       <div className="field">
         <small>{describeUpdate(u)}</small>

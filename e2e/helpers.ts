@@ -79,6 +79,8 @@ export interface App {
 export async function launch(opts: { file?: string; env?: Record<string, string>; userData?: string } = {}): Promise<App> {
   const userData = opts.userData ?? tmp()
   const app = await _electron.launch({
+    // Bez vlastní cesty přidá Playwright na Linuxu --password-store=basic a klíče by nešlo uložit.
+    ...(process.platform === 'linux' ? { executablePath: require('electron') as string } : {}),
     cwd: ROOT,
     args: ['out/main/index.js', ...(opts.file ? [opts.file] : [])],
     env: { ...(process.env as Record<string, string>), GLOSA_USER_DATA: userData, ...opts.env }
@@ -92,7 +94,7 @@ export async function launch(opts: { file?: string; env?: Record<string, string>
   // Pevná velikost jako na GitHub Actions (menší okno odhalí překrývání rozvržení).
   await app.evaluate(({ BrowserWindow }) => {
     const w = BrowserWindow.getAllWindows()[0]
-    w?.setFocusable(false)
+    if (process.platform === 'win32') w?.setFocusable(false)
     w?.setSize(1024, 768)
   })
   await page.waitForLoadState('domcontentloaded')

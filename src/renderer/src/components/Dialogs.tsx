@@ -56,7 +56,7 @@ export function Modal({
 }
 
 export const THEMES: [Settings['theme'], string][] = [
-  ['system', 'Podle Windows'],
+  ['system', 'Podle systému'],
   ['light', 'Světlý'],
   ['dark', 'Tmavý']
 ]
@@ -301,7 +301,7 @@ export function SettingsDialog({
             </ol>
           ) : (
           <ol>
-            <li>Stáhněte a nainstalujte Ollama pro Windows z ollama.com.</li>
+            <li>Stáhněte a nainstalujte Ollama z ollama.com.</li>
             <li>
               V příkazovém řádku stáhněte model, např. <code>ollama pull gemma3:27b</code>. Se 128 GB RAM zvládnete i větší modely (např.{' '}
               <code>llama3.3:70b</code>); větší model = lepší čeština, ale pomalejší překlad.

@@ -6,6 +6,11 @@ declare global {
   }
 }
 
+const MAC = navigator.platform.startsWith('Mac')
+/** Klávesa zkratek: na Macu Cmd, jinde Ctrl. */
+export const MOD = MAC ? 'Cmd' : 'Ctrl'
+export const modKey = (e: { ctrlKey: boolean; metaKey: boolean }): boolean => (MAC ? e.metaKey : e.ctrlKey)
+
 export const api = (): GlosaApi => window.glosa
 
 /** „1 řetězec“, „3 řetězce“, „5 řetězců“. */

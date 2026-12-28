@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { GlossaryHit, ResourceStatus, TmMatch } from '@shared/types'
-import { api, errMsg } from '../util'
+import { api, errMsg, MOD } from '../util'
 
 export interface Suggestion {
   label: string
@@ -84,7 +84,7 @@ export function SidePanel({ glossary, suggestions, tmLoaded, onApply, onInsert, 
             <span className="sugg-head">
               {s.kind === 'mt' ? <span className="score mt">AI</span> : <span className={`score ${scoreClass(s.score ?? 0)}`}>{s.score} %</span>}
               <span className="origin">{s.label}</span>
-              {i < 4 && <span>Ctrl+{i + 1}</span>}
+              {i < 4 && <span>{MOD}+{i + 1}</span>}
             </span>
             <span className="sugg-text">{s.forms.length > 1 ? s.forms.join(' · ') : s.forms[0]}</span>
             {s.source && s.score !== 100 && <span className="sugg-src">{s.source}</span>}

@@ -18,7 +18,7 @@ test('režim Můj server: uložení offline počká ve frontě a odejde po obnov
     await page.getByRole('button', { name: 'Editor' }).click()
     await page.getByRole('listbox', { name: 'Řetězce' }).getByText('Welcome to %s').click()
     await page.getByRole('textbox', { name: 'Překlad', exact: true }).fill('Vítejte v %s')
-    await page.keyboard.press('Control+s')
+    await page.keyboard.press('ControlOrMeta+s')
     // Soubor se uloží i bez serveru; paměť překladů a záznam do logu čekají ve frontě.
     await expect.poll(() => readFileSync(file, 'utf8')).toContain('msgstr "Vítejte v %s"')
     await expect(rail).toHaveAttribute('title', /Server je nedostupný/)

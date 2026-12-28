@@ -59,16 +59,21 @@ function write(s: Stored): void {
   writeFileSync(file(), JSON.stringify(s, null, 2))
 }
 
+/** Bez systémového šifrování se klíč neuloží. Na Linuxu bez klíčenky šifruje Chromium jen veřejně známým heslem. */
 function encrypt(v: string): string {
-  if (safeStorage.isEncryptionAvailable()) return 'enc:' + safeStorage.encryptString(v).toString('base64')
-  return 'plain:' + v
+  if (!safeStorage.isEncryptionAvailable() || (process.platform === 'linux' && safeStorage.getSelectedStorageBackend() === 'basic_text'))
+    throw new Error('Klíč nejde bezpečně uložit: systém nemá dostupnou klíčenku. Na Linuxu nainstalujte a odemkněte GNOME Keyring nebo KWallet a Glosu spusťte znovu. Nic se neuložilo.')
+  return 'enc:' + safeStorage.encryptString(v).toString('base64')
 }
 
 function decrypt(v: string | undefined): string | undefined {
-  if (!v) return undefined
-  if (v.startsWith('enc:')) return safeStorage.decryptString(Buffer.from(v.slice(4), 'base64'))
-  if (v.startsWith('plain:')) return v.slice(6)
-  return undefined
+  if (!v?.startsWith('enc:')) return undefined
+  try {
+    return safeStorage.decryptString(Buffer.from(v.slice(4), 'base64'))
+  } catch {
+    // Zamčená nebo vyměněná klíčenka: klíč chybí, ale aplikace se musí spustit.
+    return undefined
+  }
 }
 
 export function getSecret(name: SecretName): string | undefined {

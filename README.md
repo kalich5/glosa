@@ -2,15 +2,19 @@
 
 **English** · [Česky](README.cs.md)
 
-A smart `.po` / `.pot` translation editor for Windows. Think Poedit, but connected to the glossaries and approved translations on translate.wordpress.org, with machine translation through DeepL, Claude or OpenAI.
+A smart `.po` / `.pot` translation editor for Windows, macOS and Linux. Think Poedit, but connected to the glossaries and approved translations on translate.wordpress.org, with machine translation through DeepL, Claude or OpenAI.
 
 The user interface is currently in Czech; translations can target any language supported by WordPress. The full project specification (goals, requirements with status, architecture, API, testing and roadmap) is in [docs/ZADANI.md](docs/ZADANI.md) (Czech).
 
-**Download:** [latest release](https://github.com/kalich5/glosa/releases/latest): installer `Glosa-Setup-<version>.exe` or the portable version. Windows x64 only.
+**Download:** [latest release](https://github.com/kalich5/glosa/releases/latest): 64-bit only.
+
+- **Windows**: installer `Glosa-Setup-<version>.exe` or the portable version.
+- **Linux**: `Glosa-<version>-linux.deb` (Debian, Ubuntu, Mint) or `Glosa-<version>-linux.AppImage` for other distributions (make it executable, then run it). API keys need a running GNOME Keyring or KWallet; without one Glosa refuses to save them. On Ubuntu 24.04 and newer prefer the `.deb`: the system blocks the sandbox for AppImages, so the AppImage runs without it.
+- **macOS 13 or newer**: `Glosa-<version>-mac-arm64.dmg` (Apple Silicon, M1 and newer) or `-mac-x64.dmg` (Intel). Open it and drag Glosa to Applications. Glosa is not signed with a paid Apple account, so macOS blocks the first start: try to open it once, then go to **System Settings → Privacy & Security** and click **Open Anyway**. macOS may ask again after an update.
 
 ## Features
 
-- **Import**: `.po`, `.pot` and compiled `.mo` (Open, drag and drop into the window, or double-click a file in Windows).
+- **Import**: `.po`, `.pot` and compiled `.mo` (Open, drag and drop into the window, or double-click a file).
 - **New translation from a `.pot` template**: a wizard asks for the language (Czech by default) and the WordPress.org project.
   - Detects the project from the template header.
   - Downloads the project's community translations and takes over every 100% match.
@@ -48,11 +52,11 @@ The user interface is currently in Czech; translations can target any language s
 - **Saving mode**: batch translation uses the translation memory first. The match threshold is configurable (e.g. from 90%) and matches below 100% are marked fuzzy. AI only gets what is left.
 - **Cost overview**: remaining DeepL characters, Claude cost estimate before a batch, and AI spending in the status bar.
 - **Context-aware AI translation**: along with each string the AI gets glossary terms, similar approved translations, context, developer comments and your style rules.
-- **Spell checking**: mistakes are underlined; right-click for suggestions and "Add to dictionary". The language follows Settings. It uses the Windows spell checker; if nothing is underlined, add the language in Windows (**Settings → Time & language → Language & region**).
+- **Spell checking**: mistakes are underlined; right-click for suggestions and "Add to dictionary". The language follows Settings. On Windows it uses the system spell checker; if nothing is underlined, add the language in Windows (**Settings → Time & language → Language & region**). On Linux the dictionary for your language is downloaded on first use. macOS uses its own spell checker and detects the language itself.
 - **Quality checks**: missing or extra `%s`/`%1$s`/`{var}`, HTML tags, leading/trailing spaces, final punctuation and glossary violations.
 - **Own memory**: on save, the file's finished translations are added to the source "Own: project" (in server mode they reach your other computers too).
 - **My server** (optional): translators (Claude via Claude Code with a subscription, DeepL), glossary, translation memory and log run on your own server in Docker behind a Cloudflare Tunnel. The app keeps a local copy of the data on every computer and works offline too. See [deploy/README.md](deploy/README.md) (Czech).
-- **Automatic updates**: the installed version downloads new versions from GitHub Releases in the background and offers **Restart and install** (otherwise it installs on quit). The portable version only notifies you with a download link. Status is in **Settings → Updates**, where the automatic check can be turned off.
+- **Automatic updates**: the installed version downloads new versions from GitHub Releases in the background and offers **Restart and install** (otherwise it installs on quit). On Linux this applies to the AppImage. The portable version, the `.deb` and macOS only notify you with a download link. Status is in **Settings → Updates**, where the automatic check can be turned off.
 
 ## Interface
 
@@ -69,9 +73,11 @@ Light and dark appearance with a labelled menu on the left (icons only in a narr
   - batch translation with translator choice and cost estimate
   - export of several formats at once into a chosen folder
 
-The appearance follows Windows; **Settings → Appearance** can force light or dark.
+The appearance follows the system; **Settings → Appearance** can force light or dark.
 
 ## Keyboard shortcuts
+
+On a Mac use Cmd instead of Ctrl.
 
 | Shortcut | Action |
 |---|---|
@@ -90,7 +96,7 @@ The appearance follows Windows; **Settings → Appearance** can force light or d
 
 1. **Resources & AI → WordPress.org glossary → Download.**
 2. **Resources & AI → WordPress core** (about 12,000 approved translations). Optionally add plugins or themes by slug (e.g. `woocommerce`).
-3. **Settings** (gear at the bottom left): enter API keys. They are stored encrypted with Windows DPAPI (Electron `safeStorage`).
+3. **Settings** (gear at the bottom left): enter API keys. They are stored encrypted with Windows DPAPI, on macOS with the Keychain, on Linux with the system keyring (Electron `safeStorage`).
    - **DeepL**: a key ending in `:fx` automatically uses the free API.
    - **Claude**: a key from platform.claude.com. A claude.ai subscription (Pro/Max) does not cover the API, which is paid separately. Instead of a key you can use `ant auth login` (tick "Use system login"). The default model is `claude-opus-5-5` with low effort (fast); both can be changed.
    - **OpenAI, Gemini and other AI**: pick the service, paste its key and type the exact model name. The key is only sent to that service and is deleted when you switch to another one.
@@ -98,7 +104,7 @@ The appearance follows Windows; **Settings → Appearance** can force light or d
    - **Claude with a subscription** (Pro/Max instead of the paid API) works through your own server, where Claude Code calls it; see [deploy/README.md](deploy/README.md).
 4. Adjust the **AI translation instructions** (formal/informal address, typography…).
 
-Data (settings, glossary, memory) lives in `%APPDATA%\Glosa`. In "My server" mode the local copy of server data is in `%APPDATA%\Glosa\server-cache`.
+Data (settings, glossary, memory) lives in `%APPDATA%\Glosa` (macOS: `~/Library/Application Support/glosa`, Linux: `~/.config/glosa`). In "My server" mode the local copy of server data is in `%APPDATA%\Glosa\server-cache`.
 
 ### With your own server
 
@@ -116,7 +122,7 @@ npm run test:e2e   # build app and server, run the E2E tests (Playwright)
 npm run dist       # build the installer dist/Glosa-Setup-<version>.exe
 ```
 
-`npm run dist` needs nothing else on Windows; on Linux it needs Wine.
+`npm run dist` needs nothing else on Windows; on Linux it needs Wine. Linux packages: `npm run dist:linux` (run it on Linux). macOS: `npm run dist:mac` (only on a Mac).
 
 ## Architecture
 
@@ -146,13 +152,13 @@ npm run dist       # build the installer dist/Glosa-Setup-<version>.exe
 
 E2E tests live in `e2e/` (Playwright, Electron). They run the built app with its own temporary data folder and replace external services with mocks on `127.0.0.1`, so nothing goes to the internet. The window is fixed at 1024 × 768, like on GitHub Actions. The test list with descriptions is in the [Czech README](README.cs.md#testy).
 
-On headless Linux run the tests with `xvfb-run npm run test:e2e`. Test-only variables: `GLOSA_USER_DATA` (app data folder), `GLOSA_DEEPL_URL`, `GLOSA_WPORG_URL`, `GLOSA_UPDATE_URL` (mock addresses; the server reads the same variables from its environment).
+On headless Linux run the tests with `xvfb-run npm run test:e2e`; they need an unlocked GNOME Keyring (see the workflow). Test-only variables: `GLOSA_USER_DATA` (app data folder), `GLOSA_DEEPL_URL`, `GLOSA_WPORG_URL`, `GLOSA_UPDATE_URL` (mock addresses; the server reads the same variables from its environment).
 
 Server locally without Docker: `npm run build:server && GLOSA_DATA_DIR=./data GLOSA_LAN_PORT=8788 node out/server/server.js`.
 
 ## Build on GitHub
 
-The workflow `.github/workflows/build.yml` runs the type check and all E2E tests on every push to `main`; if they pass, it builds the installer `Glosa-Setup-<version>.exe` and the portable version on Windows (**Actions → Artifacts**).
+The workflow `.github/workflows/build.yml` runs the type check and all E2E tests on every push to `main`; if they pass, it builds the installer `Glosa-Setup-<version>.exe` and the portable version on Windows. On Linux it runs the same tests, builds the `.deb` and AppImage and starts both; on macOS it does the same with the `.dmg` (**Actions → Artifacts**).
 
 Pushing a tag creates a release automatically. The tag must match the version in `package.json`:
 
@@ -162,7 +168,7 @@ git tag v0.3.0 && git push --tags
 
 ### Automatic updates
 
-- The app looks for updates in the repository GitHub built it from (the workflow fills in `repository` in `package.json`). The release must contain `latest.yml` and `.blockmap`; the workflow adds them.
+- The app looks for updates in the repository GitHub built it from (the workflow fills in `repository` in `package.json`). The release must contain `latest.yml`, `latest-linux.yml` and `.blockmap`; the workflow adds them.
 - Apps built outside GitHub (e.g. `npm run dist` at home) do not look for updates.
 - New release: bump `version` in `package.json`, commit and push the tag `v<version>`. Installed apps pick it up within a few hours (they check after start and every 6 hours).
 

@@ -1,5 +1,5 @@
 // Přehled WordPress.org: filtry, přechod k překladu s AI, konzistence a historie odeslání.
-import { expect, test } from '@playwright/test'
+import { expect, test, type Locator } from '@playwright/test'
 import { launch, mock } from './helpers'
 
 const SET = '/projects/wp-plugins/maly/stable/cs/default/'
@@ -60,10 +60,12 @@ test('přehled WordPress.org: filtry, překlad s AI, konzistence, historie odesl
     const batch = page.getByRole('dialog', { name: /Přeložit 1 řetězců/ })
     await expect(batch).toBeVisible()
     // Okno začne klávesy poslouchat až chvilku po vykreslení.
-    await expect(async () => {
-      await page.keyboard.press('Escape')
-      await expect(batch).toBeHidden({ timeout: 500 })
-    }).toPass()
+    const escape = (dlg: Locator) =>
+      expect(async () => {
+        await page.keyboard.press('Escape')
+        await expect(dlg).toBeHidden({ timeout: 500 })
+      }).toPass()
+    await escape(batch)
 
     // Odeslání se zapíše do historie, a to jen řetězec, který se proti webu změnil.
     await page.getByRole('listbox', { name: 'Řetězce' }).getByText('Cancel', { exact: true }).click()
@@ -71,7 +73,7 @@ test('přehled WordPress.org: filtry, překlad s AI, konzistence, historie odesl
     await page.getByRole('button', { name: 'Odeslat na WordPress.org' }).click()
     await page.getByRole('dialog').getByRole('button', { name: 'Odeslat 2 řetězce' }).click()
     await expect(page.getByRole('dialog')).toContainText('1 translation added.')
-    await page.keyboard.press('Escape')
+    await escape(page.getByRole('dialog'))
     await page.getByRole('button', { name: 'Přehled WordPress.org' }).click()
     await page.getByRole('tab', { name: 'Historie' }).click()
     const entry = page.getByRole('article')
