@@ -317,6 +317,8 @@ export interface GlosaApi {
   importTmFile(): Promise<ResourceStatus>
   removeTmSource(id: string): Promise<ResourceStatus>
   glossaryFor(text: string, lang?: string, project?: string): Promise<GlossaryHit[]>
+  /** Závazné termíny pro všechny řetězce souboru najednou (pro kontrolu kvality). */
+  glossaryForAll(texts: string[], lang?: string, project?: string): Promise<GlossaryHit[][]>
   importGlossaryFile(): Promise<{ status: ResourceStatus; added: number }>
   removeGlossarySource(id: string): Promise<ResourceStatus>
   ownGlossary(): Promise<GlossaryTerm[]>

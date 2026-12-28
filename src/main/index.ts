@@ -443,6 +443,10 @@ function registerIpc(): void {
     })
   )
   ipcMain.handle('glossary-for', wrap((t: string, lang?: string, project?: string) => res.glossaryFor(t, gpOf(lang), project)))
+  ipcMain.handle(
+    'glossary-for-all',
+    wrap((texts: string[], lang?: string, project?: string) => texts.map((t) => res.glossaryFor(t, gpOf(lang), project).filter((g) => g.check !== false)))
+  )
   ipcMain.handle('tm-for', wrap((id: string, ctx?: string, lang?: string) => res.tmFor(id, ctx, 6, gpOf(lang))))
 
   ipcMain.handle(

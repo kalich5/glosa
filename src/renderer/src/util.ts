@@ -25,6 +25,9 @@ export function errMsg(e: unknown): string {
 /** Lokální AI se nenabízí: server ji nemá zapnutou, nebo na tomto PC není vybraný model. */
 export const ollamaOff = (s: Settings | null | undefined): boolean => (s?.mode === 'server' ? !s.serverOllama : !s?.ollamaModel)
 
+/** Originál, ve kterém se hledají termíny glosáře. */
+export const sourceText = (e: { msgid: string; msgid_plural?: string }) => e.msgid + (e.msgid_plural ? ' ' + e.msgid_plural : '')
+
 export type EntryStatus = 'translated' | 'fuzzy' | 'untranslated'
 
 export function statusOf(e: PoEntry): EntryStatus {

@@ -1,10 +1,10 @@
 import { aiName } from '@shared/aiServices'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import type { DeeplUsage, GlossaryHit, MtEngine, PoDocument, PoEntry, ResourceStatus, ServerState, Settings, TranslateItem, TranslateUsage } from '@shared/types'
+import type { DeeplUsage, GlossaryHit, MtEngine, PoDocument, PoEntry, QaIssue, ResourceStatus, ServerState, Settings, TranslateItem, TranslateUsage } from '@shared/types'
 import { estimateClaudeCost } from '@shared/pricing'
 import { guessDomain } from '@shared/locales'
 import { checkEntry } from '@shared/qa'
-import { api, errMsg, MOD, modKey, ollamaOff, pluralLabels, statusOf, strings } from './util'
+import { api, errMsg, MOD, modKey, ollamaOff, pluralLabels, sourceText, statusOf, strings } from './util'
 import { EntryList } from './components/EntryList'
 import { EditorPanel } from './components/EditorPanel'
 import { WporgOpenDialog, WporgSubmitDialog } from './components/WporgDialog'
@@ -66,6 +66,9 @@ export default function App() {
   const cancelBatch = useRef(false)
   // Pořadí otevřeného souboru: překlad, který dorazí po otevření jiného souboru, se zahodí.
   const opened = useRef(0)
+  // Mění se jen s novou sadou originálů, ne při psaní překladu.
+  const [fileRev, setFileRev] = useState(0)
+  const [terms, setTerms] = useState<Map<number, GlossaryHit[]>>(new Map())
   const insertFn = useRef<(t: string) => void>(() => {})
   const searchRef = useRef<HTMLInputElement>(null)
 
@@ -132,6 +135,7 @@ export default function App() {
 
   const loaded = (d: PoDocument) => {
     opened.current++
+    setFileRev((n) => n + 1)
     setBatch(null)
     setBatchError('')
     hist.current = { past: [], future: [], saved: d.entries, lastAt: 0 }
@@ -195,14 +199,34 @@ export default function App() {
 
   // ---------- Odvozená data ----------
 
+  const project = doc ? guessDomain(doc) : undefined
+
+  // Termíny glosáře pro celý soubor, aby je hlídal i filtr „Upozornění“.
+  useEffect(() => {
+    setTerms(new Map())
+    if (!doc) return
+    let alive = true
+    const ids = doc.entries.map((e) => e.id)
+    api()
+      .glossaryForAll(doc.entries.map(sourceText), doc.headers['Language'], project)
+      .then((all) => alive && setTerms(new Map(all.flatMap((g, i) => (g.length ? [[ids[i], g] as const] : [])))))
+      .catch(() => undefined)
+    return () => {
+      alive = false
+    }
+  }, [fileRev, res, project])
+
+  // Nezměněné řetězce se při psaní nekontrolují znovu.
+  const checked = useMemo(() => new WeakMap<PoEntry, QaIssue[]>(), [terms])
   const issuesById = useMemo(() => {
-    const m = new Map<number, ReturnType<typeof checkEntry>>()
+    const m = new Map<number, QaIssue[]>()
     doc?.entries.forEach((e) => {
-      const i = checkEntry(e)
+      let i = checked.get(e)
+      if (!i) checked.set(e, (i = checkEntry(e, terms.get(e.id))))
       if (i.length) m.set(e.id, i)
     })
     return m
-  }, [doc])
+  }, [doc, checked])
   const errorIds = useMemo(
     () => new Set([...issuesById].filter(([, v]) => v.some((i) => i.level === 'error')).map(([k]) => k)),
     [issuesById]
@@ -233,8 +257,6 @@ export default function App() {
   }, [doc])
 
   const current = doc?.entries.find((e) => e.id === selectedId) ?? null
-  const project = doc ? guessDomain(doc) : undefined
-
   // Glosář a paměť překladů pro aktuální řetězec.
   useEffect(() => {
     if (!current) {
@@ -243,8 +265,7 @@ export default function App() {
       return
     }
     let alive = true
-    const text = current.msgid + (current.msgid_plural ? ' ' + current.msgid_plural : '')
-    api().glossaryFor(text, doc?.headers['Language'], project).then((g) => alive && setGlossary(g))
+    api().glossaryFor(sourceText(current), doc?.headers['Language'], project).then((g) => alive && setGlossary(g))
     api()
       .tmFor(current.msgid, current.msgctxt, doc?.headers['Language'])
       .then((m) => alive && setTmSugg(toSuggestions(m)))
@@ -753,6 +774,7 @@ export default function App() {
           onDone={(d, sum, next) => {
             hist.current = { past: [], future: [], saved: null, lastAt: 0 }
             setDoc(d)
+            setFileRev((n) => n + 1)
             setDirty(true)
             setSelectedId(d.entries.find((e) => statusOf(e) !== 'translated')?.id ?? d.entries[0]?.id ?? null)
             api().resourceStatus().then(setRes)

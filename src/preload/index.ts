@@ -19,6 +19,7 @@ const api: GlosaApi = {
   importTmFile: () => ipcRenderer.invoke('import-tm-file'),
   removeTmSource: (id) => ipcRenderer.invoke('remove-tm-source', id),
   glossaryFor: (t, lang, project) => ipcRenderer.invoke('glossary-for', t, lang, project),
+  glossaryForAll: (texts, lang, project) => ipcRenderer.invoke('glossary-for-all', texts, lang, project),
   importGlossaryFile: () => ipcRenderer.invoke('import-glossary-file'),
   removeGlossarySource: (id) => ipcRenderer.invoke('remove-glossary-source', id),
   ownGlossary: () => ipcRenderer.invoke('own-glossary'),
