@@ -64,6 +64,8 @@ export default function App() {
   const [srv, setSrv] = useState<ServerState | null>(null)
   const [resTab, setResTab] = useState<{ tab: 'data' | 'ai' | 'server' } | undefined>()
   const cancelBatch = useRef(false)
+  // Pořadí otevřeného souboru: překlad, který dorazí po otevření jiného souboru, se zahodí.
+  const opened = useRef(0)
   const insertFn = useRef<(t: string) => void>(() => {})
   const searchRef = useRef<HTMLInputElement>(null)
 
@@ -129,6 +131,9 @@ export default function App() {
   const confirmDiscard = () => !dirty || window.confirm('Máte neuložené změny. Pokračovat bez uložení?')
 
   const loaded = (d: PoDocument) => {
+    opened.current++
+    setBatch(null)
+    setBatchError('')
     hist.current = { past: [], future: [], saved: d.entries, lastAt: 0 }
     setDoc(d)
     setDirty(false)
@@ -139,7 +144,10 @@ export default function App() {
     setRecent(rememberRecent(d))
     // Šablona .pot → nabídnout vytvoření překladu pro zvolený jazyk.
     if (d.isTemplate) setDialog('new')
-    else setView('editor')
+    else {
+      setDialog((x) => (x === 'settings' ? x : null)) // ostatní dialogy patří předchozímu souboru
+      setView('editor')
+    }
   }
 
   const open = async () => {
@@ -163,19 +171,22 @@ export default function App() {
     [notify]
   )
 
-  useEffect(() => api().onOpenRequest((p) => openPath(p)), [openPath])
+  // Soubor otevřený z Průzkumníka, když už Glosa běží.
+  useEffect(() => api().onOpenRequest((p) => confirmDiscard() && openPath(p)), [openPath, dirty])
 
   const save = async (saveAs = false) => {
     if (!doc) return
+    const file = opened.current
     try {
       const r = await api().saveFile(doc, saveAs)
-      if (!r) return
+      if (!r || file !== opened.current) return
       const fileName = r.path.split(/[\\/]/).pop()!
-      const nd = { ...doc, path: r.path, fileName, isTemplate: false }
-      setDoc(nd)
-      hist.current.saved = nd.entries
-      setRecent(rememberRecent(nd))
-      setDirty(false)
+      const saved = { path: r.path, fileName, isTemplate: false }
+      // Co uživatel napsal během ukládání, zůstane a dál se počítá jako neuložené.
+      setDoc((d) => (d ? { ...d, ...saved } : d))
+      hist.current.saved = doc.entries
+      setRecent(rememberRecent({ ...doc, ...saved }))
+      setDirty(docRef.current?.entries !== doc.entries)
       notify(`Uloženo: ${fileName}${settings?.compileMoOnSave ? ' (+ .mo)' : ''}`)
     } catch (e) {
       notify(errMsg(e), true)
@@ -320,19 +331,19 @@ export default function App() {
   const mtOne = async (engine: MtEngine) => {
     if (!current || !doc) return
     const entry = current
+    const file = opened.current
     setMtBusy(engine)
     try {
       const resp = await api().translate(engine, [toItem(entry)], doc.nplurals, pluralForms, doc.headers['Language'], doc.fileName, project)
       addUsage(resp.usage)
+      if (file !== opened.current) return
       const [r] = resp.results
       if (!r) throw new Error('Překladač nevrátil žádný výsledek.')
       const label = engines.find((e) => e.id === engine)!.label
       setMtSugg((m) => ({ ...m, [entry.id]: [{ label, forms: r.forms, kind: 'mt' }, ...(m[entry.id] ?? []).filter((s) => s.label !== label)] }))
-      if (!entry.msgstr.some((s) => s)) {
-        record(entry.id)
-        setDoc((d) => (d ? { ...d, entries: d.entries.map((x) => (x.id === entry.id ? { ...x, msgstr: r.forms } : x)) } : d))
-        setDirty(true)
-      }
+      // Aktuální stav, ne ten před odesláním: co uživatel mezitím napsal, se nepřepíše.
+      const now = docRef.current?.entries.find((x) => x.id === entry.id)
+      if (now && !now.msgstr.some((s) => s)) updateEntry({ ...now, msgstr: r.forms })
     } catch (e) {
       notify(errMsg(e), true)
     } finally {
@@ -343,6 +354,7 @@ export default function App() {
   const runBatch = async (o: BatchOptions) => {
     if (!doc || !settings) return
     cancelBatch.current = false
+    const file = opened.current
     setBatchError('')
     const targets = doc.entries.filter((e) => {
       const st = statusOf(e)
@@ -382,6 +394,7 @@ export default function App() {
           prog.done++
         } else remaining.push(e)
       }
+      if (file !== opened.current) return
       apply(updates)
       api().logMemory(updates.size, doc.fileName)
       setBatch({ ...prog })
@@ -394,12 +407,13 @@ export default function App() {
       try {
         const resp = await api().translate(o.engine, chunk.map(toItem), doc.nplurals, pluralForms, doc.headers['Language'], doc.fileName, project)
         addUsage(resp.usage)
+        if (file !== opened.current) return
         prog.usd += resp.usage.costUsd ?? 0
         apply(new Map(resp.results.map((r) => [r.id, { forms: r.forms, fuzzy: o.markFuzzy }])))
         prog.done += chunk.length
         setBatch({ ...prog })
       } catch (e) {
-        setBatchError(errMsg(e))
+        if (file === opened.current) setBatchError(errMsg(e))
         return
       }
     }

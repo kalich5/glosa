@@ -51,7 +51,7 @@ Společná logika (PO, glosáře, paměť, překladače) je v `src/core` a použ
 | F3 | Při uložení volitelně vytvořit `.mo` | ✅ |
 | F4 | Export: PO, MO, JSON (Jed pro `wp_set_script_translations`), `.l10n.php` (WordPress 6.5+), CSV | ✅ |
 | F5 | Průvodce **nový překlad ze šablony `.pot`**: výběr jazyka (výchozí čeština), hlavičky, Plural-Forms, převzetí hotových překladů z paměti, nabídka doplnit zbytek přes AI | ✅ |
-| F6 | Upozornění na neuložené změny při zavření a otevření jiného souboru | ✅ |
+| F6 | Upozornění na neuložené změny při zavření a otevření jiného souboru, i dvojklikem v Průzkumníku | ✅ |
 | F7 | Název souboru pro WordPress (`{textdomain}-{locale}.po`) se odhadne z hlaviček | ✅ |
 
 ### 3.2 Editor
@@ -110,7 +110,7 @@ Společná logika (PO, glosáře, paměť, překladače) je v `src/core` a použ
 
 | # | Požadavek | Stav |
 |---|---|---|
-| Q1 | Chybějící nebo přebývající zástupné symboly a HTML značky | ✅ |
+| Q1 | Chybějící nebo přebývající zástupné symboly a HTML značky; procenta v běžném textu („50% off“) se za symbol nepovažují | ✅ |
 | Q2 | Mezery na krajích, koncová interpunkce, prázdný tvar množného čísla | ✅ |
 | Q3 | Nedodržení glosáře | ✅ |
 | Q4 | Filtr „s upozorněním“ a počet chyb ve stavovém řádku | ✅ |
@@ -182,7 +182,8 @@ Společná logika (PO, glosáře, paměť, překladače) je v `src/core` a použ
 
 ### 5.3 Spolehlivost
 
-- Uložení nesmí ztratit data: zápis až po úspěšném sestavení obsahu, zachování původní struktury souboru.
+- Uložení nesmí ztratit data: zápis až po úspěšném sestavení obsahu, zachování původní struktury souboru. Co se napíše během ukládání, zůstane jako neuložená změna.
+- Pozdní odpověď překladače nepřepíše mezitím napsaný text ani jiný otevřený soubor.
 - Bez serveru aplikace dál funguje s místní kopií. Fronta se odešle, jakmile je server dostupný.
 - Chyby překladačů (limit, výpadek, odmítnutí) se ukážou a neshodí aplikaci.
 
@@ -238,7 +239,7 @@ Všechny cesty vyžadují ověření (kromě `/api/health`).
 
 ## 7. Testování a kritéria přijetí
 
-E2E testy jsou v `e2e/` a spouští se `npm run test:e2e` (sestaví aplikaci i server). Pomocné funkce v `e2e/helpers.ts` spustí aplikaci s dočasnou datovou složkou (`GLOSA_USER_DATA`), napodobeniny DeepL a translate.wordpress.org (`GLOSA_DEEPL_URL`, `GLOSA_WPORG_URL`) a skutečný Glosa server s klíčem zařízení. Pokrývají F1, F2, F4, F5, F7, E8, E9, E10, G1, G8, M1, M7, S3, S6, U1–U3, U5, W1 a W3–W10 (překladače, glosáře a offline fronta v obou režimech). Nové funkce test mít musí.
+E2E testy jsou v `e2e/` a spouští se `npm run test:e2e` (sestaví aplikaci i server). Pomocné funkce v `e2e/helpers.ts` spustí aplikaci s dočasnou datovou složkou (`GLOSA_USER_DATA`), napodobeniny DeepL a translate.wordpress.org (`GLOSA_DEEPL_URL`, `GLOSA_WPORG_URL`) a skutečný Glosa server s klíčem zařízení. Pokrývají F1, F2, F4–F7, E8, E9, E10, G1, G8, M1, M7, Q1, S3, S6, U1–U3, U5, W1 a W3–W10 (překladače, glosáře a offline fronta v obou režimech). Nové funkce test mít musí.
 
 Každá funkce je hotová, když:
 
