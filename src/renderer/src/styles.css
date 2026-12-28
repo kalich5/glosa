@@ -360,6 +360,7 @@ button.term .origin { font-size: 11px; color: var(--muted); margin-top: 4px; opa
 .proposal { display: flex; flex-direction: column; gap: 10px; padding: 16px 0; border-top: 1px solid var(--border); }
 .proposal.done { opacity: 0.55; }
 .proposal .txt, .proposal td.txt { white-space: pre-wrap; overflow-wrap: anywhere; }
+td .btn.sm { margin-block: 2px; }
 .proposal .acts .chip { background: var(--raised); }
 .proposal .acts .chip.on { background: var(--sel); }
 .proposal .acts { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }

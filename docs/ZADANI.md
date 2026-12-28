@@ -52,9 +52,9 @@ Společná logika (PO, glosáře, paměť, překladače) je v `src/core` a použ
 | F4 | Export: PO, MO, JSON (Jed pro `wp_set_script_translations`), `.l10n.php` (WordPress 6.5+), CSV | ✅ |
 | F5 | Průvodce **nový překlad ze šablony `.pot`**: výběr jazyka (výchozí čeština), hlavičky, Plural-Forms, převzetí hotových překladů z paměti, nabídka doplnit zbytek přes AI | ✅ |
 | F6 | Upozornění na neuložené změny při zavření a otevření jiného souboru, i dvojklikem v Průzkumníku | ✅ |
+| F7 | Název souboru pro WordPress (`{textdomain}-{locale}.po`) se odhadne z hlaviček | ✅ |
 | F8 | **Aktualizace ze šablony** (`msgmerge`): nové texty přibudou, u změněných zůstane starý překlad ke kontrole s předchozím zněním, zrušené se uloží jako zastaralé; jeden krok Zpět | ✅ |
 | F9 | **Obnova po pádu**: neuložená práce se průběžně ukládá do `recovery.json` v datové složce a při dalším spuštění se nabídne | ✅ |
-| F7 | Název souboru pro WordPress (`{textdomain}-{locale}.po`) se odhadne z hlaviček | ✅ |
 
 ### 3.2 Editor
 
@@ -70,7 +70,6 @@ Společná logika (PO, glosáře, paměť, překladače) je v `src/core` a použ
 | E8 | Dávkový překlad „Přeložit zbývající“ s odhadem ceny a volbou překladače | ✅ |
 | E9 | Kontrola pravopisu v jazyce z nastavení (ve Windows systémová, na macOS systémová s vlastním rozpoznáním jazyka, na Linuxu Hunspell se staženým slovníkem): podtržení v poli překladu, pravým tlačítkem návrhy oprav a „Přidat do slovníku“, k tomu Vyjmout/Kopírovat/Vložit | ✅ |
 | E10 | Zpět/znovu přes celý soubor (Ctrl+Z, Ctrl+Y / Ctrl+Shift+Z): skočí na změněný řetězec, psaní v jednom řetězci je jeden krok, dávkový překlad je jeden krok, návrat do uloženého stavu zruší značku neuložených změn | ✅ |
-
 | E11 | **Nástroje** (menu v editoru): Export, Aktualizovat ze šablony, Najít a nahradit s náhledem a výběrem (Ctrl+H), Česká typografie, Korektura s AI | ✅ |
 | E12 | Stejný text v souboru jednou: po překladu se nabídne doplnit ostatní místa | ✅ |
 
@@ -136,7 +135,6 @@ Společná logika (PO, glosáře, paměť, překladače) je v `src/core` a použ
 | W8 | Výběr projektů k překladu: nejpoužívanější jen nedokončené a do zvoleného počtu řetězců, nedokončené podle zbývajících nebo hotovosti; „Přeložit s AI“ stáhne část projektu a rovnou otevře dávkový překlad | ✅ |
 | W9 | Historie: každé odeslání, schválení a odmítnutí z Glosy s projektem, časem, účtem, texty a výsledkem (schváleno, čeká, odmítnuto); hledání v projektech i textech; u projektu datum poslední práce. Soubor `wporg-historie.jsonl` v datové složce, jen v daném počítači | ✅ |
 | W10 | Konzistence: jak se stejný originál překládá na WordPress.org (varianty, výskyty, jádro) a co k němu říká glosář; i přímo u čekajícího návrhu | ✅ |
-
 | W11 | **Kontrola schválených překladů** části projektu: stejná kontrola jako v editoru, filtr podle druhu, odkaz na řetězec na webu; jen čte | ✅ |
 | W12 | **Důvod odmítnutí**: důvody, které nabízí WordPress.org, a komentář pro autora (veřejné pod jménem editora). Odesílá se až po odmítnutí; když selže, odmítnutí zůstane a chyba se ukáže | ✅ |
 

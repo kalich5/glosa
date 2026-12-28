@@ -361,7 +361,9 @@ export function createApp() {
             deviceId: device.id,
             engine: b.engine,
             model: modelOf(b.engine!, cfg),
-            items: items.length,
+            // Proofread strings are not translated ones, the monthly statistics must not count them.
+            items: r.review ? 0 : items.length,
+            message: r.review ? __('Proofread with AI') : undefined,
             chars: r.usage.chars ?? chars,
             inTokens: r.usage.inputTokens,
             outTokens: r.usage.outputTokens,
