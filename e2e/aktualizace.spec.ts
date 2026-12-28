@@ -2,7 +2,8 @@
 import { expect, test } from '@playwright/test'
 import { launch, mock, openSettings } from './helpers'
 
-const feed = (version: string) => mock((path) => (path.split('?')[0] === '/latest.yml' ? [200, `version: ${version}\npath: Glosa-Setup-${version}.exe\nsha512: x\n`] : undefined))
+const YML = process.platform === 'linux' ? '/latest-linux.yml' : '/latest.yml'
+const feed = (version: string) => mock((path) => (path.split('?')[0] === YML ? [200, `version: ${version}\npath: Glosa-Setup-${version}.exe\nsha512: x\n`] : undefined))
 
 test('přenosná verze: najde novější vydání a nabídne stažení z GitHubu', async () => {
   const gh = await feed('99.0.0')
@@ -47,7 +48,7 @@ test('bez vydání na GitHubu ukáže srozumitelnou hlášku', async () => {
 test('automatická kontrola: zapnutá se GitHubu zeptá sama, vypnutá ne', async () => {
   test.setTimeout(60000)
   const gh = await feed('0.0.1')
-  const asked = () => gh.requests.filter((r) => r.path.startsWith('/latest.yml')).length
+  const asked = () => gh.requests.filter((r) => r.path.startsWith(YML)).length
   const on = await launch({ env: { GLOSA_UPDATE_URL: gh.url } })
   try {
     // Výchozí stav: první kontrola 8 s po startu.

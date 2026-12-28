@@ -208,7 +208,7 @@ export interface QaIssue {
 export interface UpdateState {
   status: 'disabled' | 'idle' | 'checking' | 'none' | 'available' | 'downloading' | 'ready' | 'error'
   current: string
-  /** Přenosná verze: aktualizaci si stáhnete ručně. */
+  /** Přenosná verze nebo balíček .deb: aktualizaci si stáhnete ručně. */
   portable: boolean
   version?: string
   percent?: number

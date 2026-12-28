@@ -92,7 +92,7 @@ export async function launch(opts: { file?: string; env?: Record<string, string>
   // Pevná velikost jako na GitHub Actions (menší okno odhalí překrývání rozvržení).
   await app.evaluate(({ BrowserWindow }) => {
     const w = BrowserWindow.getAllWindows()[0]
-    w?.setFocusable(false)
+    if (process.platform === 'win32') w?.setFocusable(false)
     w?.setSize(1024, 768)
   })
   await page.waitForLoadState('domcontentloaded')

@@ -1,6 +1,7 @@
 // Soubory a editor (F1, F2, E1, E2): otevření .po z příkazové řádky, úprava, uložení bez zbytečných změn.
 import { expect, test } from '@playwright/test'
 import { readFileSync } from 'node:fs'
+import { pathToFileURL } from 'node:url'
 import { fixture, launch } from './helpers'
 
 test('otevře .po, uloží překlad a zachová strukturu souboru', async () => {
@@ -22,5 +23,11 @@ test('otevře .po, uloží překlad a zachová strukturu souboru', async () => {
   const body = (s: string) => s.slice(s.indexOf('#. Tlačítko'))
   expect(body(after)).toBe(body(before).replace('msgid "Welcome to %s"\nmsgstr ""', 'msgid "Welcome to %s"\nmsgstr "Vítejte v %s"'))
 
+  await app.close()
+})
+
+test('otevře soubor předaný jako adresa file:// (správci souborů na Linuxu)', async () => {
+  const { app, page } = await launch({ file: pathToFileURL(fixture('ukazka-cs_CZ.po')).href })
+  await expect(page.getByRole('listbox', { name: 'Řetězce' })).toBeVisible()
   await app.close()
 })

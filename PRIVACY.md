@@ -6,7 +6,8 @@ Glosa has no telemetry, analytics or crash reporting, and no account with the Gl
 
 ## What is sent automatically
 
-- **Update check** (GitHub): after start and then every 6 hours Glosa downloads `latest.yml` from `github.com/kalich5/glosa/releases` to see whether a new version exists. GitHub sees your IP address, as with any download. No other data is sent. You can turn it off in **Settings → Updates → Check for updates automatically**; then Glosa checks only when you click **Check for updates**.
+- **Update check** (GitHub): after start and then every 6 hours Glosa downloads `latest.yml` (on Linux `latest-linux.yml`) from `github.com/kalich5/glosa/releases` to see whether a new version exists. GitHub sees your IP address, as with any download. No other data is sent. You can turn it off in **Settings → Updates → Check for updates automatically**; then Glosa checks only when you click **Check for updates**.
+- **Spell-check dictionary** (Linux only): the dictionary for the language in Settings is downloaded once from Google's servers (the standard Chromium mechanism). Google sees your IP address and the language, not your texts. Spell checking itself runs on your computer.
 
 ## What is sent only to services you set up or use
 
@@ -18,7 +19,7 @@ Glosa has no telemetry, analytics or crash reporting, and no account with the Gl
 
 ## What stays on your computer
 
-Settings, glossaries, translation memory and the files you edit stay in `%APPDATA%\Glosa` and wherever you save them. API keys are stored encrypted with Windows DPAPI. Spell checking uses the spell checker built into Windows.
+Settings, glossaries, translation memory and the files you edit stay in `%APPDATA%\Glosa` (Linux: `~/.config/glosa`) and wherever you save them. API keys are stored encrypted with Windows DPAPI, or on Linux with a key from the system keyring; if there is no keyring, Glosa does not save them. On Windows, spell checking uses the spell checker built into the system.
 
 ---
 
@@ -30,7 +31,8 @@ Glosa nemá telemetrii, analytiku ani hlášení pádů a nepotřebuje žádný 
 
 ## Co se posílá samo
 
-- **Kontrola aktualizací** (GitHub): po spuštění a pak každých 6 hodin Glosa stáhne `latest.yml` z `github.com/kalich5/glosa/releases`, aby zjistila, jestli je nová verze. GitHub uvidí vaši IP adresu jako u každého stahování. Nic jiného se neposílá. Vypnete to v **Nastavení → Aktualizace → Kontrolovat aktualizace automaticky**; pak Glosa kontroluje jen po kliknutí na **Zkontrolovat aktualizace**.
+- **Kontrola aktualizací** (GitHub): po spuštění a pak každých 6 hodin Glosa stáhne `latest.yml` (na Linuxu `latest-linux.yml`) z `github.com/kalich5/glosa/releases`, aby zjistila, jestli je nová verze. GitHub uvidí vaši IP adresu jako u každého stahování. Nic jiného se neposílá. Vypnete to v **Nastavení → Aktualizace → Kontrolovat aktualizace automaticky**; pak Glosa kontroluje jen po kliknutí na **Zkontrolovat aktualizace**.
+- **Slovník pro kontrolu pravopisu** (jen na Linuxu): slovník pro jazyk z Nastavení se jednou stáhne ze serverů Googlu (běžný mechanismus Chromia). Google uvidí vaši IP adresu a jazyk, ne vaše texty. Samotná kontrola běží ve vašem počítači.
 
 ## Co se posílá jen službám, které si nastavíte nebo použijete
 
@@ -42,4 +44,4 @@ Glosa nemá telemetrii, analytiku ani hlášení pádů a nepotřebuje žádný 
 
 ## Co zůstává ve vašem počítači
 
-Nastavení, glosáře, paměť překladů a soubory, které upravujete, zůstávají v `%APPDATA%\Glosa` a tam, kam je uložíte. API klíče jsou zašifrované přes Windows DPAPI. Kontrola pravopisu používá kontrolu pravopisu zabudovanou ve Windows.
+Nastavení, glosáře, paměť překladů a soubory, které upravujete, zůstávají v `%APPDATA%\Glosa` (na Linuxu `~/.config/glosa`) a tam, kam je uložíte. API klíče jsou zašifrované přes Windows DPAPI, na Linuxu klíčem ze systémové klíčenky; když klíčenka není, Glosa je neuloží. Ve Windows se používá kontrola pravopisu zabudovaná v systému.

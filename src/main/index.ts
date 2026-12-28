@@ -1,5 +1,6 @@
 import { app, BrowserWindow, dialog, ipcMain, Menu, nativeTheme, shell } from 'electron'
 import { basename, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import type { ExportFormat, GlossaryTerm, MtEngine, PoDocument, SecretUpdate, ServerConnTest, Settings, TranslateItem, WporgList, WporgSuggestion } from '@shared/types'
 import { SERVER_SETTING_KEYS } from '@shared/api'
 import { loadAny, savePo, stampHeaders, poText } from '../core/po'
@@ -23,7 +24,9 @@ let dirty = false
 const pendingOpen: string[] = []
 
 function fileArg(argv: string[]): string | undefined {
-  return argv.slice(1).find((a) => /\.(pot?|mo)$/i.test(a))
+  const a = argv.slice(1).find((x) => /\.(pot?|mo)$/i.test(x))
+  // Správci souborů na Linuxu předávají adresu file://, ne cestu.
+  return a?.startsWith('file://') ? fileURLToPath(a) : a
 }
 
 function createWindow(): void {

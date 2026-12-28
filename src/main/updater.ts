@@ -1,12 +1,15 @@
 // Automatické aktualizace z GitHub Releases.
 // Instalační verze (NSIS): stáhne aktualizaci na pozadí a nabídne restart.
-// Přenosná verze (portable) se aktualizovat neumí: jen oznámí novou verzi s odkazem.
+// Na Linuxu se stejně aktualizuje AppImage.
+// Přenosná verze (portable) a balíček .deb se samy neaktualizují: jen oznámí novou verzi s odkazem.
 import { app, BrowserWindow, net } from 'electron'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import type { UpdateState } from '../shared/types'
 
-let state: UpdateState = { status: 'disabled', current: app.getVersion(), portable: !!process.env.PORTABLE_EXECUTABLE_DIR }
+const linux = process.platform === 'linux'
+const manual = !!process.env.PORTABLE_EXECUTABLE_DIR || (linux && app.isPackaged && !process.env.APPIMAGE)
+let state: UpdateState = { status: 'disabled', current: app.getVersion(), portable: manual }
 let win: BrowserWindow | null = null
 let feed = ''
 let started = false
@@ -62,13 +65,13 @@ export function setAutoCheck(on: boolean): void {
   timers.push(setInterval(() => checkUpdates().catch(() => undefined), 6 * 3600_000))
 }
 
-/** Přenosná verze: jen přečte latest.yml a porovná verzi. */
+/** Přenosná verze a .deb: jen přečte soubor s verzí a porovná ji. */
 async function checkPortable(): Promise<void> {
-  const r = await net.fetch(`${feed}/latest.yml`, { cache: 'no-store' })
+  const r = await net.fetch(`${feed}/${linux ? 'latest-linux.yml' : 'latest.yml'}`, { cache: 'no-store' })
   if (r.status === 404) return set({ status: 'none', message: 'Na GitHubu zatím není žádné vydání.' })
   if (!r.ok) throw new Error(`GitHub vrátil chybu ${r.status}.`)
   const v = (await r.text()).match(/^version:\s*['"]?([^'"\s]+)/m)?.[1]
-  if (!v) throw new Error('Soubor latest.yml neobsahuje verzi.')
+  if (!v) throw new Error('Soubor s informací o vydání neobsahuje verzi.')
   set(cmpVersion(v, state.current) > 0 ? { status: 'available', version: v } : { status: 'none', version: v })
 }
 
